@@ -1,21 +1,35 @@
 # EVENTUN Social
 
-Automated daily Instagram content for EVENTUN (eventun.de), scheduled via Buffer.
+Automated daily Instagram content for EVENTUN (eventun.de), scheduled via Buffer: one story at 12:00 and one feed post at 18:00 (Europe/Berlin), in English.
 
-- `tools/render.py` renders feed posts (1080x1350, styles 0/1/2) and stories (1080x1920: ring, phone, ticket, arch, glass).
-- `content/plan.json` is the content queue; `content/state.json` holds the index of the next unused entry and a log.
-- Images go to `posts/YYYY-MM-DD-post.png` and `stories/YYYY-MM-DD-story.png` and are served publicly via
-  `https://raw.githubusercontent.com/eventun-social/eventun-social/main/<path>`.
+## Files
+- `tools/render.py` renders images. `python3 tools/render.py --entry N --date YYYY-MM-DD` writes `posts/<date>-post.png` (1080x1350) and `stories/<date>-story.png` (1080x1920).
+- `assets/logo.png` is the EVENTUN logo used as the brand signature on every image.
+- `content/plan.json` is the content queue. `content/state.json` holds `next` (index of the next unused entry) and a `log`.
+- Public image URL: `https://raw.githubusercontent.com/eventun-social/eventun-social/main/<path>`.
+
+## Post templates (`post.template`) and fields
+All posts also take `palette` (neon, night, sunset, cream, violet, mint) and `caption`. In text fields, wrap the highlighted words in `<i>...</i>`.
+- `text`: `kicker` (optional), `text`, `sub` (optional)
+- `bigword`: `kicker`, `word` (max 7 chars, e.g. "FAIR."), `sub`
+- `pov`: `text` (shown after a "POV:" label)
+- `chat`: `group`, `bubbles` [[name, message, "l"|"r"], ...] (3 bubbles, the last "r" is "You" mentioning EVENTUN), `text`
+- `versus`: `text`, `bad` [3 short items], `good` [3 short items]
+- `notify`: `kicker`, `text`, `notes` [[title, body, time], 2 items] (in-room updates; never claim push notifications)
+- `checklist`: `kicker`, `text`, `items` [3 items]
+
+## Story templates (`story.template`)
+`lines` is a list of short lines (max ~14 characters each); wrap the highlighted line in *stars*.
+- `ring` (+ `badge`, e.g. "50/50", "1:1", "€ ÷ 4"), `phone`, `ticket`, `arch`, `glass`
+- `choice`: `lines` (question) + `options` [old way, "EVENTUN"]
+
+## Marketing rules
+- Every caption: hook line (scroll-stopper, 1 emoji max) → 1–2 sentences of value → one call to action (rotate: link in bio, save, tag a friend, follow @eventun.de, comment) → signature "— EVENTUN · Tune your events, balance your life." → 12 hashtags from the theme set (travel, flat, party, privacy, general).
+- Rotate post templates and palettes so no two days in a row look the same; rotate story templates too.
+- English only. Only true facts: free, no ads, no tracking, sign-up with username only (no email, no phone), group rooms, expenses, automatic who-owes-whom, polls, chat, currency conversion with ECB rates, hosted in Germany with an encrypted database. Never invent user numbers, ratings, testimonials, prices or features (e.g. no push notifications, no payments inside the app).
+- When the plan runs out, append 30 new entries in exactly this format and quality.
 
 ## Daily routine
-1. Take entry `plan[state.next]`.
-2. Render today's post and story, commit and push to `main`.
-3. In Buffer (organization "My organization", Instagram channel "eventun.de"), schedule the story at 12:00 and the post at 18:00 Europe/Berlin
-   (story: `metadata.instagram.type=story`, link sticker `https://eventun.de`; post: `type=post`, caption from the plan).
-4. Increment `state.next`, append a log line, commit and push.
-
-## Content rules
-English only. Short, punchy, FOMO-style lines. Only true facts about EVENTUN: free, no ads, no tracking, sign-up with username only
-(no email, no phone), group rooms, expenses, automatic debt calculation, polls, chat, currency conversion with ECB rates,
-hosted in Germany with an encrypted database. Never invent user numbers, ratings, testimonials or prices.
-When the plan runs out, append 30 new entries following these rules, rotating post styles 0,1,2 and story styles ring, phone, ticket, arch, glass.
+1. Take `plan[state.next]`, render it for today's date, check both images visually, commit and push to `main`.
+2. In Buffer (organization "My organization", Instagram channel "eventun.de") schedule the story at 12:00 (`type=story`, link sticker https://eventun.de) and the post at 18:00 (`type=post`, caption from the plan).
+3. Increment `state.next`, add a log line, commit and push.

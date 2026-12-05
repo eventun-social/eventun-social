@@ -1,144 +1,267 @@
 #!/usr/bin/env python3
-"""EVENTUN social image renderer.
-Usage:
-  render.py post  --style 0|1|2 --text "Line one. <i>Highlight.</i>" --out file.png
-  render.py story --style ring|phone|ticket|arch|glass --lines "Line 1|Line 2|*Highlight*" --out file.png
-In --lines, wrap the highlighted line in *stars*.
+"""EVENTUN social image renderer (v2).
+
+Render one plan entry (post + story) for a date:
+  python3 tools/render.py --entry N --date YYYY-MM-DD
+  -> posts/<date>-post.png (1080x1350) and stories/<date>-story.png (1080x1920)
+
+Render a single spec (JSON) for testing:
+  python3 tools/render.py --spec '{"kind":"post","template":"bigword",...}' --out file.png
+
+See README.md for every template and its fields.
 """
-import argparse, html, os, tempfile
+import argparse, html, json, os, tempfile
 from playwright.sync_api import sync_playwright
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOGO = "file://" + os.path.join(ROOT, "assets", "logo.png")
 FONT = "'Inter Display','Inter',sans-serif"
-G = "background:linear-gradient(90deg,#22D3FF,#B26BFF 55%,#FF2DA8);-webkit-background-clip:text;background-clip:text;color:transparent"
-GB = "linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8)"
+E = html.escape
+
 ARROW = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+CHECK = '<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>'
+CROSS = '<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 
 def A(s, c=""): return f'<div style="position:absolute;{s}">{c}</div>'
 def R(s, c=""): return f'<div style="position:relative;{s}">{c}</div>'
 def orb(l, t, c, o, s): return A(f"left:{l}px;top:{t}px;width:{s}px;height:{s}px;border-radius:50%;background:radial-gradient(circle,{c} 0%,rgba(0,0,0,0) 68%);opacity:{o}")
-def page(w, h, inner): return f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;padding:0}}*{{-webkit-font-smoothing:antialiased}}</style></head><body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;font-family:{FONT}">{inner}</div></body></html>'
+def page(w, h, inner):
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;padding:0}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}</style></head>'
+            f'<body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;font-family:{FONT}">{inner}</div></body></html>')
 
-# ---------- FEED POSTS (1080x1350), 3 column looks ----------
-POST_STYLES = [
- dict(bg="background:#06141B;color:#fff", fg="#fff", bar="#C6FF3D", ac="color:#C6FF3D",
-  deco=A("inset:0;background-image:radial-gradient(rgba(198,255,61,.5) 2.5px,transparent 3px);background-size:54px 54px;opacity:.35")
-   + A("top:-260px;right:-260px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,#2EF2C0 0%,rgba(0,0,0,0) 68%);opacity:.45")
-   + A("bottom:-300px;left:-280px;width:860px;height:860px;border-radius:50%;background:radial-gradient(circle,#C6FF3D 0%,rgba(0,0,0,0) 68%);opacity:.25")
-   + A("right:120px;top:150px;width:96px;height:96px;border-radius:50%;background:#C6FF3D;box-shadow:0 0 60px #C6FF3D")),
- dict(bg="background:linear-gradient(170deg,#FFB347 0%,#FF6B4A 45%,#E0256B 100%);color:#fff", fg="#fff", bar="#fff", ac="color:#2A0A3D",
-  deco=A("top:-180px;right:-160px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#FFE680 0%,#FFC94D 40%,rgba(255,201,77,0) 70%);opacity:.95")
-   + "".join(A(f"left:0;right:0;bottom:{b}px;height:{h}px;background:#fff;opacity:{o}") for b, h, o in [(270, 8, .28), (310, 6, .18), (345, 4, .12)])),
- dict(bg="background:#FFF4E2;color:#14123A", fg="#14123A", bar="#5B3DF5", ac="color:#5B3DF5",
-  deco=A("right:-110px;top:-110px;width:420px;height:420px;border-radius:50%;background:#5B3DF5")
-   + A("right:250px;top:110px;width:150px;height:150px;border-radius:0 0 0 150px;background:#FF5E7E")
-   + A("right:90px;top:340px;width:120px;height:120px;border-radius:28px;background:#FFC23D;transform:rotate(14deg)")
-   + A("left:-140px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:34px solid #14123A;opacity:.08")),
-]
+def gtext(a, b, c=None):
+    stops = f"{a},{b}" if not c else f"{a},{b} 55%,{c}"
+    return f"background:linear-gradient(90deg,{stops});-webkit-background-clip:text;background-clip:text;color:transparent"
 
-def post_html(style, text):
-    g = POST_STYLES[style]
-    plain = text.replace("<i>", "").replace("</i>", "")
-    n = len(plain); fs = 128 if n <= 26 else 112 if n <= 40 else 100
-    ht = text.replace("<i>", f'<span style="{g["ac"]}">').replace("</i>", "</span>")
-    fr = A(f'top:44px;left:44px;right:44px;bottom:44px;border:2px solid {g["fg"]};border-radius:44px;opacity:.3')
-    wm = A(f'left:0;right:0;bottom:92px;text-align:center;font-size:44px;font-weight:700;letter-spacing:16px;color:{g["fg"]}', "EVENTUN")
-    body = (f'<div style="width:1080px;height:1350px;box-sizing:border-box;padding:140px 120px 200px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:44px;{g["bg"]}">'
-            + g["deco"] + fr + wm + R(f'width:120px;height:10px;border-radius:6px;background:{g["bar"]}')
-            + R(f"font-size:{fs}px;font-weight:700;line-height:1.05;letter-spacing:-3px", ht) + "</div>")
-    return page(1080, 1350, body)
+# ---------------- palettes ----------------
+P = {
+ "neon":   dict(bg="background:#05022E", fg="#FFFFFF", sub="rgba(255,255,255,.78)", ac=gtext("#22D3FF", "#B26BFF", "#FF2DA8"), acc="#22D3FF", card="rgba(255,255,255,.07)", line="rgba(255,255,255,.22)", btn="linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8)", btnfg="#fff", dark=True,
+              deco=lambda: orb(-280, -240, "#22D3FF", .45, 900) + orb(420, 820, "#FF2DA8", .5, 960)),
+ "night":  dict(bg="background:#06141B", fg="#FFFFFF", sub="rgba(255,255,255,.75)", ac="color:#C6FF3D", acc="#C6FF3D", card="rgba(255,255,255,.06)", line="rgba(198,255,61,.35)", btn="#C6FF3D", btnfg="#06141B", dark=True,
+              deco=lambda: A("inset:0;background-image:radial-gradient(rgba(198,255,61,.5) 2.5px,transparent 3px);background-size:54px 54px;opacity:.28") + orb(560, -300, "#2EF2C0", .4, 860) + orb(-320, 900, "#C6FF3D", .2, 860)),
+ "sunset": dict(bg="background:linear-gradient(170deg,#FFB347 0%,#FF6B4A 45%,#E0256B 100%)", fg="#FFFFFF", sub="rgba(255,255,255,.9)", ac="color:#2A0A3D", acc="#2A0A3D", card="rgba(255,255,255,.18)", line="rgba(255,255,255,.45)", btn="#2A0A3D", btnfg="#fff", dark=True,
+              deco=lambda: A("top:-200px;right:-180px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,#FFE680 0%,#FFC94D 40%,rgba(255,201,77,0) 70%);opacity:.95")),
+ "cream":  dict(bg="background:#FFF4E2", fg="#14123A", sub="rgba(20,18,58,.72)", ac="color:#5B3DF5", acc="#5B3DF5", card="#FFFFFF", line="rgba(20,18,58,.14)", btn="#14123A", btnfg="#fff", dark=False,
+              deco=lambda: A("right:-120px;top:-120px;width:400px;height:400px;border-radius:50%;background:#5B3DF5") + A("right:230px;top:100px;width:140px;height:140px;border-radius:0 0 0 140px;background:#FF5E7E") + A("right:80px;top:320px;width:110px;height:110px;border-radius:26px;background:#FFC23D;transform:rotate(14deg)")),
+ "violet": dict(bg="background:linear-gradient(160deg,#2A0A6B 0%,#5B1FC9 60%,#8B3DFF 100%)", fg="#FFFFFF", sub="rgba(255,255,255,.8)", ac="color:#FFD166", acc="#FFD166", card="rgba(255,255,255,.1)", line="rgba(255,255,255,.28)", btn="#FFD166", btnfg="#2A0A6B", dark=True,
+              deco=lambda: orb(-300, 700, "#FF5CD0", .45, 900) + orb(500, -300, "#22D3FF", .3, 860)),
+ "mint":   dict(bg="background:#DFFBF0", fg="#062E3F", sub="rgba(6,46,63,.72)", ac="color:#1E5BFF", acc="#1E5BFF", card="#FFFFFF", line="rgba(6,46,63,.14)", btn="#1E5BFF", btnfg="#fff", dark=False,
+              deco=lambda: A("top:-170px;right:-150px;width:560px;height:560px;border-radius:50%;background:#7FE9D0;opacity:.75") + A("bottom:-220px;left:-170px;width:620px;height:620px;border-radius:50%;background:#B9D4FF;opacity:.7")),
+}
 
-# ---------- STORIES (1080x1920), 5 looks ----------
-def pill(bg=GB, fg="#fff"):
-    return f'<div style="position:relative;flex:none;display:inline-flex;align-items:center;gap:20px;height:112px;padding:0 52px;box-sizing:border-box;border-radius:999px;background:{bg};color:{fg};font-size:44px;font-weight:700;white-space:nowrap">eventun.de{ARROW}</div>'
-WM = '<div style="position:relative;flex:none;font-size:42px;font-weight:700;letter-spacing:18px;padding-left:18px;line-height:1;color:#fff">EVENTUN</div>'
+def hl(text, p):
+    """'Normal <i>highlight</i>' -> html with palette accent."""
+    t = E(text).replace("&lt;i&gt;", f'<span style="{p["ac"]}">').replace("&lt;/i&gt;", "</span>")
+    return t
 
-def lines_html(lines, hl_style=G):
+def plain(text): return text.replace("<i>", "").replace("</i>", "")
+
+def sig(p, size=60):
+    """Brand signature: logo + wordmark."""
+    return (f'<div style="display:flex;align-items:center;gap:18px">'
+            f'<img src="{LOGO}" style="width:{size}px;height:{size}px;border-radius:{int(size*.24)}px;box-shadow:0 6px 20px rgba(0,0,0,.25)">'
+            f'<span style="font-size:{int(size*.62)}px;font-weight:700;letter-spacing:{int(size*.22)}px;color:{p["fg"]}">EVENTUN</span></div>')
+
+def kicker(t, p):
+    return f'<div style="align-self:flex-start;padding:14px 28px;border-radius:999px;border:2px solid {p["line"]};font-size:28px;font-weight:700;letter-spacing:5px;color:{p["fg"]}">{E(t.upper())}</div>'
+
+def fs_for(text, big=128, mid=112, small=96):
+    n = len(plain(text)); return big if n <= 26 else mid if n <= 42 else small
+
+# ---------------- FEED POSTS 1080x1350 ----------------
+def post_shell(p, inner, frame=True):
+    fr = A(f'top:40px;left:40px;right:40px;bottom:40px;border:2px solid {p["line"]};border-radius:44px') if frame else ""
+    return (f'<div style="width:1080px;height:1350px;position:relative;overflow:hidden;color:{p["fg"]};{p["bg"]}">'
+            + p["deco"]() + fr
+            + R("width:1080px;height:1350px;padding:120px 110px 96px;display:flex;flex-direction:column;justify-content:space-between", inner)
+            + "</div>")
+
+def head(text, p, fs, align="left"):
+    return f'<div style="font-size:{fs}px;font-weight:700;line-height:1.04;letter-spacing:-0.03em;text-align:{align}">{hl(text, p)}</div>'
+
+def t_text(e, p):
+    body = (f'<div style="display:flex;flex-direction:column;gap:40px">{kicker(e["kicker"], p) if e.get("kicker") else ""}'
+            f'<div style="width:120px;height:10px;border-radius:6px;background:{p["acc"]}"></div>{head(e["text"], p, fs_for(e["text"]))}'
+            + (f'<div style="font-size:44px;line-height:1.3;color:{p["sub"]}">{E(e["sub"])}</div>' if e.get("sub") else "") + "</div>")
+    return post_shell(p, '<div></div>' + body + sig(p))
+
+def t_bigword(e, p):
+    w = E(e["word"]); fs = 300 if len(e["word"]) <= 5 else 230 if len(e["word"]) <= 7 else 180
+    body = (f'<div style="display:flex;flex-direction:column;gap:36px">{kicker(e["kicker"], p) if e.get("kicker") else ""}'
+            f'<div style="font-size:{fs}px;font-weight:800;line-height:.9;letter-spacing:-0.05em;{p["ac"]}">{w}</div>'
+            f'<div style="font-size:60px;font-weight:700;line-height:1.12;letter-spacing:-0.02em">{hl(e["sub"], p)}</div></div>')
+    return post_shell(p, '<div></div>' + body + sig(p))
+
+def t_pov(e, p):
+    body = (f'<div style="display:flex;flex-direction:column;gap:44px"><div style="align-self:flex-start;padding:18px 40px;border-radius:999px;background:{p["btn"]};color:{p["btnfg"]};font-size:52px;font-weight:800">POV:</div>'
+            f'{head(e["text"], p, fs_for(e["text"], 104, 92, 82))}</div>')
+    return post_shell(p, '<div></div>' + body + sig(p))
+
+def bubble(name, text, side, p):
+    if side == "r":
+        return (f'<div style="align-self:flex-end;max-width:86%;padding:26px 34px;border-radius:38px 38px 10px 38px;background:linear-gradient(120deg,#22D3FF,#8B3DFF,#FF2DA8);color:#fff;font-size:38px;line-height:1.25;font-weight:600">{E(text)}</div>')
+    bg = "rgba(255,255,255,.12)" if p["dark"] else "#F1EEF9"
+    return (f'<div style="align-self:flex-start;max-width:76%;display:flex;flex-direction:column;gap:8px"><div style="font-size:26px;font-weight:700;color:{p["sub"]};padding-left:12px">{E(name)}</div>'
+            f'<div style="padding:26px 34px;border-radius:38px 38px 38px 10px;background:{bg};font-size:38px;line-height:1.25;font-weight:500">{E(text)}</div></div>')
+
+def t_chat(e, p):
+    card = (f'<div style="border-radius:48px;background:{p["card"]};border:2px solid {p["line"]};padding:40px 40px 44px;display:flex;flex-direction:column;gap:24px">'
+            f'<div style="display:flex;align-items:center;gap:20px;padding-bottom:22px;border-bottom:2px solid {p["line"]}"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#22D3FF,#FF2DA8)"></div>'
+            f'<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:34px;font-weight:700">{E(e["group"])}</div><div style="font-size:26px;color:{p["sub"]}">group chat</div></div></div>'
+            + "".join(bubble(n, t, s, p) for n, t, s in e["bubbles"]) + "</div>")
+    body = f'<div style="display:flex;flex-direction:column;gap:56px">{card}{head(e["text"], p, fs_for(e["text"], 88, 80, 72))}</div>'
+    return post_shell(p, body + sig(p))
+
+def t_versus(e, p):
+    def card(title, items, good):
+        ic = (CHECK if good else CROSS).format(s=40, c=("#7CFFB0" if p["dark"] else "#0A9F6A") if good else ("#FF6B8A" if p["dark"] else "#D9264F"))
+        bg = p["card"] if not good else ("linear-gradient(120deg,rgba(34,211,255,.22),rgba(255,45,168,.22))" if p["dark"] else "#FFFFFF")
+        rows = "".join(f'<div style="display:flex;align-items:center;gap:22px;font-size:38px;font-weight:{600 if good else 500};{"" if good else "opacity:.75"}">{ic}<span>{E(i)}</span></div>' for i in items)
+        return (f'<div style="border-radius:40px;background:{bg};border:2px solid {p["line"]};padding:40px 44px;display:flex;flex-direction:column;gap:22px">'
+                f'<div style="font-size:28px;font-weight:800;letter-spacing:5px;{p["ac"] if good else "color:" + p["sub"]}">{E(title)}</div>{rows}</div>')
+    body = (f'<div style="display:flex;flex-direction:column;gap:30px">{head(e["text"], p, fs_for(e["text"], 84, 76, 68))}'
+            f'{card("WITHOUT", e["bad"], False)}{card("WITH EVENTUN", e["good"], True)}</div>')
+    return post_shell(p, body + sig(p))
+
+def notif(title, body, p, when="now"):
+    bg = "rgba(255,255,255,.14)" if p["dark"] else "rgba(255,255,255,.92)"
+    return (f'<div style="display:flex;gap:26px;align-items:flex-start;padding:30px 34px;border-radius:40px;background:{bg};border:2px solid {p["line"]};box-shadow:0 20px 50px rgba(0,0,0,.18)">'
+            f'<img src="{LOGO}" style="width:84px;height:84px;border-radius:20px;flex:none">'
+            f'<div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:26px;font-weight:700;letter-spacing:3px;color:{p["sub"]}"><span>EVENTUN</span><span style="letter-spacing:0">{E(when)}</span></div>'
+            f'<div style="font-size:36px;font-weight:700">{E(title)}</div><div style="font-size:32px;line-height:1.3;color:{p["sub"]}">{E(body)}</div></div></div>')
+
+def t_notify(e, p):
+    ns = "".join(notif(t, b, p, w) for t, b, w in e["notes"])
+    body = (f'<div style="display:flex;flex-direction:column;gap:30px">{kicker(e["kicker"], p) if e.get("kicker") else ""}'
+            f'{head(e["text"], p, fs_for(e["text"], 104, 92, 80))}<div style="height:20px"></div>{ns}</div>')
+    return post_shell(p, '<div></div>' + body + sig(p))
+
+def t_checklist(e, p):
+    rows = "".join(f'<div style="display:flex;align-items:center;gap:28px;padding:30px 36px;border-radius:34px;background:{p["card"]};border:2px solid {p["line"]}">'
+                   f'<div style="flex:none;width:64px;height:64px;border-radius:50%;background:{p["btn"]};display:flex;align-items:center;justify-content:center">{CHECK.format(s=38, c=p["btnfg"])}</div>'
+                   f'<div style="font-size:42px;font-weight:600;line-height:1.2">{E(i)}</div></div>' for i in e["items"])
+    body = (f'<div style="display:flex;flex-direction:column;gap:30px">{kicker(e["kicker"], p) if e.get("kicker") else ""}'
+            f'{head(e["text"], p, fs_for(e["text"], 100, 88, 78))}<div style="height:16px"></div>{rows}</div>')
+    return post_shell(p, '<div></div>' + body + sig(p))
+
+POSTS = dict(text=t_text, bigword=t_bigword, pov=t_pov, chat=t_chat, versus=t_versus, notify=t_notify, checklist=t_checklist)
+
+# ---------------- STORIES 1080x1920 ----------------
+def pill(p=None, bg="linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8)", fg="#fff", label="eventun.de"):
+    return f'<div style="flex:none;display:inline-flex;align-items:center;gap:20px;height:112px;padding:0 52px;border-radius:999px;background:{bg};color:{fg};font-size:44px;font-weight:700;white-space:nowrap">{E(label)}{ARROW}</div>'
+
+NEON = P["neon"]
+
+def lines_html(lines, hlstyle):
     out = []
     for l in lines:
-        l = html.escape(l)
-        if l.startswith("*") and l.endswith("*"):
-            out.append(f'<span style="{hl_style}">{l[1:-1]}</span>')
-        else:
-            out.append(l)
+        if l.startswith("*") and l.endswith("*"): out.append(f'<span style="{hlstyle}">{E(l[1:-1])}</span>')
+        else: out.append(E(l))
     return "<br>".join(out)
 
 def fit(lines, width, maxfs):
     longest = max(len(l.strip("*")) for l in lines)
     return int(min(maxfs, width / (0.56 * longest)))
 
-def head(lines, width, maxfs, align="center", color="#fff", hl=G):
-    fs = fit(lines, width, maxfs)
-    return f'<div style="position:relative;flex:none;width:100%;font-size:{fs}px;font-weight:700;line-height:1.04;letter-spacing:-3px;text-align:{align};color:{color}">{lines_html(lines, hl)}</div>'
+def shead(lines, width, maxfs, align="center", color="#fff", hls=NEON["ac"]):
+    return f'<div style="flex:none;width:100%;font-size:{fit(lines, width, maxfs)}px;font-weight:700;line-height:1.04;letter-spacing:-0.03em;text-align:{align};color:{color}">{lines_html(lines, hls)}</div>'
 
-def frame(bg, inner):
-    return f'<div style="width:1080px;height:1920px;box-sizing:border-box;padding:220px 96px 250px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;{bg}">{inner}</div>'
+def sframe(bg, inner):
+    return (f'<div style="width:1080px;height:1920px;padding:220px 96px 250px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;{bg}">{inner}</div>')
 
-def block(*x, gap=52, align="center"):
+def col(*x, gap=52, align="center"):
     return R(f"flex:none;width:100%;display:flex;flex-direction:column;align-items:{align};gap:{gap}px", "".join(x))
 
-def story_ring(lines, badge="50/50"):
-    ring = ('<svg width="700" height="700" viewBox="0 0 700 700" style="position:relative;display:block"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3FF"/><stop offset=".5" stop-color="#8B3DFF"/><stop offset="1" stop-color="#FF2DA8"/></linearGradient><filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20"/></filter></defs>'
-            '<circle cx="350" cy="350" r="290" fill="none" stroke="url(#r)" stroke-width="36" filter="url(#b)"/><circle cx="350" cy="350" r="290" fill="none" stroke="url(#r)" stroke-width="14"/><circle cx="350" cy="350" r="222" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/></svg>')
-    rw = R("flex:none;width:700px;height:700px", ring + A("inset:0;display:flex;align-items:center;justify-content:center;font-size:136px;font-weight:700;letter-spacing:-4px", html.escape(badge)))
-    return frame("background:#05022E", orb(-300, 1000, "#FF2DA8", .45, 1000) + orb(400, -200, "#22D3FF", .4, 900) + rw + block(head(lines, 888, 110), pill()) + WM)
+SIG = R("flex:none", sig(NEON, 64))
 
-def story_phone(lines):
+def s_ring(e):
+    ring = ('<svg width="660" height="660" viewBox="0 0 700 700" style="display:block"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3FF"/><stop offset=".5" stop-color="#8B3DFF"/><stop offset="1" stop-color="#FF2DA8"/></linearGradient><filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20"/></filter></defs>'
+            '<circle cx="350" cy="350" r="290" fill="none" stroke="url(#r)" stroke-width="36" filter="url(#b)"/><circle cx="350" cy="350" r="290" fill="none" stroke="url(#r)" stroke-width="14"/><circle cx="350" cy="350" r="222" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/></svg>')
+    rw = R("flex:none;width:660px;height:660px", ring + A("inset:0;display:flex;align-items:center;justify-content:center;font-size:130px;font-weight:800;letter-spacing:-4px", E(e.get("badge", "50/50"))))
+    return sframe("background:#05022E", orb(-300, 1000, "#FF2DA8", .45, 1000) + orb(400, -200, "#22D3FF", .4, 900) + rw + col(shead(e["lines"], 888, 112), pill()) + SIG)
+
+def s_phone(e):
     def row(av, c, name, amt, ac): return f'<div style="display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:26px;background:rgba(255,255,255,.07)"><div style="flex:none;width:60px;height:60px;border-radius:50%;background:{c};display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700">{av}</div><div style="flex:1;font-size:30px">{name}</div><div style="font-size:30px;font-weight:700;color:{ac}">{amt}</div></div>'
-    phone = R("flex:none;width:520px;height:760px;border-radius:68px;background:#0B0740;border:10px solid #2A2580;box-shadow:0 0 80px rgba(139,61,255,.55);box-sizing:border-box;padding:56px 32px;display:flex;flex-direction:column;gap:18px;transform:rotate(-5deg)",
+    phone = R("flex:none;width:520px;height:740px;border-radius:68px;background:#0B0740;border:10px solid #2A2580;box-shadow:0 0 80px rgba(139,61,255,.55);padding:56px 32px;display:flex;flex-direction:column;gap:18px;transform:rotate(-5deg)",
               '<div style="width:130px;height:14px;border-radius:7px;background:#2A2580;align-self:center;margin-bottom:22px"></div><div style="font-size:26px;letter-spacing:5px;opacity:.6;margin-bottom:6px">WEEKEND TRIP · EXAMPLE</div>'
               + row("A", "linear-gradient(135deg,#22D3FF,#1E5BFF)", "Groceries", "42 €", "#7FE9FF") + row("M", "linear-gradient(135deg,#B26BFF,#8B3DFF)", "Gas", "60 €", "#D5B8FF")
               + row("S", "linear-gradient(135deg,#FF2DA8,#FF7AC4)", "Dinner", "85 €", "#FF9BD3") + row("J", "linear-gradient(135deg,#22D3FF,#8B3DFF)", "Tickets", "120 €", "#7FE9FF"))
-    return frame("background:linear-gradient(180deg,#05022E 0%,#1A0A6B 100%)", orb(-260, 100, "#22D3FF", .45, 900) + orb(500, 700, "#FF2DA8", .45, 900) + phone + block(head(lines, 888, 108), pill()) + WM)
+    return sframe("background:linear-gradient(180deg,#05022E 0%,#1A0A6B 100%)", orb(-260, 100, "#22D3FF", .45, 900) + orb(500, 700, "#FF2DA8", .45, 900) + phone + col(shead(e["lines"], 888, 108), pill()) + SIG)
 
-def story_ticket(lines):
+def s_ticket(e):
     bar = "".join(f'<div style="width:{w}px;height:84px;background:#fff;opacity:.85"></div>' for w in [6, 12, 4, 10, 6, 14, 4, 8])
-    t = R("flex:none;width:888px;height:1180px",
-          R("width:888px;height:1180px;border-radius:56px;background:linear-gradient(165deg,#1E5BFF 0%,#7A2BFF 55%,#FF2DA8 100%);box-shadow:0 40px 100px rgba(255,45,168,.35);overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column",
-            R("flex:none;height:840px;box-sizing:border-box;padding:80px 72px;display:flex;flex-direction:column;justify-content:space-between",
-              '<div style="display:flex;justify-content:space-between;font-size:30px;font-weight:700;letter-spacing:6px;opacity:.85"><span>ADMIT ALL</span><span>EVENTUN</span></div>'
-              + head(lines, 744, 128, "left", "#fff", "color:#05022E"))
+    t = R("flex:none;width:888px;height:1150px",
+          R("width:888px;height:1150px;border-radius:56px;background:linear-gradient(165deg,#1E5BFF 0%,#7A2BFF 55%,#FF2DA8 100%);box-shadow:0 40px 100px rgba(255,45,168,.35);overflow:hidden;display:flex;flex-direction:column",
+            R("flex:none;height:820px;padding:76px 72px;display:flex;flex-direction:column;justify-content:space-between",
+              f'<div style="display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:700;letter-spacing:6px;opacity:.9"><span>ADMIT ALL</span><img src="{LOGO}" style="width:70px;height:70px;border-radius:17px"></div>'
+              + shead(e["lines"], 744, 128, "left", "#fff", "color:#05022E"))
             + R("flex:none;height:0;border-top:5px dashed rgba(255,255,255,.55);margin:0 72px")
-            + R("flex:1;box-sizing:border-box;padding:0 72px;display:flex;justify-content:space-between;align-items:center", pill("#fff", "#2A0A6B") + f'<div style="display:flex;gap:8px;align-items:center">{bar}</div>'))
-          + A("left:-40px;top:800px;width:80px;height:80px;border-radius:50%;background:#05022E") + A("right:-40px;top:800px;width:80px;height:80px;border-radius:50%;background:#05022E"))
-    return frame("background:#05022E", orb(-300, -200, "#22D3FF", .4, 900) + orb(400, 1300, "#FF2DA8", .4, 900) + t + WM)
+            + R("flex:1;padding:0 72px;display:flex;justify-content:space-between;align-items:center", pill(bg="#fff", fg="#2A0A6B") + f'<div style="display:flex;gap:8px;align-items:center">{bar}</div>'))
+          + A("left:-40px;top:780px;width:80px;height:80px;border-radius:50%;background:#05022E") + A("right:-40px;top:780px;width:80px;height:80px;border-radius:50%;background:#05022E"))
+    return sframe("background:#05022E", orb(-300, -200, "#22D3FF", .4, 900) + orb(400, 1300, "#FF2DA8", .4, 900) + t + SIG)
 
-def story_arch(lines):
+def s_arch(e):
     conf = "".join(A(f"left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{c};transform:rotate({r}deg);border-radius:6px") for x, y, w, h, c, r in [(90, 110, 56, 20, "#fff", 25), (540, 190, 20, 56, "#fff", -30), (180, 330, 20, 54, "#FFD6F0", 40), (470, 420, 56, 20, "#fff", -20), (110, 510, 50, 18, "#E0FAFF", 30), (560, 560, 18, 50, "#FFD6F0", -40), (320, 150, 16, 46, "#fff", 10)])
-    arch = R("flex:none;width:680px;height:720px;border-radius:340px 340px 44px 44px;background:linear-gradient(180deg,#22D3FF 0%,#8B3DFF 55%,#FF2DA8 100%);overflow:hidden;box-shadow:0 0 90px rgba(139,61,255,.55);border:3px solid rgba(255,255,255,.5);box-sizing:border-box",
-             A("left:110px;top:90px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 65%);opacity:.45") + conf)
-    return frame("background:#05022E", orb(-300, 1100, "#FF2DA8", .4, 900) + orb(400, -200, "#22D3FF", .35, 900) + arch + block(head(lines, 888, 108), pill(), gap=48) + WM)
+    arch = R("flex:none;width:660px;height:700px;border-radius:330px 330px 44px 44px;background:linear-gradient(180deg,#22D3FF 0%,#8B3DFF 55%,#FF2DA8 100%);overflow:hidden;box-shadow:0 0 90px rgba(139,61,255,.55);border:3px solid rgba(255,255,255,.5)",
+             A("left:100px;top:90px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 65%);opacity:.45") + conf)
+    return sframe("background:#05022E", orb(-300, 1100, "#FF2DA8", .4, 900) + orb(400, -200, "#22D3FF", .35, 900) + arch + col(shead(e["lines"], 888, 108), pill(), gap=48) + SIG)
 
-def story_glass(lines):
+def s_glass(e):
     star = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="#fff"/></svg>'
-    card = R("flex:1;width:100%;margin:0 0 60px;border-radius:64px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.22);box-sizing:border-box;padding:72px;display:flex;flex-direction:column;justify-content:space-between",
-             f'<div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:40px;font-weight:700;letter-spacing:10px">EVENTUN</div>{star}</div>'
-             + block('<div style="width:120px;height:10px;border-radius:6px;background:linear-gradient(90deg,#22D3FF,#FF2DA8)"></div>', head(lines, 744, 140, "left"), '<div>' + pill() + '</div>', gap=56, align="flex-start"))
-    return frame("background:#05022E", orb(-260, 120, "#22D3FF", .55, 900) + orb(560, 1180, "#FF2DA8", .55, 960) + orb(250, 800, "#8B3DFF", .35, 700) + card)
+    card = R("flex:1;width:100%;border-radius:64px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.22);padding:72px;display:flex;flex-direction:column;justify-content:space-between",
+             f'<div style="display:flex;align-items:center;justify-content:space-between">{sig(NEON, 64)}{star}</div>'
+             + col('<div style="width:120px;height:10px;border-radius:6px;background:linear-gradient(90deg,#22D3FF,#FF2DA8)"></div>', shead(e["lines"], 744, 140, "left"), '<div>' + pill() + '</div>', gap=56, align="flex-start"))
+    return sframe("background:#05022E;padding-bottom:300px", orb(-260, 120, "#22D3FF", .55, 900) + orb(560, 1180, "#FF2DA8", .55, 960) + orb(250, 800, "#8B3DFF", .35, 700) + card)
 
-STORIES = dict(ring=story_ring, phone=story_phone, ticket=story_ticket, arch=story_arch, glass=story_glass)
+def s_choice(e):
+    """This-or-that: two option cards, second one is EVENTUN."""
+    a, b = e["options"]
+    ca = R("width:100%;padding:44px 52px;border-radius:44px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);display:flex;align-items:center;gap:30px",
+           f'<div style="width:72px;height:72px;border-radius:50%;border:3px solid rgba(255,255,255,.45);flex:none;display:flex;align-items:center;justify-content:center">{CROSS.format(s=34, c="#FF8AA8")}</div><div style="font-size:52px;font-weight:600;opacity:.8">{E(a)}</div>')
+    cb = R("width:100%;padding:44px 52px;border-radius:44px;background:linear-gradient(120deg,#22D3FF,#8B3DFF,#FF2DA8);display:flex;align-items:center;gap:30px;box-shadow:0 30px 80px rgba(139,61,255,.5)",
+           f'<div style="width:72px;height:72px;border-radius:50%;background:#fff;flex:none;display:flex;align-items:center;justify-content:center">{CHECK.format(s=38, c="#7A2BFF")}</div><div style="font-size:52px;font-weight:800">{E(b)}</div>')
+    top = col(R("align-self:center;padding:16px 36px;border-radius:999px;border:2px solid rgba(255,255,255,.35);font-size:30px;font-weight:700;letter-spacing:6px", "THIS OR THAT?"), shead(e["lines"], 888, 120), gap=56)
+    return sframe("background:#0A0630", orb(-280, 300, "#8B3DFF", .5, 900) + orb(500, 1000, "#22D3FF", .35, 900) + top + col(ca, R("font-size:36px;font-weight:700;opacity:.6", "or"), cb, gap=28) + col(pill(bg="#fff", fg="#2A0A6B"), SIG, gap=56))
 
-def render(html_str, w, h, out):
-    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
-        f.write(html_str); p = f.name
+def s_notify(e):
+    ns = "".join(notif(t, b, NEON, w) for t, b, w in e["notes"])
+    return sframe("background:linear-gradient(180deg,#05022E 0%,#140A55 100%)", orb(-300, -100, "#22D3FF", .45, 900) + orb(420, 1100, "#FF2DA8", .45, 900)
+                  + col(R("font-size:150px;font-weight:300;letter-spacing:-4px;opacity:.9", E(e.get("clock", "18:00"))), R("font-size:34px;opacity:.6;margin-top:-30px", "Friday, after the trip"), gap=0)
+                  + R("flex:none;width:100%;display:flex;flex-direction:column;gap:24px", ns)
+                  + col(shead(e["lines"], 888, 108), pill(), gap=48) + SIG)
+
+STORIES = dict(ring=s_ring, phone=s_phone, ticket=s_ticket, arch=s_arch, glass=s_glass, choice=s_choice, notify=s_notify)
+
+# ---------------- render ----------------
+def build(spec):
+    if spec["kind"] == "post":
+        p = P[spec.get("palette", "neon")]
+        return page(1080, 1350, POSTS[spec["template"]](spec, p)), 1080, 1350
+    return page(1080, 1920, STORIES[spec["template"]](spec)), 1080, 1920
+
+def render_many(jobs):
     with sync_playwright() as pw:
-        b = pw.chromium.launch(); pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
-        pg.goto("file://" + p); pg.wait_for_timeout(300)
-        pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": w, "height": h}, type="png"); b.close()
-    os.unlink(p)
+        b = pw.chromium.launch()
+        for spec, out in jobs:
+            h, w, ht = build(spec)
+            os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+            with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, dir=ROOT) as f:
+                f.write(h); path = f.name
+            pg = b.new_page(viewport={"width": w, "height": ht}, device_scale_factor=1)
+            pg.goto("file://" + path); pg.wait_for_timeout(300)
+            pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": w, "height": ht}, type="png")
+            pg.close(); os.unlink(path); print(out)
+        b.close()
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["post", "story"])
-    ap.add_argument("--style", required=True)
-    ap.add_argument("--text"); ap.add_argument("--lines"); ap.add_argument("--badge", default="50/50")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--entry", type=int); ap.add_argument("--date")
+    ap.add_argument("--spec"); ap.add_argument("--out")
     a = ap.parse_args()
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    if a.kind == "post":
-        render(post_html(int(a.style), a.text), 1080, 1350, a.out)
+    if a.spec:
+        render_many([(json.loads(a.spec), a.out)])
     else:
-        lines = a.lines.split("|")
-        fn = STORIES[a.style]
-        h = fn(lines, a.badge) if a.style == "ring" else fn(lines)
-        render(page(1080, 1920, h), 1080, 1920, a.out)
-    print(a.out)
+        plan = json.load(open(os.path.join(ROOT, "content", "plan.json")))
+        e = plan[a.entry]
+        ps = dict(e["post"], kind="post"); ss = dict(e["story"], kind="story")
+        render_many([(ps, os.path.join(ROOT, "posts", f"{a.date}-post.png")), (ss, os.path.join(ROOT, "stories", f"{a.date}-story.png"))])

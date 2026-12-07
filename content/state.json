@@ -1,6 +1,7 @@
 {
- "next": 1,
+ "next": 2,
  "log": [
-  "2026-12-06: plan[0] scheduled (v2, replaced first test)"
+  "2026-12-06: plan[0] scheduled (v2, replaced first test)",
+  "2026-12-07: plan[1] scheduled (caption hook reworded: single image, not a carousel)"
  ]
 }

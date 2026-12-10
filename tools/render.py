@@ -10,7 +10,8 @@ Render a single spec (JSON) for testing:
 
 See README.md for every template and its fields.
 """
-import argparse, html, json, os, tempfile
+import argparse, html, json, os, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -290,6 +291,10 @@ STORIES.update(excuses=s_excuses)
 
 # ---------------- render ----------------
 def build(spec):
+    import scenes
+    if spec["template"] in scenes.SCENES:
+        k = spec["kind"]; h = 1350 if k == "post" else 1920
+        return page(1080, h, scenes.build_scene(k, spec)), 1080, h
     if spec["kind"] == "post":
         p = P[spec.get("palette", "neon")]
         return page(1080, 1350, POSTS[spec["template"]](spec, p)), 1080, 1350

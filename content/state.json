@@ -1,9 +1,10 @@
 {
- "next": 4,
+ "next": 5,
  "log": [
   "2026-12-06: plan[0] scheduled (v2, replaced first test)",
   "2026-12-07: plan[1] scheduled (caption hook reworded: single image, not a carousel)",
   "2026-12-08: plan[2] scheduled (post sub shortened to 'Every euro. Every friend.' to avoid a one-word wrap)",
-  "2026-12-09: plan[3] scheduled (rendered clean on first pass, no plan changes)"
+  "2026-12-09: plan[3] scheduled (rendered clean on first pass, no plan changes)",
+  "2026-12-10: plan[4] scheduled (post text shortened to 'You split the whole trip and nobody argued.' to avoid a one-word wrap)"
  ]
 }

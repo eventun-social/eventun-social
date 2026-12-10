@@ -325,4 +325,7 @@ if __name__ == "__main__":
         plan = json.load(open(os.path.join(ROOT, "content", "plan.json")))
         e = plan[a.entry]
         ps = dict(e["post"], kind="post"); ss = dict(e["story"], kind="story")
-        render_many([(ps, os.path.join(ROOT, "posts", f"{a.date}-post.png")), (ss, os.path.join(ROOT, "stories", f"{a.date}-story.png"))])
+        jobs = [(ps, os.path.join(ROOT, "posts", f"{a.date}-post.png")), (ss, os.path.join(ROOT, "stories", f"{a.date}-story.png"))]
+        if e.get("story2"):
+            jobs.append((dict(e["story2"], kind="story"), os.path.join(ROOT, "stories", f"{a.date}-story2.png")))
+        render_many(jobs)

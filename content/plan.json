@@ -146,6 +146,16 @@
     "Excuses expire.",
     "*Balances don’t.*"
    ]
+  },
+  "story2": {
+   "template": "countdown",
+   "palette": "violet",
+   "steps": [
+    "Open eventun.de",
+    "Make a room",
+    "Add the bill"
+   ],
+   "text": "Evening plan: <i>sorted.</i>"
   }
  },
  {
@@ -187,6 +197,14 @@
    "rs": "0",
    "status": "FULL TIME",
    "text": "Final score: <i>friendship wins.</i>"
+  },
+  "story2": {
+   "template": "slider",
+   "palette": "mint",
+   "question": "How awkward is asking friends for money?",
+   "left": "Super awkward",
+   "right": "Use EVENTUN",
+   "text": "There’s <i>a better way.</i>"
   }
  },
  {
@@ -203,6 +221,13 @@
    "lines": [
     "Drama cost:",
     "*nothing.*"
+   ]
+  },
+  "story2": {
+   "template": "glass",
+   "lines": [
+    "Sleep well.",
+    "*It’s split.*"
    ]
   }
  },
@@ -239,6 +264,14 @@
     "You"
    ],
    "text": "Four friends. <i>One fair split.</i>"
+  },
+  "story2": {
+   "template": "thought",
+   "palette": "violet",
+   "name": "Group chat",
+   "handle": "@weekend_crew",
+   "quote": "Can someone please <i>do the math?</i>",
+   "text": "Someone? <i>EVENTUN.</i>"
   }
  },
  {
@@ -259,6 +292,14 @@
     "Be the hero",
     "your group",
     "*needs.*"
+   ]
+  },
+  "story2": {
+   "template": "ring",
+   "badge": "€?",
+   "lines": [
+    "Who paid",
+    "*tonight?*"
    ]
   }
  },
@@ -285,6 +326,16 @@
     "eventun.de"
    ],
    "text": "Stop googling. <i>Start splitting.</i>"
+  },
+  "story2": {
+   "template": "scoreboard",
+   "palette": "sunset",
+   "left": "YOU",
+   "right": "MATH",
+   "ls": "3",
+   "rs": "0",
+   "status": "TONIGHT",
+   "text": "You win. <i>Every time.</i>"
   }
  },
  {
@@ -319,6 +370,17 @@
     "drama?",
     "*Cancelled.*"
    ]
+  },
+  "story2": {
+   "template": "choice",
+   "lines": [
+    "Tonight’s",
+    "dinner bill?"
+   ],
+   "options": [
+    "Long calculation",
+    "EVENTUN"
+   ]
   }
  },
  {
@@ -342,6 +404,13 @@
     "Add expenses. Done."
    ],
    "text": "Fair splits in <i>3, 2, 1.</i>"
+  },
+  "story2": {
+   "template": "player",
+   "palette": "night",
+   "song": "Who Paid? (Acoustic)",
+   "artist": "The Group Chat",
+   "text": "Skip this track. <i>Use EVENTUN.</i>"
   }
  },
  {
@@ -381,6 +450,14 @@
     "300 messages",
     "1 EVENTUN room"
    ]
+  },
+  "story2": {
+   "template": "arch",
+   "lines": [
+    "Weekend",
+    "plans?",
+    "*Room ready.*"
+   ]
   }
  },
  {
@@ -406,6 +483,30 @@
     "One EVENTUN room."
    ],
    "text": "Out with the notes. <i>In with the room.</i>"
+  },
+  "story2": {
+   "template": "nutrition",
+   "palette": "cream",
+   "serving": "1 flatshare",
+   "rows": [
+    [
+     "Passive-aggressive notes",
+     "0"
+    ],
+    [
+     "Fridge drama",
+     "0 g"
+    ],
+    [
+     "Shared costs",
+     "tracked"
+    ],
+    [
+     "Fairness",
+     "100 %"
+    ]
+   ],
+   "text": "Flat life, <i>but healthy.</i>"
   }
  },
  {
@@ -422,6 +523,17 @@
     "forget.",
     "*Unlike Tom.*"
    ]
+  },
+  "story2": {
+   "template": "search",
+   "palette": "violet",
+   "query": "is it rude to ask friends to pay back",
+   "suggestions": [
+    "is it rude to remind friends about money",
+    "how to ask for money politely",
+    "eventun.de"
+   ],
+   "text": "Not rude. <i>Just fair.</i>"
   }
  },
  {
@@ -458,6 +570,14 @@
     ]
    ],
    "text": "Your trip, <i>fairly split.</i>"
+  },
+  "story2": {
+   "template": "ticket",
+   "lines": [
+    "Movie",
+    "night?",
+    "*Split it.*"
+   ]
   }
  },
  {
@@ -488,6 +608,16 @@
     "Excuses?",
     "*Not today.*"
    ]
+  },
+  "story2": {
+   "template": "pizza",
+   "palette": "night",
+   "names": [
+    "You",
+    "Sam",
+    "Lea"
+   ],
+   "text": "Three friends. <i>Zero math.</i>"
   }
  },
  {
@@ -522,6 +652,14 @@
     "Has the EVENTUN room"
    ],
    "text": "Which friend <i>are you?</i>"
+  },
+  "story2": {
+   "template": "phone",
+   "lines": [
+    "Late-night",
+    "snacks?",
+    "*Logged.*"
+   ]
   }
  },
  {
@@ -539,6 +677,20 @@
     "Pizza math?",
     "*Handled.*"
    ]
+  },
+  "story2": {
+   "template": "week",
+   "palette": "mint",
+   "days": [
+    "Plan",
+    "Book",
+    "Pack",
+    "Travel",
+    "Spend",
+    "Relax",
+    "EVENTUN: even"
+   ],
+   "text": "Trip week, <i>sorted.</i>"
   }
  },
  {
@@ -573,6 +725,18 @@
     ]
    ],
    "text": "Zero drama <i>inside.</i>"
+  },
+  "story2": {
+   "template": "excuses",
+   "excuses": [
+    "I only had water",
+    "I’ll get the next one",
+    "Did we split tips?"
+   ],
+   "lines": [
+    "Fair is",
+    "*fair.*"
+   ]
   }
  },
  {
@@ -593,6 +757,17 @@
     "whom?",
     "*Check it.*"
    ]
+  },
+  "story2": {
+   "template": "quiz",
+   "palette": "sunset",
+   "options": [
+    "Calculator",
+    "Notes app",
+    "Group chat poll",
+    "EVENTUN room"
+   ],
+   "text": "Best way to split? <i>Easy.</i>"
   }
  },
  {
@@ -614,6 +789,27 @@
    "song": "Split It (Remix)",
    "artist": "EVENTUN",
    "text": "Now playing: <i>no drama.</i>"
+  },
+  "story2": {
+   "template": "boarding",
+   "palette": "sunset",
+   "from": "HOME",
+   "to": "HOLIDAY",
+   "fields": [
+    [
+     "GATE",
+     "EVENTUN"
+    ],
+    [
+     "BAGS",
+     "Packed"
+    ],
+    [
+     "COSTS",
+     "Shared"
+    ]
+   ],
+   "text": "Holiday mode: <i>fair.</i>"
   }
  },
  {
@@ -648,6 +844,26 @@
     "plans?",
     "*Split ’em.*"
    ]
+  },
+  "story2": {
+   "template": "horoscope",
+   "palette": "neon",
+   "title": "TONIGHT’S FORECAST",
+   "signs": [
+    [
+     "Dinner",
+     "Delicious."
+    ],
+    [
+     "Bill",
+     "Split fairly."
+    ],
+    [
+     "Mood",
+     "Excellent."
+    ]
+   ],
+   "text": "Forecast: <i>no drama.</i>"
   }
  },
  {
@@ -679,6 +895,17 @@
     ]
    ],
    "text": "Your future: <i>drama-free.</i>"
+  },
+  "story2": {
+   "template": "sticky",
+   "palette": "mint",
+   "notes": [
+    "Gift for Mum?",
+    "Who bought wine?",
+    "Secret Santa?!",
+    "All in EVENTUN."
+   ],
+   "text": "Holiday chaos, <i>organised.</i>"
   }
  },
  {
@@ -714,6 +941,18 @@
     "Small debts.",
     "*Big peace.*"
    ]
+  },
+  "story2": {
+   "template": "tripmap",
+   "palette": "cream",
+   "stops": [
+    "Bar",
+    "Club",
+    "Kebab",
+    "Bed"
+   ],
+   "tag": "night out",
+   "text": "Night out, <i>fair out.</i>"
   }
  },
  {
@@ -747,6 +986,14 @@
    ],
    "tag": "all costs: shared",
    "text": "Every stop. <i>One room.</i>"
+  },
+  "story2": {
+   "template": "glass",
+   "lines": [
+    "New year.",
+    "Same",
+    "*fair friends.*"
+   ]
   }
  },
  {
@@ -764,6 +1011,14 @@
     "New year.",
     "*Fair shares.*"
    ]
+  },
+  "story2": {
+   "template": "slider",
+   "palette": "violet",
+   "question": "How tired are you of bill maths?",
+   "left": "A bit",
+   "right": "Totally done",
+   "text": "Let the app <i>do it.</i>"
   }
  },
  {
@@ -789,6 +1044,14 @@
     "EVENTUN"
    ],
    "text": "Skip to <i>Sunday.</i>"
+  },
+  "story2": {
+   "template": "thought",
+   "palette": "sunset",
+   "name": "Your flatmate",
+   "handle": "@who_ate_my_yogurt",
+   "quote": "Okay but <i>who paid the internet?</i>",
+   "text": "Answer: <i>check the room.</i>"
   }
  },
  {
@@ -810,6 +1073,17 @@
     "Simple.",
     "*Finally.*"
    ]
+  },
+  "story2": {
+   "template": "choice",
+   "lines": [
+    "Road trip",
+    "fuel?"
+   ],
+   "options": [
+    "Rough guess",
+    "EVENTUN"
+   ]
   }
  },
  {
@@ -829,6 +1103,16 @@
    "left": "Not yet",
    "right": "Let’s go",
    "text": "Slide <i>right.</i>"
+  },
+  "story2": {
+   "template": "countdown",
+   "palette": "night",
+   "steps": [
+    "Order food",
+    "Add it",
+    "Done."
+   ],
+   "text": "Dinner split <i>in seconds.</i>"
   }
  },
  {
@@ -850,6 +1134,14 @@
    "handle": "@always_pays_first",
    "quote": "Me after 5 days of trip maths: <i>never again.</i>",
    "text": "There’s a room <i>for that.</i>"
+  },
+  "story2": {
+   "template": "arch",
+   "lines": [
+    "Good food.",
+    "Good friends.",
+    "*Fair bill.*"
+   ]
   }
  },
  {
@@ -874,6 +1166,16 @@
     "Pure chaos",
     "EVENTUN"
    ]
+  },
+  "story2": {
+   "template": "scoreboard",
+   "palette": "mint",
+   "left": "PLANS",
+   "right": "EXCUSES",
+   "ls": "5",
+   "rs": "0",
+   "status": "THIS WEEK",
+   "text": "Plans <i>win.</i>"
   }
  },
  {
@@ -899,6 +1201,17 @@
     "Calm chats",
     "*only.*"
    ]
+  },
+  "story2": {
+   "template": "search",
+   "palette": "sunset",
+   "query": "split bill app no ads",
+   "suggestions": [
+    "split bill app without ads",
+    "split costs app no email",
+    "eventun.de"
+   ],
+   "text": "Found it. <i>Free.</i>"
   }
  },
  {
@@ -935,6 +1248,13 @@
     "Really.",
     "*Free.*"
    ]
+  },
+  "story2": {
+   "template": "player",
+   "palette": "mint",
+   "song": "Even Steven",
+   "artist": "EVENTUN",
+   "text": "Tonight’s <i>anthem.</i>"
   }
  },
  {
@@ -951,6 +1271,14 @@
    "lines": [
     "Any currency.",
     "*One balance.*"
+   ]
+  },
+  "story2": {
+   "template": "ticket",
+   "lines": [
+    "Ski",
+    "weekend?",
+    "*Covered.*"
    ]
   }
  },
@@ -982,6 +1310,30 @@
     "Small or big:",
     "*it’s fair.*"
    ]
+  },
+  "story2": {
+   "template": "nutrition",
+   "palette": "violet",
+   "serving": "1 dinner",
+   "rows": [
+    [
+     "Calculator time",
+     "0 min"
+    ],
+    [
+     "Arguments",
+     "0 g"
+    ],
+    [
+     "Fair shares",
+     "100 %"
+    ],
+    [
+     "Ads",
+     "0 g"
+    ]
+   ],
+   "text": "Dinner, <i>balanced.</i>"
   }
  },
  {
@@ -1002,6 +1354,14 @@
    ],
    "tag": "1 balance",
    "text": "Any currency. <i>One balance.</i>"
+  },
+  "story2": {
+   "template": "ring",
+   "badge": "€ ÷ 2",
+   "lines": [
+    "Date night?",
+    "*Split fair.*"
+   ]
   }
  },
  {
@@ -1039,6 +1399,17 @@
     "EVENTUN room."
    ],
    "text": "Ready <i>to go.</i>"
+  },
+  "story2": {
+   "template": "quiz",
+   "palette": "cream",
+   "options": [
+    "Pays first",
+    "Pays never",
+    "Pays exact",
+    "Uses EVENTUN"
+   ],
+   "text": "Your <i>money type?</i>"
   }
  },
  {
@@ -1056,6 +1427,18 @@
    "lines": [
     "Tune your",
     "*events.*"
+   ]
+  },
+  "story2": {
+   "template": "excuses",
+   "excuses": [
+    "Can I pay in hugs?",
+    "I’ll owe you forever",
+    "Let’s call it even?"
+   ],
+   "lines": [
+    "Even?",
+    "*Let’s check.*"
    ]
   }
  }

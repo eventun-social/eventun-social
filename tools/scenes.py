@@ -134,7 +134,7 @@ def slider(e, p, W):
 def thought(e, p, W):
     return (f'<div style="width:{W}px;align-self:center;padding:46px 50px;border-radius:44px;background:{"#fff" if not p["dark"] else "#0F0F1A"};color:{"#111" if not p["dark"] else "#fff"};border:2px solid {p["line"]};box-shadow:0 30px 80px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:30px">'
             f'<div style="display:flex;align-items:center;gap:22px"><div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#FFD166,#FF2DA8)"></div><div><div style="font-size:36px;font-weight:800">{E(e["name"])}</div><div style="font-size:28px;opacity:.6">{E(e["handle"])}</div></div></div>'
-            f'<div style="font-size:52px;font-weight:600;line-height:1.25;letter-spacing:-0.01em">{hl(e["quote"], p)}</div>'
+            f'<div style="font-size:52px;font-weight:600;line-height:1.25;letter-spacing:-0.01em">{E(e["quote"]).replace("&lt;i&gt;", '<span style="background:linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8);-webkit-background-clip:text;background-clip:text;color:transparent">').replace("&lt;/i&gt;", "</span>")}</div>'
             f'<div style="display:flex;gap:60px;opacity:.55">' + "".join(f'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="{d}"/></svg>' for d in ["M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z", "M17 2l4 4-4 4M3 12V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 12v3a3 3 0 0 1-3 3H3", "M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"]) + '</div></div>')
 
 # 14 countdown: steps [3 short lines]

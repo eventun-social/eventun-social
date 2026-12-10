@@ -146,6 +146,52 @@ def t_checklist(e, p):
 
 POSTS = dict(text=t_text, bigword=t_bigword, pov=t_pov, chat=t_chat, versus=t_versus, notify=t_notify, checklist=t_checklist)
 
+
+# ---------------- FUNNY POST TEMPLATES ----------------
+def t_wanted(e, p):
+    """Wild-west WANTED poster. fields: name, crime, seen, reward, charge (optional, default FOR NOT PAYING BACK)"""
+    paper = "#F6E7C8"; ink = "#3A2414"
+    face = ('<svg width="300" height="300" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#E9D3A8" stroke="%s" stroke-width="3"/>'
+            '<circle cx="50" cy="40" r="17" fill="%s"/><path d="M18 88c6-18 20-26 32-26s26 8 32 26" fill="%s"/>'
+            '<text x="50" y="47" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="22" fill="%s">?</text></svg>') % (ink, ink, ink, paper)
+    poster = (f'<div style="width:780px;margin:0 auto;padding:56px 60px;background:{paper};color:{ink};border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:rotate(-2deg);display:flex;flex-direction:column;align-items:center;gap:22px;border:6px double {ink}">'
+              f'<div style="font-size:150px;font-weight:900;letter-spacing:6px;line-height:.9">WANTED</div>'
+              f'<div style="font-size:30px;font-weight:700;letter-spacing:6px">{E(e.get("charge", "FOR NOT PAYING BACK"))}</div>{face}'
+              f'<div style="font-size:46px;font-weight:800;text-align:center;line-height:1.1">{E(e["name"])}</div>'
+              f'<div style="font-size:30px;text-align:center;line-height:1.3;opacity:.85">{E(e["crime"])}<br>Last seen: {E(e["seen"])}</div>'
+              f'<div style="margin-top:6px;padding:14px 30px;border:3px solid {ink};border-radius:12px;font-size:30px;font-weight:800;letter-spacing:2px;text-align:center">REWARD: {E(e["reward"])}</div></div>')
+    return post_shell(p, '<div></div>' + poster + sig(p))
+
+def t_breaking(e, p):
+    """News style. fields: headline (with <i>), ticker"""
+    bar = '<div style="align-self:flex-start;display:flex;align-items:center;gap:0;font-weight:900;font-size:40px;letter-spacing:4px"><span style="background:#E11D48;color:#fff;padding:16px 28px">BREAKING</span><span style="background:#fff;color:#111;padding:16px 28px">NEWS</span></div>'
+    tick = f'<div style="display:flex;align-items:center;gap:22px;padding:22px 30px;background:rgba(0,0,0,.35);border-left:10px solid #E11D48;font-size:32px;font-weight:600;color:#fff">LIVE<span style="opacity:.85;font-weight:500">{E(e["ticker"])}</span></div>'
+    body = f'<div style="display:flex;flex-direction:column;gap:44px">{bar}{head(e["headline"], p, fs_for(e["headline"], 104, 92, 82))}{tick}</div>'
+    return post_shell(p, '<div></div>' + body + sig(p))
+
+def t_receipt(e, p):
+    """Receipt. fields: title, items [[label, value]], total, text"""
+    rows = "".join(f'<div style="display:flex;gap:12px;font-size:34px"><span>{E(a)}</span><span style="flex:1;border-bottom:3px dotted #bbb;transform:translateY(-10px)"></span><span style="font-weight:700">{E(b)}</span></div>' for a, b in e["items"])
+    zig = "radial-gradient(circle at 18px 0, transparent 14px, #fff 15px)"
+    rc = (f'<div style="width:720px;margin:0 auto;transform:rotate(2deg);filter:drop-shadow(0 30px 50px rgba(0,0,0,.3))">'
+          f'<div style="background:#fff;color:#1a1a1a;padding:52px 56px 40px;font-family:\'DejaVu Sans Mono\',monospace;display:flex;flex-direction:column;gap:20px">'
+          f'<div style="text-align:center;font-size:40px;font-weight:700;letter-spacing:6px">{E(e["title"])}</div><div style="text-align:center;font-size:24px;opacity:.6">********************************</div>'
+          f'{rows}<div style="border-top:4px dashed #1a1a1a;margin-top:10px"></div>'
+          f'<div style="display:flex;justify-content:space-between;font-size:42px;font-weight:800"><span>TOTAL</span><span>{E(e["total"])}</span></div>'
+          f'<div style="text-align:center;font-size:24px;opacity:.6">THANK YOU · EVENTUN</div></div>'
+          f'<div style="height:30px;background:{zig};background-size:36px 30px"></div></div>')
+    body = f'<div style="display:flex;flex-direction:column;gap:54px">{rc}{head(e["text"], p, fs_for(e["text"], 84, 76, 68), "center")}</div>'
+    return post_shell(p, body + sig(p))
+
+def t_meme(e, p):
+    """Meme format. fields: setup [lines], punch (with <i>)"""
+    su = "".join(f'<div style="font-size:52px;font-weight:600;color:{p["sub"]};line-height:1.25">{E(l)}</div>' for l in e["setup"])
+    body = (f'<div style="display:flex;flex-direction:column;gap:30px">{su}<div style="height:24px"></div>'
+            f'{head(e["punch"], p, fs_for(e["punch"], 120, 104, 90))}</div>')
+    return post_shell(p, '<div></div>' + body + sig(p))
+
+POSTS.update(wanted=t_wanted, breaking=t_breaking, receipt=t_receipt, meme=t_meme)
+
 # ---------------- STORIES 1080x1920 ----------------
 def pill(p=None, bg="linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8)", fg="#fff", label="eventun.de"):
     return f'<div style="flex:none;display:inline-flex;align-items:center;gap:20px;height:112px;padding:0 52px;border-radius:999px;background:{bg};color:{fg};font-size:44px;font-weight:700;white-space:nowrap">{E(label)}{ARROW}</div>'
@@ -231,6 +277,16 @@ def s_notify(e):
                   + col(shead(e["lines"], 888, 108), pill(), gap=48) + SIG)
 
 STORIES = dict(ring=s_ring, phone=s_phone, ticket=s_ticket, arch=s_arch, glass=s_glass, choice=s_choice, notify=s_notify)
+
+
+def s_excuses(e):
+    """Crossed-out excuses. fields: excuses [3], lines"""
+    ex = "".join(f'<div style="position:relative;padding:34px 44px;border-radius:36px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);font-size:46px;font-weight:600;transform:rotate({r}deg)"><span style="position:relative;display:inline-block"><span style="opacity:.75">“{E(t)}”</span>'
+                 f'<span style="position:absolute;left:-10px;right:-10px;top:52%;height:8px;border-radius:4px;background:#FF2DA8;transform:rotate(-3deg)"></span></span></div>' for t, r in zip(e["excuses"], [-2, 1.5, -1]))
+    top = col(R("align-self:center;padding:16px 36px;border-radius:999px;border:2px solid rgba(255,255,255,.35);font-size:30px;font-weight:700;letter-spacing:6px", "TOP EXCUSES"), R("width:100%;display:flex;flex-direction:column;gap:26px", ex), gap=48)
+    return sframe("background:#0A0630", orb(-280, 200, "#FF2DA8", .45, 900) + orb(500, 1100, "#22D3FF", .4, 900) + top + col(shead(e["lines"], 888, 112), pill(), gap=48) + SIG)
+
+STORIES.update(excuses=s_excuses)
 
 # ---------------- render ----------------
 def build(spec):

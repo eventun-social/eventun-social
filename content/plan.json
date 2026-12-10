@@ -127,73 +127,455 @@
  },
  {
   "post": {
-   "template": "checklist",
-   "palette": "mint",
-   "kicker": "Why EVENTUN",
-   "text": "Everything your group <i>needs.</i>",
-   "items": [
-    "Shared rooms for every event",
-    "Expenses, polls & group chat",
-    "Automatic who-owes-whom"
-   ],
-   "caption": "Your group, organised in one place 📲\n\nRooms for trips, flatshares and parties. Add expenses, vote on plans, chat, and let EVENTUN handle the maths. Free and ad-free.\n\n👉 Try it free – link in bio.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
+   "template": "wanted",
+   "palette": "sunset",
+   "name": "“I’ll pay you back” Kevin",
+   "crime": "Owes 3 pizzas and a taxi.",
+   "seen": "leaving the restaurant first",
+   "reward": "A fair split with EVENTUN",
+   "caption": "Every friend group has a Kevin. If you can’t find yours… it’s you 👀\n\nWith EVENTUN every expense is saved in your group room and the balance is always visible. Kevin can run, but he can’t hide.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
   },
   "story": {
-   "template": "phone",
+   "template": "excuses",
+   "excuses": [
+    "My card is broken",
+    "I’ll pay next time",
+    "Didn’t I already?"
+   ],
    "lines": [
-    "One room.",
-    "*Every expense.*"
+    "Excuses expire.",
+    "*Balances don’t.*"
    ]
   }
  },
  {
   "post": {
-   "template": "text",
+   "template": "breaking",
    "palette": "neon",
-   "kicker": "Save this",
-   "text": "Your next trip deserves <i>zero money drama.</i>",
-   "caption": "Planning a trip with friends? Read this first 👇\n\nSet up an EVENTUN room before you leave. Everyone adds what they pay, and at the end you see instantly who owes whom. No spreadsheets, no stress.\n\n💾 Save this for your next trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #budgettravel #moneytips #wanderlust"
+   "headline": "Friend group splits a whole trip. <i>Nobody cries.</i>",
+   "ticker": "Experts blame EVENTUN",
+   "caption": "📰 This just in: a group trip ended without a single money fight.\n\nWitnesses report one shared room, every expense added and balances calculated automatically. Investigations continue.\n\n➕ Follow @eventun.de for daily money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
   },
   "story": {
    "template": "ring",
-   "badge": "1:1",
+   "badge": "0 €",
    "lines": [
-    "Fair for",
-    "everyone.",
-    "*Always.*"
+    "Drama cost:",
+    "*nothing.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "receipt",
+   "palette": "violet",
+   "title": "WEEKEND TRIP",
+   "items": [
+    [
+     "Mental math",
+     "0"
+    ],
+    [
+     "Awkward reminders",
+     "0"
+    ],
+    [
+     "Group chat fights",
+     "0"
+    ],
+    [
+     "Friendship",
+     "priceless"
+    ]
+   ],
+   "total": "0 DRAMA",
+   "text": "The only receipt <i>you’ll love.</i>",
+   "caption": "Itemized. Calculated. Completely drama-free 🧾\n\nAdd expenses to your EVENTUN room and the app works out who owes whom. The only thing left on the bill: good memories.\n\n💾 Save this before your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #relatable #friendsbelike #smartmoney"
+  },
+  "story": {
+   "template": "choice",
+   "lines": [
+    "Your group",
+    "after a trip:"
+   ],
+   "options": [
+    "300 messages",
+    "1 EVENTUN room"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "meme",
+   "palette": "night",
+   "setup": [
+    "Nobody:",
+    "Absolutely nobody:",
+    "Me after the group trip:"
+   ],
+   "punch": "“Already split it. <i>You’re welcome.</i>”",
+   "caption": "Become the most useful person in your friend group in seconds 🦸\n\nCreate a room, add the trip costs, share it. EVENTUN calculates who owes whom. Your friends will call you a genius (we won’t tell them).\n\n➕ Follow @eventun.de for daily money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+  },
+  "story": {
+   "template": "arch",
+   "lines": [
+    "Be the hero",
+    "your group",
+    "*needs.*"
    ]
   }
  },
  {
   "post": {
    "template": "chat",
-   "palette": "sunset",
-   "group": "Flat 3B",
+   "palette": "cream",
+   "group": "Roomies",
    "bubbles": [
     [
-     "Leo",
-     "Whose turn to buy toilet paper?",
+     "Lisa",
+     "Who ate my yogurt?",
      "l"
     ],
     [
-     "Sara",
-     "And who still owes for internet?",
+     "Ben",
+     "Who paid the internet??",
      "l"
     ],
     [
      "You",
-     "Check our EVENTUN room.",
+     "Yogurt: unsolved. Internet: check EVENTUN.",
      "r"
     ]
    ],
-   "text": "Flatshare peace, <i>finally.</i>",
-   "caption": "Every flatshare has this chat. Every. Single. One. 🏠\n\nPut shared costs in one EVENTUN room: groceries, internet, cleaning stuff. Everyone sees the balance, nobody has to play accountant.\n\n💬 Comment “ME” if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #flatshare #roommates #studentlife #sharedliving #splitthebill #budgeting #moneytips #studentbudget #roommateproblems #wglife #lifehacks"
+   "text": "Some mysteries <i>EVENTUN can solve.</i>",
+   "caption": "We can’t find your yogurt. But we can tell you who paid the internet 🥛\n\nShared costs in your flat? Put them in one EVENTUN room and everyone sees the balance. Yogurt thieves sold separately.\n\n💬 Drop a 💸 if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #flatshare #roommates #studentlife #sharedliving #splitthebill #roommateproblems #studentbudget #wglife #relatable #moneytips #lifehacks"
+  },
+  "story": {
+   "template": "ticket",
+   "lines": [
+    "Roommate",
+    "drama?",
+    "*Cancelled.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "pov",
+   "palette": "sunset",
+   "text": "Your friend says <i>“I’ll send it later”</i> and EVENTUN remembers.",
+   "caption": "Later never comes. Unless EVENTUN is involved 😌\n\nEvery expense stays in your group room until it’s settled. No awkward reminders needed.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+  },
+  "story": {
+   "template": "glass",
+   "lines": [
+    "We never",
+    "forget.",
+    "*Unlike Tom.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "bigword",
+   "palette": "mint",
+   "kicker": "Mood",
+   "word": "SPLIT.",
+   "sub": "Not the friendship. <i>Just the pizza.</i>",
+   "caption": "Friendships: unbreakable. Pizza bills: split 🍕\n\nThrow the pizza night into your EVENTUN room and let the app split it fairly. Extra cheese, zero drama.\n\n💾 Save this before your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #birthdayparty #groupdinner #friendsbelike #relatable #goodtimes #lifehacks"
+  },
+  "story": {
+   "template": "phone",
+   "lines": [
+    "Pizza math?",
+    "*Handled.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "versus",
+   "palette": "night",
+   "text": "Your brain on a group trip <i>vs. with EVENTUN.</i>",
+   "bad": [
+    "Who paid the gas?",
+    "Did I pay twice?",
+    "Why is my bank sad?"
+   ],
+   "good": [
+    "Every cost in one room",
+    "Automatic balances",
+    "Calm, happy brain"
+   ],
+   "caption": "Your brain deserves a vacation too 🧠🏖️\n\nStop doing trip maths in your head. EVENTUN keeps track of every expense and does the calculation for you.\n\n➕ Follow @eventun.de for daily money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #travelmemes #moneytips #wanderlust"
+  },
+  "story": {
+   "template": "excuses",
+   "excuses": [
+    "I forgot my wallet",
+    "Send me a reminder",
+    "I’ll round it up"
+   ],
+   "lines": [
+    "Excuses?",
+    "*Not today.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "wanted",
+   "palette": "cream",
+   "name": "Sarah “Let’s split it later”",
+   "crime": "Last split: never.",
+   "seen": "near the cocktail bar",
+   "reward": "Instant balance on EVENTUN",
+   "caption": "Later is not a date, Sarah 📅\n\nSplit it now instead: add it to your EVENTUN room and everyone sees who owes whom, instantly.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+  },
+  "story": {
+   "template": "ring",
+   "badge": "?",
+   "lines": [
+    "Who owes",
+    "whom?",
+    "*Check it.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "breaking",
+   "palette": "violet",
+   "headline": "Man checks EVENTUN, finds out he owes 4 €. <i>Pays immediately.</i>",
+   "ticker": "Honesty spotted in friend group",
+   "caption": "BREAKING: honesty is back 📈\n\nWhen every balance is clear, paying back is easy. EVENTUN shows exactly who owes whom, down to the cent.\n\n💬 Drop a 💸 if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+  },
+  "story": {
+   "template": "arch",
+   "lines": [
+    "Small debts.",
+    "*Big peace.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "receipt",
+   "palette": "sunset",
+   "title": "FESTIVAL WEEKEND",
+   "items": [
+    [
+     "Tickets",
+     "split"
+    ],
+    [
+     "Camping gear",
+     "split"
+    ],
+    [
+     "Fuel",
+     "split"
+    ],
+    [
+     "Arguments",
+     "0"
+    ]
+   ],
+   "total": "ALL FAIR",
+   "text": "Festival budget, <i>sorted.</i>",
+   "caption": "Festival plan: dance, sleep, repeat. Money talk: skipped 🎪\n\nPut every festival cost into one EVENTUN room and the app splits it fairly. More time for the main stage.\n\n💾 Save this before your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #birthdayparty #groupdinner #friendsbelike #relatable #goodtimes #lifehacks"
   },
   "story": {
    "template": "choice",
    "lines": [
-    "Splitting with",
-    "roommates?"
+    "Festival",
+    "money?"
+   ],
+   "options": [
+    "Pure chaos",
+    "EVENTUN"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "meme",
+   "palette": "violet",
+   "setup": [
+    "Me: let’s keep it simple.",
+    "Also me: 4 notes apps,",
+    "2 calculators, 1 spreadsheet."
+   ],
+   "punch": "Or just <i>one EVENTUN room.</i>",
+   "caption": "We see you, spreadsheet warrior 📊\n\nYou don’t need five tools to split costs with friends. One EVENTUN room does the job.\n\n➕ Follow @eventun.de for daily money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+  },
+  "story": {
+   "template": "phone",
+   "lines": [
+    "Simple.",
+    "*Finally.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "chat",
+   "palette": "neon",
+   "group": "Birthday squad",
+   "bubbles": [
+    [
+     "Anna",
+     "Who’s paying for the cake?",
+     "l"
+    ],
+    [
+     "Jan",
+     "Not me, I bought the balloons",
+     "l"
+    ],
+    [
+     "You",
+     "Both in EVENTUN. Everyone’s even.",
+     "r"
+    ]
+   ],
+   "text": "Party now. <i>Math never.</i>",
+   "caption": "Cake: delicious. Cake bill: no problem 🎂\n\nCollect every birthday expense in one EVENTUN room. Gifts, cake, decorations: everyone pays their fair share.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #birthdayparty #groupdinner #friendsbelike #relatable #goodtimes #lifehacks"
+  },
+  "story": {
+   "template": "ticket",
+   "lines": [
+    "Birthday",
+    "plans?",
+    "*Split ’em.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "pov",
+   "palette": "mint",
+   "text": "You’re the friend who <i>finally organised the money.</i>",
+   "caption": "Main character energy unlocked 🌟\n\nBe the one who brings order to the chaos: create an EVENTUN room and share it with your group.\n\n➕ Follow @eventun.de for daily money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+  },
+  "story": {
+   "template": "glass",
+   "lines": [
+    "Main",
+    "character",
+    "*energy.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "notify",
+   "palette": "sunset",
+   "kicker": "Plot twist",
+   "text": "The group chat is <i>suspiciously calm.</i>",
+   "notes": [
+    [
+     "Road Trip",
+     "All balances are up to date.",
+     "now"
+    ],
+    [
+     "Road Trip",
+     "Jonas added “Gas · 60 €”.",
+     "1m"
+    ]
+   ],
+   "caption": "When nobody asks “who paid?” anymore… 🤫\n\nBecause everyone can see it in the EVENTUN room. Calm chats, happy trips.\n\n👉 Link in bio. Your wallet will thank you.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #travelmemes #moneytips #wanderlust"
+  },
+  "story": {
+   "template": "ring",
+   "badge": "1:1",
+   "lines": [
+    "Calm chats",
+    "*only.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "versus",
+   "palette": "violet",
+   "text": "Splitting with friends: <i>expectation vs. reality.</i>",
+   "bad": [
+    "“Let’s keep it simple”",
+    "47 messages later",
+    "Still unclear"
+   ],
+   "good": [
+    "One room",
+    "Every expense in",
+    "Done in seconds"
+   ],
+   "caption": "Expectation: easy. Reality: a 47-message thread 🫠\n\nWith EVENTUN the reality is finally easy: one room, every expense, automatic balances.\n\n🔗 Free at eventun.de – link in bio.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #relatable #friendsbelike #smartmoney"
+  },
+  "story": {
+   "template": "excuses",
+   "excuses": [
+    "My app is down",
+    "My bank is weird",
+    "Remind me Monday"
+   ],
+   "lines": [
+    "Nice try.",
+    "*Check the room.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "bigword",
+   "palette": "night",
+   "kicker": "Word of the day",
+   "word": "EVEN.",
+   "sub": "As in: <i>we’re all even now.</i>",
+   "caption": "The most satisfying word in any friend group ✅\n\nEVENTUN calculates who owes whom so your group gets to “even” without the awkward part.\n\n💾 Save this before your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #relatable #friendsbelike #smartmoney"
+  },
+  "story": {
+   "template": "arch",
+   "lines": [
+    "We’re",
+    "all",
+    "*even.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "wanted",
+   "palette": "violet",
+   "name": "The Calculator Guy",
+   "crime": "Ruins every dinner with math.",
+   "seen": "at the head of the table",
+   "reward": "Retirement, thanks to EVENTUN",
+   "caption": "Every group has one. Time to let him retire 🧮\n\nAdd the dinner to EVENTUN and the app splits it. The calculator guy can finally enjoy dessert.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #birthdayparty #groupdinner #friendsbelike #relatable #goodtimes #lifehacks",
+   "charge": "FOR RUINING DINNERS"
+  },
+  "story": {
+   "template": "phone",
+   "lines": [
+    "Dinner math?",
+    "*Retired.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "breaking",
+   "palette": "mint",
+   "headline": "Local flatshare discovers <i>peace.</i>",
+   "ticker": "Cause: one shared EVENTUN room",
+   "caption": "Big news from flat 3B 📰\n\nGroceries, internet, cleaning stuff: all in one EVENTUN room. Everyone sees who owes what. Peace achieved.\n\n➕ Follow @eventun.de for daily money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #flatshare #roommates #studentlife #sharedliving #splitthebill #roommateproblems #studentbudget #wglife #relatable #moneytips #lifehacks"
+  },
+  "story": {
+   "template": "choice",
+   "lines": [
+    "Flat",
+    "costs?"
    ],
    "options": [
     "Sticky notes",
@@ -203,60 +585,57 @@
  },
  {
   "post": {
-   "template": "bigword",
-   "palette": "violet",
-   "kicker": "Rule No. 1",
-   "word": "SPLIT.",
-   "sub": "Costs, not <i>friendships.</i>",
-   "caption": "Money is the #1 friendship test. Pass it easily 💜\n\nEVENTUN keeps group costs fair and transparent, so the only thing you argue about is the playlist.\n\n👯 Tag the friend who needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #eventplanning #birthdayparty #groupdinner #goodtimes #moneytips #lifehacks"
-  },
-  "story": {
-   "template": "ticket",
-   "lines": [
-    "Festival",
-    "ready?",
-    "*Start here.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "versus",
-   "palette": "night",
-   "text": "Abroad with friends? <i>Easy.</i>",
-   "bad": [
-    "Mixing euro and dollar",
-    "Googling exchange rates",
-    "Guessing who owes what"
+   "template": "receipt",
+   "palette": "neon",
+   "title": "FRIENDSHIP",
+   "items": [
+    [
+     "Trips together",
+     "many"
+    ],
+    [
+     "Shared pizzas",
+     "countless"
+    ],
+    [
+     "Money fights",
+     "0"
+    ],
+    [
+     "Ads in EVENTUN",
+     "0"
+    ]
    ],
-   "good": [
-    "Add costs in any currency",
-    "ECB exchange rates built in",
-    "One clear balance"
-   ],
-   "caption": "Travelling abroad with your crew? 🌍\n\nAdd expenses in different currencies and EVENTUN converts them with current ECB exchange rates. One clear balance for everyone.\n\n💾 Save this for your next trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #budgettravel #moneytips #wanderlust"
-  },
-  "story": {
-   "template": "arch",
-   "lines": [
-    "Next party?",
-    "*We split it.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "pov",
-   "palette": "cream",
-   "text": "You open the group room and <i>everything is already calculated.</i>",
-   "caption": "The kind of POV every group deserves ✨\n\nExpenses in, balances out. EVENTUN does the maths in the background so you never have to.\n\n➕ Follow @eventun.de for more group hacks.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
+   "total": "PRICELESS",
+   "text": "Keep the friends. <i>Lose the drama.</i>",
+   "caption": "Some things are priceless. Splitting costs is free 💜\n\nEVENTUN is free, has no ads and doesn’t track you. Just fair splits for your group.\n\n👉 Link in bio. Your wallet will thank you.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #privacyfirst #dataprotection #madeingermany #noads #privacymatters #techforgood #splitthebill #groupexpenses #lifehacks #freeapps #minimalism"
   },
   "story": {
    "template": "glass",
    "lines": [
-    "Just a",
-    "username.",
-    "*That’s it.*"
+    "No ads.",
+    "No email.",
+    "*No drama.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "meme",
+   "palette": "sunset",
+   "setup": [
+    "Friends: let’s go on a trip!",
+    "My bank account:"
+   ],
+   "punch": "“Fine. But we use <i>EVENTUN.</i>”",
+   "caption": "Even your bank account approves this trip ✈️\n\nTrack every trip expense in one EVENTUN room and split it fairly. Your wallet and your friendships stay happy.\n\n💾 Save this before your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #travelmemes #moneytips #wanderlust"
+  },
+  "story": {
+   "template": "ticket",
+   "lines": [
+    "Trip",
+    "approved.",
+    "*Fair budget.*"
    ]
   }
  },
@@ -264,345 +643,119 @@
   "post": {
    "template": "checklist",
    "palette": "violet",
-   "kicker": "Privacy first",
-   "text": "Your data, <i>your rules.</i>",
+   "kicker": "Trip survival kit",
+   "text": "Pack <i>the essentials.</i>",
    "items": [
-    "Sign up with just a username",
-    "No ads, no tracking",
-    "Hosted on a server in Germany"
+    "Passport",
+    "Sunscreen",
+    "One EVENTUN room"
    ],
-   "caption": "An app that doesn’t want your email? Yes, really 🔒\n\nEVENTUN is built privacy-first: username only, no ads, no tracking, encrypted database on a server in Germany.\n\n👉 Try it free – link in bio.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #privacyfirst #dataprotection #madeingermany #noads #privacymatters #techforgood #splitthebill #groupexpenses #lifehacks #appsforlife #minimalism"
-  },
-  "story": {
-   "template": "phone",
-   "lines": [
-    "Track it.",
-    "*Settle it.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "text",
-   "palette": "sunset",
-   "kicker": "Be honest",
-   "text": "Who in your group <i>always forgets to pay?</i>",
-   "sub": "Tag them. They need this.",
-   "caption": "We all know one. Maybe you ARE the one 👀\n\nWith EVENTUN nobody has to remember. Every expense is saved in your group room, and the balance is always clear.\n\n👯 Tag the friend who needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
+   "caption": "Don’t leave home without it 🎒\n\nBefore your next trip: create an EVENTUN room, invite your group, add costs as you go. Done.\n\n💾 Save this before your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #travelmemes #moneytips #wanderlust"
   },
   "story": {
    "template": "ring",
-   "badge": "€ ÷ 4",
+   "badge": "3/3",
    "lines": [
-    "Pay back",
-    "*made simple.*"
+    "Ready",
+    "*to go.*"
    ]
   }
  },
  {
   "post": {
    "template": "chat",
-   "palette": "mint",
-   "group": "Birthday dinner",
+   "palette": "sunset",
+   "group": "Ski crew",
    "bubbles": [
-    [
-     "Nina",
-     "Okay, who had the extra drinks?",
-     "l"
-    ],
     [
      "Max",
-     "Can we just split it evenly?",
-     "l"
-    ],
-    [
-     "You",
-     "Already in EVENTUN. Everyone pays their share.",
-     "r"
-    ]
-   ],
-   "text": "Dinner done. <i>Bill sorted.</i>",
-   "caption": "The bill arrives and suddenly everyone is a maths teacher 🧾\n\nAdd the dinner to your EVENTUN room and let the app split it. Back to the fun part in seconds.\n\n💬 Comment “ME” if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #eventplanning #birthdayparty #groupdinner #goodtimes #moneytips #lifehacks"
-  },
-  "story": {
-   "template": "choice",
-   "lines": [
-    "After the",
-    "dinner..."
-   ],
-   "options": [
-    "Calculator chaos",
-    "EVENTUN"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "bigword",
-   "palette": "neon",
-   "kicker": "The price",
-   "word": "FREE.",
-   "sub": "No ads. No tracking. <i>No catch.</i>",
-   "caption": "Wait… it’s actually free? Yep 💸\n\nEVENTUN is free to use, without ads and without tracking. Just fair cost splitting for your group.\n\n🔗 Link in bio – create your first room in seconds.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #privacyfirst #dataprotection #madeingermany #noads #privacymatters #techforgood #splitthebill #groupexpenses #lifehacks #appsforlife #minimalism"
-  },
-  "story": {
-   "template": "ticket",
-   "lines": [
-    "Roadtrip",
-    "mode?",
-    "*Split it.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "versus",
-   "palette": "mint",
-   "text": "Group decisions, <i>simplified.</i>",
-   "bad": [
-    "100 messages, no decision",
-    "Endless “maybe”",
-    "Nobody knows the plan"
-   ],
-   "good": [
-    "Create a poll in your room",
-    "Everyone votes",
-    "Decision made"
-   ],
-   "caption": "Your group can’t decide where to eat? Again? 🙃\n\nStart a poll right inside your EVENTUN room. Everyone votes, the plan is set, and the costs are tracked in the same place.\n\n➕ Follow @eventun.de for more group hacks.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #eventplanning #birthdayparty #groupdinner #goodtimes #moneytips #lifehacks"
-  },
-  "story": {
-   "template": "arch",
-   "lines": [
-    "Plans with",
-    "friends?",
-    "*Start a room.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "pov",
-   "palette": "violet",
-   "text": "The trip is over and <i>nobody has to ask for money.</i>",
-   "caption": "The dream ending to every group trip 💭\n\nEVENTUN shows who owes whom, so nobody has to send that awkward reminder.\n\n💾 Save this for your next trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #budgettravel #moneytips #wanderlust"
-  },
-  "story": {
-   "template": "glass",
-   "lines": [
-    "Your data.",
-    "*Stays yours.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "checklist",
-   "palette": "sunset",
-   "kicker": "Made for",
-   "text": "Every kind of <i>group.</i>",
-   "items": [
-    "Trips & weekend getaways",
-    "Flatshares & roommates",
-    "Parties, dinners & festivals"
-   ],
-   "caption": "Which group are you creating a room for first? 👇\n\nTrips, flatshares, birthdays, festivals: EVENTUN works for every group that shares costs.\n\n💬 Comment “ME” if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
-  },
-  "story": {
-   "template": "phone",
-   "lines": [
-    "Every euro.",
-    "*Every friend.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "text",
-   "palette": "night",
-   "kicker": "Real talk",
-   "text": "Money shouldn’t be <i>the awkward part.</i>",
-   "caption": "Let’s be honest: talking about money with friends is weird 😬\n\nEVENTUN makes it transparent for everyone, so nobody has to bring it up.\n\n👉 Try it free – link in bio.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
-  },
-  "story": {
-   "template": "ring",
-   "badge": "50/50",
-   "lines": [
-    "Who paid?",
-    "*Just check.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "chat",
-   "palette": "cream",
-   "group": "Festival crew",
-   "bubbles": [
-    [
-     "Jonas",
-     "Who bought the tickets again?",
-     "l"
-    ],
-    [
-     "Lea",
-     "And the camping gear?",
-     "l"
-    ],
-    [
-     "You",
-     "It’s all in our room. Balances are live.",
-     "r"
-    ]
-   ],
-   "text": "Festival mode <i>on.</i> Money stress <i>off.</i>",
-   "caption": "Festival season = shared costs everywhere 🎪\n\nTickets, camping gear, food, fuel. Throw it all into one EVENTUN room and let the app keep track.\n\n👯 Tag the friend who needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #eventplanning #birthdayparty #groupdinner #goodtimes #moneytips #lifehacks"
-  },
-  "story": {
-   "template": "choice",
-   "lines": [
-    "Festival",
-    "budget?"
-   ],
-   "options": [
-    "Guessing",
-    "EVENTUN"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "bigword",
-   "palette": "mint",
-   "kicker": "The idea",
-   "word": "ONE.",
-   "sub": "One room for <i>every shared cost.</i>",
-   "caption": "Simple idea, big relief 💡\n\nCreate one room per trip, flat or event. Every cost goes in, EVENTUN does the rest.\n\n🔗 Link in bio – create your first room in seconds.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
-  },
-  "story": {
-   "template": "ticket",
-   "lines": [
-    "Concert",
-    "night?",
-    "*Sorted.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "versus",
-   "palette": "violet",
-   "text": "Old way vs. <i>the EVENTUN way.</i>",
-   "bad": [
-    "Screenshots of receipts",
-    "Mental math",
-    "“Wait, I paid that!”"
-   ],
-   "good": [
-    "Add it once",
-    "Split automatically",
-    "Everyone agrees"
-   ],
-   "caption": "Which side is your group on? 👀\n\nStop collecting receipt screenshots. Add each expense once and EVENTUN splits it automatically.\n\n💬 Comment “ME” if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
-  },
-  "story": {
-   "template": "arch",
-   "lines": [
-    "Better trips",
-    "start",
-    "*here.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "pov",
-   "palette": "sunset",
-   "text": "Your roommate asks <i>“Do I owe you?”</i> and you just send the room.",
-   "caption": "The most efficient flatshare reply ever 😎\n\nYour EVENTUN room always shows the current balance. One link, all answers.\n\n👯 Tag the friend who needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #flatshare #roommates #studentlife #sharedliving #splitthebill #budgeting #moneytips #studentbudget #roommateproblems #wglife #lifehacks"
-  },
-  "story": {
-   "template": "glass",
-   "lines": [
-    "Zero ads.",
-    "Zero tracking.",
-    "*Full control.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "checklist",
-   "palette": "night",
-   "kicker": "Get started",
-   "text": "Ready in <i>three steps.</i>",
-   "items": [
-    "Create a room",
-    "Invite your friends",
-    "Add expenses. Done."
-   ],
-   "caption": "Set up in less time than it takes to read this caption ⏱️\n\n1. Create a room. 2. Invite your friends. 3. Add expenses. EVENTUN calculates who owes whom.\n\n🔗 Link in bio – create your first room in seconds.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
-  },
-  "story": {
-   "template": "phone",
-   "lines": [
-    "Add it.",
-    "*Done.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "text",
-   "palette": "violet",
-   "kicker": "Fact",
-   "text": "Good friends share <i>everything.</i>",
-   "sub": "Especially the bill.",
-   "caption": "Sharing is caring. Fair sharing is EVENTUN 💜\n\nKeep every shared cost transparent so your friendships stay about the good stuff.\n\n➕ Follow @eventun.de for more group hacks.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #eventplanning #birthdayparty #groupdinner #goodtimes #moneytips #lifehacks"
-  },
-  "story": {
-   "template": "ring",
-   "badge": "1:1",
-   "lines": [
-    "Split smart.",
-    "*Stay friends.*"
-   ]
-  }
- },
- {
-  "post": {
-   "template": "chat",
-   "palette": "night",
-   "group": "Ski weekend",
-   "bubbles": [
-    [
-     "Paul",
-     "Gas, lift passes, groceries… help",
+     "I paid the lift passes",
      "l"
     ],
     [
      "Emma",
-     "I’m not doing this math",
+     "I paid the fondue",
      "l"
     ],
     [
      "You",
-     "Don’t. EVENTUN did it already.",
+     "EVENTUN says we’re even. Next run?",
      "r"
     ]
    ],
-   "text": "Let the app do <i>the math.</i>",
-   "caption": "Ski trip maths is harder than the black slope ⛷️\n\nAdd every cost to your trip room and EVENTUN works out exactly who owes whom.\n\n💾 Save this for your next trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #budgettravel #moneytips #wanderlust"
+   "text": "Less math. <i>More slopes.</i>",
+   "caption": "Black slope: easy. Ski trip maths: impossible. Until now ⛷️\n\nAdd every ski trip cost to EVENTUN and see instantly who owes whom.\n\n💬 Drop a 💸 if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #travelmemes #moneytips #wanderlust"
   },
   "story": {
-   "template": "choice",
+   "template": "arch",
    "lines": [
-    "Your ski trip",
-    "budget?"
+    "Less math.",
+    "*More fun.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "pov",
+   "palette": "neon",
+   "text": "EVENTUN says your friend owes you 2 €. <i>You let it go. Growth.</i>",
+   "caption": "Character development 📈\n\nWhether it’s 2 € or 200 €, EVENTUN keeps every balance clear and fair.\n\n🔗 Free at eventun.de – link in bio.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+  },
+  "story": {
+   "template": "excuses",
+   "excuses": [
+    "It was just 2 €",
+    "We’re basically family",
+    "You owe me too"
    ],
-   "options": [
-    "Spreadsheet",
-    "EVENTUN"
+   "lines": [
+    "Small or big:",
+    "*it’s fair.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "versus",
+   "palette": "mint",
+   "text": "Abroad: <i>panic vs. EVENTUN.</i>",
+   "bad": [
+    "Euro? Lira? Help",
+    "Googling rates",
+    "Guessing"
+   ],
+   "good": [
+    "Any currency",
+    "ECB rates built in",
+    "One clear balance"
+   ],
+   "caption": "Currency maths on holiday? Absolutely not 🌍\n\nEVENTUN converts expenses with current ECB exchange rates, so your group gets one clear balance.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #travelmemes #moneytips #wanderlust"
+  },
+  "story": {
+   "template": "phone",
+   "lines": [
+    "Any currency.",
+    "*One balance.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "wanted",
+   "palette": "night",
+   "name": "The Group Chat",
+   "crime": "300 messages, zero answers.",
+   "seen": "at 2 a.m., arguing about receipts",
+   "reward": "Silence, thanks to EVENTUN",
+   "caption": "Mute the chaos 🔕\n\nPut every expense in EVENTUN and let the group chat be about plans again, not payments.\n\n➕ Follow @eventun.de for daily money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks",
+   "charge": "FOR CAUSING CHAOS"
+  },
+  "story": {
+   "template": "ring",
+   "badge": "300",
+   "lines": [
+    "Messages?",
+    "*Make it 0.*"
    ]
   }
  },
@@ -610,80 +763,213 @@
   "post": {
    "template": "bigword",
    "palette": "cream",
-   "kicker": "Our numbers",
-   "word": "ZERO.",
-   "sub": "Ads. Tracking. <i>Drama.</i>",
-   "caption": "The only zeros that matter 🙅\n\nNo ads, no tracking, no money drama. Just a free, fair way to split group costs.\n\n👉 Try it free – link in bio.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #privacyfirst #dataprotection #madeingermany #noads #privacymatters #techforgood #splitthebill #groupexpenses #lifehacks #appsforlife #minimalism"
+   "kicker": "Fun fact",
+   "word": "€0.",
+   "sub": "What EVENTUN costs. <i>Seriously.</i>",
+   "caption": "We checked twice. Still free 💸\n\nEVENTUN is free to use, with no ads and no tracking. Just sign up with a username.\n\n👉 Link in bio. Your wallet will thank you.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #privacyfirst #dataprotection #madeingermany #noads #privacymatters #techforgood #splitthebill #groupexpenses #lifehacks #freeapps #minimalism"
   },
   "story": {
-   "template": "ticket",
+   "template": "glass",
    "lines": [
-    "Weekend",
-    "away?",
-    "*We got it.*"
+    "Free.",
+    "Really.",
+    "*Free.*"
    ]
   }
  },
  {
   "post": {
-   "template": "versus",
+   "template": "breaking",
    "palette": "sunset",
-   "text": "Split the bill <i>like it’s 2026.</i>",
-   "bad": [
-    "Paper notes",
-    "Bank app screenshots",
-    "Losing track"
+   "headline": "Couple splits dinner bill <i>without a single sigh.</i>",
+   "ticker": "Romance: still alive",
+   "caption": "Romance is alive 💘\n\nSplitting costs with your partner? Keep it transparent and easy in an EVENTUN room.\n\n➕ Follow @eventun.de for daily money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #relatable #friendsbelike #smartmoney"
+  },
+  "story": {
+   "template": "choice",
+   "lines": [
+    "Date night",
+    "bill?"
    ],
-   "good": [
-    "One shared room",
-    "Live balances",
-    "Settle up easily"
+   "options": [
+    "Awkward pause",
+    "EVENTUN"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "meme",
+   "palette": "violet",
+   "setup": [
+    "Mum: we have a calculator at home.",
+    "The calculator at home:"
    ],
-   "caption": "It’s time to upgrade how your group splits costs 🚀\n\nOne room, live balances, and everyone knows where they stand.\n\n➕ Follow @eventun.de for more group hacks.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
+   "punch": "Actually, it’s <i>EVENTUN.</i> And it’s better.",
+   "caption": "This calculator does the splitting for you 😮\n\nAdd expenses and EVENTUN works out exactly who owes whom.\n\n💬 Drop a 💸 if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+  },
+  "story": {
+   "template": "ticket",
+   "lines": [
+    "Upgrade",
+    "your",
+    "*group.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "notify",
+   "palette": "night",
+   "kicker": "Dream scenario",
+   "text": "When the money part <i>just works.</i>",
+   "notes": [
+    [
+     "Flat 3B",
+     "All balances are up to date.",
+     "now"
+    ],
+    [
+     "Flat 3B",
+     "Leo added “Internet · 40 €”.",
+     "5m"
+    ]
+   ],
+   "caption": "Flatshare goals 🏡\n\nShared costs in your flat, sorted in one EVENTUN room. Everyone sees the balance, nobody needs to ask.\n\n🔗 Free at eventun.de – link in bio.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #flatshare #roommates #studentlife #sharedliving #splitthebill #roommateproblems #studentbudget #wglife #relatable #moneytips #lifehacks"
   },
   "story": {
    "template": "arch",
    "lines": [
-    "Start your",
-    "room",
-    "*today.*"
+    "Peace",
+    "in",
+    "*the flat.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "receipt",
+   "palette": "mint",
+   "title": "NEW YEAR’S PARTY",
+   "items": [
+    [
+     "Snacks",
+     "split"
+    ],
+    [
+     "Drinks",
+     "split"
+    ],
+    [
+     "Fireworks",
+     "split"
+    ],
+    [
+     "Headaches",
+     "yours"
+    ]
+   ],
+   "total": "ALL FAIR",
+   "text": "New year. <i>Fair shares.</i>",
+   "caption": "Resolution #1: no more money drama in 2027 🎆\n\nStart the year right: create an EVENTUN room for your New Year’s party and split every cost fairly.\n\n💾 Save this before your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #birthdayparty #groupdinner #friendsbelike #relatable #goodtimes #lifehacks"
+  },
+  "story": {
+   "template": "ring",
+   "badge": "2027",
+   "lines": [
+    "New year.",
+    "*Fair shares.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "chat",
+   "palette": "violet",
+   "group": "Family trip",
+   "bubbles": [
+    [
+     "Dad",
+     "Who paid for the hotel?",
+     "l"
+    ],
+    [
+     "Mum",
+     "Ask your father",
+     "l"
+    ],
+    [
+     "You",
+     "Relax, it’s all in EVENTUN.",
+     "r"
+    ]
+   ],
+   "text": "Works for families too. <i>Even yours.</i>",
+   "caption": "Yes, even family trips can be drama-free 👨‍👩‍👧\n\nEVENTUN works for every group that shares costs. Create a room, add expenses, done.\n\n💬 Drop a 💸 if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #travelmemes #moneytips #wanderlust"
+  },
+  "story": {
+   "template": "glass",
+   "lines": [
+    "Friends.",
+    "Flatmates.",
+    "*Family.*"
    ]
   }
  },
  {
   "post": {
    "template": "pov",
-   "palette": "mint",
-   "text": "You show your group EVENTUN and <i>they ask why you didn’t sooner.</i>",
-   "caption": "Be the friend who brings the solution 🏆\n\nShare EVENTUN with your group and make every trip, dinner and flatshare fair and easy.\n\n👯 Tag the friend who needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
+   "palette": "cream",
+   "text": "Your group finally tried EVENTUN and <i>now you’re the hero.</i>",
+   "caption": "Hero status: unlocked 🏆\n\nShare EVENTUN with your group and make every trip, party and flatshare fair.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #relatable #friendsbelike #smartmoney"
   },
   "story": {
-   "template": "glass",
+   "template": "phone",
    "lines": [
-    "Fair for",
-    "*everyone.*"
+    "Share it.",
+    "*Be a hero.*"
    ]
   }
  },
  {
   "post": {
-   "template": "checklist",
-   "palette": "neon",
-   "kicker": "Our promise",
-   "text": "Tune your events. <i>Balance your life.</i>",
-   "items": [
-    "Fair splits for every group",
-    "Privacy by design",
-    "Free and ad-free"
+   "template": "wanted",
+   "palette": "night",
+   "name": "The Spreadsheet",
+   "crime": "Too many tabs, zero fun.",
+   "seen": "on your laptop at midnight",
+   "reward": "Replaced by EVENTUN",
+   "caption": "Close the spreadsheet. Slowly. 💻\n\nEVENTUN replaces the formulas with one shared room and automatic balances.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks",
+   "charge": "FOR TOO MANY TABS"
+  },
+  "story": {
+   "template": "excuses",
+   "excuses": [
+    "One more tab",
+    "Let me fix the formula",
+    "Who deleted row 4?"
    ],
-   "caption": "This is what EVENTUN stands for 💫\n\nFair cost splitting for every group, built privacy-first and free for everyone.\n\n🔗 Link in bio – create your first room in seconds.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #appoftheday #productivity #smartmoney"
+   "lines": [
+    "Spreadsheets?",
+    "*Not anymore.*"
+   ]
+  }
+ },
+ {
+  "post": {
+   "template": "bigword",
+   "palette": "violet",
+   "kicker": "Our motto",
+   "word": "TUNE.",
+   "sub": "Tune your events. <i>Balance your life.</i>",
+   "caption": "This is what we’re about 💫\n\nEVENTUN helps every group plan, share and split fairly. Free, ad-free, privacy-first.\n\n👉 Link in bio. Your wallet will thank you.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #relatable #friendsbelike #smartmoney"
   },
   "story": {
    "template": "ring",
    "badge": "50/50",
    "lines": [
-    "No more",
-    "*math fights.*"
+    "Tune your",
+    "*events.*"
    ]
   }
  }

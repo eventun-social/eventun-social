@@ -17,13 +17,20 @@ All posts also take `palette` (neon, night, sunset, cream, violet, mint) and `ca
 - `versus`: `text`, `bad` [3 short items], `good` [3 short items]
 - `notify`: `kicker`, `text`, `notes` [[title, body, time], 2 items] (in-room updates; never claim push notifications)
 - `checklist`: `kicker`, `text`, `items` [3 items]
+- `wanted` (funny WANTED poster): `name`, `crime`, `seen`, `reward`, optional `charge` (default "FOR NOT PAYING BACK")
+- `breaking` (fake news style): `headline`, `ticker`
+- `receipt` (funny receipt): `title`, `items` [[label, value], 4 rows], `total`, `text`
+- `meme` ("Nobody: / Me:" format): `setup` [2–3 short lines], `punch`
 
 ## Story templates (`story.template`)
 `lines` is a list of short lines (max ~14 characters each); wrap the highlighted line in *stars*.
 - `ring` (+ `badge`, e.g. "50/50", "1:1", "€ ÷ 4"), `phone`, `ticket`, `arch`, `glass`
 - `choice`: `lines` (question) + `options` [old way, "EVENTUN"]
+- `excuses`: `excuses` [3 funny excuses, crossed out] + `lines`
 
 ## Marketing rules
+- Tone: funny, cheeky, surprising and relatable. Use memes, fake news, wanted posters, receipts, POVs and everyday group situations (trips, flatshares, birthdays, festivals, dinners, family). Make people laugh, tag friends and get curious about EVENTUN. Humour is always friendly: never mean, offensive or about real people.
+- Every post and story is labelled as AI-generated in Instagram (Buffer `metadata.instagram.isAiGenerated: true`).
 - Every caption: hook line (scroll-stopper, 1 emoji max) → 1–2 sentences of value → one call to action (rotate: link in bio, save, tag a friend, follow @eventun.de, comment) → signature "— EVENTUN · Tune your events, balance your life." → 12 hashtags from the theme set (travel, flat, party, privacy, general).
 - Rotate post templates and palettes so no two days in a row look the same; rotate story templates too.
 - English only. Only true facts: free, no ads, no tracking, sign-up with username only (no email, no phone), group rooms, expenses, automatic who-owes-whom, polls, chat, currency conversion with ECB rates, hosted in Germany with an encrypted database. Never invent user numbers, ratings, testimonials, prices or features (e.g. no push notifications, no payments inside the app).
@@ -31,5 +38,5 @@ All posts also take `palette` (neon, night, sunset, cream, violet, mint) and `ca
 
 ## Daily routine
 1. Take `plan[state.next]`, render it for today's date, check both images visually, commit and push to `main`.
-2. In Buffer (organization "My organization", Instagram channel "eventun.de") schedule the story at 12:00 (`type=story`, link sticker https://eventun.de) and the post at 18:00 (`type=post`, caption from the plan).
+2. In Buffer (organization "My organization", Instagram channel "eventun.de") schedule the story at 12:00 (`type=story`, link sticker https://eventun.de, `isAiGenerated: true`) and the post at 18:00 (`type=post`, caption from the plan, `isAiGenerated: true`).
 3. Increment `state.next`, add a log line, commit and push.

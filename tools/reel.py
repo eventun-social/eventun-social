@@ -86,8 +86,8 @@ def sc_chat(s, p):
     return head + f'<div style="display:flex;flex-direction:column;gap:30px">{bub}</div>'
 
 def phone(inner, start=0.1):
-    return (f'<div style="align-self:center;width:640px;height:1060px;border-radius:84px;background:#0B0740;border:14px solid #2A2580;box-shadow:0 40px 120px rgba(139,61,255,.55);overflow:hidden;position:relative;{anim("rise", start, .8, "cubic-bezier(.2,.9,.3,1)")}">'
-            f'<div style="position:absolute;top:22px;left:50%;margin-left:-80px;width:160px;height:20px;border-radius:10px;background:#2A2580;z-index:2"></div>{inner}</div>')
+    return (f'<div style="align-self:center;width:640px;height:1060px;border-radius:84px;background:#050711;border:14px solid #1E293B;box-shadow:0 40px 120px rgba(139,61,255,.55);overflow:hidden;position:relative;{anim("rise", start, .8, "cubic-bezier(.2,.9,.3,1)")}">'
+            f'<div style="position:absolute;top:22px;left:50%;margin-left:-80px;width:160px;height:20px;border-radius:10px;background:#1E293B;z-index:2"></div>{inner}</div>')
 
 def sc_app(s, p):
     """Mock of an EVENTUN room. room, items [[who, what, amount]], balance [text, amount], badge. Optional screen: path under assets/screens."""
@@ -95,21 +95,26 @@ def sc_app(s, p):
         src = "file://" + os.path.join(ROOT, s["screen"])
         inner = f'<img src="{src}" style="width:100%;height:100%;object-fit:cover;object-position:top;animation:zoom 4s linear .6s both">'
     else:
-        cols = ["linear-gradient(135deg,#22D3FF,#1E5BFF)", "linear-gradient(135deg,#B26BFF,#8B3DFF)", "linear-gradient(135deg,#FF2DA8,#FF7AC4)", "linear-gradient(135deg,#FFD166,#FF8A3D)"]
-        rows = "".join(f'<div style="display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:28px;background:rgba(255,255,255,.07);{anim("slideR", 0.9 + i * 0.35, .45)}">'
-                       f'<div style="flex:none;width:64px;height:64px;border-radius:50%;background:{cols[i % 4]};display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff">{E(w[0])}</div>'
-                       f'<div style="flex:1;color:#fff"><div style="font-size:32px;font-weight:700">{E(t)}</div><div style="font-size:24px;opacity:.6">paid by {E(w)}</div></div>'
-                       f'<div style="font-size:32px;font-weight:800;color:#7FE9FF">{E(a)}</div></div>' for i, (w, t, a) in enumerate(s["items"]))
+        # Look of the real EVENTUN web app: #050711, glass cards (white/5, border white/10), cyan accents, cyan->indigo buttons
+        glass = "background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10)"
+        tabs = "".join(f'<div style="flex:1;padding:14px 0;border-radius:16px;text-align:center;font-size:22px;font-weight:700;{"background:linear-gradient(90deg,#06B6D4,#4F46E5);color:#fff;box-shadow:0 6px 20px rgba(6,182,212,.3)" if i == 0 else "color:#94A3B8"}">{t}</div>'
+                       for i, t in enumerate(("Expenses", "Settle up", "Chat", "Polls")))
+        cats = ["Stay", "Transport", "Food", "Fun"]
+        rows = "".join(f'<div style="display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:24px;{glass};{anim("slideR", 0.9 + i * 0.35, .45)}">'
+                       f'<div style="flex:none;width:58px;height:58px;border-radius:16px;background:rgba(6,182,212,.12);border:1.5px solid rgba(34,211,238,.25);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#67E8F9">#{i+1}</div>'
+                       f'<div style="flex:1"><div style="font-size:30px;font-weight:700;color:#fff">{E(t)}</div><div style="font-size:22px;color:#94A3B8">{E(w)} paid · {cats[i % 4]}</div></div>'
+                       f'<div style="font-size:30px;font-weight:800;color:#67E8F9">{E(a)}</div></div>' for i, (w, t, a) in enumerate(s["items"]))
         bt, ba = s["balance"]
-        bal = (f'<div style="margin-top:10px;padding:30px;border-radius:32px;background:{GRAD};color:#fff;{anim("pop", 0.9 + len(s["items"]) * 0.35 + .2, .6)}">'
-               f'<div style="font-size:24px;letter-spacing:4px;font-weight:800;opacity:.85">BALANCE · CALCULATED AUTOMATICALLY</div>'
-               f'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:36px;font-weight:700">{E(bt)}</span><span style="font-size:44px;font-weight:900">{E(ba)}</span></div></div>')
-        inner = (f'<div style="height:100%;padding:84px 32px 44px;display:flex;flex-direction:column;gap:18px;color:#fff">'
-                 f'<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:24px;letter-spacing:4px;opacity:.55">ROOM · EXAMPLE</div><div style="font-size:44px;font-weight:800">{E(s["room"])}</div></div>'
-                 f'<img src="{LOGO}" style="width:72px;height:72px;border-radius:18px"></div>{rows}{bal}'
-                 f'<div style="margin-top:auto;display:flex;gap:14px;{anim("fade", 0.6, .4)}">'
-                 + "".join(f'<div style="flex:1;padding:20px 0;border-radius:24px;background:rgba(255,255,255,.08);text-align:center;font-size:26px;font-weight:700;color:#fff">{x}</div>' for x in ("+ Expense", "Poll", "Chat"))
-                 + '</div></div>')
+        bal = (f'<div style="margin-top:6px;padding:26px;border-radius:26px;background:rgba(6,182,212,.10);border:1.5px solid rgba(34,211,238,.25);{anim("pop", 0.9 + len(s["items"]) * 0.35 + .2, .6)}">'
+               f'<div style="font-size:20px;letter-spacing:3px;font-weight:800;color:#67E8F9">SETTLEMENT · AUTOMATIC</div>'
+               f'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:32px;font-weight:700;color:#E2E8F0">{E(bt)}</span><span style="font-size:40px;font-weight:900;color:#fff">{E(ba)}</span></div>'
+               f'<div style="margin-top:16px;padding:16px 0;border-radius:16px;text-align:center;font-size:24px;font-weight:800;color:#fff;background:linear-gradient(90deg,#06B6D4,#4F46E5)">Settle up</div></div>')
+        inner = (f'<div style="height:100%;padding:80px 28px 40px;display:flex;flex-direction:column;gap:16px;background:#050711;color:#fff">'
+                 f'<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:16px"><img src="{LOGO}" style="width:62px;height:62px;border-radius:16px">'
+                 f'<div><div style="font-size:20px;letter-spacing:3px;color:#94A3B8">ROOM · EXAMPLE</div><div style="font-size:38px;font-weight:800">{E(s["room"])}</div></div></div>'
+                 f'<div style="padding:10px 18px;border-radius:14px;{glass};font-size:22px;color:#CBD5E1">More</div></div>'
+                 f'<div style="display:flex;gap:6px;padding:6px;border-radius:20px;{glass}">{tabs}</div>{rows}{bal}'
+                 f'<div style="margin-top:auto;padding:18px 0;border-radius:20px;text-align:center;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(90deg,#06B6D4,#4F46E5);{anim("fade", 0.6, .4)}">+ Add expense</div></div>')
     cap = f'<div style="text-align:center;font-size:{fs_for(s.get("text",""), 84, 76, 68, 60)}px;font-weight:800;letter-spacing:-0.03em;line-height:1.08;{anim("pop", 0.3)}">{hl(s.get("text",""), p)}</div>' if s.get("text") else ""
     return cap + phone(inner)
 

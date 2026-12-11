@@ -142,8 +142,37 @@ def countdown(e, p, W):
     st = "".join(f'<div style="display:flex;align-items:center;gap:36px"><div style="flex:none;width:150px;height:150px;border-radius:40px;background:{["linear-gradient(135deg,#22D3FF,#5B8CFF)","linear-gradient(135deg,#8B3DFF,#C04BFF)","linear-gradient(135deg,#FF2DA8,#FF6B8A)"][i]};display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:#fff">{3-i}</div><div style="font-size:52px;font-weight:700;line-height:1.15">{E(t)}</div></div>' for i, t in enumerate(e["steps"]))
     return f'<div style="width:{W}px;align-self:center;display:flex;flex-direction:column;gap:34px">{st}</div>'
 
+# 15 weather forecast widget: place, now [icon, condition], days [[day, icon, text] x3, last is the EVENTUN fix]
+#    icons: sun, cloud, rain, storm, snow
+def wx_icon(kind, s):
+    sun = f'<circle cx="12" cy="12" r="5" fill="#FFB800"/>' + "".join(f'<path d="M{12+7.5*c:.1f} {12+7.5*d:.1f}L{12+10*c:.1f} {12+10*d:.1f}" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>' for c, d in [(1,0),(-1,0),(0,1),(0,-1),(.7,.7),(-.7,.7),(.7,-.7),(-.7,-.7)])
+    cloud = '<path d="M7 18h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 18z" fill="#fff"/>'
+    dark = '<path d="M7 15h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 15z" fill="#C9D3EA"/>'
+    drops = "".join(f'<path d="M{x} 17.5l-1 3" stroke="#7FE0FF" stroke-width="2.4" stroke-linecap="round"/>' for x in (9, 13, 17))
+    bolt = '<path d="M13 14l-3 5h3l-1.5 4 4.5-6h-3l1.5-3z" fill="#FFD166"/>'
+    flakes = "".join(f'<circle cx="{x}" cy="{y}" r="1.2" fill="#fff"/>' for x, y in [(9, 18.5), (13, 20.5), (17, 18.5), (11, 22.5), (15, 22.5)])
+    body = dict(sun=sun, cloud=f'<g transform="translate(-3 -4) scale(.6)">{sun}</g>' + cloud, rain=dark + drops, storm=dark + bolt, snow=dark + flakes)[kind]
+    return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24">{body}</svg>'
+
+def forecast(e, p, W):
+    ic, cond = e["now"]
+    rows = "".join(
+        f'<div style="display:flex;align-items:center;gap:26px;padding:22px 28px;border-radius:30px;'
+        f'{"background:linear-gradient(90deg,#FFD166,#FF9F43);color:#2A1300;box-shadow:0 14px 36px rgba(255,159,67,.45)" if i == len(e["days"]) - 1 else "background:rgba(255,255,255,.16)"}">'
+        f'<div style="flex:none;width:100px;font-size:32px;font-weight:800;letter-spacing:3px">{E(d)}</div>'
+        f'<div style="flex:none;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:{"#fff" if i == len(e["days"]) - 1 else "rgba(15,40,130,.35)"}">{wx_icon(k, 80)}</div>'
+        f'<div style="font-size:36px;font-weight:700;line-height:1.15">{E(t)}</div></div>'
+        for i, (d, k, t) in enumerate(e["days"]))
+    return (f'<div style="width:{W}px;align-self:center;padding:44px 44px 40px;border-radius:52px;background:linear-gradient(165deg,#2F6BFF 0%,#4FA3FF 55%,#8FD3FF 100%);color:#fff;'
+            f'box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden">'
+            + A("right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)")
+            + f'<div style="display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700;opacity:.9"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>{E(e["place"])}</div>'
+            f'<div style="display:flex;align-items:center;gap:24px;padding-bottom:10px">{wx_icon(ic, 170)}<div style="font-size:50px;font-weight:800;line-height:1.08;letter-spacing:-0.01em">{E(cond)}</div></div>'
+            f'{rows}</div>')
+
 SCENES = dict(nutrition=nutrition, boarding=boarding, player=player, search=search, pizza=pizza, scoreboard=scoreboard, sticky=sticky,
-              horoscope=horoscope, quiz=quiz, tripmap=tripmap, week=week, slider=slider, thought=thought, countdown=countdown)
+              horoscope=horoscope, quiz=quiz, tripmap=tripmap, week=week, slider=slider, thought=thought, countdown=countdown,
+              forecast=forecast)
 
 def build_scene(kind, e):
     p = P[e.get("palette", "neon")]

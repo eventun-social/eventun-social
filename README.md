@@ -38,6 +38,7 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 - `slider`: `question`, `left`, `right`
 - `thought`: `name`, `handle` (fictional), `quote`
 - `countdown`: `steps` [3]
+- `forecast` (weather app widget): `place`, `now` [icon, condition], `days` [[day, icon, text] x3, last one is the EVENTUN fix, highlighted]; icons: sun, cloud, rain, storm, snow
 
 ## Story templates (`story.template`)
 `lines` is a list of short lines (max ~14 characters each); wrap the highlighted line in *stars*.

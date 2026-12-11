@@ -148,14 +148,32 @@
    ]
   },
   "story2": {
-   "template": "countdown",
+   "template": "forecast",
    "palette": "violet",
-   "steps": [
-    "Open eventun.de",
-    "Make a room",
-    "Add the bill"
+   "kicker": "Group forecast",
+   "place": "Christmas market crew",
+   "now": [
+    "snow",
+    "Light snow of receipts"
    ],
-   "text": "Evening plan: <i>sorted.</i>"
+   "days": [
+    [
+     "FRI",
+     "storm",
+     "Storms of “who paid?”"
+    ],
+    [
+     "SAT",
+     "rain",
+     "Scattered IOUs"
+    ],
+    [
+     "SUN",
+     "sun",
+     "Clear. EVENTUN split it."
+    ]
+   ],
+   "text": "Weekend outlook: <i>clear skies.</i>"
   }
  },
  {

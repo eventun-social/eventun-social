@@ -284,7 +284,7 @@ def s_excuses(e):
     """Crossed-out excuses. fields: excuses [3], lines"""
     ex = "".join(f'<div style="position:relative;padding:34px 44px;border-radius:36px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);font-size:46px;font-weight:600;transform:rotate({r}deg)"><span style="position:relative;display:inline-block"><span style="opacity:.75">“{E(t)}”</span>'
                  f'<span style="position:absolute;left:-10px;right:-10px;top:52%;height:8px;border-radius:4px;background:#FF2DA8;transform:rotate(-3deg)"></span></span></div>' for t, r in zip(e["excuses"], [-2, 1.5, -1]))
-    top = col(R("align-self:center;padding:16px 36px;border-radius:999px;border:2px solid rgba(255,255,255,.35);font-size:30px;font-weight:700;letter-spacing:6px", "TOP EXCUSES"), R("width:100%;display:flex;flex-direction:column;gap:26px", ex), gap=48)
+    top = col(R("align-self:center;padding:16px 36px;border-radius:999px;border:2px solid rgba(255,255,255,.35);font-size:30px;font-weight:700;letter-spacing:6px", "TOP EXCUSES"), R("width:100%;display:flex;flex-direction:column;gap:44px", ex), gap=48)
     return sframe("background:#0A0630", orb(-280, 200, "#FF2DA8", .45, 900) + orb(500, 1100, "#22D3FF", .4, 900) + top + col(shead(e["lines"], 888, 112), pill(), gap=48) + SIG)
 
 STORIES.update(excuses=s_excuses)

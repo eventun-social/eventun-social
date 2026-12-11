@@ -223,6 +223,52 @@
    "left": "Super awkward",
    "right": "Use EVENTUN",
    "text": "There’s <i>a better way.</i>"
+  },
+  "reel": {
+   "palette": "neon",
+   "music": "bounce",
+   "scenes": [
+    {
+     "type": "breaking",
+     "palette": "neon",
+     "headline": "Friend group finishes trip. <i>Still friends.</i>",
+     "ticker": "Cause: one EVENTUN room"
+    },
+    {
+     "type": "app",
+     "palette": "violet",
+     "text": "Here’s the <i>secret.</i>",
+     "room": "Lisbon Trip",
+     "items": [
+      [
+       "Mia",
+       "Airbnb",
+       "320 €"
+      ],
+      [
+       "Tom",
+       "Rental car",
+       "140 €"
+      ],
+      [
+       "Ana",
+       "Groceries",
+       "58 €"
+      ]
+     ],
+     "balance": [
+      "Tom owes Mia",
+      "42,50 €"
+     ]
+    },
+    {
+     "type": "cta",
+     "palette": "night",
+     "text": "Split costs. <i>Not friendships.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "📰 Rare footage: a group trip that ended without a money fight.\n\nOne shared EVENTUN room, every expense added, balances calculated automatically. That’s the whole secret.\n\n👯 Send this to the friend who needs it.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #reels #moneytips #wanderlust"
   }
  },
  {
@@ -247,6 +293,57 @@
     "Sleep well.",
     "*It’s split.*"
    ]
+  },
+  "reel": {
+   "palette": "sunset",
+   "music": "bounce",
+   "scenes": [
+    {
+     "type": "quiz",
+     "palette": "sunset",
+     "question": "Who always forgets <i>to pay?</i>",
+     "options": [
+      "Kevin",
+      "Kevin again",
+      "Definitely Kevin",
+      "Nobody. There’s EVENTUN."
+     ]
+    },
+    {
+     "type": "app",
+     "palette": "night",
+     "text": "Kevin can’t <i>hide anymore.</i>",
+     "room": "Pizza Night",
+     "items": [
+      [
+       "Kevin",
+       "Pizza order",
+       "48 €"
+      ],
+      [
+       "Lisa",
+       "Drinks",
+       "22 €"
+      ],
+      [
+       "You",
+       "Dessert",
+       "15 €"
+      ]
+     ],
+     "balance": [
+      "You owe Kevin",
+      "6,30 €"
+     ]
+    },
+    {
+     "type": "cta",
+     "palette": "violet",
+     "text": "Even Kevin <i>pays now.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "Every group has a Kevin 👀 (sometimes Kevin is actually a nice guy who paid everything).\n\nEVENTUN keeps track of who paid what, so nobody forgets and nobody gets forgotten.\n\n👯 Send this to the friend who needs it.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #reels #friendship"
   }
  },
  {
@@ -290,6 +387,35 @@
    "handle": "@weekend_crew",
    "quote": "Can someone please <i>do the math?</i>",
    "text": "Someone? <i>EVENTUN.</i>"
+  },
+  "reel": {
+   "palette": "night",
+   "music": "chill",
+   "scenes": [
+    {
+     "type": "excuses",
+     "palette": "night",
+     "excuses": [
+      "My card is broken",
+      "I’ll pay next time",
+      "Didn’t I already?"
+     ],
+     "text": "Excuses expire. <i>Balances don’t.</i>"
+    },
+    {
+     "type": "bigword",
+     "palette": "cream",
+     "word": "EVEN.",
+     "sub": "As in: <i>we’re all even now.</i>"
+    },
+    {
+     "type": "cta",
+     "palette": "neon",
+     "text": "No more <i>excuses.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "Which excuse have you heard this week? 😅\n\nWith EVENTUN the balance is always visible, so excuses don’t really work anymore.\n\n💬 Comment “ROOM” if your group needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #reels #friendship"
   }
  },
  {
@@ -319,6 +445,65 @@
     "Who paid",
     "*tonight?*"
    ]
+  },
+  "reel": {
+   "palette": "mint",
+   "music": "chill",
+   "scenes": [
+    {
+     "type": "hook",
+     "palette": "mint",
+     "label": "POV:",
+     "lines": [
+      "Your flatmate asks",
+      "<i>who paid the internet.</i>"
+     ]
+    },
+    {
+     "type": "app",
+     "palette": "violet",
+     "text": "Flatshare costs, <i>sorted.</i>",
+     "room": "Flat 3B",
+     "items": [
+      [
+       "Leo",
+       "Internet",
+       "40 €"
+      ],
+      [
+       "Sara",
+       "Groceries",
+       "63 €"
+      ],
+      [
+       "You",
+       "Cleaning stuff",
+       "18 €"
+      ]
+     ],
+     "balance": [
+      "Leo owes Sara",
+      "11,50 €"
+     ]
+    },
+    {
+     "type": "features",
+     "palette": "sunset",
+     "title": "Made for <i>flat life.</i>",
+     "items": [
+      "Recurring fixed costs",
+      "Group chat",
+      "Fair settlement"
+     ]
+    },
+    {
+     "type": "cta",
+     "palette": "night",
+     "text": "Flat peace, <i>finally.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "Flatshare life: rent, internet, groceries… and the eternal question “who paid?” 🏠\n\nEVENTUN handles recurring fixed costs and one-off expenses in the same room and shows who owes whom.\n\n💬 Comment “ROOM” if your group needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #flatshare #roommates #studentlife #sharedliving #splitthebill #roommateproblems #studentbudget #wglife #reels #moneytips #lifehacks"
   }
  },
  {
@@ -354,6 +539,56 @@
    "rs": "0",
    "status": "TONIGHT",
    "text": "You win. <i>Every time.</i>"
+  },
+  "reel": {
+   "palette": "violet",
+   "music": "bounce",
+   "scenes": [
+    {
+     "type": "steps",
+     "palette": "mint",
+     "title": "Split a trip in <i>3 steps.</i>",
+     "steps": [
+      "Create a room",
+      "Share the invite link",
+      "Add expenses"
+     ]
+    },
+    {
+     "type": "app",
+     "palette": "neon",
+     "text": "And that’s <i>literally it.</i>",
+     "room": "Ski Weekend",
+     "items": [
+      [
+       "Emma",
+       "Lift passes",
+       "210 €"
+      ],
+      [
+       "Paul",
+       "Fuel",
+       "72 €"
+      ],
+      [
+       "You",
+       "Fondue night",
+       "54 €"
+      ]
+     ],
+     "balance": [
+      "Paul owes Emma",
+      "38,00 €"
+     ]
+    },
+    {
+     "type": "cta",
+     "palette": "violet",
+     "text": "Your trip. <i>Fairly split.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "Faster than deciding where to eat ⏱️\n\nCreate a room, invite friends with a link or QR code, add expenses. EVENTUN does the maths.\n\n💾 Save this for your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #reels #moneytips #wanderlust"
   }
  },
  {
@@ -399,6 +634,51 @@
     "Long calculation",
     "EVENTUN"
    ]
+  },
+  "reel": {
+   "palette": "night",
+   "music": "pulse",
+   "scenes": [
+    {
+     "type": "chat",
+     "palette": "night",
+     "group": "Euro trip",
+     "bubbles": [
+      [
+       "Ana",
+       "I paid the hostel in Prague",
+       "l"
+      ],
+      [
+       "Leo",
+       "I paid dinner in forints??",
+       "l"
+      ],
+      [
+       "You",
+       "Relax. EVENTUN converts it.",
+       "r"
+      ]
+     ]
+    },
+    {
+     "type": "features",
+     "palette": "violet",
+     "title": "Abroad? <i>Easy.</i>",
+     "items": [
+      "Add costs in any currency",
+      "ECB exchange rates built in",
+      "One clear balance"
+     ]
+    },
+    {
+     "type": "cta",
+     "palette": "sunset",
+     "text": "Any currency. <i>One balance.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "Euro, crowns, forints… and one very confused group chat 🌍\n\nEVENTUN converts expenses with current ECB exchange rates, so your group sees one clear balance.\n\n💾 Save this for your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #reels #moneytips #wanderlust"
   }
  },
  {
@@ -429,6 +709,35 @@
    "song": "Who Paid? (Acoustic)",
    "artist": "The Group Chat",
    "text": "Skip this track. <i>Use EVENTUN.</i>"
+  },
+  "reel": {
+   "palette": "cream",
+   "music": "chill",
+   "scenes": [
+    {
+     "type": "bigword",
+     "palette": "cream",
+     "word": "FREE.",
+     "sub": "No ads. No tracking. <i>No email.</i>"
+    },
+    {
+     "type": "features",
+     "palette": "night",
+     "title": "Privacy <i>first.</i>",
+     "items": [
+      "Sign up with just a username",
+      "Two-factor authentication",
+      "Hosted in Germany, encrypted"
+     ]
+    },
+    {
+     "type": "cta",
+     "palette": "neon",
+     "text": "Your data. <i>Your rules.</i>",
+     "sub": "Free · ad-free · privacy-first"
+    }
+   ],
+   "caption": "An app that doesn’t want your email? Yes, really 🔒\n\nSign up with a username, protect your account with two-factor authentication. No ads, no tracking, hosted in Germany.\n\n👉 Link in bio. Your wallet will thank you.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #privacyfirst #dataprotection #madeingermany #noads #privacymatters #techforgood #splitthebill #groupexpenses #reels #freeapps #lifehacks"
   }
  },
  {
@@ -476,6 +785,66 @@
     "plans?",
     "*Room ready.*"
    ]
+  },
+  "reel": {
+   "palette": "violet",
+   "music": "bounce",
+   "scenes": [
+    {
+     "type": "hook",
+     "palette": "violet",
+     "lines": [
+      "Things that ruin",
+      "friendships:",
+      "<i>unclear money.</i>"
+     ]
+    },
+    {
+     "type": "excuses",
+     "palette": "night",
+     "title": "CLASSIC LINES",
+     "excuses": [
+      "I’ll send it later",
+      "It was like 5 €",
+      "We’re even, right?"
+     ],
+     "text": "Sound <i>familiar?</i>"
+    },
+    {
+     "type": "app",
+     "palette": "sunset",
+     "text": "Keep it <i>clear.</i>",
+     "room": "Birthday Dinner",
+     "items": [
+      [
+       "Nina",
+       "Restaurant",
+       "186 €"
+      ],
+      [
+       "Max",
+       "Cake",
+       "32 €"
+      ],
+      [
+       "You",
+       "Gift",
+       "45 €"
+      ]
+     ],
+     "balance": [
+      "Max owes Nina",
+      "27,40 €"
+     ]
+    },
+    {
+     "type": "cta",
+     "palette": "violet",
+     "text": "Clear money. <i>Happy friends.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "Unclear money is the silent friendship killer 💔\n\nEVENTUN makes every shared expense transparent, so nobody has to guess and nobody has to ask.\n\n👯 Send this to the friend who needs it.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #reels #friendship"
   }
  },
  {
@@ -525,6 +894,35 @@
     ]
    ],
    "text": "Flat life, <i>but healthy.</i>"
+  },
+  "reel": {
+   "palette": "neon",
+   "music": "pulse",
+   "scenes": [
+    {
+     "type": "breaking",
+     "palette": "violet",
+     "headline": "Group decides where to eat <i>in record time.</i>",
+     "ticker": "Experts point to polls in EVENTUN"
+    },
+    {
+     "type": "features",
+     "palette": "mint",
+     "title": "Your room has <i>more.</i>",
+     "items": [
+      "Polls for every decision",
+      "Group chat",
+      "Expenses in one place"
+     ]
+    },
+    {
+     "type": "cta",
+     "palette": "neon",
+     "text": "Decide faster. <i>Split fairer.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "“Where do we eat?” – asked 47 times. Answered never. Until now 🍜\n\nCreate a poll right in your EVENTUN room. Everyone votes, the plan is set, and the costs land in the same place.\n\n💬 Comment “ROOM” if your group needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #birthdayparty #groupdinner #friendsbelike #reels #goodtimes #lifehacks"
   }
  },
  {
@@ -552,6 +950,64 @@
     "eventun.de"
    ],
    "text": "Not rude. <i>Just fair.</i>"
+  },
+  "reel": {
+   "palette": "sunset",
+   "music": "chill",
+   "scenes": [
+    {
+     "type": "hook",
+     "palette": "sunset",
+     "lines": [
+      "Your group trip,",
+      "<i>but organised.</i>"
+     ]
+    },
+    {
+     "type": "app",
+     "palette": "night",
+     "text": "Every cost <i>in one room.</i>",
+     "room": "Road Trip",
+     "items": [
+      [
+       "Jonas",
+       "Fuel",
+       "95 €"
+      ],
+      [
+       "Lea",
+       "Camping spot",
+       "60 €"
+      ],
+      [
+       "You",
+       "Snacks",
+       "24 €"
+      ]
+     ],
+     "balance": [
+      "Lea owes Jonas",
+      "19,70 €"
+     ]
+    },
+    {
+     "type": "features",
+     "palette": "violet",
+     "title": "Done? <i>Export it.</i>",
+     "items": [
+      "PDF report",
+      "CSV export",
+      "Fair settlement"
+     ]
+    },
+    {
+     "type": "cta",
+     "palette": "sunset",
+     "text": "Trip done. <i>Money done.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "Road trip energy, zero spreadsheet energy 🚐\n\nTrack every cost in one EVENTUN room, settle up fairly and export a PDF report or CSV when you’re done.\n\n💾 Save this for your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #reels #moneytips #wanderlust"
   }
  },
  {
@@ -596,6 +1052,36 @@
     "night?",
     "*Split it.*"
    ]
+  },
+  "reel": {
+   "palette": "violet",
+   "music": "bounce",
+   "scenes": [
+    {
+     "type": "quiz",
+     "palette": "violet",
+     "question": "Best way to split a <i>festival weekend?</i>",
+     "options": [
+      "Guessing",
+      "A calculator",
+      "Group chat chaos",
+      "One EVENTUN room"
+     ]
+    },
+    {
+     "type": "bigword",
+     "palette": "neon",
+     "word": "FAIR.",
+     "sub": "Tickets, tents, fuel. <i>All split.</i>"
+    },
+    {
+     "type": "cta",
+     "palette": "sunset",
+     "text": "Festival mode: <i>on.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "Festival season loading… and so are the shared costs 🎪\n\nTickets, camping gear, fuel, food: one EVENTUN room keeps every cost and every balance clear.\n\n➕ Follow @eventun.de for more money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #birthdayparty #groupdinner #friendsbelike #reels #goodtimes #lifehacks"
   }
  },
  {
@@ -636,6 +1122,47 @@
     "Lea"
    ],
    "text": "Three friends. <i>Zero math.</i>"
+  },
+  "reel": {
+   "palette": "sunset",
+   "music": "bounce",
+   "scenes": [
+    {
+     "type": "chat",
+     "palette": "sunset",
+     "group": "Birthday squad",
+     "bubbles": [
+      [
+       "Anna",
+       "Who’s paying for the cake?",
+       "l"
+      ],
+      [
+       "Jan",
+       "Not me, I bought the balloons",
+       "l"
+      ],
+      [
+       "You",
+       "Both in EVENTUN. Everyone’s even.",
+       "r"
+      ]
+     ]
+    },
+    {
+     "type": "bigword",
+     "palette": "violet",
+     "word": "PARTY.",
+     "sub": "Math <i>not included.</i>"
+    },
+    {
+     "type": "cta",
+     "palette": "neon",
+     "text": "Party now. <i>Math never.</i>",
+     "sub": "Free · no email · no ads"
+    }
+   ],
+   "caption": "Cake: delicious. Cake bill: no problem 🎂\n\nCollect every birthday expense in one EVENTUN room and let everyone pay their fair share.\n\n👯 Send this to the friend who needs it.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #birthdayparty #groupdinner #friendsbelike #reels #goodtimes #lifehacks"
   }
  },
  {

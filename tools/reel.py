@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""EVENTUN reel renderer: animated 1080x1920 MP4 (30 fps) with a generated music bed.
+
+  python3 tools/reel.py --entry N --date YYYY-MM-DD    -> reels/<date>-reel.mp4 (from plan[N].reel)
+  python3 tools/reel.py --spec '{...}' --out file.mp4  (testing)
+  python3 tools/reel.py --spec '{...}' --frames out_dir (writes key frames as JPEG for checking)
+
+A reel spec: {"palette": "...", "music": "chill|bounce|pulse", "scenes": [ {type, ...}, ... ]}
+Scene types and fields are documented in README.md (section "Reels").
+Every scene animates with CSS keyframes; frames are captured by seeking the paused animations.
+"""
+import argparse, json, math, os, shutil, subprocess, sys, tempfile, wave
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from render import P, LOGO, E, A, R, CHECK, CROSS, ARROW, FONT, plain
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W, H, FPS = 1080, 1920, 30
+GRAD = "linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8)"
+GTXT = "background:linear-gradient(90deg,#22D3FF,#B26BFF 55%,#FF2DA8);-webkit-background-clip:text;background-clip:text;color:transparent"
+
+def acc_text(p):
+    return p["ac"]
+
+def hl(text, p):
+    t = E(text).replace("&lt;i&gt;", f'<span style="{acc_text(p)}">').replace("&lt;/i&gt;", "</span>")
+    return t
+
+KEYFRAMES = """
+@keyframes pop{0%{opacity:0;transform:translateY(60px) scale(.85)}60%{opacity:1;transform:translateY(-8px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes slideL{0%{opacity:0;transform:translateX(-120px)}100%{opacity:1;transform:none}}
+@keyframes slideR{0%{opacity:0;transform:translateX(120px)}100%{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(420px) rotate(-4deg)}100%{opacity:1;transform:translateY(0) rotate(-3deg)}}
+@keyframes fade{0%{opacity:0}100%{opacity:1}}
+@keyframes slam{0%{opacity:0;transform:scale(3.2)}70%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes drift1{0%{transform:translate(0,0)}100%{transform:translate(160px,220px)}}
+@keyframes drift2{0%{transform:translate(0,0)}100%{transform:translate(-180px,-160px)}}
+@keyframes zoom{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+@keyframes flash{0%,100%{box-shadow:0 0 0 rgba(255,45,168,0)}50%{box-shadow:0 0 80px rgba(255,45,168,.9)}}
+@keyframes strike{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes count{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+"""
+
+def anim(name, start, dur=0.55, ease="cubic-bezier(.2,.9,.3,1.2)", extra=""):
+    return f"opacity:0;animation:{name} {dur}s {ease} {start}s both{extra};"
+
+def stage(p, inner, dur):
+    """Full-frame scene with palette background, drifting orbs, scene fade-in and brand signature."""
+    orbs = (f'<div style="position:absolute;left:-300px;top:-200px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,{p["acc"]} 0%,rgba(0,0,0,0) 68%);opacity:.35;animation:drift1 {dur}s linear 0s both"></div>'
+            f'<div style="position:absolute;right:-320px;bottom:-260px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle,#FF2DA8 0%,rgba(0,0,0,0) 68%);opacity:.35;animation:drift2 {dur}s linear 0s both"></div>')
+    sig = (f'<div style="position:absolute;left:0;right:0;bottom:170px;display:flex;justify-content:center;align-items:center;gap:18px">'
+           f'<img src="{LOGO}" style="width:64px;height:64px;border-radius:15px"><span style="font-size:40px;font-weight:700;letter-spacing:14px;color:{p["fg"]}">EVENTUN</span></div>')
+    return (f'<div style="width:{W}px;height:{H}px;position:relative;overflow:hidden;color:{p["fg"]};{p["bg"]};animation:fade .25s linear 0s both">'
+            f'{p["deco"]()}{orbs}<div style="position:absolute;left:90px;right:90px;top:230px;bottom:300px;display:flex;flex-direction:column;justify-content:center;gap:44px">{inner}</div>{sig}</div>')
+
+def big(text, p, fs, start, align="left"):
+    return f'<div style="font-size:{fs}px;font-weight:800;line-height:1.04;letter-spacing:-0.035em;text-align:{align};{anim("pop", start)}">{hl(text, p)}</div>'
+
+def fs_for(t, a=132, b=112, c=96, d=84):
+    n = len(plain(t)); return a if n <= 18 else b if n <= 32 else c if n <= 48 else d
+
+# ---------------- scenes ----------------
+def sc_hook(s, p):
+    """lines: list of 1-3 lines, each popping in."""
+    out = ""
+    for i, l in enumerate(s["lines"]):
+        out += big(l, p, s.get("size", fs_for(l)), 0.15 + i * 0.55, s.get("align", "left"))
+    if s.get("label"):
+        out = f'<div style="align-self:flex-start;padding:16px 36px;border-radius:999px;background:{p["btn"]};color:{p["btnfg"]};font-size:46px;font-weight:900;{anim("slam", 0.05, 0.4)}">{E(s["label"])}</div>' + out
+    return out
+
+def sc_chat(s, p):
+    bub = ""
+    for i, (name, text, side) in enumerate(s["bubbles"]):
+        t0 = 0.35 + i * 0.75
+        if side == "r":
+            bub += f'<div style="align-self:flex-end;max-width:84%;padding:30px 38px;border-radius:42px 42px 12px 42px;background:{GRAD};color:#fff;font-size:44px;font-weight:600;line-height:1.25;{anim("slideR", t0)}">{E(text)}</div>'
+        else:
+            bg = "rgba(255,255,255,.14)" if p["dark"] else "#FFFFFF"
+            bub += (f'<div style="align-self:flex-start;max-width:84%;display:flex;flex-direction:column;gap:8px;{anim("slideL", t0)}"><div style="font-size:30px;font-weight:700;opacity:.7;padding-left:14px">{E(name)}</div>'
+                    f'<div style="padding:30px 38px;border-radius:42px 42px 42px 12px;background:{bg};font-size:44px;line-height:1.25">{E(text)}</div></div>')
+    head = (f'<div style="display:flex;align-items:center;gap:22px;{anim("fade", 0, .3)}"><div style="width:80px;height:80px;border-radius:50%;background:{GRAD}"></div>'
+            f'<div><div style="font-size:42px;font-weight:800">{E(s["group"])}</div><div style="font-size:30px;opacity:.65">group chat</div></div></div>')
+    return head + f'<div style="display:flex;flex-direction:column;gap:30px">{bub}</div>'
+
+def phone(inner, start=0.1):
+    return (f'<div style="align-self:center;width:640px;height:1060px;border-radius:84px;background:#0B0740;border:14px solid #2A2580;box-shadow:0 40px 120px rgba(139,61,255,.55);overflow:hidden;position:relative;{anim("rise", start, .8, "cubic-bezier(.2,.9,.3,1)")}">'
+            f'<div style="position:absolute;top:22px;left:50%;margin-left:-80px;width:160px;height:20px;border-radius:10px;background:#2A2580;z-index:2"></div>{inner}</div>')
+
+def sc_app(s, p):
+    """Mock of an EVENTUN room. room, items [[who, what, amount]], balance [text, amount], badge. Optional screen: path under assets/screens."""
+    if s.get("screen"):
+        src = "file://" + os.path.join(ROOT, s["screen"])
+        inner = f'<img src="{src}" style="width:100%;height:100%;object-fit:cover;object-position:top;animation:zoom 4s linear .6s both">'
+    else:
+        cols = ["linear-gradient(135deg,#22D3FF,#1E5BFF)", "linear-gradient(135deg,#B26BFF,#8B3DFF)", "linear-gradient(135deg,#FF2DA8,#FF7AC4)", "linear-gradient(135deg,#FFD166,#FF8A3D)"]
+        rows = "".join(f'<div style="display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:28px;background:rgba(255,255,255,.07);{anim("slideR", 0.9 + i * 0.35, .45)}">'
+                       f'<div style="flex:none;width:64px;height:64px;border-radius:50%;background:{cols[i % 4]};display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff">{E(w[0])}</div>'
+                       f'<div style="flex:1;color:#fff"><div style="font-size:32px;font-weight:700">{E(t)}</div><div style="font-size:24px;opacity:.6">paid by {E(w)}</div></div>'
+                       f'<div style="font-size:32px;font-weight:800;color:#7FE9FF">{E(a)}</div></div>' for i, (w, t, a) in enumerate(s["items"]))
+        bt, ba = s["balance"]
+        bal = (f'<div style="margin-top:10px;padding:30px;border-radius:32px;background:{GRAD};color:#fff;{anim("pop", 0.9 + len(s["items"]) * 0.35 + .2, .6)}">'
+               f'<div style="font-size:24px;letter-spacing:4px;font-weight:800;opacity:.85">BALANCE · CALCULATED AUTOMATICALLY</div>'
+               f'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:36px;font-weight:700">{E(bt)}</span><span style="font-size:44px;font-weight:900">{E(ba)}</span></div></div>')
+        inner = (f'<div style="height:100%;padding:84px 32px 44px;display:flex;flex-direction:column;gap:18px;color:#fff">'
+                 f'<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:24px;letter-spacing:4px;opacity:.55">ROOM · EXAMPLE</div><div style="font-size:44px;font-weight:800">{E(s["room"])}</div></div>'
+                 f'<img src="{LOGO}" style="width:72px;height:72px;border-radius:18px"></div>{rows}{bal}'
+                 f'<div style="margin-top:auto;display:flex;gap:14px;{anim("fade", 0.6, .4)}">'
+                 + "".join(f'<div style="flex:1;padding:20px 0;border-radius:24px;background:rgba(255,255,255,.08);text-align:center;font-size:26px;font-weight:700;color:#fff">{x}</div>' for x in ("+ Expense", "Poll", "Chat"))
+                 + '</div></div>')
+    cap = f'<div style="text-align:center;font-size:{fs_for(s.get("text",""), 84, 76, 68, 60)}px;font-weight:800;letter-spacing:-0.03em;line-height:1.08;{anim("pop", 0.3)}">{hl(s.get("text",""), p)}</div>' if s.get("text") else ""
+    return cap + phone(inner)
+
+def sc_features(s, p):
+    chips = "".join(f'<div style="display:flex;align-items:center;gap:30px;padding:34px 40px;border-radius:40px;background:{"rgba(255,255,255,.09)" if p["dark"] else "#FFFFFF"};border:2px solid {p["line"]};{anim("slideL", 0.5 + i * 0.45)}">'
+                    f'<div style="flex:none;width:84px;height:84px;border-radius:50%;background:{p["btn"]};display:flex;align-items:center;justify-content:center">{CHECK.format(s=48, c=p["btnfg"])}</div>'
+                    f'<div style="font-size:50px;font-weight:700;line-height:1.15">{E(f)}</div></div>' for i, f in enumerate(s["items"]))
+    return (big(s["title"], p, fs_for(s["title"], 110, 96, 84, 76), 0.1) if s.get("title") else "") + f'<div style="display:flex;flex-direction:column;gap:28px">{chips}</div>'
+
+def sc_bigword(s, p):
+    n = len(s["word"]); fs = 340 if n <= 5 else 270 if n <= 7 else 200
+    return (f'<div style="font-size:{fs}px;font-weight:900;letter-spacing:-0.05em;line-height:.9;text-align:center;{p["ac"]};{anim("slam", 0.1, .55, "cubic-bezier(.2,.8,.3,1)")}">{E(s["word"])}</div>'
+            + (big(s["sub"], p, fs_for(s["sub"], 96, 84, 72, 64), 0.8, "center") if s.get("sub") else ""))
+
+def sc_breaking(s, p):
+    tick = (E(s["ticker"]) + " &nbsp;•&nbsp; ") * 6
+    return (f'<div style="display:flex;font-weight:900;font-size:56px;letter-spacing:5px;{anim("slideL", 0.05, .35)}"><span style="background:#E11D48;color:#fff;padding:20px 34px">BREAKING</span><span style="background:#fff;color:#111;padding:20px 34px">NEWS</span></div>'
+            + big(s["headline"], p, fs_for(s["headline"], 120, 104, 92, 80), 0.5)
+            + f'<div style="overflow:hidden;background:rgba(0,0,0,.4);border-left:12px solid #E11D48;padding:26px 0;{anim("fade", 1.0, .3)}"><div style="white-space:nowrap;font-size:40px;font-weight:600;color:#fff;animation:ticker 8s linear 0s both">{tick}{tick}</div></div>')
+
+def sc_quiz(s, p):
+    L = "ABCD"; n = len(s["options"])
+    ops = ""
+    for i, o in enumerate(s["options"]):
+        win = i == n - 1
+        style = (f"background:{GRAD};color:#fff;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) {0.6 + i*0.4}s both, flash 1s ease-in-out {0.6 + n*0.4 + .3}s 2;" if win
+                 else f'background:{"rgba(255,255,255,.09)" if p["dark"] else "#FFFFFF"};{anim("pop", 0.6 + i * 0.4, .5)}')
+        ops += (f'<div style="display:flex;align-items:center;gap:28px;padding:32px 36px;border-radius:36px;border:2px solid {p["line"]};{style}">'
+                f'<div style="flex:none;width:76px;height:76px;border-radius:50%;background:{"#fff" if win else p["btn"]};color:{"#7A2BFF" if win else p["btnfg"]};display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900">{L[i]}</div>'
+                f'<div style="font-size:46px;font-weight:700;line-height:1.15">{E(o)}</div></div>')
+    return big(s["question"], p, fs_for(s["question"], 110, 96, 84, 76), 0.1) + f'<div style="display:flex;flex-direction:column;gap:24px">{ops}</div>'
+
+def sc_excuses(s, p):
+    ex = ""
+    for i, t in enumerate(s["excuses"]):
+        t0 = 0.3 + i * 0.7
+        ex += (f'<div style="position:relative;align-self:flex-start;padding:30px 40px;border-radius:36px;background:{"rgba(255,255,255,.1)" if p["dark"] else "#FFFFFF"};font-size:54px;font-weight:700;{anim("slideL", t0, .4)}">“{E(t)}”'
+               f'<div style="position:absolute;left:24px;right:24px;top:50%;height:10px;border-radius:5px;background:#FF2DA8;transform-origin:left;animation:strike .3s ease-out {t0 + .45}s both"></div></div>')
+    return (f'<div style="font-size:40px;font-weight:800;letter-spacing:8px;opacity:.7;{anim("fade", 0, .3)}">{E(s.get("title","TOP EXCUSES"))}</div>'
+            f'<div style="display:flex;flex-direction:column;gap:30px">{ex}</div>' + (big(s["text"], p, fs_for(s["text"], 104, 92, 80, 72), 0.4 + len(s["excuses"]) * 0.7) if s.get("text") else ""))
+
+def sc_steps(s, p):
+    cols = ["linear-gradient(135deg,#22D3FF,#5B8CFF)", "linear-gradient(135deg,#8B3DFF,#C04BFF)", "linear-gradient(135deg,#FF2DA8,#FF6B8A)"]
+    st = "".join(f'<div style="display:flex;align-items:center;gap:40px;{anim("slideL", 0.4 + i * 0.6)}"><div style="flex:none;width:170px;height:170px;border-radius:46px;background:{cols[i]};display:flex;align-items:center;justify-content:center;font-size:110px;font-weight:900;color:#fff">{i+1}</div>'
+                 f'<div style="font-size:60px;font-weight:800;line-height:1.1">{E(t)}</div></div>' for i, t in enumerate(s["steps"]))
+    return (big(s["title"], p, fs_for(s["title"], 110, 96, 84, 76), 0.05) if s.get("title") else "") + f'<div style="display:flex;flex-direction:column;gap:40px">{st}</div>'
+
+def sc_cta(s, p):
+    return (f'<img src="{LOGO}" style="align-self:center;width:300px;height:300px;border-radius:72px;box-shadow:0 30px 90px rgba(139,61,255,.6);{anim("slam", 0.05, .6, "cubic-bezier(.2,.8,.3,1)")}">'
+            + big(s.get("text", "Split costs. <i>Not friendships.</i>"), p, 104, 0.6, "center")
+            + f'<div style="align-self:center;font-size:44px;font-weight:600;opacity:.85;text-align:center;{anim("fade", 1.0, .4)}">{E(s.get("sub","Free · no email · no ads"))}</div>'
+            + f'<div style="align-self:center;display:inline-flex;align-items:center;gap:22px;height:130px;padding:0 64px;border-radius:999px;background:{p["btn"]};color:{p["btnfg"]};font-size:56px;font-weight:800;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) 1.3s both, pulse 1s ease-in-out 1.9s 3">eventun.de{ARROW}</div>'
+            + f'<div style="align-self:center;font-size:36px;font-weight:700;letter-spacing:6px;opacity:.7;{anim("fade", 1.6, .4)}">LINK IN BIO</div>')
+
+SCENES = dict(hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,
+              quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta)
+DEFAULT_DUR = dict(hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6)
+
+def scene_html(s, pal):
+    p = P[s.get("palette", pal)]
+    dur = s.get("dur", DEFAULT_DUR[s["type"]])
+    body = stage(p, SCENES[s["type"]](s, p), dur)
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}</style></head>'
+            f'<body><div style="font-family:{FONT}">{body}</div></body></html>'), dur
+
+# ---------------- music ----------------
+def music(path, seconds, style="chill"):
+    import numpy as np
+    sr = 44100; n = int(sr * seconds); t = np.arange(n) / sr
+    bpm = {"chill": 96, "bounce": 112, "pulse": 124}.get(style, 104); beat = 60 / bpm
+    out = np.zeros(n)
+    prog = {"chill": [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)],
+            "bounce": [(48, 52, 55), (55, 59, 62), (57, 60, 64), (53, 57, 60)],
+            "pulse": [(50, 53, 57), (46, 50, 53), (53, 57, 60), (48, 52, 55)]}[style if style in ("chill", "bounce", "pulse") else "chill"]
+    f = lambda m: 440 * 2 ** ((m - 69) / 12)
+    bar = beat * 4
+    for k in range(int(seconds / bar) + 1):
+        ch = prog[k % 4]; s0 = int(k * bar * sr); s1 = min(n, int((k + 1) * bar * sr))
+        if s0 >= n: break
+        tt = t[s0:s1] - k * bar
+        env = np.minimum(1, tt / .15) * np.exp(-tt * .35)
+        pad = sum(np.sin(2 * np.pi * f(m) * tt) + .3 * np.sin(2 * np.pi * f(m + 12) * tt) for m in ch)
+        out[s0:s1] += .06 * env * pad
+        bass = np.sin(2 * np.pi * f(ch[0] - 12) * tt) * np.exp(-(tt % beat) * 4)
+        out[s0:s1] += .12 * bass
+    for b in range(int(seconds / beat) + 1):
+        s0 = int(b * beat * sr)
+        if s0 >= n: break
+        L = min(int(.25 * sr), n - s0); tt = np.arange(L) / sr
+        kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 9)
+        out[s0:s0 + L] += .35 * kick
+        h0 = int((b + .5) * beat * sr)
+        if h0 < n:
+            Lh = min(int(.05 * sr), n - h0)
+            out[h0:h0 + Lh] += .05 * np.random.default_rng(b).standard_normal(Lh) * np.exp(-np.arange(Lh) / sr * 80)
+        if style != "chill" and b % 2 == 1:
+            Ls = min(int(.12 * sr), n - s0)
+            out[s0:s0 + Ls] += .12 * np.random.default_rng(1000 + b).standard_normal(Ls) * np.exp(-np.arange(Ls) / sr * 25)
+    fade = int(sr * 1.2); out[-fade:] *= np.linspace(1, 0, fade); out[:int(sr * .3)] *= np.linspace(0, 1, int(sr * .3))
+    out = out / (np.max(np.abs(out)) + 1e-9) * .8
+    with wave.open(path, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype("<i2").tobytes())
+
+# ---------------- rendering ----------------
+def render_reel(spec, out, frames_dir=None):
+    from playwright.sync_api import sync_playwright
+    pal = spec.get("palette", "neon")
+    tmp = tempfile.mkdtemp(dir=ROOT)
+    parts = []; total = 0.0
+    try:
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(); pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+            for si, s in enumerate(spec["scenes"]):
+                html, dur = scene_html(s, pal)
+                hp = os.path.join(tmp, f"s{si}.html"); open(hp, "w").write(html)
+                pg.goto("file://" + hp); pg.wait_for_timeout(250)
+                pg.evaluate("document.getAnimations().forEach(a=>a.pause())")
+                nfr = int(round(dur * FPS)); total += nfr / FPS
+                if frames_dir:
+                    os.makedirs(frames_dir, exist_ok=True)
+                    for ft in (dur * .45, dur - .05):
+                        pg.evaluate(f"document.getAnimations().forEach(a=>a.currentTime={ft*1000})")
+                        pg.screenshot(path=os.path.join(frames_dir, f"{si:02d}_{s['type']}_{ft:.1f}.jpg"), type="jpeg", quality=88)
+                    continue
+                part = os.path.join(tmp, f"p{si}.tmp.mp4")
+                ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
+                                       "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), part], stdin=subprocess.PIPE)
+                for fi in range(nfr):
+                    pg.evaluate(f"document.getAnimations().forEach(a=>a.currentTime={fi * 1000 / FPS})")
+                    ff.stdin.write(pg.screenshot(type="jpeg", quality=92))
+                ff.stdin.close()
+                if ff.wait() != 0: raise SystemExit(f"ffmpeg failed on scene {si}")
+                final = part.replace(".tmp.mp4", ".mp4"); os.rename(part, final); parts.append(final)
+            b.close()
+        if frames_dir: return
+        lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))
+        silent = os.path.join(tmp, "silent.mp4")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
+        wav = os.path.join(tmp, "music.wav"); music(wav, total, spec.get("music", "chill"))
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        tmpout = out[:-4] + ".tmp.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmpout], check=True)
+        os.replace(tmpout, out); print(out, f"{total:.1f}s")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--entry", type=int); ap.add_argument("--date"); ap.add_argument("--spec"); ap.add_argument("--out"); ap.add_argument("--frames")
+    a = ap.parse_args()
+    if a.spec:
+        spec = json.loads(a.spec)
+    else:
+        spec = json.load(open(os.path.join(ROOT, "content", "plan.json")))[a.entry]["reel"]
+    out = a.out or os.path.join(ROOT, "reels", f"{a.date}-reel.mp4")
+    render_reel(spec, out, a.frames)

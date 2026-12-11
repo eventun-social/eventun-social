@@ -55,7 +55,23 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 - English only. Only true facts: free, no ads, no tracking, sign-up with username only (no email, no phone), group rooms, expenses, automatic who-owes-whom, polls, chat, currency conversion with ECB rates, hosted in Germany with an encrypted database. Never invent user numbers, ratings, testimonials, prices or features (e.g. no push notifications, no payments inside the app).
 - When the plan runs out, append 30 new entries in exactly this format and quality, each with post, story and story2. Never reuse a headline, story line or caption hook that already exists anywhere in plan.json.
 
+## Reels (daily at 18:00)
+`python3 tools/reel.py --entry N --date <date>` renders `plan[N].reel` to `reels/<date>-reel.mp4` (1080x1920, 30 fps, H.264 + generated music, ~10–18 s).
+`--frames <dir>` writes two still frames per scene for a quick visual check before the full render.
+A reel: `{"palette", "music": "chill|bounce|pulse", "caption", "scenes": [...]}`. Every scene can take its own `palette` and `dur` (seconds). Scene types:
+- `hook`: `lines` [1–3, `<i>` highlight], optional `label` (e.g. "POV:")
+- `chat`: `group`, `bubbles` [[name, text, "l"|"r"] x3]
+- `app`: animated phone with an example EVENTUN room: `text`, `room`, `items` [[who, what, amount] x3], `balance` [text, amount]. With `screen: "assets/screens/<file>.png"` it shows a real screenshot of eventun.de instead (only use screenshots that exist in `assets/screens/`).
+- `features`: `title`, `items` [3]
+- `bigword`: `word`, `sub`
+- `breaking`: `headline`, `ticker`
+- `quiz`: `question`, `options` [4, last is the EVENTUN answer]
+- `excuses`: `excuses` [3], optional `title`, `text`
+- `steps`: `title`, `steps` [3]
+- `cta`: `text`, `sub` — always the last scene.
+Rules: 3–4 scenes, hook in the first second, funny and surprising, show at least one real feature of eventun.de, vary scene order, palettes and music every day, never reuse a hook or headline. Real features you may show: group rooms, expenses, recurring fixed costs, settlement (who owes whom), group chat, polls, PDF report, CSV export, currency conversion with ECB rates, two-factor authentication, invite via link or QR code, sign-up with username only (no email), free, no ads, no tracking, hosted in Germany with an encrypted database. Amounts and names in the app scene are examples (the scene is labelled "EXAMPLE"). No brand names of other apps.
+
 ## Daily routine
 1. Take `plan[state.next]`, render it for today's date, check all three images visually, commit and push to `main`.
-2. In Buffer (organization "My organization", Instagram channel "eventun.de") schedule: story at 10:00 (`stories/<date>-story.png`), post at 15:00 (caption from the plan), story at 20:00 (`stories/<date>-story2.png`). Stories: `type=story`, link sticker https://eventun.de. All items: `isAiGenerated: true`.
+2. In Buffer (organization "My organization", Instagram channel "eventun.de") schedule: story at 10:00 (`stories/<date>-story.png`), post at 15:00 (caption from the plan), reel at 18:00 (`reels/<date>-reel.mp4`, `type=reel`, `shouldShareToFeed: true`, caption from `reel.caption`), story at 20:00 (`stories/<date>-story2.png`). Stories: `type=story`, link sticker https://eventun.de. All items: `isAiGenerated: true`.
 3. Increment `state.next`, add a log line, commit and push.

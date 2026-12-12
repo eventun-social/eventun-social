@@ -182,7 +182,7 @@ def scene_html(s, pal):
     p = P[s.get("palette", pal)]
     dur = s.get("dur", DEFAULT_DUR[s["type"]])
     body = stage(p, SCENES[s["type"]](s, p), dur)
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}{_SEASON_KF}</style></head>'
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;background:#05022E}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}{_SEASON_KF}</style></head>'
             f'<body><div style="font-family:{FONT}">{body}</div></body></html>'), dur
 
 # ---------------- music ----------------
@@ -250,6 +250,8 @@ def render_reel(spec, out, frames_dir=None):
             b = pw.chromium.launch(); pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
             for si, s in enumerate(spec["scenes"]):
                 html, dur = scene_html(s, pal)
+                if si == 0:  # first frame must never be blank: no fade-in on the opening scene
+                    html = html.replace("animation:fade .25s linear 0s both", "", 1)
                 hp = os.path.join(tmp, f"s{si}.html"); open(hp, "w").write(html)
                 pg.goto("file://" + hp); pg.wait_for_timeout(250)
                 pg.evaluate("document.getAnimations().forEach(a=>a.pause())")

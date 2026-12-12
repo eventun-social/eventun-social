@@ -72,6 +72,7 @@ A reel: `{"palette", "music": "<style>", "caption", "scenes": [...]}`. Music com
 - `excuses`: `excuses` [3], optional `title`, `text`
 - `steps`: `title`, `steps` [3]
 - `cta`: `text`, `sub` — always the last scene.
+Cover: when scheduling a reel in Buffer always set the video asset `metadata.thumbnailOffset: 1800` (ms) so Instagram uses a finished frame of the hook as cover, never the first frame.
 Rules: 3–4 scenes, hook in the first second, funny and surprising, show at least one real feature of eventun.de, vary scene order, palettes and music style every day, never reuse a hook or headline. Real features you may show: group rooms, expenses, recurring fixed costs, settlement (who owes whom), group chat, polls, PDF report, CSV export, currency conversion with ECB rates, two-factor authentication, invite via link or QR code, sign-up with username only (no email), free, no ads, no tracking, hosted in Germany with an encrypted database. Amounts and names in the app scene are examples (the scene is labelled "EXAMPLE"). No brand names of other apps.
 
 ## Daily routine

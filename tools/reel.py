@@ -52,8 +52,10 @@ def stage(p, inner, dur):
             f'<div style="position:absolute;right:-320px;bottom:-260px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle,#FF2DA8 0%,rgba(0,0,0,0) 68%);opacity:.35;animation:drift2 {dur}s linear 0s both"></div>')
     sig = (f'<div style="position:absolute;left:0;right:0;bottom:170px;display:flex;justify-content:center;align-items:center;gap:18px">'
            f'<img src="{LOGO}" style="width:64px;height:64px;border-radius:15px"><span style="font-size:40px;font-weight:700;letter-spacing:14px;color:{p["fg"]}">EVENTUN</span></div>')
+    import render as _render, season as _season
+    deco = _season.overlay(W, H, _render.SEASON, dur) if _render.SEASON and _render.SEASON != "none" else ""
     return (f'<div style="width:{W}px;height:{H}px;position:relative;overflow:hidden;color:{p["fg"]};{p["bg"]};animation:fade .25s linear 0s both">'
-            f'{p["deco"]()}{orbs}<div style="position:absolute;left:90px;right:90px;top:230px;bottom:300px;display:flex;flex-direction:column;justify-content:center;gap:44px">{inner}</div>{sig}</div>')
+            f'{p["deco"]()}{orbs}<div style="position:absolute;left:90px;right:90px;top:230px;bottom:300px;display:flex;flex-direction:column;justify-content:center;gap:44px">{inner}</div>{sig}{deco}</div>')
 
 def big(text, p, fs, start, align="left"):
     return f'<div style="font-size:{fs}px;font-weight:800;line-height:1.04;letter-spacing:-0.035em;text-align:{align};{anim("pop", start)}">{hl(text, p)}</div>'
@@ -102,8 +104,8 @@ def sc_app(s, p):
         cats = ["Unterkunft", "Transport", "Essen", "Freizeit"]
         rows = "".join(f'<div style="display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:24px;{glass};{anim("slideR", 0.9 + i * 0.35, .45)}">'
                        f'<div style="flex:none;width:58px;height:58px;border-radius:16px;background:rgba(6,182,212,.12);border:1.5px solid rgba(34,211,238,.25);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#67E8F9">#{i+1}</div>'
-                       f'<div style="flex:1"><div style="font-size:30px;font-weight:700;color:#fff">{E(t)}</div><div style="font-size:22px;color:#94A3B8">{E(w)} hat bezahlt · {cats[i % 4]}</div></div>'
-                       f'<div style="font-size:30px;font-weight:800;color:#67E8F9">{E(a)}</div></div>' for i, (w, t, a) in enumerate(s["items"]))
+                       f'<div style="flex:1"><div style="font-size:30px;font-weight:700;color:#fff">{E(t)}</div><div style="font-size:22px;color:#94A3B8">{E(w)} hat bezahlt · {E(it[3]) if len(it) > 3 else cats[i % 4]}</div></div>'
+                       f'<div style="font-size:30px;font-weight:800;color:#67E8F9">{E(a)}</div></div>' for i, it in enumerate(s["items"]) for (w, t, a) in [it[:3]])
         bt, ba = s["balance"]
         bal = (f'<div style="margin-top:6px;padding:26px;border-radius:26px;background:rgba(6,182,212,.10);border:1.5px solid rgba(34,211,238,.25);{anim("pop", 0.9 + len(s["items"]) * 0.35 + .2, .6)}">'
                f'<div style="font-size:20px;letter-spacing:3px;font-weight:800;color:#67E8F9">AUSGLEICH · AUTOMATISCH</div>'
@@ -173,11 +175,14 @@ SCENES = dict(hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigw
               quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta)
 DEFAULT_DUR = dict(hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6)
 
+import season as _seasonmod
+_SEASON_KF = _seasonmod.KEYFRAMES
+
 def scene_html(s, pal):
     p = P[s.get("palette", pal)]
     dur = s.get("dur", DEFAULT_DUR[s["type"]])
     body = stage(p, SCENES[s["type"]](s, p), dur)
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}</style></head>'
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}{_SEASON_KF}</style></head>'
             f'<body><div style="font-family:{FONT}">{body}</div></body></html>'), dur
 
 # ---------------- music ----------------
@@ -265,9 +270,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--entry", type=int); ap.add_argument("--date"); ap.add_argument("--spec"); ap.add_argument("--out"); ap.add_argument("--frames")
     a = ap.parse_args()
+    import render as _render
     if a.spec:
         spec = json.loads(a.spec)
     else:
         spec = json.load(open(os.path.join(ROOT, "content", "plan.json")))[a.entry]["reel"]
+    _render.SEASON = spec.get("season", _seasonmod.season_for(a.date))
     out = a.out or os.path.join(ROOT, "reels", f"{a.date}-reel.mp4")
     render_reel(spec, out, a.frames)

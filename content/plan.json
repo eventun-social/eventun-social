@@ -274,10 +274,10 @@
  {
   "post": {
    "template": "breaking",
-   "palette": "neon",
-   "headline": "Freundesgruppe teilt ganzen Urlaub. <i>Niemand weint.</i>",
+   "palette": "xmas",
+   "headline": "Freundesgruppe teilt Weihnachtsfeier. <i>Niemand weint.</i>",
    "ticker": "Experten machen EVENTUN verantwortlich",
-   "caption": "📰 Eilmeldung: Ein Gruppenurlaub ist ohne einen einzigen Geldstreit zu Ende gegangen.\n\nZeugen berichten von einem gemeinsamen Raum, jeder Ausgabe eingetragen und automatisch berechneten Salden. Die Ermittlungen laufen.\n\n➕ Folg @eventun.de für tägliche Geld-Drama-Vorbeugung.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #lifehacks"
+   "caption": "📰 Eilmeldung: Eine Weihnachtsfeier ist ohne einen einzigen Geldstreit zu Ende gegangen. 🎄\n\nZeugen berichten von einem gemeinsamen Raum, jeder Ausgabe eingetragen und automatisch berechneten Salden. Die Ermittlungen laufen.\n\n➕ Folg @eventun.de für tägliche Geld-Drama-Vorbeugung.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #lifehacks"
   },
   "story": {
    "template": "ring",
@@ -290,17 +290,17 @@
   "story2": {
    "template": "glass",
    "lines": [
-    "Schlaf gut.",
-    "*Ist geteilt.*"
+    "Stille Nacht.",
+    "*Alles geteilt.*"
    ]
   },
   "reel": {
-   "palette": "sunset",
+   "palette": "xmas",
    "music": "bounce",
    "scenes": [
     {
      "type": "quiz",
-     "palette": "sunset",
+     "palette": "xmas",
      "question": "Wer vergisst immer <i>zu zahlen?</i>",
      "options": [
       "Kevin",
@@ -311,24 +311,27 @@
     },
     {
      "type": "app",
-     "palette": "night",
+     "palette": "pine",
      "text": "Kevin kann sich <i>nicht mehr verstecken.</i>",
-     "room": "Pizzaabend",
+     "room": "Weihnachtsfeier",
      "items": [
       [
        "Kevin",
-       "Pizza-Bestellung",
-       "48 €"
+       "Glühwein",
+       "48 €",
+       "Getränke"
       ],
       [
        "Lisa",
-       "Getränke",
-       "22 €"
+       "Plätzchen",
+       "22 €",
+       "Essen"
       ],
       [
        "Du",
-       "Nachtisch",
-       "15 €"
+       "Deko",
+       "15 €",
+       "Deko"
       ]
      ],
      "balance": [
@@ -338,18 +341,18 @@
     },
     {
      "type": "cta",
-     "palette": "violet",
+     "palette": "midnight",
      "text": "Sogar Kevin <i>zahlt jetzt.</i>",
      "sub": "Kostenlos · ohne E-Mail · ohne Werbung"
     }
    ],
-   "caption": "Jede Gruppe hat einen Kevin 👀 (manchmal ist Kevin auch der Nette, der alles bezahlt hat).\n\nEVENTUN merkt sich, wer was bezahlt hat. So vergisst niemand etwas, und niemand wird vergessen.\n\n👯 Markier die Person, um die es geht. Du weißt, wer.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #reels"
+   "caption": "Jede Weihnachtsfeier hat einen Kevin 🎄👀 (manchmal ist Kevin auch der Nette, der alles bezahlt hat).\n\nEVENTUN merkt sich, wer was bezahlt hat. So vergisst niemand etwas, und niemand wird vergessen.\n\n👯 Markier die Person, um die es geht. Du weißt, wer.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #reels"
   }
  },
  {
   "post": {
    "template": "boarding",
-   "palette": "violet",
+   "palette": "frost",
    "from": "CHAOS",
    "to": "QUITT",
    "fields": [
@@ -366,51 +369,51 @@
      "Keins"
     ]
    ],
-   "text": "Jetzt einsteigen: <i>fair teilen.</i>",
-   "caption": "✈️ Letzter Aufruf für alle Passagiere von CHAOS nach QUITT.\n\nErstell einen EVENTUN-Raum für eure Reise, tragt jede Ausgabe ein und landet mit einem klaren Saldo für alle.\n\n💾 Speicher dir das für den nächsten Gruppentrip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #gruppenreise #reisenmitfreunden #roadtrip #urlaub #kostenteilen #reisetipps #reisebudget #freunde #geldsparen #lifehacks #reisen"
+   "text": "Nächster Halt: <i>fair geteilt.</i>",
+   "caption": "✈️ Letzter Aufruf vor Weihnachten: alle Passagiere von CHAOS nach QUITT, bitte einsteigen. 🎄\n\nErstell einen EVENTUN-Raum für eure Reise, tragt jede Ausgabe ein und landet mit einem klaren Saldo für alle.\n\n💾 Speicher dir das für den nächsten Gruppentrip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #gruppenreise #reisenmitfreunden #roadtrip #urlaub #kostenteilen #reisetipps #reisebudget #freunde #geldsparen #lifehacks #reisen"
   },
   "story": {
    "template": "pizza",
-   "palette": "cream",
+   "palette": "xmas",
    "names": [
     "Mia",
     "Tom",
     "Ana",
     "Du"
    ],
-   "text": "Vier Freunde. <i>Eine faire Teilung.</i>"
+   "text": "Weihnachtsessen für vier. <i>Fair geteilt.</i>"
   },
   "story2": {
    "template": "thought",
-   "palette": "violet",
+   "palette": "midnight",
    "name": "Gruppenchat",
    "handle": "@wochenend_crew",
    "quote": "Kann bitte mal jemand <i>rechnen?</i>",
    "text": "Jemand? <i>EVENTUN.</i>"
   },
   "reel": {
-   "palette": "night",
+   "palette": "pine",
    "music": "chill",
    "scenes": [
     {
      "type": "excuses",
-     "palette": "night",
+     "palette": "pine",
      "excuses": [
-      "Meine Karte geht nicht",
-      "Ich zahl nächstes Mal",
+      "Mein Geld steckt im Geschenk",
+      "Ich zahl nach Weihnachten",
       "Hab ich doch schon?"
      ],
      "text": "Ausreden verjähren. <i>Salden nicht.</i>"
     },
     {
      "type": "bigword",
-     "palette": "cream",
+     "palette": "xmas",
      "word": "QUITT.",
      "sub": "Heißt: <i>Wir sind quitt.</i>"
     },
     {
      "type": "cta",
-     "palette": "neon",
+     "palette": "midnight",
      "text": "Keine <i>Ausreden mehr.</i>",
      "sub": "Kostenlos · ohne E-Mail · ohne Werbung"
     }

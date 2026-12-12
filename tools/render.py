@@ -26,9 +26,13 @@ CROSS = '<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="{
 def A(s, c=""): return f'<div style="position:absolute;{s}">{c}</div>'
 def R(s, c=""): return f'<div style="position:relative;{s}">{c}</div>'
 def orb(l, t, c, o, s): return A(f"left:{l}px;top:{t}px;width:{s}px;height:{s}px;border-radius:50%;background:radial-gradient(circle,{c} 0%,rgba(0,0,0,0) 68%);opacity:{o}")
+SEASON = None  # set from --date (see tools/season.py); "none" disables
+
 def page(w, h, inner):
+    import season as _season
+    deco = _season.overlay(w, h, SEASON) if SEASON and SEASON != "none" else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;padding:0}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}</style></head>'
-            f'<body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;font-family:{FONT}">{inner}</div></body></html>')
+            f'<body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;font-family:{FONT}">{inner}{deco}</div></body></html>')
 
 def gtext(a, b, c=None):
     stops = f"{a},{b}" if not c else f"{a},{b} 55%,{c}"
@@ -48,6 +52,15 @@ P = {
               deco=lambda: orb(-300, 700, "#FF5CD0", .45, 900) + orb(500, -300, "#22D3FF", .3, 860)),
  "mint":   dict(bg="background:#DFFBF0", fg="#062E3F", sub="rgba(6,46,63,.72)", ac="color:#1E5BFF", acc="#1E5BFF", card="#FFFFFF", line="rgba(6,46,63,.14)", btn="#1E5BFF", btnfg="#fff", dark=False,
               deco=lambda: A("top:-170px;right:-150px;width:560px;height:560px;border-radius:50%;background:#7FE9D0;opacity:.75") + A("bottom:-220px;left:-170px;width:620px;height:620px;border-radius:50%;background:#B9D4FF;opacity:.7")),
+ # --- Christmas / winter palettes ---
+ "xmas":   dict(bg="background:linear-gradient(165deg,#4A0710 0%,#8E0F1C 55%,#C1121F 100%)", fg="#FFFFFF", sub="rgba(255,255,255,.86)", ac=gtext("#FFE9A8", "#FFD166", "#F4B400"), acc="#FFD166", card="rgba(255,255,255,.10)", line="rgba(255,209,102,.45)", btn="linear-gradient(90deg,#FFE9A8,#FFD166,#F4B400)", btnfg="#4A0710", dark=True,
+              deco=lambda: orb(-300, 700, "#FFD166", .22, 900) + orb(520, -260, "#FF6B6B", .35, 860)),
+ "pine":   dict(bg="background:linear-gradient(165deg,#04221A 0%,#0B3D2E 55%,#14532D 100%)", fg="#FFFFFF", sub="rgba(255,255,255,.82)", ac=gtext("#FFE9A8", "#FFD166", "#F4B400"), acc="#FFD166", card="rgba(255,255,255,.08)", line="rgba(255,209,102,.4)", btn="linear-gradient(90deg,#FFE9A8,#FFD166,#F4B400)", btnfg="#04221A", dark=True,
+              deco=lambda: orb(-280, 820, "#3DDC84", .25, 900) + orb(520, -280, "#FFD166", .22, 860)),
+ "frost":  dict(bg="background:linear-gradient(170deg,#4F7FE6 0%,#2F5BD3 55%,#1B3A9E 100%)", fg="#FFFFFF", sub="rgba(255,255,255,.88)", ac="color:#FFE9A8", acc="#FFE9A8", card="rgba(255,255,255,.18)", line="rgba(255,255,255,.45)", btn="#C1121F", btnfg="#fff", dark=True,
+              deco=lambda: orb(-260, -240, "#FFFFFF", .35, 900) + orb(480, 900, "#B9D4FF", .4, 900)),
+ "midnight": dict(bg="background:linear-gradient(180deg,#0A1033 0%,#16205A 100%)", fg="#FFFFFF", sub="rgba(255,255,255,.8)", ac=gtext("#FFE9A8", "#FFD166", "#F4B400"), acc="#FFD166", card="rgba(255,255,255,.08)", line="rgba(255,209,102,.38)", btn="linear-gradient(90deg,#FFE9A8,#FFD166,#F4B400)", btnfg="#0A1033", dark=True,
+              deco=lambda: orb(-300, -200, "#5B8DEF", .35, 900) + orb(500, 900, "#FFD166", .18, 900)),
 }
 
 def hl(text, p):
@@ -319,8 +332,11 @@ if __name__ == "__main__":
     ap.add_argument("--entry", type=int); ap.add_argument("--date")
     ap.add_argument("--spec"); ap.add_argument("--out")
     a = ap.parse_args()
+    import season as _season
+    SEASON = _season.season_for(a.date)
     if a.spec:
-        render_many([(json.loads(a.spec), a.out)])
+        sp = json.loads(a.spec); SEASON = sp.get("season", SEASON)
+        render_many([(sp, a.out)])
     else:
         plan = json.load(open(os.path.join(ROOT, "content", "plan.json")))
         e = plan[a.entry]

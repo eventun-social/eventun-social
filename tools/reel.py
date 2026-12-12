@@ -82,7 +82,7 @@ def sc_chat(s, p):
             bub += (f'<div style="align-self:flex-start;max-width:84%;display:flex;flex-direction:column;gap:8px;{anim("slideL", t0)}"><div style="font-size:30px;font-weight:700;opacity:.7;padding-left:14px">{E(name)}</div>'
                     f'<div style="padding:30px 38px;border-radius:42px 42px 42px 12px;background:{bg};font-size:44px;line-height:1.25">{E(text)}</div></div>')
     head = (f'<div style="display:flex;align-items:center;gap:22px;{anim("fade", 0, .3)}"><div style="width:80px;height:80px;border-radius:50%;background:{GRAD}"></div>'
-            f'<div><div style="font-size:42px;font-weight:800">{E(s["group"])}</div><div style="font-size:30px;opacity:.65">group chat</div></div></div>')
+            f'<div><div style="font-size:42px;font-weight:800">{E(s["group"])}</div><div style="font-size:30px;opacity:.65">Gruppenchat</div></div></div>')
     return head + f'<div style="display:flex;flex-direction:column;gap:30px">{bub}</div>'
 
 def phone(inner, start=0.1):
@@ -98,23 +98,23 @@ def sc_app(s, p):
         # Look of the real EVENTUN web app: #050711, glass cards (white/5, border white/10), cyan accents, cyan->indigo buttons
         glass = "background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10)"
         tabs = "".join(f'<div style="flex:1;padding:14px 0;border-radius:16px;text-align:center;font-size:22px;font-weight:700;{"background:linear-gradient(90deg,#06B6D4,#4F46E5);color:#fff;box-shadow:0 6px 20px rgba(6,182,212,.3)" if i == 0 else "color:#94A3B8"}">{t}</div>'
-                       for i, t in enumerate(("Expenses", "Settle up", "Chat", "Polls")))
-        cats = ["Stay", "Transport", "Food", "Fun"]
+                       for i, t in enumerate(("Ausgaben", "Ausgleich", "Chat", "Umfragen")))
+        cats = ["Unterkunft", "Transport", "Essen", "Freizeit"]
         rows = "".join(f'<div style="display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:24px;{glass};{anim("slideR", 0.9 + i * 0.35, .45)}">'
                        f'<div style="flex:none;width:58px;height:58px;border-radius:16px;background:rgba(6,182,212,.12);border:1.5px solid rgba(34,211,238,.25);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#67E8F9">#{i+1}</div>'
-                       f'<div style="flex:1"><div style="font-size:30px;font-weight:700;color:#fff">{E(t)}</div><div style="font-size:22px;color:#94A3B8">{E(w)} paid · {cats[i % 4]}</div></div>'
+                       f'<div style="flex:1"><div style="font-size:30px;font-weight:700;color:#fff">{E(t)}</div><div style="font-size:22px;color:#94A3B8">{E(w)} hat bezahlt · {cats[i % 4]}</div></div>'
                        f'<div style="font-size:30px;font-weight:800;color:#67E8F9">{E(a)}</div></div>' for i, (w, t, a) in enumerate(s["items"]))
         bt, ba = s["balance"]
         bal = (f'<div style="margin-top:6px;padding:26px;border-radius:26px;background:rgba(6,182,212,.10);border:1.5px solid rgba(34,211,238,.25);{anim("pop", 0.9 + len(s["items"]) * 0.35 + .2, .6)}">'
-               f'<div style="font-size:20px;letter-spacing:3px;font-weight:800;color:#67E8F9">SETTLEMENT · AUTOMATIC</div>'
+               f'<div style="font-size:20px;letter-spacing:3px;font-weight:800;color:#67E8F9">AUSGLEICH · AUTOMATISCH</div>'
                f'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:32px;font-weight:700;color:#E2E8F0">{E(bt)}</span><span style="font-size:40px;font-weight:900;color:#fff">{E(ba)}</span></div>'
-               f'<div style="margin-top:16px;padding:16px 0;border-radius:16px;text-align:center;font-size:24px;font-weight:800;color:#fff;background:linear-gradient(90deg,#06B6D4,#4F46E5)">Settle up</div></div>')
+               f'<div style="margin-top:16px;padding:16px 0;border-radius:16px;text-align:center;font-size:24px;font-weight:800;color:#fff;background:linear-gradient(90deg,#06B6D4,#4F46E5)">Ausgleichen</div></div>')
         inner = (f'<div style="height:100%;padding:80px 28px 40px;display:flex;flex-direction:column;gap:16px;background:#050711;color:#fff">'
                  f'<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:16px"><img src="{LOGO}" style="width:62px;height:62px;border-radius:16px">'
-                 f'<div><div style="font-size:20px;letter-spacing:3px;color:#94A3B8">ROOM · EXAMPLE</div><div style="font-size:38px;font-weight:800">{E(s["room"])}</div></div></div>'
-                 f'<div style="padding:10px 18px;border-radius:14px;{glass};font-size:22px;color:#CBD5E1">More</div></div>'
+                 f'<div><div style="font-size:20px;letter-spacing:3px;color:#94A3B8">RAUM · BEISPIEL</div><div style="font-size:38px;font-weight:800">{E(s["room"])}</div></div></div>'
+                 f'<div style="padding:10px 18px;border-radius:14px;{glass};font-size:22px;color:#CBD5E1">Mehr</div></div>'
                  f'<div style="display:flex;gap:6px;padding:6px;border-radius:20px;{glass}">{tabs}</div>{rows}{bal}'
-                 f'<div style="margin-top:auto;padding:18px 0;border-radius:20px;text-align:center;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(90deg,#06B6D4,#4F46E5);{anim("fade", 0.6, .4)}">+ Add expense</div></div>')
+                 f'<div style="margin-top:auto;padding:18px 0;border-radius:20px;text-align:center;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(90deg,#06B6D4,#4F46E5);{anim("fade", 0.6, .4)}">+ Ausgabe hinzufügen</div></div>')
     cap = f'<div style="text-align:center;font-size:{fs_for(s.get("text",""), 84, 76, 68, 60)}px;font-weight:800;letter-spacing:-0.03em;line-height:1.08;{anim("pop", 0.3)}">{hl(s.get("text",""), p)}</div>' if s.get("text") else ""
     return cap + phone(inner)
 
@@ -131,7 +131,7 @@ def sc_bigword(s, p):
 
 def sc_breaking(s, p):
     tick = (E(s["ticker"]) + " &nbsp;•&nbsp; ") * 6
-    return (f'<div style="display:flex;font-weight:900;font-size:56px;letter-spacing:5px;{anim("slideL", 0.05, .35)}"><span style="background:#E11D48;color:#fff;padding:20px 34px">BREAKING</span><span style="background:#fff;color:#111;padding:20px 34px">NEWS</span></div>'
+    return (f'<div style="display:flex;font-weight:900;font-size:56px;letter-spacing:5px;{anim("slideL", 0.05, .35)}"><span style="background:#E11D48;color:#fff;padding:20px 34px">EILMELDUNG</span></div>'
             + big(s["headline"], p, fs_for(s["headline"], 120, 104, 92, 80), 0.5)
             + f'<div style="overflow:hidden;background:rgba(0,0,0,.4);border-left:12px solid #E11D48;padding:26px 0;{anim("fade", 1.0, .3)}"><div style="white-space:nowrap;font-size:40px;font-weight:600;color:#fff;animation:ticker 8s linear 0s both">{tick}{tick}</div></div>')
 
@@ -153,7 +153,7 @@ def sc_excuses(s, p):
         t0 = 0.3 + i * 0.7
         ex += (f'<div style="position:relative;align-self:flex-start;padding:30px 40px;border-radius:36px;background:{"rgba(255,255,255,.1)" if p["dark"] else "#FFFFFF"};font-size:54px;font-weight:700;{anim("slideL", t0, .4)}">“{E(t)}”'
                f'<div style="position:absolute;left:24px;right:24px;top:50%;height:10px;border-radius:5px;background:#FF2DA8;transform-origin:left;animation:strike .3s ease-out {t0 + .45}s both"></div></div>')
-    return (f'<div style="font-size:40px;font-weight:800;letter-spacing:8px;opacity:.7;{anim("fade", 0, .3)}">{E(s.get("title","TOP EXCUSES"))}</div>'
+    return (f'<div style="font-size:40px;font-weight:800;letter-spacing:8px;opacity:.7;{anim("fade", 0, .3)}">{E(s.get("title","TOP-AUSREDEN"))}</div>'
             f'<div style="display:flex;flex-direction:column;gap:30px">{ex}</div>' + (big(s["text"], p, fs_for(s["text"], 104, 92, 80, 72), 0.4 + len(s["excuses"]) * 0.7) if s.get("text") else ""))
 
 def sc_steps(s, p):
@@ -164,10 +164,10 @@ def sc_steps(s, p):
 
 def sc_cta(s, p):
     return (f'<img src="{LOGO}" style="align-self:center;width:300px;height:300px;border-radius:72px;box-shadow:0 30px 90px rgba(139,61,255,.6);{anim("slam", 0.05, .6, "cubic-bezier(.2,.8,.3,1)")}">'
-            + big(s.get("text", "Split costs. <i>Not friendships.</i>"), p, 104, 0.6, "center")
-            + f'<div style="align-self:center;font-size:44px;font-weight:600;opacity:.85;text-align:center;{anim("fade", 1.0, .4)}">{E(s.get("sub","Free · no email · no ads"))}</div>'
+            + big(s.get("text", "Kosten teilen. <i>Nicht Freundschaften.</i>"), p, 104, 0.6, "center")
+            + f'<div style="align-self:center;font-size:44px;font-weight:600;opacity:.85;text-align:center;{anim("fade", 1.0, .4)}">{E(s.get("sub","Kostenlos · ohne E-Mail · ohne Werbung"))}</div>'
             + f'<div style="align-self:center;display:inline-flex;align-items:center;gap:22px;height:130px;padding:0 64px;border-radius:999px;background:{p["btn"]};color:{p["btnfg"]};font-size:56px;font-weight:800;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) 1.3s both, pulse 1s ease-in-out 1.9s 3">eventun.de{ARROW}</div>'
-            + f'<div style="align-self:center;font-size:36px;font-weight:700;letter-spacing:6px;opacity:.7;{anim("fade", 1.6, .4)}">LINK IN BIO</div>')
+            + f'<div style="align-self:center;font-size:36px;font-weight:700;letter-spacing:6px;opacity:.7;{anim("fade", 1.6, .4)}">LINK IN DER BIO</div>')
 
 SCENES = dict(hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,
               quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta)

@@ -108,7 +108,7 @@ def bubble(name, text, side, p):
 def t_chat(e, p):
     card = (f'<div style="border-radius:48px;background:{p["card"]};border:2px solid {p["line"]};padding:40px 40px 44px;display:flex;flex-direction:column;gap:24px">'
             f'<div style="display:flex;align-items:center;gap:20px;padding-bottom:22px;border-bottom:2px solid {p["line"]}"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#22D3FF,#FF2DA8)"></div>'
-            f'<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:34px;font-weight:700">{E(e["group"])}</div><div style="font-size:26px;color:{p["sub"]}">group chat</div></div></div>'
+            f'<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:34px;font-weight:700">{E(e["group"])}</div><div style="font-size:26px;color:{p["sub"]}">Gruppenchat</div></div></div>'
             + "".join(bubble(n, t, s, p) for n, t, s in e["bubbles"]) + "</div>")
     body = f'<div style="display:flex;flex-direction:column;gap:56px">{card}{head(e["text"], p, fs_for(e["text"], 88, 80, 72))}</div>'
     return post_shell(p, body + sig(p))
@@ -121,7 +121,7 @@ def t_versus(e, p):
         return (f'<div style="border-radius:40px;background:{bg};border:2px solid {p["line"]};padding:40px 44px;display:flex;flex-direction:column;gap:22px">'
                 f'<div style="font-size:28px;font-weight:800;letter-spacing:5px;{p["ac"] if good else "color:" + p["sub"]}">{E(title)}</div>{rows}</div>')
     body = (f'<div style="display:flex;flex-direction:column;gap:30px">{head(e["text"], p, fs_for(e["text"], 84, 76, 68))}'
-            f'{card("WITHOUT", e["bad"], False)}{card("WITH EVENTUN", e["good"], True)}</div>')
+            f'{card("OHNE", e["bad"], False)}{card("MIT EVENTUN", e["good"], True)}</div>')
     return post_shell(p, body + sig(p))
 
 def notif(title, body, p, when="now"):
@@ -156,16 +156,16 @@ def t_wanted(e, p):
             '<circle cx="50" cy="40" r="17" fill="%s"/><path d="M18 88c6-18 20-26 32-26s26 8 32 26" fill="%s"/>'
             '<text x="50" y="47" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="22" fill="%s">?</text></svg>') % (ink, ink, ink, paper)
     poster = (f'<div style="width:780px;margin:0 auto;padding:56px 60px;background:{paper};color:{ink};border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:rotate(-2deg);display:flex;flex-direction:column;align-items:center;gap:22px;border:6px double {ink}">'
-              f'<div style="font-size:150px;font-weight:900;letter-spacing:6px;line-height:.9">WANTED</div>'
-              f'<div style="font-size:30px;font-weight:700;letter-spacing:6px">{E(e.get("charge", "FOR NOT PAYING BACK"))}</div>{face}'
+              f'<div style="font-size:150px;font-weight:900;letter-spacing:6px;line-height:.9">GESUCHT</div>'
+              f'<div style="font-size:30px;font-weight:700;letter-spacing:6px">{E(e.get("charge", "WEGEN OFFENER SCHULDEN"))}</div>{face}'
               f'<div style="font-size:46px;font-weight:800;text-align:center;line-height:1.1">{E(e["name"])}</div>'
-              f'<div style="font-size:30px;text-align:center;line-height:1.3;opacity:.85">{E(e["crime"])}<br>Last seen: {E(e["seen"])}</div>'
-              f'<div style="margin-top:6px;padding:14px 30px;border:3px solid {ink};border-radius:12px;font-size:30px;font-weight:800;letter-spacing:2px;text-align:center">REWARD: {E(e["reward"])}</div></div>')
+              f'<div style="font-size:30px;text-align:center;line-height:1.3;opacity:.85">{E(e["crime"])}<br>Zuletzt gesehen: {E(e["seen"])}</div>'
+              f'<div style="margin-top:6px;padding:14px 30px;border:3px solid {ink};border-radius:12px;font-size:30px;font-weight:800;letter-spacing:2px;text-align:center">BELOHNUNG: {E(e["reward"])}</div></div>')
     return post_shell(p, '<div></div>' + poster + sig(p))
 
 def t_breaking(e, p):
     """News style. fields: headline (with <i>), ticker"""
-    bar = '<div style="align-self:flex-start;display:flex;align-items:center;gap:0;font-weight:900;font-size:40px;letter-spacing:4px"><span style="background:#E11D48;color:#fff;padding:16px 28px">BREAKING</span><span style="background:#fff;color:#111;padding:16px 28px">NEWS</span></div>'
+    bar = '<div style="align-self:flex-start;display:flex;align-items:center;gap:0;font-weight:900;font-size:40px;letter-spacing:4px"><span style="background:#E11D48;color:#fff;padding:16px 28px">EILMELDUNG</span></div>'
     tick = f'<div style="display:flex;align-items:center;gap:22px;padding:22px 30px;background:rgba(0,0,0,.35);border-left:10px solid #E11D48;font-size:32px;font-weight:600;color:#fff">LIVE<span style="opacity:.85;font-weight:500">{E(e["ticker"])}</span></div>'
     body = f'<div style="display:flex;flex-direction:column;gap:44px">{bar}{head(e["headline"], p, fs_for(e["headline"], 104, 92, 82))}{tick}</div>'
     return post_shell(p, '<div></div>' + body + sig(p))
@@ -178,8 +178,8 @@ def t_receipt(e, p):
           f'<div style="background:#fff;color:#1a1a1a;padding:52px 56px 40px;font-family:\'DejaVu Sans Mono\',monospace;display:flex;flex-direction:column;gap:20px">'
           f'<div style="text-align:center;font-size:40px;font-weight:700;letter-spacing:6px">{E(e["title"])}</div><div style="text-align:center;font-size:24px;opacity:.6">********************************</div>'
           f'{rows}<div style="border-top:4px dashed #1a1a1a;margin-top:10px"></div>'
-          f'<div style="display:flex;justify-content:space-between;font-size:42px;font-weight:800"><span>TOTAL</span><span>{E(e["total"])}</span></div>'
-          f'<div style="text-align:center;font-size:24px;opacity:.6">THANK YOU · EVENTUN</div></div>'
+          f'<div style="display:flex;justify-content:space-between;font-size:42px;font-weight:800"><span>SUMME</span><span>{E(e["total"])}</span></div>'
+          f'<div style="text-align:center;font-size:24px;opacity:.6">DANKE · EVENTUN</div></div>'
           f'<div style="height:30px;background:{zig};background-size:36px 30px"></div></div>')
     body = f'<div style="display:flex;flex-direction:column;gap:54px">{rc}{head(e["text"], p, fs_for(e["text"], 84, 76, 68), "center")}</div>'
     return post_shell(p, body + sig(p))
@@ -230,9 +230,9 @@ def s_ring(e):
 def s_phone(e):
     def row(av, c, name, amt, ac): return f'<div style="display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:26px;background:rgba(255,255,255,.07)"><div style="flex:none;width:60px;height:60px;border-radius:50%;background:{c};display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700">{av}</div><div style="flex:1;font-size:30px">{name}</div><div style="font-size:30px;font-weight:700;color:{ac}">{amt}</div></div>'
     phone = R("flex:none;width:520px;height:740px;border-radius:68px;background:#0B0740;border:10px solid #2A2580;box-shadow:0 0 80px rgba(139,61,255,.55);padding:56px 32px;display:flex;flex-direction:column;gap:18px;transform:rotate(-5deg)",
-              '<div style="width:130px;height:14px;border-radius:7px;background:#2A2580;align-self:center;margin-bottom:22px"></div><div style="font-size:26px;letter-spacing:5px;opacity:.6;margin-bottom:6px">WEEKEND TRIP · EXAMPLE</div>'
-              + row("A", "linear-gradient(135deg,#22D3FF,#1E5BFF)", "Groceries", "42 €", "#7FE9FF") + row("M", "linear-gradient(135deg,#B26BFF,#8B3DFF)", "Gas", "60 €", "#D5B8FF")
-              + row("S", "linear-gradient(135deg,#FF2DA8,#FF7AC4)", "Dinner", "85 €", "#FF9BD3") + row("J", "linear-gradient(135deg,#22D3FF,#8B3DFF)", "Tickets", "120 €", "#7FE9FF"))
+              '<div style="width:130px;height:14px;border-radius:7px;background:#2A2580;align-self:center;margin-bottom:22px"></div><div style="font-size:26px;letter-spacing:5px;opacity:.6;margin-bottom:6px">WOCHENENDTRIP · BEISPIEL</div>'
+              + row("A", "linear-gradient(135deg,#22D3FF,#1E5BFF)", "Einkauf", "42 €", "#7FE9FF") + row("M", "linear-gradient(135deg,#B26BFF,#8B3DFF)", "Tanken", "60 €", "#D5B8FF")
+              + row("S", "linear-gradient(135deg,#FF2DA8,#FF7AC4)", "Abendessen", "85 €", "#FF9BD3") + row("J", "linear-gradient(135deg,#22D3FF,#8B3DFF)", "Tickets", "120 €", "#7FE9FF"))
     return sframe("background:linear-gradient(180deg,#05022E 0%,#1A0A6B 100%)", orb(-260, 100, "#22D3FF", .45, 900) + orb(500, 700, "#FF2DA8", .45, 900) + phone + col(shead(e["lines"], 888, 108), pill()) + SIG)
 
 def s_ticket(e):
@@ -240,7 +240,7 @@ def s_ticket(e):
     t = R("flex:none;width:888px;height:1150px",
           R("width:888px;height:1150px;border-radius:56px;background:linear-gradient(165deg,#1E5BFF 0%,#7A2BFF 55%,#FF2DA8 100%);box-shadow:0 40px 100px rgba(255,45,168,.35);overflow:hidden;display:flex;flex-direction:column",
             R("flex:none;height:820px;padding:76px 72px;display:flex;flex-direction:column;justify-content:space-between",
-              f'<div style="display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:700;letter-spacing:6px;opacity:.9"><span>ADMIT ALL</span><img src="{LOGO}" style="width:70px;height:70px;border-radius:17px"></div>'
+              f'<div style="display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:700;letter-spacing:6px;opacity:.9"><span>EINLASS FÜR ALLE</span><img src="{LOGO}" style="width:70px;height:70px;border-radius:17px"></div>'
               + shead(e["lines"], 744, 128, "left", "#fff", "color:#05022E"))
             + R("flex:none;height:0;border-top:5px dashed rgba(255,255,255,.55);margin:0 72px")
             + R("flex:1;padding:0 72px;display:flex;justify-content:space-between;align-items:center", pill(bg="#fff", fg="#2A0A6B") + f'<div style="display:flex;gap:8px;align-items:center">{bar}</div>'))
@@ -267,13 +267,13 @@ def s_choice(e):
            f'<div style="width:72px;height:72px;border-radius:50%;border:3px solid rgba(255,255,255,.45);flex:none;display:flex;align-items:center;justify-content:center">{CROSS.format(s=34, c="#FF8AA8")}</div><div style="font-size:52px;font-weight:600;opacity:.8">{E(a)}</div>')
     cb = R("width:100%;padding:44px 52px;border-radius:44px;background:linear-gradient(120deg,#22D3FF,#8B3DFF,#FF2DA8);display:flex;align-items:center;gap:30px;box-shadow:0 30px 80px rgba(139,61,255,.5)",
            f'<div style="width:72px;height:72px;border-radius:50%;background:#fff;flex:none;display:flex;align-items:center;justify-content:center">{CHECK.format(s=38, c="#7A2BFF")}</div><div style="font-size:52px;font-weight:800">{E(b)}</div>')
-    top = col(R("align-self:center;padding:16px 36px;border-radius:999px;border:2px solid rgba(255,255,255,.35);font-size:30px;font-weight:700;letter-spacing:6px", "THIS OR THAT?"), shead(e["lines"], 888, 120), gap=56)
-    return sframe("background:#0A0630", orb(-280, 300, "#8B3DFF", .5, 900) + orb(500, 1000, "#22D3FF", .35, 900) + top + col(ca, R("font-size:36px;font-weight:700;opacity:.6", "or"), cb, gap=28) + col(pill(bg="#fff", fg="#2A0A6B"), SIG, gap=56))
+    top = col(R("align-self:center;padding:16px 36px;border-radius:999px;border:2px solid rgba(255,255,255,.35);font-size:30px;font-weight:700;letter-spacing:6px", "DAS ODER DAS?"), shead(e["lines"], 888, 120), gap=56)
+    return sframe("background:#0A0630", orb(-280, 300, "#8B3DFF", .5, 900) + orb(500, 1000, "#22D3FF", .35, 900) + top + col(ca, R("font-size:36px;font-weight:700;opacity:.6", "oder"), cb, gap=28) + col(pill(bg="#fff", fg="#2A0A6B"), SIG, gap=56))
 
 def s_notify(e):
     ns = "".join(notif(t, b, NEON, w) for t, b, w in e["notes"])
     return sframe("background:linear-gradient(180deg,#05022E 0%,#140A55 100%)", orb(-300, -100, "#22D3FF", .45, 900) + orb(420, 1100, "#FF2DA8", .45, 900)
-                  + col(R("font-size:150px;font-weight:300;letter-spacing:-4px;opacity:.9", E(e.get("clock", "18:00"))), R("font-size:34px;opacity:.6;margin-top:-30px", "Friday, after the trip"), gap=0)
+                  + col(R("font-size:150px;font-weight:300;letter-spacing:-4px;opacity:.9", E(e.get("clock", "18:00"))), R("font-size:34px;opacity:.6;margin-top:-30px", "Freitag, nach dem Trip"), gap=0)
                   + R("flex:none;width:100%;display:flex;flex-direction:column;gap:24px", ns)
                   + col(shead(e["lines"], 888, 108), pill(), gap=48) + SIG)
 
@@ -284,7 +284,7 @@ def s_excuses(e):
     """Crossed-out excuses. fields: excuses [3], lines"""
     ex = "".join(f'<div style="position:relative;padding:34px 44px;border-radius:36px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);font-size:46px;font-weight:600;transform:rotate({r}deg)"><span style="position:relative;display:inline-block"><span style="opacity:.75">“{E(t)}”</span>'
                  f'<span style="position:absolute;left:-10px;right:-10px;top:52%;height:8px;border-radius:4px;background:#FF2DA8;transform:rotate(-3deg)"></span></span></div>' for t, r in zip(e["excuses"], [-2, 1.5, -1]))
-    top = col(R("align-self:center;padding:16px 36px;border-radius:999px;border:2px solid rgba(255,255,255,.35);font-size:30px;font-weight:700;letter-spacing:6px", "TOP EXCUSES"), R("width:100%;display:flex;flex-direction:column;gap:44px", ex), gap=48)
+    top = col(R("align-self:center;padding:16px 36px;border-radius:999px;border:2px solid rgba(255,255,255,.35);font-size:30px;font-weight:700;letter-spacing:6px", "TOP-AUSREDEN"), R("width:100%;display:flex;flex-direction:column;gap:44px", ex), gap=48)
     return sframe("background:#0A0630", orb(-280, 200, "#FF2DA8", .45, 900) + orb(500, 1100, "#22D3FF", .4, 900) + top + col(shead(e["lines"], 888, 112), pill(), gap=48) + SIG)
 
 STORIES.update(excuses=s_excuses)

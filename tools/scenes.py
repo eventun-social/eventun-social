@@ -28,9 +28,9 @@ def card_bg(p): return "#FFFFFF" if not p["dark"] else "rgba(255,255,255,.08)"
 def nutrition(e, p, W):
     rows = "".join(f'<div style="display:flex;justify-content:space-between;border-top:{"10px" if i == 0 else "3px"} solid #111;padding:12px 0;font-size:36px"><b>{E(a)}</b><span style="font-weight:700">{E(b)}</span></div>' for i, (a, b) in enumerate(e["rows"]))
     return (f'<div style="width:{min(W,760)}px;align-self:center;background:#fff;color:#111;border:8px solid #111;padding:26px 34px 22px;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(0,0,0,.3)">'
-            f'<div style="font-size:84px;font-weight:900;letter-spacing:-2px;line-height:1">Nutrition Facts</div>'
-            f'<div style="font-size:30px;padding:8px 0 14px">Serving size: {E(e.get("serving","1 group trip"))}</div>{rows}'
-            f'<div style="border-top:10px solid #111;padding-top:10px;font-size:24px">* Percent daily value of drama: 0%</div></div>')
+            f'<div style="font-size:84px;font-weight:900;letter-spacing:-2px;line-height:1">Nährwerte</div>'
+            f'<div style="font-size:30px;padding:8px 0 14px">Portion: {E(e.get("serving","1 Gruppenreise"))}</div>{rows}'
+            f'<div style="border-top:10px solid #111;padding-top:10px;font-size:24px">* Tagesbedarf an Drama: 0 %</div></div>')
 
 # 2 boarding pass: from, to, fields [[k,v]x3]
 def boarding(e, p, W):
@@ -38,10 +38,10 @@ def boarding(e, p, W):
     f3 = "".join(f'<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:22px;letter-spacing:4px;opacity:.6">{E(k)}</span><span style="font-size:34px;font-weight:800">{E(v)}</span></div>' for k, v in e["fields"])
     return (f'<div style="width:{W}px;align-self:center;display:flex;border-radius:40px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);background:#fff;color:#14123A">'
             f'<div style="flex:1;padding:40px 44px;display:flex;flex-direction:column;gap:30px">'
-            f'<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:26px;font-weight:800;letter-spacing:6px">BOARDING PASS</span><img src="{LOGO}" style="width:60px;height:60px;border-radius:14px"></div>'
-            f'<div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:22px;letter-spacing:4px;opacity:.6">FROM</div><div style="font-size:72px;font-weight:900;letter-spacing:-2px">{E(e["from"])}</div></div>'
+            f'<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:26px;font-weight:800;letter-spacing:6px">BORDKARTE</span><img src="{LOGO}" style="width:60px;height:60px;border-radius:14px"></div>'
+            f'<div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:22px;letter-spacing:4px;opacity:.6">VON</div><div style="font-size:72px;font-weight:900;letter-spacing:-2px">{E(e["from"])}</div></div>'
             f'<svg width="80" height="80" viewBox="0 0 24 24" fill="#7A2BFF"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>'
-            f'<div style="text-align:right"><div style="font-size:22px;letter-spacing:4px;opacity:.6">TO</div><div style="font-size:72px;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8);-webkit-background-clip:text;color:transparent">{E(e["to"])}</div></div></div>'
+            f'<div style="text-align:right"><div style="font-size:22px;letter-spacing:4px;opacity:.6">NACH</div><div style="font-size:72px;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8);-webkit-background-clip:text;color:transparent">{E(e["to"])}</div></div></div>'
             f'<div style="display:flex;justify-content:space-between">{f3}</div></div>'
             f'<div style="width:120px;border-left:4px dashed #ccc;padding:30px 24px;display:flex;gap:4px">{bar}</div></div>')
 
@@ -83,7 +83,7 @@ def pizza(e, p, W):
 def scoreboard(e, p, W):
     dig = lambda t: f'<div style="font-family:{MONO};font-size:150px;font-weight:700;color:#FFD166;text-shadow:0 0 30px rgba(255,209,102,.8);background:#0B0B0B;border-radius:20px;padding:10px 40px;line-height:1">{E(t)}</div>'
     return (f'<div style="width:{W}px;align-self:center;background:#151515;border:10px solid #2a2a2a;border-radius:40px;padding:40px;display:flex;flex-direction:column;align-items:center;gap:26px;box-shadow:0 30px 80px rgba(0,0,0,.4);color:#fff">'
-            f'<div style="font-size:26px;letter-spacing:8px;color:#FF5C5C;font-weight:800">● {E(e.get("status","FULL TIME"))}</div>'
+            f'<div style="font-size:26px;letter-spacing:8px;color:#FF5C5C;font-weight:800">● {E(e.get("status","ABPFIFF"))}</div>'
             f'<div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:20px"><div style="flex:1;text-align:center;font-size:44px;font-weight:800">{E(e["left"])}</div>{dig(e["ls"])}<div style="font-size:90px;font-weight:900;color:#FFD166">:</div>{dig(e["rs"])}<div style="flex:1;text-align:center;font-size:44px;font-weight:800">{E(e["right"])}</div></div></div>')
 
 # 7 sticky notes: notes [4], last one is the EVENTUN answer
@@ -97,7 +97,7 @@ def horoscope(e, p, W):
     rows = "".join(f'<div style="display:flex;gap:26px;align-items:flex-start;padding:26px 0;border-top:2px solid {p["line"]}"><div style="flex:none;width:200px;font-size:34px;font-weight:800;{p["ac"]}">{E(s)}</div><div style="font-size:34px;line-height:1.3">{E(t)}</div></div>' for s, t in e["signs"])
     stars = "".join(A(f"left:{x}%;top:{y}%;width:{s}px;height:{s}px;border-radius:50%;background:{p['acc']};opacity:.7") for x, y, s in [(94, 6, 10), (97, 50, 7), (90, 94, 8), (60, 3, 6)])
     return (f'<div style="width:{W}px;align-self:center;position:relative;padding:44px 48px;border-radius:44px;background:{card_bg(p)};border:2px solid {p["line"]}">{stars}'
-            f'<div style="font-size:30px;letter-spacing:8px;font-weight:800;padding-bottom:18px">✶ {E(e.get("title","YOUR MONEY HOROSCOPE"))}</div>{rows}</div>')
+            f'<div style="font-size:30px;letter-spacing:8px;font-weight:800;padding-bottom:18px">✶ {E(e.get("title","DEIN GELD-HOROSKOP"))}</div>{rows}</div>')
 
 # 9 quiz: options [4]
 def quiz(e, p, W):
@@ -118,7 +118,7 @@ def tripmap(e, p, W):
 
 # 11 week calendar: days [7 short notes], last is the EVENTUN fix
 def week(e, p, W):
-    names = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+    names = ["MO", "DI", "MI", "DO", "FR", "SA", "SO"]
     cw = (W - 6 * 14) // 4
     cells = "".join(f'<div style="width:{cw}px;height:{cw}px;border-radius:26px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:{"linear-gradient(135deg,#22D3FF,#8B3DFF,#FF2DA8)" if i == 6 else card_bg(p)};{"color:#fff;" if i == 6 else ""}border:2px solid {p["line"]}"><span style="font-size:22px;font-weight:800;letter-spacing:3px;opacity:.7">{names[i]}</span><span style="font-size:{26 if len(t)>12 else 30}px;font-weight:700;line-height:1.15">{E(t)}</span></div>' for i, t in enumerate(e["days"]))
     return f'<div style="width:{W}px;align-self:center;display:flex;flex-wrap:wrap;gap:14px;justify-content:center">{cells}</div>'

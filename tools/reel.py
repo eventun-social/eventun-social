@@ -175,7 +175,7 @@ def sc_cover(s, p):
     """Thumbnail-style opener = the reel's cover on the profile grid. Fully settled by 0.9 s (cover frame is 1.8 s).
     lines: 2-3 very short lines (<i>..</i> = marker highlight), emoji: one big emoji, tag: top pill, bar: bottom teaser."""
     import render as _render
-    tag = s.get("tag") or ("🎄 WEIHNACHTS-EDITION" if _render.SEASON == "xmas" else "🎆 SILVESTER-EDITION" if _render.SEASON == "nye" else "🔥 NEU BEI EVENTUN")
+    tag = s.get("tag") or "EVENTUN"  # brand pill; no "edition" labels
     mark = 'display:inline-block;background:#FFE14D;color:#14102A;padding:0 22px 6px;border-radius:18px;transform:rotate(-2deg);box-shadow:0 14px 0 rgba(0,0,0,.28)'
     def line(t, i):
         h = E(t).replace("&lt;i&gt;", f'<span style="{mark}">').replace("&lt;/i&gt;", "</span>")
@@ -189,7 +189,7 @@ def sc_cover(s, p):
     emoji = (f'<div style="position:absolute;right:-20px;top:70px;font-size:240px;line-height:1;transform:rotate(12deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));'
              f'font-family:\'Noto Color Emoji\';animation:slam .45s cubic-bezier(.2,.8,.3,1) .5s both, shake .6s ease-in-out 1.0s 1">{E(s.get("emoji", "😳"))}</div>')
     pill = (f'<div style="align-self:flex-start;display:flex;align-items:center;gap:16px;padding:14px 30px 14px 14px;border-radius:999px;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.25);'
-            f'font-size:38px;font-weight:900;letter-spacing:3px;color:#fff;{anim("slideL", 0, .35)}"><img src="{LOGO}" style="width:58px;height:58px;border-radius:14px">{E(tag)}</div>')
+            f'font-size:38px;font-weight:900;letter-spacing:{8 if tag == "EVENTUN" else 3}px;color:#fff;{anim("slideL", 0, .35)}"><img src="{LOGO}" style="width:58px;height:58px;border-radius:14px">{E(tag)}</div>')
     bar = (f'<div style="align-self:flex-start;display:flex;align-items:center;gap:20px;padding:24px 40px;border-radius:24px;background:#E11D48;color:#fff;font-size:50px;font-weight:900;'
            f'transform:rotate(-1.5deg);box-shadow:0 18px 50px rgba(225,29,72,.55);animation:pop .45s cubic-bezier(.2,.9,.3,1.2) .7s both, pulse .9s ease-in-out 1.2s 2">'
            f'<span style="font-size:40px">▶</span>{E(s.get("bar", "Warte bis zum Ende 👀"))}</div>')

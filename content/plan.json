@@ -229,6 +229,17 @@
    "music": "jingle",
    "scenes": [
     {
+     "type": "cover",
+     "palette": "frost",
+     "lines": [
+      "Trip vorbei.",
+      "Freundschaft",
+      "<i>überlebt.</i>"
+     ],
+     "emoji": "🤯",
+     "bar": "Wie geht das?! 🤫"
+    },
+    {
      "type": "breaking",
      "palette": "xmas",
      "headline": "Freundesgruppe beendet Reise. <i>Immer noch befreundet.</i>",

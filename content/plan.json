@@ -226,7 +226,7 @@
   },
   "reel": {
    "palette": "neon",
-   "music": "bounce",
+   "music": "jingle",
    "scenes": [
     {
      "type": "breaking",
@@ -296,7 +296,7 @@
   },
   "reel": {
    "palette": "xmas",
-   "music": "bounce",
+   "music": "sleigh",
    "scenes": [
     {
      "type": "quiz",
@@ -393,7 +393,7 @@
   },
   "reel": {
    "palette": "pine",
-   "music": "chill",
+   "music": "funk",
    "scenes": [
     {
      "type": "excuses",
@@ -451,7 +451,7 @@
   },
   "reel": {
    "palette": "mint",
-   "music": "chill",
+   "music": "jingle",
    "scenes": [
     {
      "type": "hook",
@@ -545,7 +545,7 @@
   },
   "reel": {
    "palette": "violet",
-   "music": "bounce",
+   "music": "trap",
    "scenes": [
     {
      "type": "steps",
@@ -640,7 +640,7 @@
   },
   "reel": {
    "palette": "night",
-   "music": "pulse",
+   "music": "house",
    "scenes": [
     {
      "type": "chat",
@@ -715,7 +715,7 @@
   },
   "reel": {
    "palette": "cream",
-   "music": "chill",
+   "music": "afro",
    "scenes": [
     {
      "type": "bigword",
@@ -791,7 +791,7 @@
   },
   "reel": {
    "palette": "violet",
-   "music": "bounce",
+   "music": "jingle",
    "scenes": [
     {
      "type": "hook",
@@ -900,7 +900,7 @@
   },
   "reel": {
    "palette": "neon",
-   "music": "pulse",
+   "music": "synthwave",
    "scenes": [
     {
      "type": "breaking",
@@ -956,7 +956,7 @@
   },
   "reel": {
    "palette": "sunset",
-   "music": "chill",
+   "music": "sleigh",
    "scenes": [
     {
      "type": "hook",
@@ -1058,7 +1058,7 @@
   },
   "reel": {
    "palette": "violet",
-   "music": "bounce",
+   "music": "lofi",
    "scenes": [
     {
      "type": "quiz",
@@ -1128,7 +1128,7 @@
   },
   "reel": {
    "palette": "sunset",
-   "music": "bounce",
+   "music": "edm",
    "scenes": [
     {
      "type": "chat",

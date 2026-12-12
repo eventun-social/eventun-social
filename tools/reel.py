@@ -223,6 +223,22 @@ def music(path, seconds, style="chill"):
     with wave.open(path, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype("<i2").tobytes())
 
+# ---------------- music choice ----------------
+FESTIVE = ["jingle", "sleigh"]
+REGULAR = ["house", "funk", "trap", "synthwave", "lofi", "dreampop", "afro", "edm"]
+LEGACY = {"chill": "dreampop", "bounce": "house", "pulse": "edm"}
+
+def pick_style(style, seed, season):
+    """Explicit style wins; legacy names are mapped; otherwise a seeded pick (festive about every other day in December)."""
+    import hashlib
+    if style in LEGACY: style = LEGACY[style]
+    import music as _music
+    if style in _music.STYLES: return style
+    h = int(hashlib.sha256(str(seed).encode()).hexdigest(), 16)
+    if season == "nye": return ["nye", "edm"][h % 2]
+    if season == "xmas" and h % 2 == 0: return FESTIVE[(h // 2) % 2]
+    return REGULAR[(h // 4) % len(REGULAR)]
+
 # ---------------- rendering ----------------
 def render_reel(spec, out, frames_dir=None):
     from playwright.sync_api import sync_playwright
@@ -258,7 +274,13 @@ def render_reel(spec, out, frames_dir=None):
         lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))
         silent = os.path.join(tmp, "silent.mp4")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
-        wav = os.path.join(tmp, "music.wav"); music(wav, total, spec.get("music", "chill"))
+        wav = os.path.join(tmp, "music.wav")
+        import music as _music, render as _render
+        cuts, acc = [], 0.0
+        for sc in spec["scenes"][:-1]:
+            acc += int(round(sc.get("dur", DEFAULT_DUR[sc["type"]]) * FPS)) / FPS; cuts.append(acc)
+        style = pick_style(spec.get("music"), spec.get("_seed", "x"), _render.SEASON)
+        print("music:", _music.make_track(wav, total, style, spec.get("_seed", "x"), cuts))
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         tmpout = out[:-4] + ".tmp.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmpout], check=True)
@@ -276,5 +298,6 @@ if __name__ == "__main__":
     else:
         spec = json.load(open(os.path.join(ROOT, "content", "plan.json")))[a.entry]["reel"]
     _render.SEASON = spec.get("season", _seasonmod.season_for(a.date))
+    spec["_seed"] = f"{a.date}|{a.entry}"
     out = a.out or os.path.join(ROOT, "reels", f"{a.date}-reel.mp4")
     render_reel(spec, out, a.frames)

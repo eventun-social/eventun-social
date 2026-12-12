@@ -61,7 +61,7 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 ## Reels (daily at 18:00)
 `python3 tools/reel.py --entry N --date <date>` renders `plan[N].reel` to `reels/<date>-reel.mp4` (1080x1920, 30 fps, H.264 + generated music, ~10–18 s).
 `--frames <dir>` writes two still frames per scene for a quick visual check before the full render.
-A reel: `{"palette", "music": "chill|bounce|pulse", "caption", "scenes": [...]}`. Every scene can take its own `palette` and `dur` (seconds). Scene types:
+A reel: `{"palette", "music": "<style>", "caption", "scenes": [...]}`. Music comes from `tools/music.py`: an original track generated for every reel (new key, chords, melody and groove every day, risers and impacts synced to the scene cuts). Styles: house, edm, trap, funk, synthwave, lofi, dreampop, afro, jingle (festive, bells + sleigh bells), sleigh (festive dance), nye (New Year). Use a different style every day and never one of the last 3 reels' styles; in December use jingle or sleigh about every other day; on 31 Dec use nye. Every scene can take its own `palette` and `dur` (seconds). Scene types:
 - `hook`: `lines` [1–3, `<i>` highlight], optional `label` (e.g. "POV:")
 - `chat`: `group`, `bubbles` [[name, text, "l"|"r"] x3]
 - `app`: animated phone with an example EVENTUN room: `text`, `room`, `items` [[who, what, amount] x3], `balance` [text, amount]. With `screen: "assets/screens/<file>.png"` it shows a real screenshot of eventun.de instead (only use screenshots that exist in `assets/screens/`).
@@ -72,7 +72,7 @@ A reel: `{"palette", "music": "chill|bounce|pulse", "caption", "scenes": [...]}`
 - `excuses`: `excuses` [3], optional `title`, `text`
 - `steps`: `title`, `steps` [3]
 - `cta`: `text`, `sub` — always the last scene.
-Rules: 3–4 scenes, hook in the first second, funny and surprising, show at least one real feature of eventun.de, vary scene order, palettes and music every day, never reuse a hook or headline. Real features you may show: group rooms, expenses, recurring fixed costs, settlement (who owes whom), group chat, polls, PDF report, CSV export, currency conversion with ECB rates, two-factor authentication, invite via link or QR code, sign-up with username only (no email), free, no ads, no tracking, hosted in Germany with an encrypted database. Amounts and names in the app scene are examples (the scene is labelled "EXAMPLE"). No brand names of other apps.
+Rules: 3–4 scenes, hook in the first second, funny and surprising, show at least one real feature of eventun.de, vary scene order, palettes and music style every day, never reuse a hook or headline. Real features you may show: group rooms, expenses, recurring fixed costs, settlement (who owes whom), group chat, polls, PDF report, CSV export, currency conversion with ECB rates, two-factor authentication, invite via link or QR code, sign-up with username only (no email), free, no ads, no tracking, hosted in Germany with an encrypted database. Amounts and names in the app scene are examples (the scene is labelled "EXAMPLE"). No brand names of other apps.
 
 ## Daily routine
 1. Take `plan[state.next]`, render it for today's date, check all three images visually, commit and push to `main`.

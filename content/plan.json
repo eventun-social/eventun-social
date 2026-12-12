@@ -299,6 +299,17 @@
    "music": "sleigh",
    "scenes": [
     {
+     "type": "cover",
+     "palette": "midnight",
+     "lines": [
+      "Jede Feier",
+      "hat einen",
+      "<i>Kevin.</i>"
+     ],
+     "emoji": "🫣",
+     "bar": "Ist es deiner? 👀"
+    },
+    {
      "type": "quiz",
      "palette": "xmas",
      "question": "Wer vergisst immer <i>zu zahlen?</i>",
@@ -395,6 +406,17 @@
    "palette": "pine",
    "music": "funk",
    "scenes": [
+    {
+     "type": "cover",
+     "palette": "xmas",
+     "lines": [
+      "Die dreisteste",
+      "Ausrede",
+      "<i>2026</i>"
+     ],
+     "emoji": "🤥",
+     "bar": "Platz 1 ist frech 😂"
+    },
     {
      "type": "excuses",
      "palette": "pine",

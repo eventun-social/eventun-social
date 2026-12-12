@@ -6,7 +6,7 @@
   python3 tools/reel.py --spec '{...}' --frames out_dir (writes key frames as JPEG for checking)
 
 A reel spec: {"palette": "...", "music": "chill|bounce|pulse", "scenes": [ {type, ...}, ... ]}
-Scene types and fields are documented in README.md (section "Reels").
+Scene types (first scene must be "cover") and fields are documented in README.md (section "Reels").
 Every scene animates with CSS keyframes; frames are captured by seeking the paused animations.
 """
 import argparse, json, math, os, shutil, subprocess, sys, tempfile, wave
@@ -171,9 +171,35 @@ def sc_cta(s, p):
             + f'<div style="align-self:center;display:inline-flex;align-items:center;gap:22px;height:130px;padding:0 64px;border-radius:999px;background:{p["btn"]};color:{p["btnfg"]};font-size:56px;font-weight:800;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) 1.3s both, pulse 1s ease-in-out 1.9s 3">eventun.de{ARROW}</div>'
             + f'<div style="align-self:center;font-size:36px;font-weight:700;letter-spacing:6px;opacity:.7;{anim("fade", 1.6, .4)}">LINK IN DER BIO</div>')
 
-SCENES = dict(hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,
+def sc_cover(s, p):
+    """Thumbnail-style opener = the reel's cover on the profile grid. Fully settled by 0.9 s (cover frame is 1.8 s).
+    lines: 2-3 very short lines (<i>..</i> = marker highlight), emoji: one big emoji, tag: top pill, bar: bottom teaser."""
+    import render as _render
+    tag = s.get("tag") or ("🎄 WEIHNACHTS-EDITION" if _render.SEASON == "xmas" else "🎆 SILVESTER-EDITION" if _render.SEASON == "nye" else "🔥 NEU BEI EVENTUN")
+    mark = 'display:inline-block;background:#FFE14D;color:#14102A;padding:0 22px 6px;border-radius:18px;transform:rotate(-2deg);box-shadow:0 14px 0 rgba(0,0,0,.28)'
+    def line(t, i):
+        h = E(t).replace("&lt;i&gt;", f'<span style="{mark}">').replace("&lt;/i&gt;", "</span>")
+        n = max(len(plain(x)) for x in s["lines"])
+        fs = s.get("size", 168 if n <= 9 else 146 if n <= 12 else 124 if n <= 15 else 106)
+        return (f'<div style="font-size:{fs}px;font-weight:900;line-height:1.02;letter-spacing:-0.045em;text-shadow:0 10px 0 rgba(0,0,0,.22);'
+                f'{anim("slam", 0.08 + i * 0.16, .42, "cubic-bezier(.2,.8,.3,1)")}">{h}</div>')
+    burst = (f'<div style="position:absolute;right:-260px;top:-180px;width:860px;height:820px;border-radius:50%;'
+             f'background:repeating-conic-gradient(rgba(255,255,255,.16) 0 9deg,rgba(255,255,255,0) 9deg 18deg);'
+             f'-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);{anim("fade", 0, .5)}"></div>')
+    emoji = (f'<div style="position:absolute;right:-20px;top:70px;font-size:240px;line-height:1;transform:rotate(12deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));'
+             f'font-family:\'Noto Color Emoji\';animation:slam .45s cubic-bezier(.2,.8,.3,1) .5s both, shake .6s ease-in-out 1.0s 1">{E(s.get("emoji", "😳"))}</div>')
+    pill = (f'<div style="align-self:flex-start;display:flex;align-items:center;gap:16px;padding:14px 30px 14px 14px;border-radius:999px;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.25);'
+            f'font-size:38px;font-weight:900;letter-spacing:3px;color:#fff;{anim("slideL", 0, .35)}"><img src="{LOGO}" style="width:58px;height:58px;border-radius:14px">{E(tag)}</div>')
+    bar = (f'<div style="align-self:flex-start;display:flex;align-items:center;gap:20px;padding:24px 40px;border-radius:24px;background:#E11D48;color:#fff;font-size:50px;font-weight:900;'
+           f'transform:rotate(-1.5deg);box-shadow:0 18px 50px rgba(225,29,72,.55);animation:pop .45s cubic-bezier(.2,.9,.3,1.2) .7s both, pulse .9s ease-in-out 1.2s 2">'
+           f'<span style="font-size:40px">▶</span>{E(s.get("bar", "Warte bis zum Ende 👀"))}</div>')
+    head = "".join(line(t, i) for i, t in enumerate(s["lines"]))
+    return (f'<div style="position:relative;display:flex;flex-direction:column;gap:56px">{burst}{emoji}{pill}'
+            f'<div style="position:relative;display:flex;flex-direction:column;gap:18px;margin-top:150px">{head}</div>{bar}</div>')
+
+SCENES = dict(cover=sc_cover, hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,
               quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta)
-DEFAULT_DUR = dict(hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6)
+DEFAULT_DUR = dict(cover=2.4, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6)
 
 import season as _seasonmod
 _SEASON_KF = _seasonmod.KEYFRAMES

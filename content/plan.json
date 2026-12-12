@@ -218,7 +218,7 @@
   },
   "story2": {
    "template": "slider",
-   "palette": "mint",
+   "palette": "frost",
    "question": "Wie unangenehm ist Geld zurückfordern?",
    "left": "Mega peinlich",
    "right": "EVENTUN nutzen",
@@ -230,15 +230,15 @@
    "scenes": [
     {
      "type": "breaking",
-     "palette": "neon",
+     "palette": "xmas",
      "headline": "Freundesgruppe beendet Reise. <i>Immer noch befreundet.</i>",
      "ticker": "Grund: ein EVENTUN-Raum"
     },
     {
      "type": "app",
-     "palette": "violet",
+     "palette": "pine",
      "text": "Das ist das <i>Geheimnis.</i>",
-     "room": "Lissabon-Trip",
+     "room": "Winter-Trip",
      "items": [
       [
        "Mia",
@@ -263,7 +263,7 @@
     },
     {
      "type": "cta",
-     "palette": "night",
+     "palette": "midnight",
      "text": "Kosten teilen. <i>Nicht Freundschaften.</i>",
      "sub": "Kostenlos · ohne E-Mail · ohne Werbung"
     }

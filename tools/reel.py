@@ -9,7 +9,7 @@ A reel spec: {"palette": "...", "music": "chill|bounce|pulse", "scenes": [ {type
 Scene types (first scene must be "cover") and fields are documented in README.md (section "Reels").
 Every scene animates with CSS keyframes; frames are captured by seeking the paused animations.
 """
-import argparse, json, math, os, shutil, subprocess, sys, tempfile, wave
+import argparse, re, json, math, os, shutil, subprocess, sys, tempfile, wave
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render import P, LOGO, E, A, R, CHECK, CROSS, ARROW, FONT, plain
 
@@ -172,7 +172,7 @@ def sc_cta(s, p):
             + f'<div style="align-self:center;font-size:36px;font-weight:700;letter-spacing:6px;opacity:.7;{anim("fade", 1.6, .4)}">LINK IN DER BIO</div>')
 
 def sc_cover(s, p):
-    """Thumbnail-style opener = the reel's cover on the profile grid. Fully settled by 0.9 s (cover frame is 1.8 s).
+    """Static thumbnail banner shown ~1 s at the start = the reel's cover on the profile grid (cover frame 0.5 s).
     lines: 2-3 very short lines (<i>..</i> = marker highlight), emoji: one big emoji, tag: top pill, bar: bottom teaser."""
     import render as _render
     tag = s.get("tag") or "EVENTUN"  # brand pill; no "edition" labels
@@ -194,12 +194,15 @@ def sc_cover(s, p):
            f'transform:rotate(-1.5deg);box-shadow:0 18px 50px rgba(225,29,72,.55);animation:pop .45s cubic-bezier(.2,.9,.3,1.2) .7s both, pulse .9s ease-in-out 1.2s 2">'
            f'<span style="font-size:40px">▶</span>{E(s.get("bar", "Warte bis zum Ende 👀"))}</div>')
     head = "".join(line(t, i) for i, t in enumerate(s["lines"]))
-    return (f'<div style="position:relative;display:flex;flex-direction:column;gap:56px">{burst}{emoji}{pill}'
+    out = (f'<div style="position:relative;display:flex;flex-direction:column;gap:56px">{burst}{emoji}{pill}'
             f'<div style="position:relative;display:flex;flex-direction:column;gap:18px;margin-top:150px">{head}</div>{bar}</div>')
+    # static: the banner is complete from the very first frame (shown only ~1 s, it is the profile-grid cover)
+    out = re.sub(r'opacity:0;animation:[^;"]*;', '', out)
+    return re.sub(r'animation:[^;"]*;?', '', out)
 
 SCENES = dict(cover=sc_cover, hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,
               quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta)
-DEFAULT_DUR = dict(cover=2.4, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6)
+DEFAULT_DUR = dict(cover=1.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6)
 
 import season as _seasonmod
 _SEASON_KF = _seasonmod.KEYFRAMES

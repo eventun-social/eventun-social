@@ -288,7 +288,7 @@
    "palette": "xmas",
    "headline": "Freundesgruppe teilt Weihnachtsfeier. <i>Niemand weint.</i>",
    "ticker": "Experten machen EVENTUN verantwortlich",
-   "caption": "📰 Eilmeldung: Eine Weihnachtsfeier ist ohne einen einzigen Geldstreit zu Ende gegangen. 🎄\n\nZeugen berichten von einem gemeinsamen Raum, jeder Ausgabe eingetragen und automatisch berechneten Salden. Die Ermittlungen laufen.\n\n➕ Folg @eventun.de für tägliche Geld-Drama-Vorbeugung.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #lifehacks"
+   "caption": "📰 Eilmeldung: Eine Weihnachtsfeier ist ohne einen einzigen Geldstreit zu Ende gegangen.\n\nZeugen berichten von einem gemeinsamen Raum, sauber eingetragenen Ausgaben und automatisch berechneten Salden. Die Ermittlungen laufen.\n\n➕ Folg @eventun.de für tägliche Geld-Drama-Vorbeugung.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #weihnachtsfeier #geldsparen #weihnachten #freundschaft #lifehacks"
   },
   "story": {
    "template": "ring",
@@ -299,10 +299,15 @@
    ]
   },
   "story2": {
-   "template": "glass",
-   "lines": [
-    "Stille Nacht.",
-    "*Alles geteilt.*"
+   "template": "search",
+   "palette": "pine",
+   "kicker": "Stille Nacht",
+   "text": "Das Internet weiß es nicht. <i>EVENTUN schon.</i>",
+   "query": "glühwein wer hat bezahlt",
+   "suggestions": [
+    "glühwein wer hat bezahlt gestern",
+    "glühwein kollege geld zurück peinlich",
+    "glühwein einfach mit eventun teilen"
    ]
   },
   "reel": {
@@ -338,37 +343,37 @@
      "room": "Weihnachtsfeier",
      "items": [
       [
-       "Kevin",
+       "Lisa",
        "Glühwein",
        "48 €",
        "Getränke"
       ],
       [
-       "Lisa",
+       "Jonas",
        "Plätzchen",
        "22 €",
        "Essen"
       ],
       [
-       "Du",
+       "Kevin",
        "Deko",
-       "15 €",
+       "5 €",
        "Deko"
       ]
      ],
      "balance": [
-      "Du schuldest Kevin",
-      "6,30 €"
+      "Kevin schuldet Lisa",
+      "20,00 €"
      ]
     },
     {
      "type": "cta",
      "palette": "midnight",
-     "text": "Sogar Kevin <i>zahlt jetzt.</i>",
+     "text": "Sogar Kevin <i>zahlt.</i>",
      "sub": "Kostenlos · ohne E-Mail · ohne Werbung"
     }
    ],
-   "caption": "Jede Weihnachtsfeier hat einen Kevin 🎄👀 (manchmal ist Kevin auch der Nette, der alles bezahlt hat).\n\nEVENTUN merkt sich, wer was bezahlt hat. So vergisst niemand etwas, und niemand wird vergessen.\n\n👯 Markier die Person, um die es geht. Du weißt, wer.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #reels"
+   "caption": "Jede Weihnachtsfeier hat einen Kevin 👀 (manchmal ist Kevin auch der Nette, der alles bezahlt hat).\n\nEVENTUN merkt sich, wer was bezahlt hat. So vergisst niemand etwas, und niemand wird vergessen.\n\n💬 Schreib „KEVIN“, wenn deine Feier auch einen hat.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #weihnachtsfeier #geldsparen #weihnachten #freundschaft #reels"
   }
  },
  {

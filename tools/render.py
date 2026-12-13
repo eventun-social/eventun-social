@@ -367,7 +367,7 @@ if __name__ == "__main__":
     import season as _season
     SEASON = _season.season_for(a.date)
     import looks as _looks
-    if a.date: _looks.ISSUE["label"] = f"Nº {int(a.date[8:10]):02d} · " + ["JAN","FEB","MÄR","APR","MAI","JUN","JUL","AUG","SEP","OKT","NOV","DEZ"][int(a.date[5:7]) - 1]
+    if a.date: _looks.ISSUE["day"] = int(a.date[8:10]) + 31 * int(a.date[5:7]); _looks.ISSUE["label"] = f"Nº {int(a.date[8:10]):02d} · " + ["JAN","FEB","MÄR","APR","MAI","JUN","JUL","AUG","SEP","OKT","NOV","DEZ"][int(a.date[5:7]) - 1]
     if a.spec:
         sp = json.loads(a.spec); SEASON = sp.get("season", SEASON)
         render_many([(sp, a.out)])

@@ -73,7 +73,7 @@ def big(text, p, fs, start, align="left"):
     if L != "glow":
         up = "text-transform:uppercase;" if p.get("upper") else ""
         if L == "poster": fs = int(fs * 1.22)
-        lh = ".94" if L == "poster" else "1.2" if L == "pop" else "1.08"
+        lh = ".94" if L == "poster" else "1.3" if L == "pop" else "1.08"
         return f'<div style="font-family:{p["hfont"]};font-size:{fs}px;font-weight:{p["hw"]};line-height:{lh};letter-spacing:{"-0.01em" if L == "poster" else "-0.03em"};text-align:{align};{up}{anim("pop", start)}">{hl(text, p)}</div>'
     return f'<div style="font-size:{fs}px;font-weight:800;line-height:1.04;letter-spacing:-0.035em;text-align:{align};{anim("pop", start)}">{hl(text, p)}</div>'
 
@@ -84,8 +84,9 @@ def fs_for(t, a=132, b=112, c=96, d=84):
 def sc_hook(s, p):
     """lines: list of 1-3 lines, each popping in."""
     out = ""
+    auto = min(fs_for(l) for l in s["lines"])
     for i, l in enumerate(s["lines"]):
-        out += big(l, p, s.get("size", fs_for(l)), 0.15 + i * 0.55, s.get("align", "left"))
+        out += big(l, p, s.get("size", auto), 0.15 + i * 0.55, s.get("align", "left")).replace("<div style=\"", "<div data-fit style=\"white-space:nowrap;", 1)
     if s.get("label"):
         out = f'<div style="align-self:flex-start;padding:16px 36px;border-radius:999px;background:{p["btn"]};color:{p["btnfg"]};font-size:46px;font-weight:900;{anim("slam", 0.05, 0.4)}">{E(s["label"])}</div>' + out
     return out
@@ -181,10 +182,16 @@ def sc_steps(s, p):
                  f'<div style="font-size:60px;font-weight:800;line-height:1.1">{E(t)}</div></div>' for i, t in enumerate(s["steps"]))
     return (big(s["title"], p, fs_for(s["title"], 110, 96, 84, 76), 0.05) if s.get("title") else "") + f'<div style="display:flex;flex-direction:column;gap:40px">{st}</div>'
 
+CTA_SUBS = ["Kostenlos · ohne E-Mail · ohne Werbung", "Gratis · nur ein Benutzername nötig", "Ohne Werbung · ohne Tracking", "Gehostet in Deutschland · kostenlos",
+            "Freunde per Link oder QR-Code einladen", "16 Währungen · Kurse der EZB", "Mit Gruppenchat und Umfragen", "PDF-Bericht und CSV-Export inklusive"]
+def _cta_sub():
+    import looks as _l
+    return CTA_SUBS[(_l.ISSUE.get("day", 1) * 3) % len(CTA_SUBS)]
+
 def sc_cta(s, p):
     return (f'<img src="{LOGO}" style="align-self:center;width:300px;height:300px;border-radius:72px;box-shadow:0 30px 90px rgba(139,61,255,.6);{anim("slam", 0.05, .6, "cubic-bezier(.2,.8,.3,1)")}">'
             + big(s.get("text", "Kosten teilen. <i>Nicht Freundschaften.</i>"), p, 104, 0.6, "center")
-            + f'<div style="align-self:center;font-size:44px;font-weight:600;opacity:.85;text-align:center;{anim("fade", 1.0, .4)}">{E(s.get("sub","Kostenlos · ohne E-Mail · ohne Werbung"))}</div>'
+            + f'<div style="align-self:center;font-size:44px;font-weight:600;opacity:.85;text-align:center;{anim("fade", 1.0, .4)}">{E(s.get("sub") or _cta_sub())}</div>'
             + f'<div style="align-self:center;display:inline-flex;align-items:center;gap:22px;height:130px;padding:0 64px;border-radius:999px;background:{p["btn"]};color:{p["btnfg"]};font-size:56px;font-weight:800;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) 1.3s both, pulse 1s ease-in-out 1.9s 3">eventun.de{ARROW}</div>'
             + f'<div style="align-self:center;font-size:36px;font-weight:700;letter-spacing:6px;opacity:.7;{anim("fade", 1.6, .4)}">LINK IN DER BIO</div>')
 
@@ -224,6 +231,13 @@ DEFAULT_DUR = dict(cover=1.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword
 import season as _seasonmod
 _SEASON_KF = _seasonmod.KEYFRAMES
 
+# shrink lines marked data-fit until they fit their box (same size for the whole group)
+FIT_JS = """<script>(function(){var els=[].slice.call(document.querySelectorAll('[data-fit]'));if(!els.length)return;
+var fs=Math.min.apply(null,els.map(function(e){return parseFloat(getComputedStyle(e).fontSize)}));
+function over(){return els.some(function(e){return e.scrollWidth>e.parentNode.clientWidth+2})}
+els.forEach(function(e){e.style.fontSize=fs+'px'});
+while(over()&&fs>40){fs-=2;els.forEach(function(e){e.style.fontSize=fs+'px'})}})();</script>"""
+
 def scene_html(s, pal, look="glow"):
     import looks as _looks
     lk = s.get("look", look)
@@ -232,7 +246,7 @@ def scene_html(s, pal, look="glow"):
     dur = s.get("dur", DEFAULT_DUR[s["type"]])
     body = stage(p, SCENES[s["type"]](s, p), dur, s["type"] != "cover")
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;background:#05022E}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}{_SEASON_KF}</style></head>'
-            f'<body><div style="font-family:{FONT}">{body}</div></body></html>'), dur
+            f'<body><div style="font-family:{FONT}">{body}</div>{FIT_JS}</body></html>'), dur
 
 # ---------------- music ----------------
 def music(path, seconds, style="chill"):
@@ -364,7 +378,7 @@ if __name__ == "__main__":
         spec = json.load(open(os.path.join(ROOT, "content", "plan.json")))[a.entry]["reel"]
     _render.SEASON = spec.get("season", _seasonmod.season_for(a.date))
     import looks as _looks
-    if a.date: _looks.ISSUE["label"] = f"Nº {int(a.date[8:10]):02d} · " + ["JAN","FEB","MÄR","APR","MAI","JUN","JUL","AUG","SEP","OKT","NOV","DEZ"][int(a.date[5:7]) - 1]
+    if a.date: _looks.ISSUE["day"] = int(a.date[8:10]) + 31 * int(a.date[5:7]); _looks.ISSUE["label"] = f"Nº {int(a.date[8:10]):02d} · " + ["JAN","FEB","MÄR","APR","MAI","JUN","JUL","AUG","SEP","OKT","NOV","DEZ"][int(a.date[5:7]) - 1]
     spec["_seed"] = f"{a.date}|{a.entry}"
     out = a.out or os.path.join(ROOT, "reels", f"{a.date}-reel.mp4")
     render_reel(spec, out, a.frames)

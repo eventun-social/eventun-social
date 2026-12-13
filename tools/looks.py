@@ -54,7 +54,16 @@ GRAIN = ("url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%
          "<feColorMatrix values=%220 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 .55 0%22/></filter>"
          "<rect width=%22300%22 height=%22300%22 filter=%22url(%23n)%22/></svg>')")
 
-ISSUE = {"label": "Nº 01"}  # set by render/reel from the date
+ISSUE = {"label": "Nº 01", "day": 1}  # set by render/reel from the date
+
+# rotating true facts / taglines so fixed elements never read the same every day
+FACTS = ["KOSTENLOS", "OHNE WERBUNG", "OHNE E-MAIL", "OHNE TRACKING", "GEHOSTET IN DEUTSCHLAND", "16 WÄHRUNGEN", "PDF-BERICHT", "CSV-EXPORT",
+         "EINLADEN PER LINK", "QR-CODE-EINLADUNG", "GRUPPENCHAT", "UMFRAGEN", "FIXKOSTEN", "2FA-SCHUTZ"]
+TAGLINES = ["GRUPPEN · GELD · FRIEDEN", "TEILEN · AUSGLEICHEN · FEIERN", "FREUNDE · KOSTEN · KLARHEIT", "AUSGABEN · SALDO · RUHE",
+            "TRIPS · WG · FEIERN", "RECHNEN? MACHT DIE APP"]
+def rot(pool, k=1, off=0):
+    d = ISSUE.get("day", 1) + off
+    return [pool[(d * 3 + i * 5) % len(pool)] for i in range(k)] if k > 1 else pool[(d * 3) % len(pool)]
 
 # ---------------------------------------------------------------- palettes per look
 def palette(look, palname, base=None):
@@ -185,7 +194,7 @@ def masthead(p, w, size=150):
             f'<div style="display:flex;align-items:center;gap:26px"><img src="{LOGO}" style="width:{int(size*.62)}px;height:{int(size*.62)}px;border-radius:{int(size*.15)}px">'
             f'<div style="font-family:{LORA};font-weight:700;font-size:{size}px;letter-spacing:.06em;line-height:1;color:#fff">EVENTUN</div></div>'
             f'<div style="width:100%;display:flex;justify-content:space-between;border-top:2px solid rgba(255,255,255,.5);border-bottom:2px solid rgba(255,255,255,.5);padding:10px 4px;'
-            f'font-family:{INTER};font-size:24px;font-weight:700;letter-spacing:6px;color:rgba(255,255,255,.85)"><span>GRUPPEN · GELD · FRIEDEN</span><span>{E(p.get("issue", "DEZEMBER 2026"))}</span></div></div>')
+            f'font-family:{INTER};font-size:24px;font-weight:700;letter-spacing:6px;color:rgba(255,255,255,.85)"><span>{rot(TAGLINES)}</span><span>{E(p.get("issue", "DEZEMBER 2026"))}</span></div></div>')
 
 def poster_meta(p, date_label=None):
     date_label = date_label or ISSUE["label"]
@@ -229,7 +238,7 @@ def frame(kind, p, visual, e, top=None, hlfn=None, fs_for=None, kicker=None):
         return f'<div style="{shell}">{p["deco"]()}<div style="position:relative;width:{W}px;height:{H}px;padding:{pad};display:flex;flex-direction:column;justify-content:space-between;align-items:stretch">{inner}</div></div>'
     if L == "magazine":
         pad = "190px 80px 70px" if kind == "post" else "230px 80px 210px"
-        cover_lines = "".join(f'<div style="font-family:{INTER};font-size:26px;font-weight:800;letter-spacing:4px;color:{p["acc"]}">{E(t)}</div>' for t in ("KOSTENLOS", "OHNE WERBUNG", "OHNE E-MAIL"))
+        cover_lines = "".join(f'<div style="font-family:{INTER};font-size:26px;font-weight:800;letter-spacing:4px;color:{p["acc"]}">{E(t)}</div>' for t in rot(FACTS, 3))
         foot = (f'<div style="width:100%;display:flex;justify-content:space-between;align-items:flex-end">'
                 f'<div style="display:flex;flex-direction:column;gap:22px">{cover_lines if kind == "post" else cta(p)}</div>{barcode()}</div>')
         inner = masthead(p, W, 132 if kind == "post" else 150) + f'<div style="display:flex;flex-direction:column;gap:44px;width:100%">{kick}{top or ""}{visual}{head}</div>' + foot

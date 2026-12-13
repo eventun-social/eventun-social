@@ -299,81 +299,92 @@
    ]
   },
   "story2": {
-   "template": "search",
+   "template": "horoscope",
+   "look": "paper",
    "palette": "pine",
-   "kicker": "Stille Nacht",
-   "text": "Das Internet weiß es nicht. <i>EVENTUN schon.</i>",
-   "query": "glühwein wer hat bezahlt",
-   "suggestions": [
-    "glühwein wer hat bezahlt gestern",
-    "glühwein kollege geld zurück peinlich",
-    "glühwein einfach mit eventun teilen"
-   ]
+   "kicker": "3. Advent",
+   "title": "DEIN GLÜHWEIN-HOROSKOP",
+   "signs": [
+    [
+     "Widder",
+     "Spendierst heute die Runde. Steht schon im Raum."
+    ],
+    [
+     "Krebs",
+     "Jemand schuldet dir Crêpes. Die App vergisst nie."
+    ],
+    [
+     "Fische",
+     "Du lädst die Clique per Link ein. Fertig."
+    ]
+   ],
+   "text": "Sterne lügen nicht. <i>Salden auch nicht.</i>"
   },
   "reel": {
+   "look": "pop",
    "palette": "xmas",
-   "music": "sleigh",
+   "music": "house",
    "scenes": [
     {
      "type": "cover",
-     "palette": "midnight",
      "lines": [
-      "Jede Feier",
-      "hat einen",
-      "<i>Kevin.</i>"
+      "Wer zahlt",
+      "die nächste",
+      "<i>Runde?</i>"
      ],
-     "emoji": "🫣",
-     "bar": "Ist es deiner? 👀"
+     "emoji": "🍷",
+     "bar": "Spoiler: niemand weiß es 😅"
     },
     {
-     "type": "quiz",
-     "palette": "xmas",
-     "question": "Wer vergisst immer <i>zu zahlen?</i>",
-     "options": [
-      "Kevin",
-      "Schon wieder Kevin",
-      "Definitiv Kevin",
-      "Niemand. Es gibt EVENTUN."
+     "type": "hook",
+     "label": "SAMSTAG · 19:30",
+     "lines": [
+      "Weihnachtsmarkt.",
+      "Sechs Leute.",
+      "<i>Null Überblick.</i>"
      ]
     },
     {
-     "type": "app",
-     "palette": "pine",
-     "text": "Kevin kann sich <i>nicht mehr verstecken.</i>",
-     "room": "Weihnachtsfeier",
-     "items": [
+     "type": "chat",
+     "group": "Weihnachtsmarkt 🎄",
+     "bubbles": [
       [
-       "Lisa",
-       "Glühwein",
-       "48 €",
-       "Getränke"
+       "Lena",
+       "Wer hat eigentlich die Crêpes bezahlt?",
+       "l"
       ],
       [
        "Jonas",
-       "Plätzchen",
-       "22 €",
-       "Essen"
+       "Mo? Oder doch ich?? 🥴",
+       "l"
       ],
       [
-       "Kevin",
-       "Deko",
-       "5 €",
-       "Deko"
+       "Mo",
+       "Ich weiß nur noch: Glühwein Nr. 3",
+       "l"
+      ],
+      [
+       "Du",
+       "Steht alles in unserem EVENTUN-Raum. Jeder sieht seinen Anteil.",
+       "r"
       ]
-     ],
-     "balance": [
-      "Kevin schuldet Lisa",
-      "20,00 €"
+     ]
+    },
+    {
+     "type": "features",
+     "title": "Und so <i>einfach</i> geht's:",
+     "items": [
+      "Ausgabe in Sekunden eintragen",
+      "Saldo für alle sichtbar",
+      "Clique per Link einladen"
      ]
     },
     {
      "type": "cta",
-     "palette": "midnight",
-     "text": "Sogar Kevin <i>zahlt.</i>",
-     "sub": "Kostenlos · ohne E-Mail · ohne Werbung"
+     "text": "Mehr Glühwein. <i>Weniger Kopfrechnen.</i>"
     }
    ],
-   "caption": "Jede Weihnachtsfeier hat einen Kevin 👀 (manchmal ist Kevin auch der Nette, der alles bezahlt hat).\n\nEVENTUN merkt sich, wer was bezahlt hat. So vergisst niemand etwas, und niemand wird vergessen.\n\n💬 Schreib „KEVIN“, wenn deine Feier auch einen hat.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #weihnachtsfeier #geldsparen #weihnachten #freundschaft #reels"
+   "caption": "Glühwein Nr. 3 und plötzlich weiß keiner mehr, wer die Crêpes bezahlt hat 🍷😅\n\nIm EVENTUN-Raum trägst du jede Ausgabe in Sekunden ein, und jeder sieht sofort seinen Anteil. Kein Zettel, kein Kopfrechnen, kein „Ich glaub, ich war dran“.\n\n💾 Speicher dir das für den nächsten Weihnachtsmarkt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #weihnachtsmarkt #glühwein #advent #weihnachten #freunde #clique #kostenteilen #geldsparen #lustig #wintermood #reels"
   }
  },
  {
@@ -455,8 +466,7 @@
     {
      "type": "cta",
      "palette": "midnight",
-     "text": "Keine <i>Ausreden mehr.</i>",
-     "sub": "Kostenlos · ohne E-Mail · ohne Werbung"
+     "text": "Keine <i>Ausreden mehr.</i>"
     }
    ],
    "caption": "Welche Ausrede hast du diese Woche gehört? 😅\n\nMit EVENTUN ist der Saldo immer sichtbar. Ausreden funktionieren da nicht mehr so richtig.\n\n💬 Schreib „RAUM“, wenn deine Gruppe das braucht.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #reels",

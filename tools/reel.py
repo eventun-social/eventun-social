@@ -303,11 +303,38 @@ def pick_style(style, seed, season):
     return REGULAR[(h // 4) % len(REGULAR)]
 
 # ---------------- rendering ----------------
+def vary_scenes(spec):
+    """Give every scene its own look + palette (unless the scene sets them or spec["look_mode"] == "single").
+    Neighbouring scenes never share look or palette; seeded per reel so each day differs."""
+    import random as _random, render as _render
+    if spec.get("look_mode") == "single": return
+    rnd = _random.Random("v|" + str(spec.get("_seed", "x")))
+    looks = ["glow", "paper", "poster", "pop", "magazine"]
+    pals = ["xmas", "pine", "frost", "midnight", "violet"] if _render.SEASON in ("xmas", "nye") else ["neon", "violet", "night", "sunset", "cream", "mint", "frost"]
+    rnd.shuffle(looks); rnd.shuffle(pals)
+    first = spec.get("look") or looks[0]
+    order = [first] + [l for l in looks if l != first]
+    prev_l = prev_p = None; li = pi = 0
+    for i, sc in enumerate(spec["scenes"]):
+        if "look" not in sc:
+            l = order[li % len(order)]; li += 1
+            if l == prev_l: l = order[li % len(order)]; li += 1
+            sc["look"] = l
+        if "palette" not in sc or spec.get("vary_palettes", True):
+            if i == 0 and "palette" in sc: pass
+            else:
+                pp = pals[pi % len(pals)]; pi += 1
+                if pp == prev_p: pp = pals[pi % len(pals)]; pi += 1
+                sc["palette"] = pp
+        prev_l, prev_p = sc["look"], sc["palette"]
+
 def render_reel(spec, out, frames_dir=None):
     from playwright.sync_api import sync_playwright
     pal = spec.get("palette", "neon")
     tmp = tempfile.mkdtemp(dir=ROOT)
     parts = []; total = 0.0
+    vary_scenes(spec)
+    print("scenes:", " | ".join(f'{sc["type"]}:{sc.get("look")}/{sc.get("palette")}' for sc in spec["scenes"]))
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch(); pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)

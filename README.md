@@ -46,6 +46,12 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 - `choice`: `lines` (question) + `options` [old way, "EVENTUN"]
 - `excuses`: `excuses` [3 funny excuses, crossed out] + `lines`
 
+## TEXT VARIETY — MANDATORY
+- Every text (headlines, story lines, scene texts, chat bubbles, quiz options, cover lines + bar, CTA lines, caption hooks AND caption CTAs) is written fresh every day. No phrase of 3+ words may repeat from the last 21 days, and avoid recurring buzzwords (e.g. "fair geteilt", "Drama", "Kevin", "quitt", "ohne Streit") — find new images, jokes and words.
+- Captions: the CTA line is newly written each day (same intent allowed: link in bio / tag a friend / save / follow / comment a keyword), never copied from a previous day. Only the signature "— EVENTUN · Tune your events, balance your life." stays fixed.
+- Fixed UI elements rotate automatically (CTA sub-lines, magazine taglines and cover lines use rotating TRUE facts: kostenlos, ohne Werbung, ohne E-Mail, ohne Tracking, gehostet in Deutschland, 16 Währungen/EZB-Kurse, PDF-Bericht, CSV-Export, Einladen per Link/QR-Code, Gruppenchat, Umfragen, Fixkosten, 2FA). Don't set reel cta "sub" unless it is a fresh line.
+- Run `python3 tools/textcheck.py N` before rendering. REPEATED PHRASES must be rewritten (exit code 1 = not allowed to publish); OVERUSED WORDS should be replaced.
+
 ## LOOKS — art directions (tools/looks.py) — MANDATORY VARIETY
 Every post, story, story2 and reel gets a `"look"`. In December EVERY look automatically carries clear Christmas decoration in its own style (glow/split: glowing fairy lights + baubles + snow; paper: twine with paper-cut fir trees, stars and baubles; poster: flat graphic light garland + baubles + big snowflakes; pop: comic outlined lights + baubles + snowflakes; magazine: golden lights + baubles + sparkles + snow) — Christmas must be visible on every piece until 30 Dec, New Year on 31 Dec/1 Jan. The look changes the whole visual language (background, typography, highlight style, brand placement, CTA, seasonal decoration), the `"palette"` picks the colour family (xmas, pine, frost, midnight, neon, violet, night, sunset, cream, mint).
 - `glow` — dark neon gradients + light orbs, Inter (original style; fairy-light garland in December)

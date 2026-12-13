@@ -28,9 +28,9 @@ def R(s, c=""): return f'<div style="position:relative;{s}">{c}</div>'
 def orb(l, t, c, o, s): return A(f"left:{l}px;top:{t}px;width:{s}px;height:{s}px;border-radius:50%;background:radial-gradient(circle,{c} 0%,rgba(0,0,0,0) 68%);opacity:{o}")
 SEASON = None  # set from --date (see tools/season.py); "none" disables
 
-def page(w, h, inner):
+def page(w, h, inner, variant="lights"):
     import season as _season
-    deco = _season.overlay(w, h, SEASON) if SEASON and SEASON != "none" else ""
+    deco = _season.overlay(w, h, SEASON, None, variant) if SEASON and SEASON != "none" else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;padding:0}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}</style></head>'
             f'<body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;font-family:{FONT}">{inner}{deco}</div></body></html>')
 
@@ -71,12 +71,27 @@ def hl(text, p):
 def plain(text): return text.replace("<i>", "").replace("</i>", "")
 
 def sig(p, size=60):
-    """Brand signature: logo + wordmark."""
+    """Brand signature: logo + wordmark (look-specific in non-glow looks)."""
+    L = p.get("look", "glow")
+    if L != "glow":
+        import looks
+        if L == "paper": return f'<div style="align-self:flex-end">{looks.stamp(p, 190)}</div>'
+        if L == "pop": return f'<div style="align-self:flex-start">{looks.sticker(p, size)}</div>'
+        if L == "magazine": return f'<div style="align-self:flex-end">{looks.barcode()}</div>'
+        if L == "poster": return (f'<div style="width:100%;display:flex;justify-content:space-between;border-top:3px solid rgba(255,255,255,.85);padding-top:20px;font-family:{looks.COND};font-weight:700;font-size:34px;letter-spacing:3px;text-transform:uppercase">'
+                                  '<span>Tune your events</span><span>balance your life</span></div>')
+        if L == "split": return f'<div style="display:flex;align-items:center;gap:18px;font-family:{looks.POP};font-weight:700;font-size:36px;letter-spacing:6px;color:#16131F"><img src="{LOGO}" style="width:62px;height:62px;border-radius:15px">EVENTUN</div>'
     return (f'<div style="display:flex;align-items:center;gap:18px">'
             f'<img src="{LOGO}" style="width:{size}px;height:{size}px;border-radius:{int(size*.24)}px;box-shadow:0 6px 20px rgba(0,0,0,.25)">'
             f'<span style="font-size:{int(size*.62)}px;font-weight:700;letter-spacing:{int(size*.22)}px;color:{p["fg"]}">EVENTUN</span></div>')
 
 def kicker(t, p):
+    L = p.get("look", "glow")
+    if L == "pop": return f'<div style="align-self:flex-start;padding:12px 26px;background:#111;color:#fff;border-radius:12px;box-shadow:6px 6px 0 {p["fam"]["primary"]};font-size:30px;font-weight:800;letter-spacing:4px;transform:rotate(-2deg)">{E(t.upper())}</div>'
+    if L == "poster": return f'<div style="align-self:flex-start;font-size:40px;font-weight:700;letter-spacing:4px;color:{p["acc"]};font-family:\'TeX Gyre Heros Cn\'">{E(t.upper())}</div>'
+    if L == "paper": return f'<div style="align-self:flex-start;padding:10px 22px;background:#fff;border:2px dashed rgba(31,26,46,.4);font-family:\'DejaVu Sans Mono\';font-size:28px;font-weight:700;letter-spacing:3px;color:#1F1A2E;transform:rotate(-1.5deg)">{E(t.upper())}</div>'
+    if L == "magazine": return f'<div style="align-self:flex-start;font-size:30px;font-weight:800;letter-spacing:8px;color:{p["acc"]}">— {E(t.upper())}</div>'
+    if L == "split": return f'<div style="align-self:flex-start;padding:12px 28px;border-radius:999px;background:#fff;color:#16131F;font-size:28px;font-weight:800;letter-spacing:5px">{E(t.upper())}</div>'
     return f'<div style="align-self:flex-start;padding:14px 28px;border-radius:999px;border:2px solid {p["line"]};font-size:28px;font-weight:700;letter-spacing:5px;color:{p["fg"]}">{E(t.upper())}</div>'
 
 def fs_for(text, big=128, mid=112, small=96):
@@ -84,13 +99,25 @@ def fs_for(text, big=128, mid=112, small=96):
 
 # ---------------- FEED POSTS 1080x1350 ----------------
 def post_shell(p, inner, frame=True):
-    fr = A(f'top:40px;left:40px;right:40px;bottom:40px;border:2px solid {p["line"]};border-radius:44px') if frame else ""
-    return (f'<div style="width:1080px;height:1350px;position:relative;overflow:hidden;color:{p["fg"]};{p["bg"]}">'
+    L = p.get("look", "glow")
+    fr = A(f'top:40px;left:40px;right:40px;bottom:40px;border:2px solid {p["line"]};border-radius:44px') if frame and L == "glow" else ""
+    top = ""
+    if L != "glow":
+        import looks
+        if L == "poster": top = looks.poster_meta(p)
+        elif L == "magazine": top = looks.masthead(p, 1080, 120)
+        if top: inner = inner.replace("<div></div>", "", 1)
+    font = f"font-family:{p.get('hfont', FONT)};" if L in ("pop", "split") else ""
+    pad = "80px 90px 80px" if L in ("poster", "magazine") else "120px 110px 96px"
+    return (f'<div style="width:1080px;height:1350px;position:relative;overflow:hidden;color:{p["fg"]};{font}{p["bg"]}">'
             + p["deco"]() + fr
-            + R("width:1080px;height:1350px;padding:120px 110px 96px;display:flex;flex-direction:column;justify-content:space-between", inner)
+            + R(f"width:1080px;height:1350px;padding:{pad};display:flex;flex-direction:column;justify-content:space-between", top + inner)
             + "</div>")
 
 def head(text, p, fs, align="left"):
+    if p.get("look", "glow") != "glow":
+        import looks
+        return looks.headline(text, p, fs, align, hl)
     return f'<div style="font-size:{fs}px;font-weight:700;line-height:1.04;letter-spacing:-0.03em;text-align:{align}">{hl(text, p)}</div>'
 
 def t_text(e, p):
@@ -307,10 +334,15 @@ def build(spec):
     import scenes
     if spec["template"] in scenes.SCENES:
         k = spec["kind"]; h = 1350 if k == "post" else 1920
-        return page(1080, h, scenes.build_scene(k, spec)), 1080, h
+        import looks
+        return page(1080, h, scenes.build_scene(k, spec), looks.SEASON_VARIANT.get(spec.get("look", "glow"), "lights")), 1080, h
+    import looks
+    look = spec.get("look", "glow")
+    if look == "split" and spec["template"] in POSTS:
+        print("note: split look needs a scene template; using pop for", spec["template"]); look = "pop"
     if spec["kind"] == "post":
-        p = P[spec.get("palette", "neon")]
-        return page(1080, 1350, POSTS[spec["template"]](spec, p)), 1080, 1350
+        p = looks.palette(look, spec.get("palette", "neon"))
+        return page(1080, 1350, POSTS[spec["template"]](spec, p), looks.SEASON_VARIANT[p["look"]]), 1080, 1350
     return page(1080, 1920, STORIES[spec["template"]](spec)), 1080, 1920
 
 def render_many(jobs):
@@ -334,6 +366,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     import season as _season
     SEASON = _season.season_for(a.date)
+    import looks as _looks
+    if a.date: _looks.ISSUE["label"] = f"Nº {int(a.date[8:10]):02d} · " + ["JAN","FEB","MÄR","APR","MAI","JUN","JUL","AUG","SEP","OKT","NOV","DEZ"][int(a.date[5:7]) - 1]
     if a.spec:
         sp = json.loads(a.spec); SEASON = sp.get("season", SEASON)
         render_many([(sp, a.out)])

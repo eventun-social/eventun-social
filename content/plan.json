@@ -397,7 +397,8 @@
     ]
    ],
    "text": "Nächster Halt: <i>fair geteilt.</i>",
-   "caption": "✈️ Letzter Aufruf vor Weihnachten: alle Passagiere von CHAOS nach QUITT, bitte einsteigen. 🎄\n\nErstell einen EVENTUN-Raum für eure Reise, tragt jede Ausgabe ein und landet mit einem klaren Saldo für alle.\n\n💾 Speicher dir das für den nächsten Gruppentrip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #gruppenreise #reisenmitfreunden #roadtrip #urlaub #kostenteilen #reisetipps #reisebudget #freunde #geldsparen #lifehacks #reisen"
+   "caption": "✈️ Letzter Aufruf vor Weihnachten: alle Passagiere von CHAOS nach QUITT, bitte einsteigen. 🎄\n\nErstell einen EVENTUN-Raum für eure Reise, tragt jede Ausgabe ein und landet mit einem klaren Saldo für alle.\n\n💾 Speicher dir das für den nächsten Gruppentrip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #gruppenreise #reisenmitfreunden #roadtrip #urlaub #kostenteilen #reisetipps #reisebudget #freunde #geldsparen #lifehacks #reisen",
+   "look": "poster"
   },
   "story": {
    "template": "pizza",
@@ -408,7 +409,8 @@
     "Ana",
     "Du"
    ],
-   "text": "Weihnachtsessen für vier. <i>Fair geteilt.</i>"
+   "text": "Weihnachtsessen für vier. <i>Fair geteilt.</i>",
+   "look": "pop"
   },
   "story2": {
    "template": "thought",
@@ -416,7 +418,8 @@
    "name": "Gruppenchat",
    "handle": "@wochenend_crew",
    "quote": "Kann bitte mal jemand <i>rechnen?</i>",
-   "text": "Jemand? <i>EVENTUN.</i>"
+   "text": "Jemand? <i>EVENTUN.</i>",
+   "look": "paper"
   },
   "reel": {
    "palette": "pine",
@@ -456,7 +459,8 @@
      "sub": "Kostenlos · ohne E-Mail · ohne Werbung"
     }
    ],
-   "caption": "Welche Ausrede hast du diese Woche gehört? 😅\n\nMit EVENTUN ist der Saldo immer sichtbar. Ausreden funktionieren da nicht mehr so richtig.\n\n💬 Schreib „RAUM“, wenn deine Gruppe das braucht.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #reels"
+   "caption": "Welche Ausrede hast du diese Woche gehört? 😅\n\nMit EVENTUN ist der Saldo immer sichtbar. Ausreden funktionieren da nicht mehr so richtig.\n\n💬 Schreib „RAUM“, wenn deine Gruppe das braucht.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #reels",
+   "look": "magazine"
   }
  },
  {

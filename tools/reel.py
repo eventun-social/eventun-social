@@ -46,18 +46,35 @@ KEYFRAMES = """
 def anim(name, start, dur=0.55, ease="cubic-bezier(.2,.9,.3,1.2)", extra=""):
     return f"opacity:0;animation:{name} {dur}s {ease} {start}s both{extra};"
 
-def stage(p, inner, dur):
-    """Full-frame scene with palette background, drifting orbs, scene fade-in and brand signature."""
-    orbs = (f'<div style="position:absolute;left:-300px;top:-200px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,{p["acc"]} 0%,rgba(0,0,0,0) 68%);opacity:.35;animation:drift1 {dur}s linear 0s both"></div>'
-            f'<div style="position:absolute;right:-320px;bottom:-260px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle,#FF2DA8 0%,rgba(0,0,0,0) 68%);opacity:.35;animation:drift2 {dur}s linear 0s both"></div>')
-    sig = (f'<div style="position:absolute;left:0;right:0;bottom:170px;display:flex;justify-content:center;align-items:center;gap:18px">'
-           f'<img src="{LOGO}" style="width:64px;height:64px;border-radius:15px"><span style="font-size:40px;font-weight:700;letter-spacing:14px;color:{p["fg"]}">EVENTUN</span></div>')
-    import render as _render, season as _season
-    deco = _season.overlay(W, H, _render.SEASON, dur) if _render.SEASON and _render.SEASON != "none" else ""
-    return (f'<div style="width:{W}px;height:{H}px;position:relative;overflow:hidden;color:{p["fg"]};{p["bg"]};animation:fade .25s linear 0s both">'
-            f'{p["deco"]()}{orbs}<div style="position:absolute;left:90px;right:90px;top:230px;bottom:300px;display:flex;flex-direction:column;justify-content:center;gap:44px">{inner}</div>{sig}{deco}</div>')
+def stage(p, inner, dur, show_brand=True):
+    """Full-frame scene: look background + decoration, content area, brand element, seasonal layer.
+    No fade here: scenes are joined with varied ffmpeg xfade transitions."""
+    import render as _render, season as _season, looks as _looks
+    L = p.get("look", "glow")
+    variant = _looks.SEASON_VARIANT.get(L, "lights")
+    deco = _season.overlay(W, H, _render.SEASON, dur, variant) if _render.SEASON and _render.SEASON != "none" else ""
+    if L == "glow":
+        orbs = (f'<div style="position:absolute;left:-300px;top:-200px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,{p["acc"]} 0%,rgba(0,0,0,0) 68%);opacity:.35;animation:drift1 {dur}s linear 0s both"></div>'
+                f'<div style="position:absolute;right:-320px;bottom:-260px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle,#FF2DA8 0%,rgba(0,0,0,0) 68%);opacity:.35;animation:drift2 {dur}s linear 0s both"></div>')
+        brand = (f'<div style="position:absolute;left:0;right:0;bottom:170px;display:flex;justify-content:center;align-items:center;gap:18px">'
+                 f'<img src="{LOGO}" style="width:64px;height:64px;border-radius:15px"><span style="font-size:40px;font-weight:700;letter-spacing:14px;color:{p["fg"]}">EVENTUN</span></div>')
+        top, bottom, font = 230, 300, FONT
+    else:
+        orbs = f'<div style="position:absolute;inset:0;animation:zoom {dur}s linear 0s both">{p["deco"]()}</div>'
+        brand = _looks.reel_brand(p) if show_brand else ""
+        top = {"poster": 330, "magazine": 400, "split": 300}.get(L, 240)
+        bottom = {"paper": 380, "pop": 300}.get(L, 260)
+        font = p["hfont"] if L != "poster" else FONT
+    return (f'<div style="width:{W}px;height:{H}px;position:relative;overflow:hidden;color:{p["fg"]};font-family:{font};{p["bg"]}">'
+            f'{p["deco"]() if L == "glow" else ""}{orbs}<div style="position:absolute;left:90px;right:90px;top:{top}px;bottom:{bottom}px;display:flex;flex-direction:column;justify-content:center;gap:44px">{inner}</div>{brand}{deco}</div>')
 
 def big(text, p, fs, start, align="left"):
+    L = p.get("look", "glow")
+    if L != "glow":
+        up = "text-transform:uppercase;" if p.get("upper") else ""
+        if L == "poster": fs = int(fs * 1.22)
+        lh = ".94" if L == "poster" else "1.2" if L == "pop" else "1.08"
+        return f'<div style="font-family:{p["hfont"]};font-size:{fs}px;font-weight:{p["hw"]};line-height:{lh};letter-spacing:{"-0.01em" if L == "poster" else "-0.03em"};text-align:{align};{up}{anim("pop", start)}">{hl(text, p)}</div>'
     return f'<div style="font-size:{fs}px;font-weight:800;line-height:1.04;letter-spacing:-0.035em;text-align:{align};{anim("pop", start)}">{hl(text, p)}</div>'
 
 def fs_for(t, a=132, b=112, c=96, d=84):
@@ -207,10 +224,13 @@ DEFAULT_DUR = dict(cover=1.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword
 import season as _seasonmod
 _SEASON_KF = _seasonmod.KEYFRAMES
 
-def scene_html(s, pal):
-    p = P[s.get("palette", pal)]
+def scene_html(s, pal, look="glow"):
+    import looks as _looks
+    lk = s.get("look", look)
+    if lk == "split": lk = "poster"  # split needs a fixed layout; not used in reels
+    p = _looks.palette(lk, s.get("palette", pal))
     dur = s.get("dur", DEFAULT_DUR[s["type"]])
-    body = stage(p, SCENES[s["type"]](s, p), dur)
+    body = stage(p, SCENES[s["type"]](s, p), dur, s["type"] != "cover")
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;background:#05022E}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}{_SEASON_KF}</style></head>'
             f'<body><div style="font-family:{FONT}">{body}</div></body></html>'), dur
 
@@ -278,9 +298,7 @@ def render_reel(spec, out, frames_dir=None):
         with sync_playwright() as pw:
             b = pw.chromium.launch(); pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
             for si, s in enumerate(spec["scenes"]):
-                html, dur = scene_html(s, pal)
-                if si == 0:  # first frame must never be blank: no fade-in on the opening scene
-                    html = html.replace("animation:fade .25s linear 0s both", "", 1)
+                html, dur = scene_html(s, pal, spec.get("look", "glow"))
                 hp = os.path.join(tmp, f"s{si}.html"); open(hp, "w").write(html)
                 pg.goto("file://" + hp); pg.wait_for_timeout(250)
                 pg.evaluate("document.getAnimations().forEach(a=>a.pause())")
@@ -302,14 +320,30 @@ def render_reel(spec, out, frames_dir=None):
                 final = part.replace(".tmp.mp4", ".mp4"); os.rename(part, final); parts.append(final)
             b.close()
         if frames_dir: return
-        lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))
+        # join scenes with varied transitions (xfade), seeded per reel
+        import random as _random
+        rnd = _random.Random(spec.get("_seed", "x"))
+        pool = ["slideup", "wipeleft", "circleopen", "smoothleft", "zoomin", "slideleft", "radial", "diagtl", "rectcrop", "smoothup", "circlecrop", "wiperight", "slidedown", "diagbr"]
+        rnd.shuffle(pool)
+        trans = spec.get("transitions") or pool
+        durs = [int(round(sc.get("dur", DEFAULT_DUR[sc["type"]]) * FPS)) / FPS for sc in spec["scenes"]]
         silent = os.path.join(tmp, "silent.mp4")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
+        if len(parts) == 1:
+            shutil.copy(parts[0], silent); total = durs[0]; cuts = []
+        else:
+            fl, prev, length, cuts = [], "[0:v]", durs[0], []
+            for k in range(1, len(parts)):
+                D = 0.25 if k == 1 and spec["scenes"][0]["type"] == "cover" else 0.32
+                off = length - D
+                fl.append(f"{prev}[{k}:v]xfade=transition={trans[(k-1) % len(trans)]}:duration={D}:offset={off:.3f}[v{k}]")
+                prev = f"[v{k}]"; cuts.append(off + D / 2); length = length + durs[k] - D
+            total = length
+            cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+            for x in parts: cmd += ["-i", x]
+            cmd += ["-filter_complex", ";".join(fl), "-map", prev, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), silent]
+            subprocess.run(cmd, check=True)
         wav = os.path.join(tmp, "music.wav")
         import music as _music, render as _render
-        cuts, acc = [], 0.0
-        for sc in spec["scenes"][:-1]:
-            acc += int(round(sc.get("dur", DEFAULT_DUR[sc["type"]]) * FPS)) / FPS; cuts.append(acc)
         style = pick_style(spec.get("music"), spec.get("_seed", "x"), _render.SEASON)
         print("music:", _music.make_track(wav, total, style, spec.get("_seed", "x"), cuts))
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
@@ -329,6 +363,8 @@ if __name__ == "__main__":
     else:
         spec = json.load(open(os.path.join(ROOT, "content", "plan.json")))[a.entry]["reel"]
     _render.SEASON = spec.get("season", _seasonmod.season_for(a.date))
+    import looks as _looks
+    if a.date: _looks.ISSUE["label"] = f"Nº {int(a.date[8:10]):02d} · " + ["JAN","FEB","MÄR","APR","MAI","JUN","JUL","AUG","SEP","OKT","NOV","DEZ"][int(a.date[5:7]) - 1]
     spec["_seed"] = f"{a.date}|{a.entry}"
     out = a.out or os.path.join(ROOT, "reels", f"{a.date}-reel.mp4")
     render_reel(spec, out, a.frames)

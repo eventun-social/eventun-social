@@ -82,10 +82,39 @@ def fireworks(w, h, dur=None):
         out += f'<div style="position:absolute;left:{rnd.randint(0,w)}px;top:{rnd.randint(0,h)}px;width:{rnd.choice([8,10,14])}px;height:{rnd.choice([4,6])}px;background:{rnd.choice(["#FFD166","#FF4D5E","#22D3FF","#fff"])};transform:rotate({rnd.randint(0,180)}deg);opacity:.7;border-radius:2px"></div>'
     return out
 
-def overlay(w, h, season, dur=None):
+def big_flakes(w, h, seed=5, stroke="#FFFFFF"):
+    """A few large graphic snowflakes (poster / pop looks)."""
+    rnd = random.Random(seed); out = ""
+    for (x, y, s) in [(w - 60, int(h * .30), 46), (52, int(h * .16), 34), (w - 50, int(h * .68), 38), (48, int(h * .82), 30)]:
+        arms = "".join(f'<line x1="0" y1="0" x2="{s*math.cos(a):.1f}" y2="{s*math.sin(a):.1f}"/><line x1="{s*.55*math.cos(a):.1f}" y1="{s*.55*math.sin(a):.1f}" x2="{s*.55*math.cos(a)+s*.25*math.cos(a+.8):.1f}" y2="{s*.55*math.sin(a)+s*.25*math.sin(a+.8):.1f}"/><line x1="{s*.55*math.cos(a):.1f}" y1="{s*.55*math.sin(a):.1f}" x2="{s*.55*math.cos(a)+s*.25*math.cos(a-.8):.1f}" y2="{s*.55*math.sin(a)+s*.25*math.sin(a-.8):.1f}"/>' for a in [k * math.pi / 3 for k in range(6)])
+        out += f'<svg style="position:absolute;left:{x}px;top:{y}px;overflow:visible;transform:rotate({rnd.randint(0,30)}deg)" width="1" height="1"><g stroke="{stroke}" stroke-width="{max(4, s//9)}" stroke-linecap="round" opacity=".9">{arms}</g></svg>'
+    return out
+
+def doodle_stars(w, h, col="#C9A227"):
+    st = lambda x, y, s, r: f'<svg style="position:absolute;left:{x}px;top:{y}px;transform:rotate({r}deg)" width="{s}" height="{s}" viewBox="0 0 24 24"><path d="M12 1.5l2.7 7.6 8 .3-6.3 5 2.2 7.7L12 17.6 5.4 22.1l2.2-7.7-6.3-5 8-.3z" fill="none" stroke="{col}" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+    return st(w - 200, 300, 60, 12) + st(70, 520, 40, -10) + st(w - 120, h - 600, 46, 20) + st(140, h - 760, 30, 5)
+
+def light_snow(w, h, dur=None, n=26, seed=11):
+    rnd = random.Random(seed); dots = ""
+    for _ in range(n):
+        x = rnd.randint(0, w); y = rnd.randint(-200, h); r = rnd.choice([3, 4, 5, 6])
+        dots += f'<div style="position:absolute;left:{x}px;top:{y}px;width:{2*r}px;height:{2*r}px;border-radius:50%;background:#fff;opacity:.75;box-shadow:0 0 6px rgba(255,255,255,.6)"></div>'
+    anim = f"animation:snowfall {dur}s linear 0s both;" if dur else ""
+    return f'<div style="position:absolute;inset:0;{anim}">{dots}</div>'
+
+def overlay(w, h, season, dur=None, variant="lights"):
+    """variant: lights (garland+baubles+snow), snow (snow+sparkles), stars (doodle stars), flakes (big graphic flakes),
+    sparkle (gold sparkles + light snow), none."""
+    z = '<div style="position:absolute;inset:0;pointer-events:none;z-index:50">'
+    if variant == "none" or not season: return ""
     if season == "xmas":
-        return (f'<div style="position:absolute;inset:0;pointer-events:none;z-index:50">{snow(w, h, dur)}{sparkles(w, h)}{garland(w, dur=dur)}'
+        if variant == "snow": return z + snow(w, h, dur) + sparkles(w, h) + "</div>"
+        if variant == "stars": return z + doodle_stars(w, h) + "</div>"
+        if variant == "flakes": return z + big_flakes(w, h) + "</div>"
+        if variant == "sparkle": return z + light_snow(w, h, dur) + sparkles(w, h) + "</div>"
+        return (z + f'{snow(w, h, dur)}{sparkles(w, h)}{garland(w, dur=dur)}'
                 + bauble(int(w * .62), 150, 24, "#E63946", "#7A0F1E", 70) + bauble(int(w * .86), 118, 20, "#FFD166", "#B8860B", 50) + "</div>")
     if season == "nye":
-        return f'<div style="position:absolute;inset:0;pointer-events:none;z-index:50">{fireworks(w, h, dur)}{garland(w, gold=True, dur=dur)}</div>'
+        if variant == "lights": return z + f'{fireworks(w, h, dur)}{garland(w, gold=True, dur=dur)}</div>'
+        return z + fireworks(w, h, dur) + "</div>"
     return ""

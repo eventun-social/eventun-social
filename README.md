@@ -46,6 +46,23 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 - `choice`: `lines` (question) + `options` [old way, "EVENTUN"]
 - `excuses`: `excuses` [3 funny excuses, crossed out] + `lines`
 
+## LOOKS — art directions (tools/looks.py) — MANDATORY VARIETY
+Every post, story, story2 and reel gets a `"look"`. The look changes the whole visual language (background, typography, highlight style, brand placement, CTA, seasonal decoration), the `"palette"` picks the colour family (xmas, pine, frost, midnight, neon, violet, night, sunset, cream, mint).
+- `glow` — dark neon gradients + light orbs, Inter (original style; fairy-light garland in December)
+- `paper` — warm paper with grain, washi tape, doodle stars, Lora serif with marker highlights, rubber-stamp logo, handwritten-style "→ eventun.de"
+- `poster` — Swiss poster: flat bold colour + grid, huge condensed UPPERCASE type, meta bar "EVENTUN · Nº <day> · <month>", black full-width CTA bar
+- `pop` — comic / neo-brutalism: halftone dots, starbursts, black outlines, hard offset shadows, sticker logo
+- `magazine` — magazine cover: big serif masthead EVENTUN, dateline, cover lines (KOSTENLOS / OHNE WERBUNG / OHNE E-MAIL), barcode, cinematic light
+- `split` — two-tone colour split, Poppins, vertical brand line (only posts/stories with a SCENE template; not for reels or text-only post templates — falls back automatically)
+Rules:
+- The 4 pieces of one day use at least 3 different looks; `glow` at most once per day.
+- The same slot (10:00 story, post, reel, 20:00 story) never has the same look two days in a row; rotate through all looks over the week.
+- Old story templates (ring, phone, ticket, arch, glass, choice, notify, excuses) are glow-only; prefer scene templates with a non-glow look for stories.
+- Within one look, still vary palette, template and composition; the feed grid must look like a varied, high-end magazine, never like the same template again.
+- Reels: `"look"` on the reel (all scenes) or per scene; transitions between scenes are automatic and varied (xfade: slide, wipe, circle, zoom, radial ... seeded per day). Vary the scene ORDER and scene types every day (not always cover → X → app → cta): use hooks, chat, breaking, quiz, excuses, steps, features, bigword, app in changing combinations; the app mock at most every second reel.
+- After rendering, LOOK at every image/frame: text must be fully readable on its background (especially highlights), nothing cut off or overlapping. If a look/palette combination is weak, switch palette or look and render again.
+- Marketing criteria for every piece: one clear message, scroll-stopping hook in the first glance (big type, emotion, curiosity or humour), a relatable everyday situation, one true EVENTUN benefit, visible brand, clear CTA (eventun.de / Link in Bio), strong contrast and hierarchy.
+
 ## Marketing rules
 - SEASON (automatic): `tools/season.py` adds a festive layer to every post, story and reel based on `--date`: 1–30 December = Christmas (fairy lights, baubles, snow, sparkles; snow falls and lights twinkle in reels), 31 Dec – 1 Jan = New Year (gold lights, fireworks, confetti). Nothing to do for it. A spec can set `"season": "none"` to switch it off.
 - DECEMBER CONTENT (until 31 Dec): make every post, story and reel Christmas / winter / New Year themed and still funny: Wichteln, Weihnachtsmarkt & Glühwein, Geschenke für die Familie, Weihnachtsfeier, Weihnachtsessen, Skiurlaub, Silvesterparty, gute Vorsätze. Prefer the winter palettes `xmas` (deep red + gold), `pine` (fir green + gold), `frost` (icy blue), `midnight` (night blue + gold), mixed with the brand palettes `neon` and `violet`; avoid `sunset`, `cream`, `mint`, `night` in December. Never the same palette two days in a row. Reel app items may take a 4th field = category (e.g. ["Lea","Glühwein","36 €","Getränke"]).

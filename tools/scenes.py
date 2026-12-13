@@ -175,6 +175,10 @@ SCENES = dict(nutrition=nutrition, boarding=boarding, player=player, search=sear
               forecast=forecast)
 
 def build_scene(kind, e):
-    p = P[e.get("palette", "neon")]
+    import looks
+    p = looks.palette(e.get("look", "glow"), e.get("palette", "neon"))
     W = 860 if kind == "post" else 888
+    if p["look"] != "glow":
+        W = 840 if kind == "post" else 860
+        return looks.frame(kind, p, SCENES[e["template"]](e, p, W), e, hlfn=hl, fs_for=fs_for, kicker=kicker)
     return frame(kind, p, SCENES[e["template"]](e, p, W), e)

@@ -108,7 +108,7 @@ def post_shell(p, inner, frame=True):
         elif L == "magazine": top = looks.masthead(p, 1080, 120)
         if top: inner = inner.replace("<div></div>", "", 1)
     font = f"font-family:{p.get('hfont', FONT)};" if L in ("pop", "split") else ""
-    pad = "80px 90px 80px" if L in ("poster", "magazine") else "120px 110px 96px"
+    pad = "190px 90px 70px" if L in ("poster", "magazine") else "150px 110px 96px"
     return (f'<div style="width:1080px;height:1350px;position:relative;overflow:hidden;color:{p["fg"]};{font}{p["bg"]}">'
             + p["deco"]() + fr
             + R(f"width:1080px;height:1350px;padding:{pad};display:flex;flex-direction:column;justify-content:space-between", top + inner)

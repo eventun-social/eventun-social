@@ -114,7 +114,7 @@ def paper_deco(c):
             + A("inset:0;box-shadow:inset 0 0 160px rgba(120,80,30,.18)"))
 
 def poster_deco(c):
-    return (A(f"right:-160px;bottom:-160px;width:620px;height:620px;border-radius:50%;border:70px solid {c['accent']};opacity:.9")
+    return (A(f"right:-260px;bottom:-260px;width:620px;height:620px;border-radius:50%;border:70px solid {c['accent']};opacity:.9")
             + A("left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.18) 100%)"))
 
 def burst(x, y, s, col, rot=0):
@@ -223,12 +223,12 @@ def frame(kind, p, visual, e, top=None, hlfn=None, fs_for=None, kicker=None):
     head = headline(text, p, fs, align, hlfn) if text else ""
     shell = f'width:{W}px;height:{H}px;position:relative;overflow:hidden;color:{p["fg"]};font-family:{INTER};{p["bg"]}'
     if L == "poster":
-        pad = "90px 80px 80px" if kind == "post" else "170px 80px 200px"
+        pad = "200px 80px 80px" if kind == "post" else "230px 80px 200px"
         inner = (poster_meta(p) + f'<div style="display:flex;flex-direction:column;gap:46px;width:100%">{kick}{top or ""}{visual}{head}</div>'
                  + (cta(p) if kind == "story" else f'<div style="width:100%;display:flex;justify-content:space-between;border-top:3px solid rgba(255,255,255,.85);padding-top:20px;font-family:{COND};font-weight:700;font-size:34px;letter-spacing:3px;text-transform:uppercase"><span>Tune your events</span><span>balance your life</span></div>'))
         return f'<div style="{shell}">{p["deco"]()}<div style="position:relative;width:{W}px;height:{H}px;padding:{pad};display:flex;flex-direction:column;justify-content:space-between;align-items:stretch">{inner}</div></div>'
     if L == "magazine":
-        pad = "70px 80px 80px" if kind == "post" else "170px 80px 210px"
+        pad = "190px 80px 70px" if kind == "post" else "230px 80px 210px"
         cover_lines = "".join(f'<div style="font-family:{INTER};font-size:26px;font-weight:800;letter-spacing:4px;color:{p["acc"]}">{E(t)}</div>' for t in ("KOSTENLOS", "OHNE WERBUNG", "OHNE E-MAIL"))
         foot = (f'<div style="width:100%;display:flex;justify-content:space-between;align-items:flex-end">'
                 f'<div style="display:flex;flex-direction:column;gap:22px">{cover_lines if kind == "post" else cta(p)}</div>{barcode()}</div>')
@@ -261,10 +261,10 @@ def reel_brand(p):
     L = p["look"]
     if L == "paper": return A("right:70px;bottom:140px", stamp(p, 190))
     if L == "pop": return A("left:70px;bottom:150px", sticker(p, 58))
-    if L == "poster": return A("left:80px;right:80px;top:150px", poster_meta(p))
-    if L == "magazine": return A("left:80px;right:80px;top:150px", masthead(p, 1080, 120))
+    if L == "poster": return A("left:80px;right:80px;top:215px", poster_meta(p))
+    if L == "magazine": return A("left:80px;right:80px;top:210px", masthead(p, 1080, 120))
     if L == "split": return vertical_brand(p, 1920) + A(f"left:90px;top:170px;display:flex;align-items:center;gap:18px;color:#fff;font-family:{POP};font-weight:700;font-size:36px;letter-spacing:6px", f'<img src="{LOGO}" style="width:62px;height:62px;border-radius:15px">EVENTUN')
     return ""
 
 # seasonal decoration that suits each look
-SEASON_VARIANT = dict(glow="lights", paper="stars", poster="flakes", pop="flakes", magazine="sparkle", split="snow")
+SEASON_VARIANT = dict(glow="lights", paper="paper", poster="flat", pop="comic", magazine="gold", split="lights")

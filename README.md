@@ -47,7 +47,7 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 - `excuses`: `excuses` [3 funny excuses, crossed out] + `lines`
 
 ## LOOKS — art directions (tools/looks.py) — MANDATORY VARIETY
-Every post, story, story2 and reel gets a `"look"`. The look changes the whole visual language (background, typography, highlight style, brand placement, CTA, seasonal decoration), the `"palette"` picks the colour family (xmas, pine, frost, midnight, neon, violet, night, sunset, cream, mint).
+Every post, story, story2 and reel gets a `"look"`. In December EVERY look automatically carries clear Christmas decoration in its own style (glow/split: glowing fairy lights + baubles + snow; paper: twine with paper-cut fir trees, stars and baubles; poster: flat graphic light garland + baubles + big snowflakes; pop: comic outlined lights + baubles + snowflakes; magazine: golden lights + baubles + sparkles + snow) — Christmas must be visible on every piece until 30 Dec, New Year on 31 Dec/1 Jan. The look changes the whole visual language (background, typography, highlight style, brand placement, CTA, seasonal decoration), the `"palette"` picks the colour family (xmas, pine, frost, midnight, neon, violet, night, sunset, cream, mint).
 - `glow` — dark neon gradients + light orbs, Inter (original style; fairy-light garland in December)
 - `paper` — warm paper with grain, washi tape, doodle stars, Lora serif with marker highlights, rubber-stamp logo, handwritten-style "→ eventun.de"
 - `poster` — Swiss poster: flat bold colour + grid, huge condensed UPPERCASE type, meta bar "EVENTUN · Nº <day> · <month>", black full-width CTA bar

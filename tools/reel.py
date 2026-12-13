@@ -62,7 +62,7 @@ def stage(p, inner, dur, show_brand=True):
     else:
         orbs = f'<div style="position:absolute;inset:0;animation:zoom {dur}s linear 0s both">{p["deco"]()}</div>'
         brand = _looks.reel_brand(p) if show_brand else ""
-        top = {"poster": 330, "magazine": 400, "split": 300}.get(L, 240)
+        top = {"poster": 390, "magazine": 460, "split": 300}.get(L, 260)
         bottom = {"paper": 380, "pop": 300}.get(L, 260)
         font = p["hfont"] if L != "poster" else FONT
     return (f'<div style="width:{W}px;height:{H}px;position:relative;overflow:hidden;color:{p["fg"]};font-family:{font};{p["bg"]}">'

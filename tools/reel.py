@@ -66,7 +66,7 @@ def stage(p, inner, dur, show_brand=True):
         bottom = {"paper": 380, "pop": 300}.get(L, 260)
         font = p["hfont"] if L != "poster" else FONT
     return (f'<div style="width:{W}px;height:{H}px;position:relative;overflow:hidden;color:{p["fg"]};font-family:{font};{p["bg"]}">'
-            f'{p["deco"]() if L == "glow" else ""}{orbs}<div style="position:absolute;left:90px;right:90px;top:{top}px;bottom:{bottom}px;display:flex;flex-direction:column;justify-content:center;gap:44px">{inner}</div>{brand}{deco}</div>')
+            f'{p["deco"]() if L == "glow" else ""}{orbs}<div data-content style="position:absolute;left:90px;right:90px;top:{top}px;bottom:{bottom}px;display:flex;flex-direction:column;justify-content:center;gap:44px">{inner}</div>{brand}{deco}</div>')
 
 def big(text, p, fs, start, align="left"):
     L = p.get("look", "glow")
@@ -303,6 +303,21 @@ def pick_style(style, seed, season):
     return REGULAR[(h // 4) % len(REGULAR)]
 
 # ---------------- rendering ----------------
+# reading-time rules (seconds)
+READ_PER_WORD = 0.21   # ~4.5 words per second (short, punchy social text)
+READ_PAUSE = 0.9       # extra beat to finish reading
+MAX_SCENE = 7.0        # never longer than this (keeps the reel snappy)
+MEASURE_JS = """() => { let last = 0;
+  document.getAnimations().forEach(a => { const t = a.effect.getTiming(); const d = +t.duration || 0, dl = +t.delay || 0;
+    if (t.iterations === Infinity || d >= 2500) return; last = Math.max(last, (dl + d) / 1000); });
+  const root = document.querySelector('[data-content]') || document.body;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let big = 0, small = 0, n;
+  while ((n = w.nextNode())) {
+    const k = n.textContent.replace(/EVENTUN|eventun[.]de|LINK IN DER BIO/gi, ' ').split(/\\s+/).filter(x => x.length > 1).length;
+    if (!k) continue; const fs = parseFloat(getComputedStyle(n.parentElement).fontSize);
+    if (fs >= 34) big += k; else small += k; }
+  return [last, big + small * 0.4]; }"""
+
 def vary_scenes(spec):
     """Give every scene its own look + palette (unless the scene sets them or spec["look_mode"] == "single").
     Neighbouring scenes never share look or palette; seeded per reel so each day differs."""
@@ -342,6 +357,16 @@ def render_reel(spec, out, frames_dir=None):
                 html, dur = scene_html(s, pal, spec.get("look", "glow"))
                 hp = os.path.join(tmp, f"s{si}.html"); open(hp, "w").write(html)
                 pg.goto("file://" + hp); pg.wait_for_timeout(250)
+                if s["type"] != "cover":
+                    # reading time: scene lasts until the last element has appeared + time to read every word
+                    last, words = pg.evaluate(MEASURE_JS)
+                    need = last * 0.6 + READ_PAUSE + words * READ_PER_WORD  # reading starts while elements pop in
+                    newdur = round(min(max(need, s.get("dur", DEFAULT_DUR[s["type"]])), MAX_SCENE), 2)
+                    print(f"  scene {si} {s['type']}: {words:.0f} words, last element at {last:.1f}s -> {newdur:.1f}s")
+                    if abs(newdur - dur) > 0.04:
+                        s["dur"] = newdur
+                        html, dur = scene_html(s, pal, spec.get("look", "glow"))
+                        open(hp, "w").write(html); pg.goto("file://" + hp); pg.wait_for_timeout(250)
                 pg.evaluate("document.getAnimations().forEach(a=>a.pause())")
                 nfr = int(round(dur * FPS)); total += nfr / FPS
                 if frames_dir:

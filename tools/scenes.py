@@ -42,7 +42,7 @@ def boarding(e, p, W):
             f'<div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:22px;letter-spacing:4px;opacity:.6">VON</div><div style="font-size:72px;font-weight:900;letter-spacing:-2px">{E(e["from"])}</div></div>'
             f'<svg width="80" height="80" viewBox="0 0 24 24" fill="#7A2BFF"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>'
             f'<div style="text-align:right"><div style="font-size:22px;letter-spacing:4px;opacity:.6">NACH</div><div style="font-size:72px;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8);-webkit-background-clip:text;color:transparent">{E(e["to"])}</div></div></div>'
-            f'<div style="display:flex;justify-content:space-between">{f3}</div></div>'
+            f'<div style="display:flex;justify-content:space-between;gap:28px">{f3}</div></div>'
             f'<div style="width:120px;border-left:4px dashed #ccc;padding:30px 24px;display:flex;gap:4px">{bar}</div></div>')
 
 # 3 music player: song, artist

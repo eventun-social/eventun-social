@@ -390,87 +390,91 @@
  {
   "post": {
    "template": "boarding",
+   "look": "poster",
    "palette": "frost",
-   "from": "CHAOS",
-   "to": "QUITT",
+   "kicker": "Heimfahrt-Ticket",
+   "from": "WG",
+   "to": "OMA",
    "fields": [
     [
-     "GATE",
-     "EVENTUN"
+     "DATUM",
+     "23.12."
     ],
     [
      "SITZ",
-     "Fairer Anteil"
+     "Mitte hinten"
     ],
     [
-     "DRAMA",
-     "Keins"
+     "GEPÄCK",
+     "7 Tüten"
     ]
    ],
-   "text": "Nächster Halt: <i>fair geteilt.</i>",
-   "caption": "✈️ Letzter Aufruf vor Weihnachten: alle Passagiere von CHAOS nach QUITT, bitte einsteigen. 🎄\n\nErstell einen EVENTUN-Raum für eure Reise, tragt jede Ausgabe ein und landet mit einem klaren Saldo für alle.\n\n💾 Speicher dir das für den nächsten Gruppentrip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #gruppenreise #reisenmitfreunden #roadtrip #urlaub #kostenteilen #reisetipps #reisebudget #freunde #geldsparen #lifehacks #reisen",
-   "look": "poster"
+   "text": "Spritgeld nach Hause? <i>Rechnet der Raum.</i>",
+   "caption": "🚗 Vier Leute, ein Kofferraum voller Geschenke und eine Tankquittung, die plötzlich niemandem gehört.\n\nLeg für die Heimfahrt einen EVENTUN-Raum an, trag Sprit und Raststätten-Snacks ein – wer wem wie viel schuldet, rechnet die App automatisch aus. Kostenlos und ohne Werbung.\n\n👯 Tagg den Menschen, der auf jeder Heimfahrt sofort einpennt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #fahrgemeinschaft #heimfahrt #weihnachten #feiertage #kostenteilen #roadtrip #freunde #familie #geldsparen #studentenleben #weihnachtszeit"
   },
   "story": {
    "template": "pizza",
+   "look": "pop",
    "palette": "xmas",
+   "kicker": "Raclette-Abend",
    "names": [
-    "Mia",
-    "Tom",
-    "Ana",
+    "Oma",
+    "Jule",
+    "Ben",
+    "Tarik",
     "Du"
    ],
-   "text": "Weihnachtsessen für vier. <i>Fair geteilt.</i>",
-   "look": "pop"
+   "text": "Wer hat <i>den Käse</i> bezahlt?"
   },
   "story2": {
    "template": "thought",
+   "look": "split",
    "palette": "midnight",
-   "name": "Gruppenchat",
-   "handle": "@wochenend_crew",
-   "quote": "Kann bitte mal jemand <i>rechnen?</i>",
-   "text": "Jemand? <i>EVENTUN.</i>",
-   "look": "paper"
+   "kicker": "Büro-Wichteln",
+   "name": "Wichtel-Orga",
+   "handle": "@wichteln_im_buero",
+   "quote": "15 € Limit. Gekommen ist <i>ein Duftbaum.</i>",
+   "text": "Budget per <i>Umfrage</i> festlegen."
   },
   "reel": {
+   "look": "magazine",
    "palette": "pine",
    "music": "funk",
    "scenes": [
     {
      "type": "cover",
-     "palette": "xmas",
      "lines": [
-      "Die dreisteste",
-      "Ausrede",
-      "<i>2026</i>"
+      "Die Ausrede",
+      "<i>des Jahres</i>"
      ],
      "emoji": "🤥",
-     "bar": "Platz 1 ist frech 😂"
+     "bar": "Kennst du garantiert 🙈"
     },
     {
      "type": "excuses",
-     "palette": "pine",
+     "title": "Dezember-Klassiker:",
      "excuses": [
-      "Mein Geld steckt im Geschenk",
-      "Ich zahl nach Weihnachten",
-      "Hab ich doch schon?"
+      "Geld ist im Lebkuchen",
+      "Das Christkind überweist",
+      "Das war doch Wichtelgeld!"
      ],
-     "text": "Ausreden verjähren. <i>Salden nicht.</i>"
+     "text": "Im Raum steht's <i>schwarz auf weiß.</i>"
     },
     {
-     "type": "bigword",
-     "palette": "xmas",
-     "word": "QUITT.",
-     "sub": "Heißt: <i>Wir sind quitt.</i>"
+     "type": "steps",
+     "title": "Ab jetzt <i>ausredenfrei:</i>",
+     "steps": [
+      "Raum anlegen – nur Benutzername",
+      "Freunde per QR-Code oder Link reinholen",
+      "Ausgaben rein, Salden kommen automatisch"
+     ]
     },
     {
      "type": "cta",
-     "palette": "midnight",
-     "text": "Keine <i>Ausreden mehr.</i>"
+     "text": "Lebkuchen-Ausreden <i>zählen nicht.</i>"
     }
    ],
-   "caption": "Welche Ausrede hast du diese Woche gehört? 😅\n\nMit EVENTUN ist der Saldo immer sichtbar. Ausreden funktionieren da nicht mehr so richtig.\n\n💬 Schreib „RAUM“, wenn deine Gruppe das braucht.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #lustig #freunde #memes #humor #gruppenreise #kostenteilen #wgleben #geldsparen #alltag #freundschaft #reels",
-   "look": "magazine"
+   "caption": "„Ich zahl dir das nach den Feiertagen zurück“ – klingt vertraut? 🤥\n\nIn eurem gemeinsamen Raum landet jede Ausgabe sofort bei allen, und die App zeigt automatisch, wer wem was schuldet. Da hilft auch kein Lebkuchen-Argument mehr.\n\n💬 Kommentier „LEBKUCHEN“, wenn du die beste Ausrede schon mal gehört hast.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #ausreden #weihnachten #advent #freunde #clique #kostenteilen #geldsparen #lustig #humor #weihnachtszeit #reels"
   }
  },
  {

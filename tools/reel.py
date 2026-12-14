@@ -171,8 +171,8 @@ def sc_excuses(s, p):
     ex = ""
     for i, t in enumerate(s["excuses"]):
         t0 = 0.3 + i * 0.7
-        ex += (f'<div style="position:relative;align-self:flex-start;padding:30px 40px;border-radius:36px;background:{"rgba(255,255,255,.1)" if p["dark"] else "#FFFFFF"};font-size:54px;font-weight:700;{anim("slideL", t0, .4)}">“{E(t)}”'
-               f'<div style="position:absolute;left:24px;right:24px;top:50%;height:10px;border-radius:5px;background:#FF2DA8;transform-origin:left;animation:strike .3s ease-out {t0 + .45}s both"></div></div>')
+        ex += (f'<div style="position:relative;align-self:flex-start;padding:30px 40px;border-radius:36px;background:{"rgba(255,255,255,.1)" if p["dark"] else "#FFFFFF"};font-size:54px;font-weight:700;{anim("slideL", t0, .4)}">„{E(t)}“'
+               f'<div style="position:absolute;left:24px;right:24px;top:54%;height:6px;border-radius:3px;background:#FF2DA8;opacity:.85;box-shadow:0 0 0 2px rgba(0,0,0,.15);transform-origin:left;animation:strike .3s ease-out {t0 + .45}s both"></div></div>')
     return (f'<div style="font-size:40px;font-weight:800;letter-spacing:8px;opacity:.7;{anim("fade", 0, .3)}">{E(s.get("title","TOP-AUSREDEN"))}</div>'
             f'<div style="display:flex;flex-direction:column;gap:30px">{ex}</div>' + (big(s["text"], p, fs_for(s["text"], 104, 92, 80, 72), 0.4 + len(s["excuses"]) * 0.7) if s.get("text") else ""))
 

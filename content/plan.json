@@ -479,90 +479,115 @@
  },
  {
   "post": {
-   "template": "meme",
-   "palette": "night",
-   "setup": [
-    "Nobody:",
-    "Absolutely nobody:",
-    "Me after the group trip:"
+   "template": "receipt",
+   "look": "paper",
+   "palette": "xmas",
+   "title": "Mamas Weihnachtsgeschenk",
+   "items": [
+    [
+     "Kaschmirschal",
+     "89,00 €"
+    ],
+    [
+     "Rentier-Geschenkpapier",
+     "4,99 €"
+    ],
+    [
+     "Karte, 1 Unterschrift",
+     "2,50 €"
+    ],
+    [
+     "Lisas Nerven",
+     "unbezahlbar"
+    ]
    ],
-   "punch": "“Already split it. <i>You’re welcome.</i>”",
-   "caption": "Become the most useful person in your friend group in seconds 🦸\n\nCreate a room, add the trip costs, share it. EVENTUN calculates who owes whom. Your friends will call you a genius (we won’t tell them).\n\n➕ Follow @eventun.de for daily money-drama prevention.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+   "total": "96,49 €",
+   "text": "Drei Geschwister? <i>Der Raum rechnet.</i>",
+   "caption": "🎁 Drei Geschwister, ein Schal für Mama und die große Frage unterm Baum: Wer hat das eigentlich ausgelegt?\n\nMacht fürs Familiengeschenk einen gemeinsamen Raum auf. Wer bezahlt hat, trägt's ein – EVENTUN zeigt sofort, wer wem noch etwas zurückgibt. Kostenlos, ohne Werbung, Anmeldung nur mit Benutzername.\n\n📨 Schick das deinen Geschwistern, bevor wieder jemand „Ich überweis es nach Silvester“ sagt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #weihnachtsgeschenke #geschenkideen #geschwister #familie #weihnachten #bescherung #kostenteilen #geldsparen #lustig #adventszeit #weihnachtsshopping"
   },
   "story": {
-   "template": "arch",
-   "lines": [
-    "Be the hero",
-    "your group",
-    "*needs.*"
-   ]
+   "template": "player",
+   "look": "magazine",
+   "palette": "violet",
+   "kicker": "Advents-Playlist",
+   "song": "Alle Jahre wieder (zahlt Tim)",
+   "artist": "Die Plätzchenbande",
+   "text": "Neuer Advents-Hit: <i>Tim kriegt’s zurück.</i>"
   },
   "story2": {
-   "template": "ring",
-   "badge": "€?",
-   "lines": [
-    "Who paid",
-    "*tonight?*"
-   ]
+   "template": "tripmap",
+   "look": "glow",
+   "palette": "neon",
+   "kicker": "Skitrip mit der Clique",
+   "stops": [
+    "Tanke",
+    "Skipass",
+    "Hüttenabend",
+    "Abrechnung"
+   ],
+   "tag": "4 Leute · 1 Hütte",
+   "text": "Pistenspaß rauf, <i>Zettelchaos runter.</i>"
   },
   "reel": {
-   "palette": "mint",
-   "music": "jingle",
+   "look": "poster",
+   "palette": "frost",
+   "music": "sleigh",
    "scenes": [
     {
-     "type": "hook",
-     "palette": "mint",
-     "label": "POV:",
+     "type": "cover",
      "lines": [
-      "Your flatmate asks",
-      "<i>who paid the internet.</i>"
+      "Fondue in",
+      "<i>Franken</i>",
+      "bezahlt?"
+     ],
+     "emoji": "🧀",
+     "bar": "Wer rechnet das jetzt um? 🤯"
+    },
+    {
+     "type": "quiz",
+     "question": "Skihütte in der Schweiz. Wer rechnet Franken in Euro um?",
+     "options": [
+      "Der Mathe-Leistungskurs",
+      "Opas Taschenrechner",
+      "Niemand nach dem Après-Ski",
+      "EVENTUN mit EZB-Kursen"
      ]
     },
     {
      "type": "app",
-     "palette": "violet",
-     "text": "Flatshare costs, <i>sorted.</i>",
-     "room": "Flat 3B",
+     "text": "Franken rein, <i>Euro raus.</i>",
+     "room": "Skihütte 🎿",
      "items": [
       [
-       "Leo",
-       "Internet",
-       "40 €"
+       "Mia",
+       "Fondue",
+       "96 CHF",
+       "Essen"
       ],
       [
-       "Sara",
-       "Groceries",
-       "63 €"
+       "Jan",
+       "Skibus",
+       "48 CHF",
+       "Fahrt"
       ],
       [
-       "You",
-       "Cleaning stuff",
-       "18 €"
+       "Du",
+       "Kaminholz",
+       "25 €",
+       "Hütte"
       ]
      ],
      "balance": [
-      "Leo owes Sara",
-      "11,50 €"
-     ]
-    },
-    {
-     "type": "features",
-     "palette": "sunset",
-     "title": "Made for <i>flat life.</i>",
-     "items": [
-      "Recurring fixed costs",
-      "Group chat",
-      "Fair settlement"
+      "Du an Mia",
+      "34,70 €"
      ]
     },
     {
      "type": "cta",
-     "palette": "night",
-     "text": "Flat peace, <i>finally.</i>",
-     "sub": "Free · no email · no ads"
+     "text": "Pulverschnee statt <i>Umrechnungsfrust.</i>"
     }
    ],
-   "caption": "Flatshare life: rent, internet, groceries… and the eternal question “who paid?” 🏠\n\nEVENTUN handles recurring fixed costs and one-off expenses in the same room and shows who owes whom.\n\n💬 Comment “ROOM” if your group needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #flatshare #roommates #studentlife #sharedliving #splitthebill #roommateproblems #studentbudget #wglife #reels #moneytips #lifehacks"
+   "caption": "Fondue in Franken, Skibus in Franken, Kaminholz in Euro – und der Taschenrechner hat Frostbeulen 🎿\n\nBei EVENTUN landet jeder Betrag in der Währung, in der du ihn bezahlt hast. Umgerechnet wird mit den Kursen der EZB – und am Ende steht klar da, wer bei wem in der Kreide steht.\n\n🔖 Merk's dir für die erste Skifahrt im neuen Jahr.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #skiurlaub #skifahren #winterurlaub #schweiz #apresski #freunde #gruppenreise #kostenteilen #geldsparen #wintermood #reels"
   }
  },
  {

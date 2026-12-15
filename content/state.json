@@ -1,5 +1,5 @@
 {
- "next": 9,
+ "next": 10,
  "log": [
   "2026-12-06: plan[0] scheduled (v2, replaced first test)",
   "2026-12-07: plan[1] scheduled (caption hook reworded: single image, not a carousel)",
@@ -10,6 +10,7 @@
   "2026-12-12: plan[6] scheduled (story, post, reel, story2; story2 slider question shortened to 'How awkward is chasing money?' and headline to 'Skip the awkward.' to avoid one-word wraps; reel caption hook reworded so it no longer repeats plan[7]'s caption)",
   "2026-12-13: plan[7] scheduled (music: sleigh, cover: Jede Feier / hat einen / Kevin. | Ist es deiner? 👀; story2 switched glass→search (glass used 12-10), app example amounts fixed so the balance is correct, caption hooks trimmed to one emoji, festive hashtags added)",
   "2026-12-13: 18:00 reel and 20:00 story2 replaced by new versions (reel look pop/xmas 'Wer zahlt die nächste Runde?', music house; story2 horoscope look paper/pine); looks system + textcheck introduced",
-  "2026-12-14: plan[8] scheduled (looks: poster/pop/split/magazine, music: funk, cover: Die Ausrede / des Jahres | Kennst du garantiert 🙈; plan[8] fully rewritten for December: Heimfahrt-Bordkarte, Raclette, Büro-Wichteln, Lebkuchen-Ausreden; story2 look paper→split (paper used yesterday); reel scenes changed to cover/excuses/steps/cta for a real feature; boarding field gap fixed in scenes.py; excuse strike line thinner + German quotes in reel.py; Buffer assets uploaded via upload_asset ids)"
+  "2026-12-14: plan[8] scheduled (looks: poster/pop/split/magazine, music: funk, cover: Die Ausrede / des Jahres | Kennst du garantiert 🙈; plan[8] fully rewritten for December: Heimfahrt-Bordkarte, Raclette, Büro-Wichteln, Lebkuchen-Ausreden; story2 look paper→split (paper used yesterday); reel scenes changed to cover/excuses/steps/cta for a real feature; boarding field gap fixed in scenes.py; excuse strike line thinner + German quotes in reel.py; Buffer assets uploaded via upload_asset ids)",
+  "2026-12-15: plan[9] scheduled (looks: paper/magazine/glow/poster, music: sleigh, cover: Fondue in / Franken / bezahlt? 🧀 | Wer rechnet das jetzt um? 🤯; plan[9] fully rewritten from English into German December theme: Geschenk-Kassenbon für Mama (receipt), Advents-Playlist (player), Skitrip-Route (tripmap), Ski-Reel cover/quiz/app/cta with CHF→EUR via EZB-Kurse; post receipt line shortened + headline shortened to avoid wraps; no new layout needed (forecast on 12-11))"
  ]
 }

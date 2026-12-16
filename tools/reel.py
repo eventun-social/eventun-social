@@ -146,7 +146,8 @@ def sc_features(s, p):
 
 def sc_bigword(s, p):
     n = len(s["word"]); fs = 340 if n <= 5 else 270 if n <= 7 else 200
-    return (f'<div style="font-size:{fs}px;font-weight:900;letter-spacing:-0.05em;line-height:.9;text-align:center;{p["ac"]};{anim("slam", 0.1, .55, "cubic-bezier(.2,.8,.3,1)")}">{E(s["word"])}</div>'
+    fs = min(fs, int(860 / (0.74 * max(n, 1))))  # always fit the width, also in wide serif looks
+    return (f'<div style="font-size:{fs}px;font-weight:900;letter-spacing:-0.05em;line-height:.9;text-align:center;white-space:nowrap;{p["ac"]};{anim("slam", 0.1, .55, "cubic-bezier(.2,.8,.3,1)")}">{E(s["word"])}</div>'
             + (big(s["sub"], p, fs_for(s["sub"], 96, 84, 72, 64), 0.8, "center") if s.get("sub") else ""))
 
 def sc_breaking(s, p):

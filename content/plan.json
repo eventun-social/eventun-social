@@ -593,86 +593,98 @@
  {
   "post": {
    "template": "sticky",
-   "palette": "sunset",
+   "look": "pop",
+   "palette": "midnight",
+   "kicker": "WG-Kühlschrank im Advent",
    "notes": [
-    "Tom owes 12 €?",
-    "Who paid the gas??",
-    "IOU 1 pizza",
-    "Just use EVENTUN."
+    "Wer hat die Lichterkette gekauft?",
+    "3× Butter fürs Backen!!",
+    "Baum-Spende? Bitte melden",
+    "Liegt alles im WG-Raum 🎄"
    ],
-   "text": "Your fridge door <i>deserves better.</i>",
-   "caption": "If your fridge looks like this, we need to talk 🗒️\n\nSwap the sticky notes for one shared EVENTUN room. Every expense saved, every balance clear.\n\n💬 Drop a 💸 if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #flatshare #roommates #studentlife #sharedliving #splitthebill #roommateproblems #studentbudget #wglife #relatable #moneytips #lifehacks"
+   "text": "Die Kühlschranktür ist <i>kein Kassenbuch.</i>",
+   "caption": "🗒️ Wenn an eurer Kühlschranktür mehr Schulden hängen als Weihnachtskarten, ist es Zeit für ein Upgrade.\n\nMacht für die WG einen Raum bei EVENTUN auf: Lichterkette, Tannenbaum und Backbutter kommen als Posten rein, und mit einem Blick siehst du, wer noch im Minus hängt. Internet oder Putzmittel hinterlegt ihr einmalig als Fixkosten.\n\n🧲 Zeig das der Person in deiner WG, die nie einen Zettel abhängt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #wg #wgleben #mitbewohner #wgküche #advent #weihnachten #studentenleben #kostenteilen #geldsparen #lustig #weihnachtszeit"
   },
   "story": {
-   "template": "search",
-   "palette": "mint",
-   "query": "how to split costs with fri",
-   "suggestions": [
-    "how to split costs with friends without fighting",
-    "how to remind a friend to pay back",
-    "eventun.de"
+   "template": "week",
+   "look": "poster",
+   "palette": "pine",
+   "kicker": "Plätzchen-Woche",
+   "days": [
+    "Rezept von Oma",
+    "Mehl gekauft",
+    "Butter vergessen",
+    "Ausstecher geliehen",
+    "Blech verkohlt",
+    "Dose voll!",
+    "Zutaten im Raum ✓"
    ],
-   "text": "Stop googling. <i>Start splitting.</i>"
+   "text": "Zusammen gebacken, <i>sauber verrechnet.</i>"
   },
   "story2": {
-   "template": "scoreboard",
-   "palette": "sunset",
-   "left": "YOU",
-   "right": "MATH",
-   "ls": "3",
-   "rs": "0",
-   "status": "TONIGHT",
-   "text": "You win. <i>Every time.</i>"
+   "template": "search",
+   "look": "split",
+   "palette": "xmas",
+   "kicker": "Weihnachtsmarkt-Abend",
+   "query": "tassenpfand glühwein wer hat",
+   "suggestions": [
+    "tassenpfand zurück oder mitnehmen",
+    "wer hat die dritte runde spendiert",
+    "eventun.de – Runde notieren"
+   ],
+   "text": "Pfand kommt zurück. <i>Die Runde auch.</i>"
   },
   "reel": {
+   "look": "glow",
    "palette": "violet",
-   "music": "trap",
+   "music": "synthwave",
    "scenes": [
     {
-     "type": "steps",
-     "palette": "mint",
-     "title": "Split a trip in <i>3 steps.</i>",
-     "steps": [
-      "Create a room",
-      "Share the invite link",
-      "Add expenses"
+     "type": "cover",
+     "lines": [
+      "Gans oder",
+      "<i>Tofu?</i>"
+     ],
+     "emoji": "🍗",
+     "bar": "Oma hat schon gewählt 👀"
+    },
+    {
+     "type": "breaking",
+     "headline": "Familienchat diskutiert das Heiligabend-Menü seit dem 1. Advent",
+     "ticker": "Onkel Bernd will Raclette +++ Tante Gabi bringt Kartoffelsalat +++ Der Hund stimmt für Gans"
+    },
+    {
+     "type": "chat",
+     "group": "Familie 🎄",
+     "bubbles": [
+      [
+       "Mama",
+       "Gans wie jedes Jahr?",
+       "l"
+      ],
+      [
+       "Lena",
+       "Bin seit März vegan 🌱",
+       "l"
+      ],
+      [
+       "Du",
+       "Ich starte eine Abstimmung in unserem Raum 🗳️",
+       "r"
+      ]
      ]
     },
     {
-     "type": "app",
-     "palette": "neon",
-     "text": "And that’s <i>literally it.</i>",
-     "room": "Ski Weekend",
-     "items": [
-      [
-       "Emma",
-       "Lift passes",
-       "210 €"
-      ],
-      [
-       "Paul",
-       "Fuel",
-       "72 €"
-      ],
-      [
-       "You",
-       "Fondue night",
-       "54 €"
-      ]
-     ],
-     "balance": [
-      "Paul owes Emma",
-      "38,00 €"
-     ]
+     "type": "bigword",
+     "word": "UMFRAGE",
+     "sub": "Alle tippen, danach landet der Einkauf direkt in der Abrechnung."
     },
     {
      "type": "cta",
-     "palette": "violet",
-     "text": "Your trip. <i>Fairly split.</i>",
-     "sub": "Free · no email · no ads"
+     "text": "Diesmal entscheidet <i>die Mehrheit.</i>"
     }
    ],
-   "caption": "Faster than deciding where to eat ⏱️\n\nCreate a room, invite friends with a link or QR code, add expenses. EVENTUN does the maths.\n\n💾 Save this for your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #reels #moneytips #wanderlust"
+   "caption": "Jedes Jahr dieselbe Frage am Familientisch: Gans, Raclette oder doch Tofu-Braten? 🗳️\n\nStellt sie als Abstimmung in euren Familienraum bei EVENTUN, lasst alle tippen und notiert danach den Einkauf. Wer am Ende wem etwas zurückgibt, erledigt die Abrechnung von selbst – gratis und werbefrei.\n\n🍽️ Verrat uns in den Kommentaren, was bei euch an Heiligabend auf den Teller kommt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #heiligabend #weihnachtsessen #familie #weihnachten #umfrage #familienchat #kostenteilen #festtagsessen #lustig #weihnachtszeit #reels"
   }
  },
  {

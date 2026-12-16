@@ -1,5 +1,5 @@
 {
- "next": 10,
+ "next": 11,
  "log": [
   "2026-12-06: plan[0] scheduled (v2, replaced first test)",
   "2026-12-07: plan[1] scheduled (caption hook reworded: single image, not a carousel)",
@@ -11,6 +11,7 @@
   "2026-12-13: plan[7] scheduled (music: sleigh, cover: Jede Feier / hat einen / Kevin. | Ist es deiner? 👀; story2 switched glass→search (glass used 12-10), app example amounts fixed so the balance is correct, caption hooks trimmed to one emoji, festive hashtags added)",
   "2026-12-13: 18:00 reel and 20:00 story2 replaced by new versions (reel look pop/xmas 'Wer zahlt die nächste Runde?', music house; story2 horoscope look paper/pine); looks system + textcheck introduced",
   "2026-12-14: plan[8] scheduled (looks: poster/pop/split/magazine, music: funk, cover: Die Ausrede / des Jahres | Kennst du garantiert 🙈; plan[8] fully rewritten for December: Heimfahrt-Bordkarte, Raclette, Büro-Wichteln, Lebkuchen-Ausreden; story2 look paper→split (paper used yesterday); reel scenes changed to cover/excuses/steps/cta for a real feature; boarding field gap fixed in scenes.py; excuse strike line thinner + German quotes in reel.py; Buffer assets uploaded via upload_asset ids)",
-  "2026-12-15: plan[9] scheduled (looks: paper/magazine/glow/poster, music: sleigh, cover: Fondue in / Franken / bezahlt? 🧀 | Wer rechnet das jetzt um? 🤯; plan[9] fully rewritten from English into German December theme: Geschenk-Kassenbon für Mama (receipt), Advents-Playlist (player), Skitrip-Route (tripmap), Ski-Reel cover/quiz/app/cta with CHF→EUR via EZB-Kurse; post receipt line shortened + headline shortened to avoid wraps; no new layout needed (forecast on 12-11))"
+  "2026-12-15: plan[9] scheduled (looks: paper/magazine/glow/poster, music: sleigh, cover: Fondue in / Franken / bezahlt? 🧀 | Wer rechnet das jetzt um? 🤯; plan[9] fully rewritten from English into German December theme: Geschenk-Kassenbon für Mama (receipt), Advents-Playlist (player), Skitrip-Route (tripmap), Ski-Reel cover/quiz/app/cta with CHF→EUR via EZB-Kurse; post receipt line shortened + headline shortened to avoid wraps; no new layout needed (forecast on 12-11))",
+  "2026-12-16: plan[10] scheduled (looks: post pop / story poster / story2 split / reel glow, music: synthwave, cover: Gans oder / Tofu? | Oma hat schon gewählt 👀; plan[10] fully rewritten from English into German December theme: WG-Kühlschrank sticky notes, Plätzchen-Woche (week), Glühwein-Tassenpfand (search), Heiligabend-Umfrage reel cover/breaking/chat/bigword/cta (no app mock, feature: polls); reel bigword now auto-fits width (UMFRAGE was cut off in magazine serif); story2 headline shortened to clear the vertical brand line; no new layout needed (forecast on 12-11); Buffer assets uploaded via upload_asset ids)"
  ]
 }

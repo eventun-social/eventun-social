@@ -197,7 +197,7 @@ def sc_cta(s, p):
             + f'<div style="align-self:center;font-size:36px;font-weight:700;letter-spacing:6px;opacity:.7;{anim("fade", 1.6, .4)}">LINK IN DER BIO</div>')
 
 def sc_cover(s, p):
-    """Static thumbnail banner shown ~1 s at the start = the reel's cover on the profile grid (cover frame 0.5 s).
+    """Static thumbnail banner shown 2 s at the start = the reel's cover on the profile grid (cover frame 1.0 s).
     lines: 2-3 very short lines (<i>..</i> = marker highlight), emoji: one big emoji, tag: top pill, bar: bottom teaser."""
     import render as _render
     tag = s.get("tag") or "EVENTUN"  # brand pill; no "edition" labels
@@ -227,7 +227,7 @@ def sc_cover(s, p):
 
 SCENES = dict(cover=sc_cover, hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,
               quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta)
-DEFAULT_DUR = dict(cover=1.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6)
+DEFAULT_DUR = dict(cover=2.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6)
 
 import season as _seasonmod
 _SEASON_KF = _seasonmod.KEYFRAMES
@@ -305,17 +305,18 @@ def pick_style(style, seed, season):
 
 # ---------------- rendering ----------------
 # reading-time rules (seconds)
-READ_PER_WORD = 0.21   # ~4.5 words per second (short, punchy social text)
-READ_PAUSE = 0.9       # extra beat to finish reading
-MAX_SCENE = 7.0        # never longer than this (keeps the reel snappy)
+READ_PER_WORD = 0.17   # per word of real reading text
+READ_PAUSE = 1.6       # base time: look at the scene + finish reading
+MAX_SCENE = 5.8        # never longer (no boring long scenes)
+MIN_SCENE = 3.2        # never shorter (nothing flashes away unread)
 MEASURE_JS = """() => { let last = 0;
   document.getAnimations().forEach(a => { const t = a.effect.getTiming(); const d = +t.duration || 0, dl = +t.delay || 0;
     if (t.iterations === Infinity || d >= 2500) return; last = Math.max(last, (dl + d) / 1000); });
   const root = document.querySelector('[data-content]') || document.body;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let big = 0, small = 0, n;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let big = 0, small = 0, n; const seen = new Set();
   while ((n = w.nextNode())) {
-    const k = n.textContent.replace(/EVENTUN|eventun[.]de|LINK IN DER BIO/gi, ' ').split(/\\s+/).filter(x => x.length > 1).length;
-    if (!k) continue; const fs = parseFloat(getComputedStyle(n.parentElement).fontSize);
+    const k = new Set(n.textContent.replace(/EVENTUN|eventun[.]de|LINK IN DER BIO/gi, ' ').toLowerCase().split(/[\\s·]+/).filter(x => x.length > 1)).size;
+    const key = n.textContent.trim(); if (!k || seen.has(key)) continue; seen.add(key); const fs = parseFloat(getComputedStyle(n.parentElement).fontSize);
     if (fs >= 34) big += k; else small += k; }
   return [last, big + small * 0.4]; }"""
 
@@ -361,8 +362,8 @@ def render_reel(spec, out, frames_dir=None):
                 if s["type"] != "cover":
                     # reading time: scene lasts until the last element has appeared + time to read every word
                     last, words = pg.evaluate(MEASURE_JS)
-                    need = last * 0.6 + READ_PAUSE + words * READ_PER_WORD  # reading starts while elements pop in
-                    newdur = round(min(max(need, s.get("dur", DEFAULT_DUR[s["type"]])), MAX_SCENE), 2)
+                    need = last * 0.3 + READ_PAUSE + words * READ_PER_WORD  # reading starts while elements pop in
+                    newdur = round(min(max(need, MIN_SCENE), MAX_SCENE), 2)  # balanced window; plan "dur" ignored
                     print(f"  scene {si} {s['type']}: {words:.0f} words, last element at {last:.1f}s -> {newdur:.1f}s")
                     if abs(newdur - dur) > 0.04:
                         s["dur"] = newdur

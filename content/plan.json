@@ -689,92 +689,103 @@
  },
  {
   "post": {
-   "template": "chat",
-   "palette": "cream",
-   "group": "Roomies",
-   "bubbles": [
-    [
-     "Lisa",
-     "Who ate my yogurt?",
-     "l"
-    ],
-    [
-     "Ben",
-     "Who paid the internet??",
-     "l"
-    ],
-    [
-     "You",
-     "Yogurt: unsolved. Internet: check EVENTUN.",
-     "r"
-    ]
+   "template": "quiz",
+   "look": "magazine",
+   "palette": "frost",
+   "kicker": "Geschwister-Geschenk für Mama",
+   "text": "Ein Päckchen, <i>drei Absender.</i>",
+   "options": [
+    "Die Älteste, traditionell",
+    "Wer's vergessen hat, zahlt",
+    "Weiß nach Silvester keiner mehr",
+    "Im Familienraum notiert 🎁"
    ],
-   "text": "Some mysteries <i>EVENTUN can solve.</i>",
-   "caption": "We can’t find your yogurt. But we can tell you who paid the internet 🥛\n\nShared costs in your flat? Put them in one EVENTUN room and everyone sees the balance. Yogurt thieves sold separately.\n\n💬 Drop a 💸 if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #flatshare #roommates #studentlife #sharedliving #splitthebill #roommateproblems #studentbudget #wglife #relatable #moneytips #lifehacks"
+   "caption": "🎁 Drei Geschwister legen für Mamas Geschenk zusammen – und am 27. erinnert sich keiner, wessen Kreditkarte geglüht hat.\n\nLegt bei EVENTUN einen Familienraum an, tragt den Kauf als Posten ein, und die Abrechnung rechnet aus, welches Geschwisterkind noch etwas rüberschiebt. Anmelden klappt nur mit Benutzernamen, ganz ohne Mailadresse.\n\n📨 Leite das an deine Geschwister weiter, solange der Kassenzettel noch lesbar ist.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #weihnachtsgeschenk #geschwister #familie #geschenkideen #weihnachten #advent #kostenteilen #gemeinsamschenken #geldsparen #humor #weihnachtszeit"
   },
   "story": {
-   "template": "ticket",
-   "lines": [
-    "Roommate",
-    "drama?",
-    "*Cancelled.*"
-   ]
+   "template": "countdown",
+   "look": "paper",
+   "palette": "midnight",
+   "kicker": "Noch 7 Tage bis Heiligabend",
+   "steps": [
+    "Tanne ins Auto quetschen",
+    "Geschenke einpacken",
+    "Belege eintippen"
+   ],
+   "text": "Bescherung mit <i>klaren Verhältnissen.</i>"
   },
   "story2": {
-   "template": "choice",
-   "lines": [
-    "Tonight’s",
-    "dinner bill?"
-   ],
-   "options": [
-    "Long calculation",
-    "EVENTUN"
-   ]
+   "template": "scoreboard",
+   "look": "pop",
+   "palette": "neon",
+   "kicker": "Hüttenabend-Bilanz",
+   "left": "Jagatee",
+   "right": "Notiert",
+   "ls": "5",
+   "rs": "5",
+   "status": "HÜTTENZAUBER",
+   "text": "Jede Runde kommt <i>auf den Deckel.</i>"
   },
   "reel": {
-   "palette": "night",
-   "music": "house",
+   "look": "poster",
+   "palette": "pine",
+   "music": "jingle",
    "scenes": [
     {
-     "type": "chat",
-     "palette": "night",
-     "group": "Euro trip",
-     "bubbles": [
-      [
-       "Ana",
-       "I paid the hostel in Prague",
-       "l"
-      ],
-      [
-       "Leo",
-       "I paid dinner in forints??",
-       "l"
-      ],
-      [
-       "You",
-       "Relax. EVENTUN converts it.",
-       "r"
-      ]
+     "type": "cover",
+     "lines": [
+      "Wem gehört",
+      "<i>die Tanne</i>",
+      "eigentlich?"
+     ],
+     "emoji": "🎄",
+     "bar": "Drei sagen: ich 🙋",
+     "palette": "pine"
+    },
+    {
+     "type": "hook",
+     "label": "Heiligabend, 18 Uhr:",
+     "lines": [
+      "Drei Verwandte haben",
+      "<i>dieselbe Tanne</i>",
+      "gekauft."
      ]
     },
     {
-     "type": "features",
-     "palette": "violet",
-     "title": "Abroad? <i>Easy.</i>",
+     "type": "app",
+     "text": "Tanne? Lichter? <i>Belegt.</i>",
+     "room": "Heiligabend 🎄",
      "items": [
-      "Add costs in any currency",
-      "ECB exchange rates built in",
-      "One clear balance"
+      [
+       "Papa",
+       "Nordmanntanne",
+       "60 €",
+       "Baum"
+      ],
+      [
+       "Jana",
+       "Lichterkette",
+       "24 €",
+       "Deko"
+      ],
+      [
+       "Tim",
+       "Gans vom Markt",
+       "42 €",
+       "Essen"
+      ]
+     ],
+     "balance": [
+      "Jana an Papa",
+      "18 €"
      ]
     },
     {
      "type": "cta",
-     "palette": "sunset",
-     "text": "Any currency. <i>One balance.</i>",
-     "sub": "Free · no email · no ads"
+     "text": "Die Tanne hat <i>genau einen Käufer.</i>"
     }
    ],
-   "caption": "Euro, crowns, forints… and one very confused group chat 🌍\n\nEVENTUN converts expenses with current ECB exchange rates, so your group sees one clear balance.\n\n💾 Save this for your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #reels #moneytips #wanderlust"
+   "caption": "Bescherung läuft, Kerzen brennen – und plötzlich will jeder den Weihnachtsbaum gekauft haben 🎄\n\nTragt Tanne, Lichterkette und Gänsebraten bei EVENTUN als Posten für die ganze Sippe ein. Wer was vorgestreckt hat, ist dort festgehalten, und die Abrechnung verrät, wer wem welchen Betrag zurückgibt. Werbefrei, gratis und auf Servern in Deutschland.\n\n🔁 Teil das in der Familiengruppe, bevor die Baumfrage wieder hochkocht.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #weihnachtsbaum #bescherung #heiligabend #familie #weihnachten #familienchat #kostenteilen #festtage #humor #advent #reels"
   }
  },
  {

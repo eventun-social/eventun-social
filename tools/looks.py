@@ -237,11 +237,15 @@ def frame(kind, p, visual, e, top=None, hlfn=None, fs_for=None, kicker=None):
                  + (cta(p) if kind == "story" else f'<div style="width:100%;display:flex;justify-content:space-between;border-top:3px solid rgba(255,255,255,.85);padding-top:20px;font-family:{COND};font-weight:700;font-size:34px;letter-spacing:3px;text-transform:uppercase"><span>Tune your events</span><span>balance your life</span></div>'))
         return f'<div style="{shell}">{p["deco"]()}<div style="position:relative;width:{W}px;height:{H}px;padding:{pad};display:flex;flex-direction:column;justify-content:space-between;align-items:stretch">{inner}</div></div>'
     if L == "magazine":
-        pad = "190px 80px 70px" if kind == "post" else "230px 80px 210px"
-        cover_lines = "".join(f'<div style="font-family:{INTER};font-size:26px;font-weight:800;letter-spacing:4px;color:{p["acc"]}">{E(t)}</div>' for t in rot(FACTS, 3))
+        pad = "190px 80px 50px" if kind == "post" else "230px 80px 210px"
+        cover_lines = "".join(f'<div style="font-family:{INTER};font-size:26px;font-weight:800;letter-spacing:4px;color:{p["acc"]}">{E(t)}</div>' for t in rot(FACTS, 2 if kind == "post" else 3))
         foot = (f'<div style="width:100%;display:flex;justify-content:space-between;align-items:flex-end">'
                 f'<div style="display:flex;flex-direction:column;gap:22px">{cover_lines if kind == "post" else cta(p)}</div>{barcode()}</div>')
-        inner = masthead(p, W, 132 if kind == "post" else 150) + f'<div style="display:flex;flex-direction:column;gap:44px;width:100%">{kick}{top or ""}{visual}{head}</div>' + foot
+        if kind == "post":  # compact single-row cover lines so tall scenes (quiz, chat) still fit
+            cover_lines = f'<div style="font-family:{INTER};font-size:26px;font-weight:800;letter-spacing:4px;color:{p["acc"]}">{" · ".join(E(t) for t in rot(FACTS, 2))}</div>'
+            foot = (f'<div style="width:100%;display:flex;justify-content:space-between;align-items:flex-end">'
+                    f'<div>{cover_lines}</div>{barcode()}</div>')
+        inner = masthead(p, W, 132 if kind == "post" else 150) + f'<div style="display:flex;flex-direction:column;gap:{32 if kind == "post" else 44}px;width:100%">{kick}{top or ""}{visual}{head}</div>' + foot
         return f'<div style="{shell}">{p["deco"]()}<div style="position:relative;width:{W}px;height:{H}px;padding:{pad};display:flex;flex-direction:column;justify-content:space-between">{inner}</div></div>'
     if L == "paper":
         pad = "110px 100px 90px" if kind == "post" else "230px 96px 230px"

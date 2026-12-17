@@ -102,8 +102,8 @@ def horoscope(e, p, W):
 # 9 quiz: options [4]
 def quiz(e, p, W):
     L = "ABCD"
-    ops = "".join(f'<div style="display:flex;align-items:center;gap:26px;padding:26px 30px;border-radius:30px;background:{"linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8)" if i == len(e["options"])-1 else card_bg(p)};{"color:#fff;" if i == len(e["options"])-1 else ""}border:2px solid {p["line"]}"><div style="flex:none;width:64px;height:64px;border-radius:50%;background:{p["btn"] if i < len(e["options"])-1 else "#fff"};color:{p["btnfg"] if i < len(e["options"])-1 else "#7A2BFF"};display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900">{L[i]}</div><div style="font-size:36px;font-weight:600;line-height:1.2">{E(o)}</div></div>' for i, o in enumerate(e["options"]))
-    return f'<div style="width:{W}px;align-self:center;display:flex;flex-direction:column;gap:20px">{ops}</div>'
+    ops = "".join(f'<div style="display:flex;align-items:center;gap:26px;padding:{20 if W < 940 else 26}px 30px;border-radius:30px;background:{"linear-gradient(90deg,#22D3FF,#8B3DFF,#FF2DA8)" if i == len(e["options"])-1 else card_bg(p)};{"color:#fff;" if i == len(e["options"])-1 else ""}border:2px solid {p["line"]}"><div style="flex:none;width:64px;height:64px;border-radius:50%;background:{p["btn"] if i < len(e["options"])-1 else "#fff"};color:{p["btnfg"] if i < len(e["options"])-1 else "#7A2BFF"};display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900">{L[i]}</div><div style="font-size:36px;font-weight:600;line-height:1.2">{E(o)}</div></div>' for i, o in enumerate(e["options"]))
+    return f'<div style="width:{W}px;align-self:center;display:flex;flex-direction:column;gap:{16 if W < 940 else 20}px">{ops}</div>'
 
 # 10 trip map: stops [3-4 city names], tag
 def tripmap(e, p, W):

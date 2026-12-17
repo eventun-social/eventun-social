@@ -110,7 +110,7 @@ def big_flakes(w, h, seed=5, stroke="#FFFFFF"):
 
 def doodle_stars(w, h, col="#C9A227"):
     st = lambda x, y, s, r: f'<svg style="position:absolute;left:{x}px;top:{y}px;transform:rotate({r}deg)" width="{s}" height="{s}" viewBox="0 0 24 24"><path d="M12 1.5l2.7 7.6 8 .3-6.3 5 2.2 7.7L12 17.6 5.4 22.1l2.2-7.7-6.3-5 8-.3z" fill="none" stroke="{col}" stroke-width="1.6" stroke-linejoin="round"/></svg>'
-    return st(w - 200, 300, 60, 12) + st(70, 520, 40, -10) + st(w - 120, h - 600, 46, 20) + st(140, h - 760, 30, 5)
+    return st(w - 112, 222, 48, 12) + st(70, 520, 40, -10) + st(w - 120, h - 600, 46, 20) + st(140, h - 760, 30, 5)
 
 def light_snow(w, h, dur=None, n=26, seed=11):
     rnd = random.Random(seed); dots = ""

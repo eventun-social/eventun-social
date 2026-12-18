@@ -275,8 +275,9 @@ def sc_beats(s, p):
 
 SCENES = dict(cover=sc_cover, hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,
               quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta,
-              emoji=sc_emoji, equation=sc_equation, beforeafter=sc_beforeafter, beats=sc_beats)
-DEFAULT_DUR = dict(cover=2.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6, emoji=3.2, equation=3.6, beforeafter=3.6, beats=3.2)
+              emoji=sc_emoji, equation=sc_equation, beforeafter=sc_beforeafter, beats=sc_beats,
+              hero=None, heroword=None, heromath=None, herosplit=None)
+DEFAULT_DUR = dict(cover=2.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6, emoji=3.2, equation=3.6, beforeafter=3.6, beats=3.2, hero=3.4, heroword=3.0, heromath=3.8, herosplit=3.8)
 
 import season as _seasonmod
 _SEASON_KF = _seasonmod.KEYFRAMES
@@ -294,6 +295,16 @@ def scene_html(s, pal, look="glow"):
     import looks as _looks
     lk = s.get("look", look)
     if lk == "split": lk = "poster"  # split needs a fixed layout; not used in reels
+    import hero as _hero
+    if s["type"] in _hero.TEMPLATES:
+        import render as _render, season as _season
+        dur = s.get("dur", 3.6)
+        e = dict(s, look=lk, palette=s.get("palette", pal))
+        deco = _season.overlay(W, H, _render.SEASON, dur, _hero.SEASON_VARIANT.get(lk, "lights")) if _render.SEASON and _render.SEASON != "none" else ""
+        body = _hero.build("reel", e, anim).replace("<div data-nofit ", "<div data-content data-nofit ", 1)
+        body = body[:-6] + deco + "</div>"
+        return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;background:#05022E}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}{_SEASON_KF}</style></head>'
+                f'<body><div style="font-family:{FONT}">{body}</div>{_hero.FIT}</body></html>'), dur
     p = _looks.palette(lk, s.get("palette", pal))
     dur = s.get("dur", DEFAULT_DUR[s["type"]])
     body = stage(p, SCENES[s["type"]](s, p), dur, s["type"] != "cover")

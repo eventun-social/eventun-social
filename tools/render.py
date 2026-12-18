@@ -37,7 +37,7 @@ def page(w, h, inner, variant="lights"):
 # shrink any big text block whose words overflow its box or the page edge (long German words, uppercase looks)
 AUTOFIT_JS = """<script>(function(){var W=document.body.firstElementChild.getBoundingClientRect().width;
 [].slice.call(document.querySelectorAll('div')).forEach(function(el){var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);
-if(fs<56||cs.display.indexOf('inline')===0||!el.textContent.trim()||el.querySelector('div'))return;
+if(el.closest('[data-nofit]')||fs<56||cs.display.indexOf('inline')===0||!el.textContent.trim()||el.querySelector('div'))return;
 function bad(){var r=el.getBoundingClientRect(),pr=el.parentElement.getBoundingClientRect();return el.scrollWidth>el.clientWidth+2||r.right>W-36||r.right>pr.right+2||r.left<pr.left-2}
 var n=0;while(bad()&&fs>30&&n<80){fs-=2;el.style.fontSize=fs+'px';n++}});})();</script>"""
 
@@ -338,7 +338,10 @@ STORIES.update(excuses=s_excuses)
 
 # ---------------- render ----------------
 def build(spec):
-    import scenes
+    import scenes, hero
+    if spec["template"] in hero.TEMPLATES:
+        k = spec["kind"]; h = 1350 if k == "post" else 1920
+        return page(1080, h, hero.build(k, spec) + hero.FIT, hero.SEASON_VARIANT.get(spec.get("look", "glow"), "lights")), 1080, h
     if spec["template"] in scenes.SCENES:
         k = spec["kind"]; h = 1350 if k == "post" else 1920
         import looks

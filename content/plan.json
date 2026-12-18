@@ -823,87 +823,73 @@
    "text": "Heute keine Schoki. <i>Dafür Ordnung.</i>"
   },
   "story2": {
-   "template": "nutrition",
-   "look": "paper",
+   "template": "heroword",
+   "look": "magazine",
    "palette": "violet",
-   "kicker": "Nach der Firmenfeier",
-   "serving": "1 Weihnachtsfeier im Büro",
-   "rows": [
-    [
-     "Glühwein",
-     "3 Becher"
-    ],
-    [
-     "Smalltalk mit Chef",
-     "47 Min"
-    ],
-    [
-     "Karaoke-Auftritte",
-     "1 (leider)"
-    ],
-    [
-     "Taxi heim",
-     "4 Mitfahrer"
-    ],
-    [
-     "Taxi-Anteil pro Kopf",
-     "keine Ahnung"
-    ]
-   ],
-   "foot": "* Kater am Morgen danach: inklusive",
-   "text": "Die Taxirechnung? <i>Ab in den Raum.</i>"
+   "text": "Wichteln|<i>ohne Zoff.</i>",
+   "emoji": "🎁"
   },
   "reel": {
-   "look": "pop",
+   "look": "poster",
    "palette": "xmas",
-   "music": "afro",
+   "music": "edm",
    "scenes": [
     {
      "type": "cover",
      "lines": [
-      "Das Geschenk",
-      "für die Chefin:",
-      "<i>Wer fehlt?</i>"
+      "6 Freunde.",
+      "1 Glühweinstand.",
+      "<i>0 Überblick.</i>"
      ],
-     "emoji": "🎁",
-     "bar": "Die Dose ist zu leicht 🫣"
+     "emoji": "🍷",
+     "bar": "Wer hat geblecht? 🤔"
     },
     {
-     "type": "chat",
-     "group": "Büro 3. OG 🎁",
-     "bubbles": [
-      [
-       "Paul",
-       "Hab 5 € in die Dose!",
-       "l"
-      ],
-      [
-       "Mo",
-       "Das war die Kaffeekasse 🙃",
-       "l"
-      ],
-      [
-       "Du",
-       "EVENTUN-Raum kommt 👇",
-       "r"
-      ]
+     "type": "beats",
+     "words": [
+      "Glühwein.",
+      "Bratwurst.",
+      "Lebkuchenherz.",
+      "<i>Und jetzt?</i>"
      ]
     },
     {
-     "type": "features",
-     "title": "Sammeln <i>ohne Zettel</i>",
-     "items": [
-      "QR-Code scannen, drin",
-      "Jeder Einkauf im Raum",
-      "Offene Beträge im Blick"
+     "type": "heromath",
+     "parts": [
+      "🍷",
+      "🌭",
+      "🎠"
+     ],
+     "result": "😵‍💫",
+     "fix": [
+      "EVENTUN",
+      "😌"
+     ],
+     "word": "Fair."
+    },
+    {
+     "type": "herosplit",
+     "before": [
+      "🧾",
+      "Bierdeckel"
+     ],
+     "after": [
+      "📱",
+      "Ein Raum"
      ]
+    },
+    {
+     "type": "hero",
+     "emoji": "🎄",
+     "sticker": "Gratis",
+     "text": "Mehr Markt.|<i>Weniger Mathe.</i>"
     },
     {
      "type": "cta",
-     "text": "Geschenk gekauft. <i>Alle sind dabei.</i>"
+     "text": "Raum öffnen. <i>Weiterfeiern.</i>"
     }
    ],
-   "caption": "🎁 Sammelgeschenk im Büro: Die Karte ist voller Unterschriften, die Spendendose seltsam leer.\n\nStartet in EVENTUN einen Abteilungsraum, holt alle per Link oder QR-Code dazu und tragt den Einkauf ein. Im Saldo seht ihr, wer noch was beisteuern sollte. Gratis, werbefrei, Anmeldung klappt per Username.\n\n💌 Ab damit an die Kollegin, die jedes Jahr die Geschenkdose rumträgt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #büroalltag #kollegen #weihnachtsgeschenk #sammelgeschenk #weihnachtsfeier #arbeitsleben #kostenteilen #advent #weihnachten #humor #reels"
+   "caption": "🍷 Sechs Freundinnen und Freunde, ein Glühweinstand – und nach der dritten Tasse ist das Gedächtnis weg.\n\nGlühwein, Bratwurst, Karussellfahrt: Ihr tippt alles schnell in euren Gruppenraum. Den Ausgleich zwischen allen ermittelt die App selbst. Gratis, frei von Werbebannern, Start nur mit Username.\n\n🎄 Schick das an die Person, die immer \"ich mach das schnell\" sagt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #weihnachtsmarkt #glühwein #freunde #advent #weihnachten #kostenteilen #gruppenkasse #humor #reels #weihnachtszeit #hannover"
   }
  },
  {

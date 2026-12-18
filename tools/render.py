@@ -32,7 +32,14 @@ def page(w, h, inner, variant="lights"):
     import season as _season
     deco = _season.overlay(w, h, SEASON, None, variant) if SEASON and SEASON != "none" else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;padding:0}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}</style></head>'
-            f'<body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;font-family:{FONT}">{inner}{deco}</div></body></html>')
+            f'<body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;font-family:{FONT}">{inner}{deco}</div>{AUTOFIT_JS}</body></html>')
+
+# shrink any big text block whose words overflow its box or the page edge (long German words, uppercase looks)
+AUTOFIT_JS = """<script>(function(){var W=document.body.firstElementChild.getBoundingClientRect().width;
+[].slice.call(document.querySelectorAll('div')).forEach(function(el){var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);
+if(fs<56||cs.display.indexOf('inline')===0||!el.textContent.trim()||el.querySelector('div'))return;
+function bad(){var r=el.getBoundingClientRect(),pr=el.parentElement.getBoundingClientRect();return el.scrollWidth>el.clientWidth+2||r.right>W-36||r.right>pr.right+2||r.left<pr.left-2}
+var n=0;while(bad()&&fs>30&&n<80){fs-=2;el.style.fontSize=fs+'px';n++}});})();</script>"""
 
 def gtext(a, b, c=None):
     stops = f"{a},{b}" if not c else f"{a},{b} 55%,{c}"

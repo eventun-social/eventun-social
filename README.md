@@ -47,6 +47,19 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 - `choice`: `lines` (question) + `options` [old way, "EVENTUN"]
 - `excuses`: `excuses` [3 funny excuses, crossed out] + `lines`
 
+## MINIMAL TEXT — MARKETING RULES (most important design rule)
+People decide in under 3 seconds. Every image and every reel scene carries ONE message, told mainly by a picture (emoji, symbol, object, app logo, contrast), with very few words. All explanations go into the caption, never onto the image.
+- Word limits (visible words, enforced by `tools/textcheck.py` → exit 1): post ≤ 10, story ≤ 12, reel scene ≤ 8 (cover lines + bar ≤ 10, app mock ≤ 12, chat ≤ 3 bubbles / 14 words). Aim lower: the best pieces have 3–6 words.
+- Headline ≤ 6 words, ideally a twist/curiosity gap or a punchline ("Weihnachtsmarkt, gelöst.", "Sammelgeschenk? Easy.").
+- One focal point, big and centred; strong contrast; lots of empty space; no paragraphs, no lists of more than 3 items, no small print.
+- Prefer the visual templates: `equation` (emoji math: 🍷 + 🥞 + 👯 = 🤯 / EVENTUN = 😌), `emoji` (one giant emoji + tiny sticker label), `beforeafter` (😵‍💫 Zettel → 😌 Alles klar), `bigword`, `boarding`, `slider`, `countdown`, `advent`. Text-heavy templates (receipt, horoscope, nutrition, checklist, quiz, sticky, week, scoreboard, excuses, steps, features, chat, app) only with ≤ 3 items of ≤ 3 words each — and at most twice a week.
+- Reels: kinetic, word-light storytelling. Use the scene types `beats` (one big word per beat, ≤ 5 words, the last one highlighted), `equation`, `emoji`, `beforeafter`, `bigword`, `hook` (≤ 3 lines of ≤ 3 words); use `chat`/`app`/`features`/`quiz`/`excuses`/`steps` sparingly and short. A good reel: cover → beats (problem) → equation/beforeafter (twist) → emoji or app (solution) → cta.
+- Marketing methods to rotate: problem → twist → solution; curiosity gap; pattern interrupt (unexpected emoji math); before/after; relatable everyday situation; social cue ("Markier…") in the caption; one clear CTA (eventun.de / Link in Bio).
+
+New templates (posts + stories, all looks): `equation` {parts, result, fix?, text}, `emoji` {emoji, label?, text}, `beforeafter` {before:[emoji,word], after:[emoji,word], labels?, text}.
+New reel scenes: `beats` {words, beat?}, `equation` {parts, result, fix?, text?}, `emoji` {emoji, text?, label?}, `beforeafter` {before, after, labels?}.
+Big text is auto-fitted: images shrink any headline/word that would overflow its box; reel `beats` words are fitted one by one.
+
 ## TEXT VARIETY — MANDATORY
 - Every text (headlines, story lines, scene texts, chat bubbles, quiz options, cover lines + bar, CTA lines, caption hooks AND caption CTAs) is written fresh every day. No phrase of 3+ words may repeat from the last 21 days, and avoid recurring buzzwords (e.g. "fair geteilt", "Drama", "Kevin", "quitt", "ohne Streit") — find new images, jokes and words.
 - Captions: the CTA line is newly written each day (same intent allowed: link in bio / tag a friend / save / follow / comment a keyword), never copied from a previous day. Only the signature "— EVENTUN · Tune your events, balance your life." stays fixed.
@@ -98,7 +111,7 @@ A reel: `{"palette", "music": "<style>", "caption", "scenes": [...]}`. Music com
 - `cta`: `text`, `sub` — always the last scene.
 Cover: when scheduling a reel in Buffer always set the video asset `metadata.thumbnailOffset: 1000` (ms) = the middle of the 2-second cover scene.
 
-READING TIME (automatic): tools/reel.py measures every scene in the browser (when its last element appears + number of words; small UI text counts less) and sets the scene length so everything can be read comfortably: 1.6 s + 0.17 s per word (+ a little for late-appearing elements), every scene between 3.2 s and 5.8 s — never flashing away, never dragging (the cover is 2 s). Repeated ticker text counts once; "dur" in the plan is ignored. Keep scene texts short and punchy (ideally ≤ 18 words per scene, chats ≤ 4 short bubbles) so the reel stays snappy (≈ 15–25 s total).
+READING TIME (automatic): tools/reel.py measures every scene in the browser (when its last element appears + number of words; small UI text counts less) and sets the scene length so everything can be read comfortably: 1.6 s + 0.17 s per word (+ a little for late-appearing elements), every scene between 3.2 s and 5.8 s — never flashing away, never dragging (the cover is 2 s). Repeated ticker text counts once; "dur" in the plan is ignored. Keep scene texts minimal (see MINIMAL TEXT: ≤ 8 words per scene, chats ≤ 3 bubbles) so the reel stays snappy (≈ 15–25 s total).
 
 COVER SCENE (mandatory, the banner people see on the profile grid): the FIRST scene of every reel is `{"type":"cover", "lines":[2-3 very short lines, one part in <i>..</i> = yellow marker], "emoji":"one big emoji", "bar":"red teaser bar", "tag":optional pill text next to the logo (default: EVENTUN; never write "Weihnachts-Edition" or similar labels)}`, 2.0 s and completely static (no animation): long enough to read, short enough not to bore; it is the cover on the profile.
 Cover rules: like a YouTube thumbnail — max ~9 words total, a curiosity gap or provocation that makes people NEED to tap (e.g. "Jede Feier hat einen <i>Kevin.</i>" / bar "Ist es deiner? 👀"; "Wer schuldet hier wem <i>noch Geld?</i>" / "Die Antwort tut weh 😬"). Never reuse a cover line, emoji or bar text from the last 7 reels; vary the palette from the previous reel's cover. Only true claims, no fake numbers or stats. Keep each line ≤ 14 characters where possible (bigger text). Check the 1.0 s frame visually before publishing.

@@ -209,9 +209,73 @@ def advent(e, p, W):
     return (f'<div style="width:{W}px;align-self:center;display:grid;grid-template-columns:repeat({cols},{cw}px);grid-auto-rows:{ch}px;gap:{gap}px;grid-auto-flow:dense">'
             f'{big}{small}</div>')
 
+# ---------------------------------------------------------------- minimal-text visuals (emoji storytelling)
+EMO = "'Noto Color Emoji'"
+
+def tile_style(p):
+    L = p.get("look", "glow")
+    if L == "pop": return "background:#fff;border:6px solid #111;box-shadow:10px 10px 0 #111;border-radius:36px"
+    if L == "paper": return "background:#fff;border-radius:22px;box-shadow:0 16px 30px rgba(80,50,20,.22)"
+    if L == "poster": return "background:rgba(255,255,255,.12);border:4px solid rgba(255,255,255,.8)"
+    if L == "magazine": return "background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.35);border-radius:50%"
+    if L == "split": return "background:#fff;border-radius:40px;box-shadow:0 20px 40px rgba(0,0,0,.18)"
+    return "background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:44px"
+
+def tile(content, p, size, extra=""):
+    """Square tile with one emoji, or the EVENTUN logo when content == 'EVENTUN'."""
+    inner = (f'<img src="{LOGO}" style="width:{int(size*.7)}px;height:{int(size*.7)}px;border-radius:{int(size*.16)}px">' if content == "EVENTUN"
+             else f'<span style="font-family:{EMO};font-size:{int(size*.56)}px;line-height:1">{E(content)}</span>')
+    return f'<div style="flex:none;width:{size}px;height:{size}px;display:flex;align-items:center;justify-content:center;{tile_style(p)};{extra}">{inner}</div>'
+
+def op(sym, p, size, extra=""):
+    return f'<div style="flex:none;font-size:{size}px;font-weight:900;line-height:1;color:{p["acc"]};{extra}">{sym}</div>'
+
+def eq_row(parts, result, p, W, anim_fn=None, t0=0.0):
+    n = len(parts) + 1; ops = n - 1
+    size = int(min(230, (W - ops * 96) / n))
+    out, t = [], t0
+    for i, x in enumerate(parts):
+        if i: out.append(op("+", p, int(size * .5), anim_fn("pop", t - .1) if anim_fn else ""))
+        out.append(tile(x, p, size, anim_fn("pop", t) if anim_fn else "")); t += .35
+    out.append(op("=", p, int(size * .5), anim_fn("pop", t) if anim_fn else ""))
+    out.append(tile(result, p, size, (anim_fn("slam", t + .25, .5, "cubic-bezier(.2,.8,.3,1)") if anim_fn else "") + ";transform:rotate(-4deg)"))
+    return f'<div style="display:flex;align-items:center;justify-content:center;gap:24px;width:100%">{"".join(out)}</div>', t + .75
+
+# emoji equation: parts ["🍷","🥞","👯"], result "🤯", optional fix ["EVENTUN","😌"] (second row: EVENTUN = 😌)
+def equation(e, p, W):
+    row, _ = eq_row(e["parts"], e["result"], p, W)
+    fix = ""
+    if e.get("fix"):
+        fix, _ = eq_row(e["fix"][:-1], e["fix"][-1], p, int(W * .72))
+    return f'<div style="display:flex;flex-direction:column;gap:46px;width:{W}px;align-self:center;align-items:center">{row}{fix}</div>'
+
+# one giant emoji hero with a glow disc; optional tiny sticker label (≤ 2 words)
+def emoji(e, p, W):
+    size = int(min(W, 640) * .62)
+    lab = (f'<div style="position:absolute;right:-10px;bottom:20px;padding:14px 26px;border-radius:16px;background:{p["btn"]};color:{p["btnfg"]};font-size:40px;font-weight:800;transform:rotate(-6deg);box-shadow:0 12px 30px rgba(0,0,0,.3)">{E(e["label"])}</div>'
+           if e.get("label") else "")
+    return (f'<div style="position:relative;align-self:center;width:{int(size*1.35)}px;height:{int(size*1.25)}px;display:flex;align-items:center;justify-content:center">'
+            f'<div style="position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,{p["acc"]} 0%,rgba(0,0,0,0) 68%);opacity:.45"></div>'
+            f'<div style="position:relative;font-family:{EMO};font-size:{size}px;line-height:1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));transform:rotate(-6deg)">{E(e["emoji"])}</div>{lab}</div>')
+
+# before / after: before ["😵‍💫","Zettelchaos"], after ["😌","Alles klar"], labels optional
+def beforeafter(e, p, W):
+    la, lb = e.get("labels", ["VORHER", "MIT EVENTUN"])
+    big = W >= 860
+    def card(lbl, em, word, good):
+        bg = p["btn"] if good else card_bg(p)
+        fg = p["btnfg"] if good else (p["fg"] if p["dark"] else "#16131F")
+        return (f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:40px 20px 44px;border-radius:36px;background:{bg};color:{fg};'
+                f'{"transform:rotate(1.5deg);box-shadow:0 24px 60px rgba(0,0,0,.3)" if good else "transform:rotate(-1.5deg);opacity:.92"}">'
+                f'<div style="font-size:28px;font-weight:800;letter-spacing:5px;opacity:.8">{E(lbl)}</div>'
+                f'<div style="font-family:{EMO};font-size:{230 if big else 170}px;line-height:1">{E(em)}</div>'
+                f'<div style="font-size:{54 if big else 46}px;font-weight:800;text-align:center;line-height:1.1">{E(word)}</div></div>')
+    return (f'<div style="display:flex;gap:30px;width:{W}px;align-self:center">'
+            + card(la, e["before"][0], e["before"][1], False) + card(lb, e["after"][0], e["after"][1], True) + '</div>')
+
 SCENES = dict(nutrition=nutrition, boarding=boarding, player=player, search=search, pizza=pizza, scoreboard=scoreboard, sticky=sticky,
               horoscope=horoscope, quiz=quiz, tripmap=tripmap, week=week, slider=slider, thought=thought, countdown=countdown,
-              forecast=forecast, advent=advent)
+              forecast=forecast, advent=advent, equation=equation, emoji=emoji, beforeafter=beforeafter)
 
 def build_scene(kind, e):
     import looks

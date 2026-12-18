@@ -38,6 +38,7 @@ KEYFRAMES = """
 @keyframes zoom{0%{transform:scale(1)}100%{transform:scale(1.08)}}
 @keyframes flash{0%,100%{box-shadow:0 0 0 rgba(255,45,168,0)}50%{box-shadow:0 0 80px rgba(255,45,168,.9)}}
 @keyframes strike{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes beat{0%{opacity:0;transform:scale(1.7)}14%{opacity:1;transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
 @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes count{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
 @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
@@ -225,19 +226,69 @@ def sc_cover(s, p):
     out = re.sub(r'opacity:0;animation:[^;"]*;', '', out)
     return re.sub(r'animation:[^;"]*;?', '', out)
 
+# ---------------- minimal-text scenes (emoji storytelling, kinetic words)
+def sc_emoji(s, p):
+    """giant emoji + optional 1–4 words. fields: emoji, text (optional), label (optional tiny sticker)"""
+    import scenes as _sc
+    size = 470
+    lab = (f'<div style="position:absolute;right:40px;bottom:30px;padding:16px 30px;border-radius:18px;background:{p["btn"]};color:{p["btnfg"]};font-size:46px;font-weight:800;transform:rotate(-6deg);{anim("pop", .7)}">{E(s["label"])}</div>' if s.get("label") else "")
+    hero = (f'<div style="position:relative;align-self:center;width:760px;height:640px;display:flex;align-items:center;justify-content:center">'
+            f'<div style="position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,{p["acc"]} 0%,rgba(0,0,0,0) 68%);opacity:.5;{anim("fade", 0, .5)}"></div>'
+            f'<div style="position:relative;font-family:{_sc.EMO};font-size:{size}px;line-height:1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));{anim("slam", .05, .55, "cubic-bezier(.2,.8,.3,1)")};transform:rotate(-6deg)">{E(s["emoji"])}</div>{lab}</div>')
+    return hero + (big(s["text"], p, fs_for(s["text"], 132, 116, 100, 88), .9, "center") if s.get("text") else "")
+
+def sc_equation(s, p):
+    """emoji math: parts ["🍷","🥞","👯"], result "🤯", optional fix ["EVENTUN","😌"], optional text (≤ 4 words)"""
+    import scenes as _sc
+    row, t = _sc.eq_row(s["parts"], s["result"], p, 940, anim, 0.1)
+    fix = ""
+    if s.get("fix"):
+        fix, t = _sc.eq_row(s["fix"][:-1], s["fix"][-1], p, 640, anim, t + .3)
+    return (f'<div style="display:flex;flex-direction:column;gap:60px;align-items:center">{row}{fix}</div>'
+            + (big(s["text"], p, fs_for(s["text"], 120, 104, 92, 80), t + .2, "center") if s.get("text") else ""))
+
+def sc_beforeafter(s, p):
+    """before ["😵‍💫","Zettelchaos"], after ["😌","Alles klar"]; labels optional"""
+    la, lb = s.get("labels", ["VORHER", "MIT EVENTUN"])
+    def card(lbl, em, word, good, t):
+        bg = p["btn"] if good else ("rgba(255,255,255,.08)" if p["dark"] else "#FFFFFF")
+        fg = p["btnfg"] if good else (p["fg"] if p["dark"] else "#16131F")
+        rot = "1.5" if good else "-1.5"
+        return (f'<div style="display:flex;align-items:center;gap:36px;padding:44px 50px;border-radius:40px;background:{bg};color:{fg};box-shadow:0 24px 60px rgba(0,0,0,.25);'
+                f'{anim("slideL" if not good else "slideR", t, .45)}"><div style="font-family:\'Noto Color Emoji\';font-size:190px;line-height:1">{E(em)}</div>'
+                f'<div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:30px;font-weight:800;letter-spacing:6px;opacity:.75">{E(lbl)}</div>'
+                f'<div style="font-size:72px;font-weight:800;line-height:1.02">{E(word)}</div></div></div>')
+    return card(la, s["before"][0], s["before"][1], False, .1) + card(lb, s["after"][0], s["after"][1], True, 1.0)
+
+def sc_beats(s, p):
+    """kinetic typography: words appear one after another, big, one per beat (≤ 5 words, emoji allowed); the last one stays.
+    fields: words ["Glühwein.","Crêpes.","Chaos. 🤯"], beat (s, default .75)"""
+    bt = s.get("beat", .75); n = len(s["words"]); out = ""
+    for i, w in enumerate(s["words"]):
+        last = i == n - 1
+        fs = min(300, int(2300 / max(4, len(plain(w)) + 1)))
+        a = (f"animation:slam .45s cubic-bezier(.2,.8,.3,1) {i*bt:.2f}s both" if last else
+             f"animation:beat {bt:.2f}s linear {i*bt:.2f}s both")
+        out += (f'<div data-fit1 style="position:absolute;left:0;right:0;top:50%;margin-top:-{int(fs*.6)}px;text-align:center;white-space:nowrap;font-family:{p.get("hfont", FONT)};'
+                f'font-size:{fs}px;font-weight:900;letter-spacing:-0.04em;line-height:1.1;{"text-transform:uppercase;" if p.get("upper") else ""}{a}">{hl(w, p) if last else E(w)}</div>')
+    return f'<div style="position:relative;height:700px">{out}</div>'
+
 SCENES = dict(cover=sc_cover, hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,
-              quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta)
-DEFAULT_DUR = dict(cover=2.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6)
+              quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta,
+              emoji=sc_emoji, equation=sc_equation, beforeafter=sc_beforeafter, beats=sc_beats)
+DEFAULT_DUR = dict(cover=2.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6, emoji=3.2, equation=3.6, beforeafter=3.6, beats=3.2)
 
 import season as _seasonmod
 _SEASON_KF = _seasonmod.KEYFRAMES
 
 # shrink lines marked data-fit until they fit their box (same size for the whole group)
-FIT_JS = """<script>(function(){var els=[].slice.call(document.querySelectorAll('[data-fit]'));if(!els.length)return;
+FIT_JS = """<script>(function(){var els=[].slice.call(document.querySelectorAll('[data-fit]'));if(els.length){
 var fs=Math.min.apply(null,els.map(function(e){return parseFloat(getComputedStyle(e).fontSize)}));
 function over(){return els.some(function(e){return e.scrollWidth>e.parentNode.clientWidth+2})}
 els.forEach(function(e){e.style.fontSize=fs+'px'});
-while(over()&&fs>40){fs-=2;els.forEach(function(e){e.style.fontSize=fs+'px'})}})();</script>"""
+while(over()&&fs>40){fs-=2;els.forEach(function(e){e.style.fontSize=fs+'px'})}}})();
+[].slice.call(document.querySelectorAll('[data-fit1]')).forEach(function(e){var f=parseFloat(getComputedStyle(e).fontSize);
+while(e.scrollWidth>e.parentNode.clientWidth+2&&f>40){f-=4;e.style.fontSize=f+'px';e.style.marginTop=(-f*.6)+'px'}});</script>"""
 
 def scene_html(s, pal, look="glow"):
     import looks as _looks
@@ -363,6 +414,7 @@ def render_reel(spec, out, frames_dir=None):
                     # reading time: scene lasts until the last element has appeared + time to read every word
                     last, words = pg.evaluate(MEASURE_JS)
                     need = last * 0.3 + READ_PAUSE + words * READ_PER_WORD  # reading starts while elements pop in
+                    need = max(need, last + 1.3)  # the last element always gets time to be seen
                     newdur = round(min(max(need, MIN_SCENE), MAX_SCENE), 2)  # balanced window; plan "dur" ignored
                     print(f"  scene {si} {s['type']}: {words:.0f} words, last element at {last:.1f}s -> {newdur:.1f}s")
                     if abs(newdur - dur) > 0.04:

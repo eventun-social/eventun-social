@@ -47,6 +47,17 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 - `choice`: `lines` (question) + `options` [old way, "EVENTUN"]
 - `excuses`: `excuses` [3 funny excuses, crossed out] + `lines`
 
+## HERO TEMPLATES — DEFAULT FOR EVERY POST AND STORY (tools/hero.py)
+The user found small motifs on big empty backgrounds weak. Since 2026-12-18 every post, story and story2 uses a HERO template, and every reel has at least 2 HERO scenes. HERO = one big idea that FILLS the canvas: the motif covers about two thirds of the image, the words are huge and auto-fitted to the full width, strong colour, logo + EVENTUN wordmark on top, eventun.de at the bottom (stories: big pill). All looks work (glow, paper, poster, pop, magazine, split), Christmas decoration is added automatically in December.
+- `hero` {emoji, text, sticker?} — giant emoji on a colour disc + 1–4 huge words below ("|" = line break), optional sticker ≤ 2 words. Example: 🧾 + "Kassensturz|<i>gelöst.</i>", sticker "Wer zahlt?"
+- `heroword` {text, emoji?} — pure typography poster: 1–3 lines split with "|", each line fills the width (1–2 words per line). Example: "Wer|<i>zahlt?</i>" + 🎁
+- `heromath` {parts:[3 emojis], result, fix:["EVENTUN", emoji], word?} — stacked emoji equation: 🍷 + 🌭 + 🎠 = 😵‍💫 / [EVENTUN = 😌 Fair.]
+- `herosplit` {before:[emoji, word], after:[emoji, word], labels?} — two-tone before/after (story: top/bottom, post: left/right), word of the "before" side crossed out. Words ≤ 2 each.
+Reel scenes with the same names and fields (`"type":"hero"` etc.) animate the same designs. Recommended reel: cover → beats → heromath or herosplit → hero → cta.
+Emoji choice: only emojis that clearly match feasts, food, money, groups, travel or feelings (🍷🎁🍕🧾💸🎄🌭🎠😵‍💫😌🤯📱). No people-in-costume or ambiguous emojis (e.g. no 👯).
+Rotate the 4 HERO templates so neighbouring pieces differ; the old scene/post templates may still be used occasionally for variety (max 1 per day, and only with ≤ 6 words).
+Check every rendered image: motif big, no overlap of text with emoji/badge/brand, nothing cut off.
+
 ## MINIMAL TEXT — MARKETING RULES (most important design rule)
 People decide in under 3 seconds. Every image and every reel scene carries ONE message, told mainly by a picture (emoji, symbol, object, app logo, contrast), with very few words. All explanations go into the caption, never onto the image.
 - Word limits (visible words, enforced by `tools/textcheck.py` → exit 1): post ≤ 10, story ≤ 12, reel scene ≤ 8 (cover lines + bar ≤ 10, app mock ≤ 12, chat ≤ 3 bubbles / 14 words). Aim lower: the best pieces have 3–6 words.

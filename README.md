@@ -24,7 +24,7 @@ All posts also take `palette` (neon, night, sunset, cream, violet, mint) and `ca
 
 ## Scene templates (work as post AND story, any palette) — `tools/scenes.py`
 Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `kicker`, plus:
-- `nutrition`: `serving`, `rows` [[label, value] x4–5]
+- `nutrition`: `serving`, `rows` [[label, value] x4–5], optional `foot` (footnote line)
 - `boarding`: `from`, `to`, `fields` [[key, value] x3]
 - `player`: `song`, `artist`
 - `search`: `query`, `suggestions` [3, last one highlighted]
@@ -39,6 +39,7 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 - `thought`: `name`, `handle` (fictional), `quote`
 - `countdown`: `steps` [3]
 - `forecast` (weather app widget): `place`, `now` [icon, condition], `days` [[day, icon, text] x3, last one is the EVENTUN fix, highlighted]; icons: sun, cloud, rain, storm, snow
+- `advent` (Adventskalender): `day` (the open door, e.g. today's date), `surprise` (text behind the open door = the EVENTUN fix, `<i>` = yellow marker), optional `rows` (3 for posts, 4 for stories), optional `label` (default "TÜRCHEN <day>")
 
 ## Story templates (`story.template`)
 `lines` is a list of short lines (max ~14 characters each); wrap the highlighted line in *stars*.

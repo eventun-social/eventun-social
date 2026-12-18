@@ -790,61 +790,120 @@
  },
  {
   "post": {
-   "template": "scoreboard",
-   "palette": "night",
-   "left": "FRIENDS",
-   "right": "DRAMA",
-   "ls": "1",
-   "rs": "0",
-   "status": "FULL TIME",
-   "text": "Final score after <i>the trip.</i>",
-   "caption": "⚽ Full time! Friendship takes the win.\n\nWith every expense in one EVENTUN room, money drama doesn’t even get on the pitch.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+   "template": "horoscope",
+   "look": "poster",
+   "palette": "midnight",
+   "kicker": "Sterne über dem Tannenbaum",
+   "title": "DEIN FESTTAGS-HOROSKOP",
+   "signs": [
+    [
+     "Plätzchen-Profi",
+     "Zwölf Bleche Butter gekauft. Gezahlt hat bisher nur dein Konto."
+    ],
+    [
+     "Last-Minute-Jäger",
+     "Am 23. im Kaufhaus, am 27. kollektive Gedächtnislücke bei der Hälfte."
+    ],
+    [
+     "Wichtel-Boss",
+     "Mars rät: Diesmal wandert jeder Bon in euren EVENTUN-Raum."
+    ]
+   ],
+   "text": "Die Sterne raten: <i>Bons sammeln.</i>",
+   "caption": "🔮 Plätzchen-Profi, Last-Minute-Jäger oder Wichtel-Boss – welches Festtags-Sternzeichen bist du?\n\nEgal, was die Sterne behaupten: In einem EVENTUN-Raum sammeln sich Butter, Geschenkpapier und Wichtelpäckchen als Posten, den Saldo zwischen allen ermittelt die App selbst. Kostet nichts und kommt ohne Werbebanner.\n\n🌟 Verrat uns dein Zeichen unten drunter und markier jemanden mit demselben Aszendenten.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #horoskop #sternzeichen #weihnachten #plätzchenbacken #wichteln #advent #weihnachtszeit #kostenteilen #freunde #humor #lifehacks"
   },
   "story": {
-   "template": "countdown",
-   "palette": "violet",
-   "steps": [
-    "Create a room",
-    "Invite your crew",
-    "Add expenses. Done."
-   ],
-   "text": "Fair splits in <i>3, 2, 1.</i>"
+   "template": "advent",
+   "look": "split",
+   "palette": "pine",
+   "rows": 4,
+   "day": 18,
+   "kicker": "Adventskalender · Tag 18",
+   "surprise": "Ein Raum für die <i>Feierkasse</i>",
+   "text": "Heute keine Schoki. <i>Dafür Ordnung.</i>"
   },
   "story2": {
-   "template": "player",
-   "palette": "night",
-   "song": "Who Paid? (Acoustic)",
-   "artist": "The Group Chat",
-   "text": "Skip this track. <i>Use EVENTUN.</i>"
+   "template": "nutrition",
+   "look": "paper",
+   "palette": "violet",
+   "kicker": "Nach der Firmenfeier",
+   "serving": "1 Weihnachtsfeier im Büro",
+   "rows": [
+    [
+     "Glühwein",
+     "3 Becher"
+    ],
+    [
+     "Smalltalk mit Chef",
+     "47 Min"
+    ],
+    [
+     "Karaoke-Auftritte",
+     "1 (leider)"
+    ],
+    [
+     "Taxi heim",
+     "4 Mitfahrer"
+    ],
+    [
+     "Taxi-Anteil pro Kopf",
+     "keine Ahnung"
+    ]
+   ],
+   "foot": "* Kater am Morgen danach: inklusive",
+   "text": "Die Taxirechnung? <i>Ab in den Raum.</i>"
   },
   "reel": {
-   "palette": "cream",
+   "look": "pop",
+   "palette": "xmas",
    "music": "afro",
    "scenes": [
     {
-     "type": "bigword",
-     "palette": "cream",
-     "word": "FREE.",
-     "sub": "No ads. No tracking. <i>No email.</i>"
+     "type": "cover",
+     "lines": [
+      "Das Geschenk",
+      "für die Chefin:",
+      "<i>Wer fehlt?</i>"
+     ],
+     "emoji": "🎁",
+     "bar": "Die Dose ist zu leicht 🫣"
+    },
+    {
+     "type": "chat",
+     "group": "Büro 3. OG 🎁",
+     "bubbles": [
+      [
+       "Paul",
+       "Hab 5 € in die Dose!",
+       "l"
+      ],
+      [
+       "Mo",
+       "Das war die Kaffeekasse 🙃",
+       "l"
+      ],
+      [
+       "Du",
+       "EVENTUN-Raum kommt 👇",
+       "r"
+      ]
+     ]
     },
     {
      "type": "features",
-     "palette": "night",
-     "title": "Privacy <i>first.</i>",
+     "title": "Sammeln <i>ohne Zettel</i>",
      "items": [
-      "Sign up with just a username",
-      "Two-factor authentication",
-      "Hosted in Germany, encrypted"
+      "QR-Code scannen, drin",
+      "Jeder Einkauf im Raum",
+      "Offene Beträge im Blick"
      ]
     },
     {
      "type": "cta",
-     "palette": "neon",
-     "text": "Your data. <i>Your rules.</i>",
-     "sub": "Free · ad-free · privacy-first"
+     "text": "Geschenk gekauft. <i>Alle sind dabei.</i>"
     }
    ],
-   "caption": "An app that doesn’t want your email? Yes, really 🔒\n\nSign up with a username, protect your account with two-factor authentication. No ads, no tracking, hosted in Germany.\n\n👉 Link in bio. Your wallet will thank you.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #privacyfirst #dataprotection #madeingermany #noads #privacymatters #techforgood #splitthebill #groupexpenses #reels #freeapps #lifehacks"
+   "caption": "🎁 Sammelgeschenk im Büro: Die Karte ist voller Unterschriften, die Spendendose seltsam leer.\n\nStartet in EVENTUN einen Abteilungsraum, holt alle per Link oder QR-Code dazu und tragt den Einkauf ein. Im Saldo seht ihr, wer noch was beisteuern sollte. Gratis, werbefrei, Anmeldung klappt per Username.\n\n💌 Ab damit an die Kollegin, die jedes Jahr die Geschenkdose rumträgt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #büroalltag #kollegen #weihnachtsgeschenk #sammelgeschenk #weihnachtsfeier #arbeitsleben #kostenteilen #advent #weihnachten #humor #reels"
   }
  },
  {

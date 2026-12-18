@@ -30,7 +30,7 @@ def nutrition(e, p, W):
     return (f'<div style="width:{min(W,760)}px;align-self:center;background:#fff;color:#111;border:8px solid #111;padding:26px 34px 22px;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(0,0,0,.3)">'
             f'<div style="font-size:84px;font-weight:900;letter-spacing:-2px;line-height:1">Nährwerte</div>'
             f'<div style="font-size:30px;padding:8px 0 14px">Portion: {E(e.get("serving","1 Gruppenreise"))}</div>{rows}'
-            f'<div style="border-top:10px solid #111;padding-top:10px;font-size:24px">* Tagesbedarf an Drama: 0 %</div></div>')
+            f'<div style="border-top:10px solid #111;padding-top:10px;font-size:24px">{E(e.get("foot", "* Tagesbedarf an Zettelchaos: 0 %"))}</div></div>')
 
 # 2 boarding pass: from, to, fields [[k,v]x3]
 def boarding(e, p, W):
@@ -170,9 +170,48 @@ def forecast(e, p, W):
             f'<div style="display:flex;align-items:center;gap:24px;padding-bottom:10px">{wx_icon(ic, 170)}<div style="font-size:50px;font-weight:800;line-height:1.08;letter-spacing:-0.01em">{E(cond)}</div></div>'
             f'{rows}</div>')
 
+# 16 advent calendar: day (door that is open), surprise (text behind the open door, EVENTUN fix, <i> = marker), optional rows (3|4), label
+def advent(e, p, W):
+    import random
+    day = int(e.get("day", 18)); rows = int(e.get("rows", 3)); cols = 5; gap = 16
+    cw = (W - gap * (cols - 1)) // cols; ch = int(cw * 1.1)
+    n_small = cols * rows - 4
+    rnd = random.Random(day * 7 + rows)
+    nums = rnd.sample([d for d in range(1, 25) if d != day], n_small)
+    fills = ["#B3122E", "#17603A", "#D9A520", "#1E3A8A", "#7A1F5C", "#0F5257"]
+    pop = p.get("look") == "pop"
+    bd = "4px solid #111" if pop else "3px solid rgba(255,255,255,.22)"
+    deco = ["✶", "❄", "★", "✦", "❅", ""]
+    cells = ""
+    for i, d in enumerate(nums):
+        f = fills[(i * 5 + d) % len(fills)]
+        cells += (f'<div style="width:{cw}px;height:{ch}px;border-radius:18px;background:{f};border:{bd};position:relative;overflow:hidden;'
+                  f'box-shadow:inset 0 0 0 6px rgba(255,255,255,.08),0 10px 22px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center">'
+                  f'<div style="position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;background:rgba(255,215,120,.55)"></div>'
+                  f'<div style="position:absolute;top:0;bottom:0;left:50%;width:10px;margin-left:-5px;background:rgba(255,215,120,.55)"></div>'
+                  f'<div style="position:relative;width:{int(cw*.62)}px;height:{int(cw*.62)}px;border-radius:50%;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;'
+                  f'font-family:{p.get("hfont","Inter Display")};font-size:{int(cw*.36)}px;font-weight:800;color:#FFF3D6">{d}</div>'
+                  f'<div style="position:absolute;right:8px;top:4px;font-size:22px;color:rgba(255,243,214,.8)">{deco[(i+d) % 6]}</div></div>')
+    bw, bh = cw * 2 + gap, ch * 2 + gap
+    sur = E(e["surprise"]).replace("&lt;i&gt;", '<span style="background:#FFD166;color:#1a1a1a;padding:0 .12em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone">').replace("&lt;/i&gt;", "</span>")
+    fs = 44 if len(e["surprise"]) < 34 else 38 if len(e["surprise"]) < 52 else 33
+    big = (f'<div style="grid-column:2 / span 2;grid-row:1 / span 2;width:{bw}px;height:{bh}px;position:relative;z-index:2">'
+           f'<div style="position:absolute;inset:0;border-radius:20px;background:radial-gradient(circle at 50% 35%,#FFFBEF 0%,#FBE7B8 100%);border:{"5px solid #111" if pop else "5px solid #D9A520"};'
+           f'box-shadow:inset 0 10px 30px rgba(120,70,0,.25),0 0 50px rgba(255,209,102,.55);padding:26px 26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#1a1a1a;text-align:center">'
+           f'<div style="font-size:22px;font-weight:800;letter-spacing:5px;color:#B3122E">{E(e.get("label", f"TÜRCHEN {day}"))}</div>'
+           f'<img src="{LOGO}" style="width:{int(bw*.2)}px;height:{int(bw*.2)}px;border-radius:22px;box-shadow:0 8px 20px rgba(0,0,0,.25)">'
+           f'<div style="font-size:{fs}px;font-weight:800;line-height:1.16;letter-spacing:-0.01em">{sur}</div></div>'
+           f'<div style="position:absolute;left:{-int(bw*.5)+4}px;top:0;width:{int(bw*.5)}px;height:{bh}px;transform-origin:right center;transform:perspective(700px) rotateY(-58deg);'
+           f'border-radius:18px;background:#B3122E;border:{"5px solid #111" if pop else "3px solid rgba(255,255,255,.35)"};box-shadow:12px 0 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center">'
+           f'<div style="font-family:{p.get("hfont","Inter Display")};font-size:{int(cw*.6)}px;font-weight:900;color:#FFF3D6">{day}</div></div></div>')
+    small = cells
+    # insert the big door at grid position (col 2-3, row 1-2) via CSS grid placement
+    return (f'<div style="width:{W}px;align-self:center;display:grid;grid-template-columns:repeat({cols},{cw}px);grid-auto-rows:{ch}px;gap:{gap}px;grid-auto-flow:dense">'
+            f'{big}{small}</div>')
+
 SCENES = dict(nutrition=nutrition, boarding=boarding, player=player, search=search, pizza=pizza, scoreboard=scoreboard, sticky=sticky,
               horoscope=horoscope, quiz=quiz, tripmap=tripmap, week=week, slider=slider, thought=thought, countdown=countdown,
-              forecast=forecast)
+              forecast=forecast, advent=advent)
 
 def build_scene(kind, e):
     import looks

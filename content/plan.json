@@ -894,109 +894,91 @@
  },
  {
   "post": {
-   "template": "receipt",
-   "palette": "violet",
-   "title": "WEEKEND TRIP",
-   "items": [
-    [
-     "Mental math",
-     "0"
-    ],
-    [
-     "Awkward reminders",
-     "0"
-    ],
-    [
-     "Group chat fights",
-     "0"
-    ],
-    [
-     "Friendship",
-     "priceless"
-    ]
+   "template": "heromath",
+   "look": "pop",
+   "palette": "frost",
+   "parts": [
+    "🧀",
+    "🥔",
+    "🍷"
    ],
-   "total": "0 DRAMA",
-   "text": "The only receipt <i>you’ll love.</i>",
-   "caption": "Itemized. Calculated. Completely drama-free 🧾\n\nAdd expenses to your EVENTUN room and the app works out who owes whom. The only thing left on the bill: good memories.\n\n💾 Save this before your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #splitthebill #splitcosts #groupexpenses #moneytips #friends #lifehacks #budgeting #fairshare #relatable #friendsbelike #smartmoney"
+   "result": "🤯",
+   "fix": [
+    "EVENTUN",
+    "😌"
+   ],
+   "word": "Abgehakt.",
+   "alt": "Comic-Grafik: Käse plus Kartoffel plus Wein ergibt explodierenden Kopf – mit EVENTUN entspanntes Gesicht, darunter das Wort Abgehakt.",
+   "caption": "🧀 Käse plus Kartoffeln plus Wein ergibt … Kopfweh beim Abrechnen?\n\nBeim Raclette-Abend besorgt jeder Gast was anderes. Packt die Einkäufe in einen Gruppenraum – welche Überweisung fällig ist, zeigt euch EVENTUN auf einen Blick. Kostet nix, ohne Banner, ohne Tracking.\n\n💬 Kommentier „PFÄNNCHEN“, falls über die Feiertage euer Raclette-Grill glüht.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #raclette #weihnachtsessen #weihnachten #familie #freunde #kostenteilen #gruppenkasse #feiertage #humor #lifehacks #geldsparen"
   },
   "story": {
-   "template": "choice",
-   "lines": [
-    "Your group",
-    "after a trip:"
-   ],
-   "options": [
-    "300 messages",
-    "1 EVENTUN room"
-   ]
+   "template": "hero",
+   "look": "paper",
+   "palette": "xmas",
+   "emoji": "🛍️",
+   "text": "Einkaufen.|<i>Notiert.</i>",
+   "sticker": "Samstag!"
   },
   "story2": {
-   "template": "arch",
-   "lines": [
-    "Weekend",
-    "plans?",
-    "*Room ready.*"
+   "template": "herosplit",
+   "look": "glow",
+   "palette": "midnight",
+   "before": [
+    "🧮",
+    "Kopfrechnen"
+   ],
+   "after": [
+    "🫕",
+    "Genießen"
    ]
   },
   "reel": {
+   "look": "magazine",
    "palette": "violet",
-   "music": "jingle",
+   "music": "sleigh",
    "scenes": [
     {
-     "type": "hook",
-     "palette": "violet",
+     "type": "cover",
      "lines": [
-      "Things that ruin",
-      "friendships:",
-      "<i>unclear money.</i>"
+      "Raclette",
+      "für neun.",
+      "<i>Wer blecht?</i>"
+     ],
+     "emoji": "🧀",
+     "bar": "Onkel zückt den Taschenrechner 🧮"
+    },
+    {
+     "type": "beats",
+     "words": [
+      "Käse.",
+      "Kartoffeln.",
+      "Gurken.",
+      "<i>Kassenbon-Berg?</i>"
      ]
     },
     {
-     "type": "excuses",
-     "palette": "night",
-     "title": "CLASSIC LINES",
-     "excuses": [
-      "I’ll send it later",
-      "It was like 5 €",
-      "We’re even, right?"
+     "type": "herosplit",
+     "before": [
+      "🧾",
+      "Bonchaos"
      ],
-     "text": "Sound <i>familiar?</i>"
+     "after": [
+      "📱",
+      "Ein Saldo"
+     ]
     },
     {
-     "type": "app",
-     "palette": "sunset",
-     "text": "Keep it <i>clear.</i>",
-     "room": "Birthday Dinner",
-     "items": [
-      [
-       "Nina",
-       "Restaurant",
-       "186 €"
-      ],
-      [
-       "Max",
-       "Cake",
-       "32 €"
-      ],
-      [
-       "You",
-       "Gift",
-       "45 €"
-      ]
-     ],
-     "balance": [
-      "Max owes Nina",
-      "27,40 €"
-     ]
+     "type": "hero",
+     "emoji": "🫕",
+     "sticker": "Werbefrei",
+     "text": "Pfännchen voll.|<i>Kopf frei.</i>"
     },
     {
      "type": "cta",
-     "palette": "violet",
-     "text": "Clear money. <i>Happy friends.</i>",
-     "sub": "Free · no email · no ads"
+     "text": "Raum anlegen. <i>Käse schmelzen.</i>"
     }
    ],
-   "caption": "Unclear money is the silent friendship killer 💔\n\nEVENTUN makes every shared expense transparent, so nobody has to guess and nobody has to ask.\n\n👯 Send this to the friend who needs it.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #reels #friendship"
+   "caption": "🫕 Neun Gäste, ein Raclette-Grill und drei Supermarkt-Bons in drei verschiedenen Jackentaschen.\n\nÖffnet einen Gruppenraum, holt die Familie per Link oder QR-Code dazu und tippt jeden Einkauf ein. Den Ausgleich ermittelt EVENTUN – ihr dürft in Ruhe weiterschmelzen.\n\n📲 Teil das mit dem Käse-Beauftragten deiner Familie.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #raclette #weihnachten #familienfest #weihnachtsessen #feiertage #kostenteilen #gruppenkasse #freunde #humor #reels #weihnachtszeit"
   }
  },
  {

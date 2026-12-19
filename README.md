@@ -118,6 +118,13 @@ Every reel uses all three methods. `tools/reel.py` refuses to render a reel with
 - RETENTION EDITING (automatic): every animated scene has a punch-in at the cut + slow push (no static frame except the cover), fast cuts (0.2 s transitions, 0.08 s flash around interrupts), snappier reading window (2.6–4.8 s per scene), a new visual every scene. Keep each scene to ONE beat; the total reel ≈ 15–22 s.
 Recommended order: cover → loop → beats → interrupt → heromath/herosplit → hero → cta (payoff). Vary order of the middle scenes daily.
 
+## VOICEOVER (ElevenLabs) — user wish since 2026-12-19
+About every second reel (not all) gets a German voiceover from ElevenLabs; creative and different every time (voice, mood, script). Only possible when the ElevenLabs connector tools (mcp__Elevenlabs_MCP__*) are in the session; otherwise skip and note it in the log.
+- Budget: free plan, 10,000 characters per month. Keep the script ≤ 200 characters (1 take, `generations_count: 1`), check `account_get_usage` first; skip when < 600 left.
+- Script: speaks the reel's story in the scene order and closes the open loop at the end ("Auflösung: …"). eleven_v4 with German audio tags like [amüsiert], [flüsternd], [laut], [ruhig]. Only true facts.
+- Voices: pick a German voice with `creative_list_voices(languages=["de"])` and rotate (e.g. Fiete Waterkant – witty, Silke – soft understatement, Leon – upbeat creator, Julian – energetic, Christian – calm explainer, Alexandro – warm). Never the same voice two reels in a row; log the voice.
+- Mixing (the workspace cannot download ElevenLabs/Buffer files, so mixing happens in ElevenLabs): attach the pushed reel (raw GitHub URL with commit hash) with `creative_attach_reference_file` to the speech flow, add a `sandbox` node (eleven_sandbox, inputs clip=video, voice=audio, output out.mp4) whose ffmpeg script cuts the voiceover into sentences using the returned word timestamps and places each sentence on its scene with `atrim` + `adelay` (scene starts = cumulative scene durations minus the xfade overlaps printed by reel.py: 0.2 s after the cover, 0.22 s normally, 0.08 s around interrupts), music at volume ≈ 0.32, voice ≈ 1.5, `alimiter`, `-c:v copy`. Run it, then `upload_asset` the sandbox output's download_url straight into Buffer and use that asset for the reel. Log the voice, the script and the flow id.
+
 ## Reels (daily at 18:00)
 `python3 tools/reel.py --entry N --date <date>` renders `plan[N].reel` to `reels/<date>-reel.mp4` (1080x1920, 30 fps, H.264 + generated music, ~10–18 s).
 `--frames <dir>` writes two still frames per scene for a quick visual check before the full render.

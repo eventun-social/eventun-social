@@ -415,12 +415,13 @@ def render_reel(spec, out, frames_dir=None):
     vary_scenes(spec)
     print("scenes:", " | ".join(f'{sc["type"]}:{sc.get("look")}/{sc.get("palette")}' for sc in spec["scenes"]))
     try:
+        import emojifont as _ef
         with sync_playwright() as pw:
             b = pw.chromium.launch(); pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
             for si, s in enumerate(spec["scenes"]):
                 html, dur = scene_html(s, pal, spec.get("look", "glow"))
-                hp = os.path.join(tmp, f"s{si}.html"); open(hp, "w").write(html)
-                pg.goto("file://" + hp); pg.wait_for_timeout(250)
+                hp = os.path.join(tmp, f"s{si}.html"); open(hp, "w").write(_ef.inject(html))
+                pg.goto("file://" + hp); pg.wait_for_timeout(250); _ef.wait(pg)
                 if s["type"] != "cover":
                     # reading time: scene lasts until the last element has appeared + time to read every word
                     last, words = pg.evaluate(MEASURE_JS)
@@ -431,7 +432,7 @@ def render_reel(spec, out, frames_dir=None):
                     if abs(newdur - dur) > 0.04:
                         s["dur"] = newdur
                         html, dur = scene_html(s, pal, spec.get("look", "glow"))
-                        open(hp, "w").write(html); pg.goto("file://" + hp); pg.wait_for_timeout(250)
+                        open(hp, "w").write(_ef.inject(html)); pg.goto("file://" + hp); pg.wait_for_timeout(250); _ef.wait(pg)
                 pg.evaluate("document.getAnimations().forEach(a=>a.pause())")
                 nfr = int(round(dur * FPS)); total += nfr / FPS
                 if frames_dir:

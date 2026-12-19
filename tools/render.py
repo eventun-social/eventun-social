@@ -362,9 +362,10 @@ def render_many(jobs):
             h, w, ht = build(spec)
             os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
             with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, dir=ROOT) as f:
-                f.write(h); path = f.name
+                import emojifont
+                f.write(emojifont.inject(h)); path = f.name
             pg = b.new_page(viewport={"width": w, "height": ht}, device_scale_factor=1)
-            pg.goto("file://" + path); pg.wait_for_timeout(300)
+            pg.goto("file://" + path); pg.wait_for_timeout(300); emojifont.wait(pg)
             pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": w, "height": ht}, type="png")
             pg.close(); os.unlink(path); print(out)
         b.close()

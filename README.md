@@ -47,6 +47,11 @@ Every scene takes `palette`, `text` (headline with `<i>` highlight), optional `k
 - `choice`: `lines` (question) + `options` [old way, "EVENTUN"]
 - `excuses`: `excuses` [3 funny excuses, crossed out] + `lines`
 
+## IMAGE QUALITY — NEVER BLURRY OR PIXELATED (user rule 2026-12-19)
+- Emojis are rendered as VECTOR graphics: tools/emojifont.py links assets/emoji/NotoColorEmoji-vector.woff2 (family 'EVEmoji') into every page and the renderers wait for the font. Never bypass render.py/reel.py, never use the system 'Noto Color Emoji' bitmap font, emoji PNGs or any small raster image scaled up.
+- Raster images (logo etc.) may only be shown at or below their native size (assets/logo.png is 512 px).
+- Before publishing, zoom into the biggest emoji/motif of every image and reel scene (crop ~700 px and view it): edges must be sharp. If anything looks soft, pixelated or blocky, fix it before scheduling.
+
 ## HERO TEMPLATES — DEFAULT FOR EVERY POST AND STORY (tools/hero.py)
 The user found small motifs on big empty backgrounds weak. Since 2026-12-18 every post, story and story2 uses a HERO template, and every reel has at least 2 HERO scenes. HERO = one big idea that FILLS the canvas: the motif covers about two thirds of the image, the words are huge and auto-fitted to the full width, strong colour, logo + EVENTUN wordmark on top, eventun.de at the bottom (stories: big pill). All looks work (glow, paper, poster, pop, magazine, split), Christmas decoration is added automatically in December.
 - `hero` {emoji, text, sticker?} — giant emoji on a colour disc + 1–4 huge words below ("|" = line break), optional sticker ≤ 2 words. Example: 🧾 + "Kassensturz|<i>gelöst.</i>", sticker "Wer zahlt?"

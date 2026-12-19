@@ -41,6 +41,11 @@ KEYFRAMES = """
 @keyframes beat{0%{opacity:0;transform:scale(1.7)}14%{opacity:1;transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
 @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes count{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes punchin{0%{transform:scale(1.10)}12%{transform:scale(1)}100%{transform:scale(1.045)}}
+@keyframes glitch{0%{transform:translate(0,0) skewX(0)}10%{transform:translate(-26px,8px) skewX(-8deg)}20%{transform:translate(22px,-10px) skewX(6deg)}30%{transform:translate(-12px,4px)}40%{transform:translate(0,0)}100%{transform:translate(0,0)}}
+@keyframes strobe{0%{opacity:1}8%{opacity:0}16%{opacity:1}24%{opacity:.15}32%{opacity:1}100%{opacity:1}}
+@keyframes wobble{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.08)}}
+@keyframes tick{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
 """
 
@@ -273,11 +278,30 @@ def sc_beats(s, p):
                 f'font-size:{fs}px;font-weight:900;letter-spacing:-0.04em;line-height:1.1;{"text-transform:uppercase;" if p.get("upper") else ""}{a}">{hl(w, p) if last else E(w)}</div>')
     return f'<div style="position:relative;height:700px">{out}</div>'
 
+def sc_loop(s, p):
+    """OPEN LOOP: opens a question right after the cover that is only answered in the last scene(s).
+    fields: text (question, <= 6 words, <i> highlight), emoji (default 👀), tag (pill, default "AUFLÖSUNG AM ENDE")"""
+    tag = s.get("tag") or "AUFLÖSUNG AM ENDE"
+    return (f'<div style="align-self:center;font-family:\'Noto Color Emoji\';font-size:420px;line-height:1;{anim("slam", .05, .45, "cubic-bezier(.2,.8,.3,1)")}">'
+            f'<div style="animation:wobble 1.1s ease-in-out .5s infinite">{E(s.get("emoji", "👀"))}</div></div>'
+            + big(s["text"], p, fs_for(s["text"], 170, 150, 130, 112), .35, "center")
+            + f'<div style="align-self:center;display:flex;align-items:center;gap:18px;padding:26px 48px;border-radius:999px;background:#FFE14D;color:#14102A;font-family:{FONT};font-size:48px;font-weight:900;letter-spacing:4px;box-shadow:0 16px 40px rgba(0,0,0,.35);{anim("pop", .9, .45)}">'
+              f'<span style="font-family:\'Noto Color Emoji\';animation:tick .8s ease-in-out 1.3s infinite">⏳</span>{E(tag)}</div>')
+
+def sc_interrupt(s, p):
+    """PATTERN INTERRUPT: ~1 s hard break (colour flip, strobe, glitch shake, giant word/emoji) that resets attention.
+    fields: word (1-2 words, e.g. "STOPP."), emoji (optional)"""
+    em = s.get("emoji", "")
+    return (f'<div style="position:absolute;inset:-400px;background:#FFE14D;animation:strobe .5s linear 0s both"></div>'
+            f'<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;animation:glitch .5s linear 0s both">'
+            + (f'<div style="font-family:\'Noto Color Emoji\';font-size:330px;line-height:1;{anim("slam", 0, .3, "cubic-bezier(.2,.8,.3,1)")}">{E(em)}</div>' if em else "")
+            + f'<div data-fit1 style="font-family:{FONT};font-size:{min(300, int(2200 / max(4, len(plain(s["word"])) + 1)))}px;font-weight:900;letter-spacing:-0.05em;line-height:1;color:#14102A;white-space:nowrap;text-transform:uppercase;{anim("slam", .04, .3, "cubic-bezier(.2,.8,.3,1)")}">{E(s["word"])}</div></div>')
+
 SCENES = dict(cover=sc_cover, hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,
               quiz=sc_quiz, excuses=sc_excuses, steps=sc_steps, cta=sc_cta,
-              emoji=sc_emoji, equation=sc_equation, beforeafter=sc_beforeafter, beats=sc_beats,
+              emoji=sc_emoji, equation=sc_equation, beforeafter=sc_beforeafter, beats=sc_beats, loop=sc_loop, interrupt=sc_interrupt,
               hero=None, heroword=None, heromath=None, herosplit=None)
-DEFAULT_DUR = dict(cover=2.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6, emoji=3.2, equation=3.6, beforeafter=3.6, beats=3.2, hero=3.4, heroword=3.0, heromath=3.8, herosplit=3.8)
+DEFAULT_DUR = dict(cover=2.0, hook=2.6, chat=3.6, app=4.4, features=3.4, bigword=2.4, breaking=3.4, quiz=4.0, excuses=3.6, steps=3.4, cta=3.6, emoji=3.2, equation=3.6, beforeafter=3.6, beats=3.2, loop=2.8, interrupt=1.0, hero=3.4, heroword=3.0, heromath=3.8, herosplit=3.8)
 
 import season as _seasonmod
 _SEASON_KF = _seasonmod.KEYFRAMES
@@ -303,11 +327,14 @@ def scene_html(s, pal, look="glow"):
         deco = _season.overlay(W, H, _render.SEASON, dur, _hero.SEASON_VARIANT.get(lk, "lights")) if _render.SEASON and _render.SEASON != "none" else ""
         body = _hero.build("reel", e, anim).replace("<div data-nofit ", "<div data-content data-nofit ", 1)
         body = body[:-6] + deco + "</div>"
+        body = f'<div style="animation:punchin {dur}s cubic-bezier(.2,.8,.3,1) 0s both;transform-origin:50% 45%">{body}</div>'
         return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;background:#05022E}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}{_SEASON_KF}</style></head>'
                 f'<body><div style="font-family:{FONT}">{body}</div>{_hero.FIT}</body></html>'), dur
     p = _looks.palette(lk, s.get("palette", pal))
     dur = s.get("dur", DEFAULT_DUR[s["type"]])
-    body = stage(p, SCENES[s["type"]](s, p), dur, s["type"] != "cover")
+    body = stage(p, SCENES[s["type"]](s, p), dur, s["type"] not in ("cover", "interrupt"))
+    if s["type"] not in ("cover", "interrupt"):  # retention editing: punch-in at the cut + slow push, never a static frame
+        body = f'<div style="animation:punchin {dur}s cubic-bezier(.2,.8,.3,1) 0s both;transform-origin:50% 45%">{body}</div>'
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;background:#05022E}}*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}{KEYFRAMES}{_SEASON_KF}</style></head>'
             f'<body><div style="font-family:{FONT}">{body}</div>{FIT_JS}</body></html>'), dur
 
@@ -368,9 +395,9 @@ def pick_style(style, seed, season):
 # ---------------- rendering ----------------
 # reading-time rules (seconds)
 READ_PER_WORD = 0.17   # per word of real reading text
-READ_PAUSE = 1.6       # base time: look at the scene + finish reading
-MAX_SCENE = 5.8        # never longer (no boring long scenes)
-MIN_SCENE = 3.2        # never shorter (nothing flashes away unread)
+READ_PAUSE = 1.4       # base time: look at the scene + finish reading
+MAX_SCENE = 4.8        # never longer (no boring long scenes)
+MIN_SCENE = 2.6        # never shorter (nothing flashes away unread)
 MEASURE_JS = """() => { let last = 0;
   document.getAnimations().forEach(a => { const t = a.effect.getTiming(); const d = +t.duration || 0, dl = +t.delay || 0;
     if (t.iterations === Infinity || d >= 2500) return; last = Math.max(last, (dl + d) / 1000); });
@@ -407,11 +434,23 @@ def vary_scenes(spec):
                 sc["palette"] = pp
         prev_l, prev_p = sc["look"], sc["palette"]
 
+def check_methods(spec):
+    """Every reel MUST use Open Loop + Pattern Interrupt + Retention Editing (user rule since 2026-12-19)."""
+    t = [sc["type"] for sc in spec["scenes"]]
+    errs = []
+    if t[0] != "cover": errs.append("first scene must be 'cover'")
+    if "loop" not in t[1:3]: errs.append("OPEN LOOP missing: scene 2 or 3 must be type 'loop' (question answered at the end)")
+    if "interrupt" not in t: errs.append("PATTERN INTERRUPT missing: add at least one 'interrupt' scene in the middle")
+    elif t.index("interrupt") in (0, 1, len(t) - 1): errs.append("'interrupt' belongs in the middle of the reel")
+    if not spec.get("payoff"): errs.append("'payoff' missing: name the scene index that closes the open loop")
+    if errs: raise SystemExit("reel methods check failed:\n  - " + "\n  - ".join(errs))
+
 def render_reel(spec, out, frames_dir=None):
     from playwright.sync_api import sync_playwright
     pal = spec.get("palette", "neon")
     tmp = tempfile.mkdtemp(dir=ROOT)
     parts = []; total = 0.0
+    check_methods(spec)
     vary_scenes(spec)
     print("scenes:", " | ".join(f'{sc["type"]}:{sc.get("look")}/{sc.get("palette")}' for sc in spec["scenes"]))
     try:
@@ -422,7 +461,7 @@ def render_reel(spec, out, frames_dir=None):
                 html, dur = scene_html(s, pal, spec.get("look", "glow"))
                 hp = os.path.join(tmp, f"s{si}.html"); open(hp, "w").write(_ef.inject(html))
                 pg.goto("file://" + hp); pg.wait_for_timeout(250); _ef.wait(pg)
-                if s["type"] != "cover":
+                if s["type"] not in ("cover", "interrupt"):
                     # reading time: scene lasts until the last element has appeared + time to read every word
                     last, words = pg.evaluate(MEASURE_JS)
                     need = last * 0.3 + READ_PAUSE + words * READ_PER_WORD  # reading starts while elements pop in
@@ -465,13 +504,19 @@ def render_reel(spec, out, frames_dir=None):
         else:
             fl, prev, length, cuts = [], "[0:v]", durs[0], []
             for k in range(1, len(parts)):
-                D = 0.25 if k == 1 and spec["scenes"][0]["type"] == "cover" else 0.32
+                hard = "interrupt" in (spec["scenes"][k]["type"], spec["scenes"][k-1]["type"])
+                D = 0.08 if hard else 0.2 if k == 1 and spec["scenes"][0]["type"] == "cover" else 0.22
                 off = length - D
-                fl.append(f"{prev}[{k}:v]xfade=transition={trans[(k-1) % len(trans)]}:duration={D}:offset={off:.3f}[v{k}]")
+                tr = "fadewhite" if hard else trans[(k-1) % len(trans)]
+                fl.append(f"{prev}[{k}:v]xfade=transition={tr}:duration={D}:offset={off:.3f}[v{k}]")
                 prev = f"[v{k}]"; cuts.append(off + D / 2); length = length + durs[k] - D
             total = length
             cmd = ["ffmpeg", "-y", "-loglevel", "error"]
             for x in parts: cmd += ["-i", x]
+            c0 = durs[0] if spec["scenes"][0]["type"] == "cover" else 0
+            fl.append(f"color=c=0xFFE14D:s={W}x14:r={FPS}:d={length:.3f}[bar]")
+            fl.append(f"{prev}[bar]overlay=x='-w+w*min(1\\,max(0\\,(t-{c0:.2f})/({length:.3f}-{c0:.2f})))':y=0:enable='gte(t,{c0:.2f})'[vb]")
+            prev = "[vb]"
             cmd += ["-filter_complex", ";".join(fl), "-map", prev, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), silent]
             subprocess.run(cmd, check=True)
         wav = os.path.join(tmp, "music.wav")

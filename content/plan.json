@@ -948,6 +948,12 @@
      "bar": "Onkel zückt den Taschenrechner 🧮"
     },
     {
+     "type": "loop",
+     "emoji": "🧀",
+     "text": "Am Ende: <i>wer blecht?</i>",
+     "tag": "AUFLÖSUNG AM ENDE"
+    },
+    {
      "type": "beats",
      "words": [
       "Käse.",
@@ -955,6 +961,11 @@
       "Gurken.",
       "<i>Kassenbon-Berg?</i>"
      ]
+    },
+    {
+     "type": "interrupt",
+     "emoji": "✋",
+     "word": "Halt!"
     },
     {
      "type": "herosplit",
@@ -975,10 +986,11 @@
     },
     {
      "type": "cta",
-     "text": "Raum anlegen. <i>Käse schmelzen.</i>"
+     "text": "Auflösung: <i>Jeder seinen Anteil.</i>"
     }
    ],
-   "caption": "🫕 Neun Gäste, ein Raclette-Grill und drei Supermarkt-Bons in drei verschiedenen Jackentaschen.\n\nÖffnet einen Gruppenraum, holt die Familie per Link oder QR-Code dazu und tippt jeden Einkauf ein. Den Ausgleich ermittelt EVENTUN – ihr dürft in Ruhe weiterschmelzen.\n\n📲 Teil das mit dem Käse-Beauftragten deiner Familie.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #raclette #weihnachten #familienfest #weihnachtsessen #feiertage #kostenteilen #gruppenkasse #freunde #humor #reels #weihnachtszeit"
+   "caption": "🫕 Neun Gäste, ein Raclette-Grill und drei Supermarkt-Bons in drei verschiedenen Jackentaschen.\n\nÖffnet einen Gruppenraum, holt die Familie per Link oder QR-Code dazu und tippt jeden Einkauf ein. Den Ausgleich ermittelt EVENTUN – ihr dürft in Ruhe weiterschmelzen.\n\n📲 Teil das mit dem Käse-Beauftragten deiner Familie.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #raclette #weihnachten #familienfest #weihnachtsessen #feiertage #kostenteilen #gruppenkasse #freunde #humor #reels #weihnachtszeit",
+   "payoff": 6
   }
  },
  {

@@ -111,6 +111,13 @@ Rules:
 - German only (natural, witty, colloquial du-form; correct umlauts and German quotation marks „…“). Only true facts: free, no ads, no tracking, sign-up with username only (no email, no phone), group rooms, expenses, automatic who-owes-whom, polls, chat, currency conversion with ECB rates, hosted in Germany with an encrypted database. Never invent user numbers, ratings, testimonials, prices or features (e.g. no push notifications, no payments inside the app).
 - When the plan runs out, append 30 new entries in exactly this format and quality, each with post, story and story2. Never reuse a headline, story line or caption hook that already exists anywhere in plan.json.
 
+## VIDEO METHODS — MANDATORY FOR EVERY REEL (user rule since 2026-12-19)
+Every reel uses all three methods. `tools/reel.py` refuses to render a reel without them (check_methods).
+- OPEN LOOP: scene 2 (or 3) is `{"type":"loop", "text":"<question ≤ 6 words, <i> highlight>", "emoji":"…", "tag":optional pill (default "AUFLÖSUNG AM ENDE")}` — it opens a question that is ONLY answered at the end. The reel spec sets `"payoff": <index of the scene that closes the loop>` (usually the cta, e.g. "Auflösung: <i>…</i>"). A yellow progress bar runs along the top edge from the end of the cover to the last frame (automatic) so viewers see the answer coming.
+- PATTERN INTERRUPT: at least one `{"type":"interrupt", "word":"<1–2 words, e.g. HALT!, MOMENT., STOPP.>", "emoji":"…"}` in the middle (never first after the cover, never last): ~1 s hard break with yellow colour flip, strobe and glitch shake, joined by hard white flash cuts. Vary word + emoji daily (textcheck).
+- RETENTION EDITING (automatic): every animated scene has a punch-in at the cut + slow push (no static frame except the cover), fast cuts (0.2 s transitions, 0.08 s flash around interrupts), snappier reading window (2.6–4.8 s per scene), a new visual every scene. Keep each scene to ONE beat; the total reel ≈ 15–22 s.
+Recommended order: cover → loop → beats → interrupt → heromath/herosplit → hero → cta (payoff). Vary order of the middle scenes daily.
+
 ## Reels (daily at 18:00)
 `python3 tools/reel.py --entry N --date <date>` renders `plan[N].reel` to `reels/<date>-reel.mp4` (1080x1920, 30 fps, H.264 + generated music, ~10–18 s).
 `--frames <dir>` writes two still frames per scene for a quick visual check before the full render.

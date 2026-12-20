@@ -294,7 +294,7 @@ def sc_interrupt(s, p):
     em = s.get("emoji", "")
     return (f'<div style="position:absolute;inset:-400px;background:#FFE14D;animation:strobe .5s linear 0s both"></div>'
             f'<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;animation:glitch .5s linear 0s both">'
-            + (f'<div style="font-family:\'Noto Color Emoji\';font-size:330px;line-height:1;{anim("slam", 0, .3, "cubic-bezier(.2,.8,.3,1)")}">{E(em)}</div>' if em else "")
+            + (f'<div style="font-family:\'Noto Color Emoji\';font-size:330px;line-height:1;margin-bottom:170px;{anim("slam", 0, .3, "cubic-bezier(.2,.8,.3,1)")}">{E(em)}</div>' if em else "")
             + f'<div data-fit1 style="font-family:{FONT};font-size:{min(300, int(2200 / max(4, len(plain(s["word"])) + 1)))}px;font-weight:900;letter-spacing:-0.05em;line-height:1;color:#14102A;white-space:nowrap;text-transform:uppercase;{anim("slam", .04, .3, "cubic-bezier(.2,.8,.3,1)")}">{E(s["word"])}</div></div>')
 
 SCENES = dict(cover=sc_cover, hook=sc_hook, chat=sc_chat, app=sc_app, features=sc_features, bigword=sc_bigword, breaking=sc_breaking,

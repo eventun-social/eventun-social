@@ -995,80 +995,98 @@
  },
  {
   "post": {
-   "template": "quiz",
-   "palette": "neon",
-   "options": [
-    "The one who always pays",
-    "The one who “forgets”",
-    "The calculator at dinner",
-    "The one with the EVENTUN room"
-   ],
-   "text": "Which friend <i>are you?</i>",
-   "caption": "Be honest: A, B, C or D? 👇\n\nEvery group has all four. Only one of them makes the trip drama-free. Hint: it’s D.\n\n💬 Drop a 💸 if this is your group.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+   "template": "heroword",
+   "look": "poster",
+   "palette": "pine",
+   "emoji": "🗳️",
+   "text": "Abstimmen|statt|<i>ausdiskutieren.</i>",
+   "alt": "Plakat in Tannengrün mit riesiger Schrift: Abstimmen statt ausdiskutieren, dazu eine Wahlurne als Emoji und Weihnachtsdeko.",
+   "caption": "🗳️ Ente oder Fondue am zweiten Feiertag? Die Familie tagt seit Montag.\n\nIm EVENTUN-Gruppenraum startest du einfach eine Umfrage: Jeder tippt seine Stimme, das Ergebnis sehen Tante, Opa und Schwager – und die Einkäufe tragt ihr danach direkt im selben Raum ein. Null Euro, null Banner, Hosting made in Germany.\n\n💾 Speicher dir den Beitrag für die nächste Endlos-Debatte im Familienchat.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #weihnachten #feiertage #familie #umfrage #gruppenplanung #weihnachtsessen #kostenteilen #freunde #humor #lifehacks #madeingermany"
   },
   "story": {
-   "template": "sticky",
-   "palette": "sunset",
-   "notes": [
-    "IOU 8 €",
-    "Who paid??",
-    "Pay me back!",
-    "One EVENTUN room."
-   ],
-   "text": "Out with the notes. <i>In with the room.</i>"
+   "template": "hero",
+   "look": "magazine",
+   "palette": "neon",
+   "emoji": "🕯️",
+   "text": "Vierte Kerze.|<i>Klare Kasse.</i>",
+   "sticker": "4. Advent"
   },
   "story2": {
-   "template": "nutrition",
-   "palette": "cream",
-   "serving": "1 flatshare",
-   "rows": [
-    [
-     "Passive-aggressive notes",
-     "0"
-    ],
-    [
-     "Fridge drama",
-     "0 g"
-    ],
-    [
-     "Shared costs",
-     "tracked"
-    ],
-    [
-     "Fairness",
-     "100 %"
-    ]
+   "template": "heromath",
+   "look": "pop",
+   "palette": "xmas",
+   "parts": [
+    "🎄",
+    "🎁",
+    "🍪"
    ],
-   "text": "Flat life, <i>but healthy.</i>"
+   "result": "🫠",
+   "fix": [
+    "EVENTUN",
+    "🥳"
+   ],
+   "word": "Geregelt."
   },
   "reel": {
-   "palette": "neon",
-   "music": "synthwave",
+   "look": "paper",
+   "palette": "frost",
+   "music": "house",
    "scenes": [
     {
-     "type": "breaking",
-     "palette": "violet",
-     "headline": "Group decides where to eat <i>in record time.</i>",
-     "ticker": "Experts point to polls in EVENTUN"
+     "type": "cover",
+     "lines": [
+      "Festessen:",
+      "Wer bringt",
+      "<i>was mit?</i>"
+     ],
+     "emoji": "🍗",
+     "bar": "Der Familienchat glüht 🔥"
     },
     {
-     "type": "features",
-     "palette": "mint",
-     "title": "Your room has <i>more.</i>",
-     "items": [
-      "Polls for every decision",
-      "Group chat",
-      "Expenses in one place"
+     "type": "loop",
+     "emoji": "🍗",
+     "text": "Wer übernimmt <i>den Braten?</i>"
+    },
+    {
+     "type": "beats",
+     "words": [
+      "Klöße?",
+      "Rotkohl?",
+      "Nachtisch?",
+      "<i>Funkstille.</i>"
      ]
     },
     {
+     "type": "heroword",
+     "emoji": "🗳️",
+     "text": "Kurz|<i>abstimmen.</i>"
+    },
+    {
+     "type": "interrupt",
+     "word": "Alarm!",
+     "emoji": "🚨"
+    },
+    {
+     "type": "heromath",
+     "parts": [
+      "🍗",
+      "🥟",
+      "🍰"
+     ],
+     "result": "😵‍💫",
+     "fix": [
+      "EVENTUN",
+      "🥰"
+     ],
+     "word": "Sortiert."
+    },
+    {
      "type": "cta",
-     "palette": "neon",
-     "text": "Decide faster. <i>Split fairer.</i>",
-     "sub": "Free · no email · no ads"
+     "text": "Auflösung: <i>alle – anteilig.</i>"
     }
    ],
-   "caption": "“Where do we eat?” – asked 47 times. Answered never. Until now 🍜\n\nCreate a poll right in your EVENTUN room. Everyone votes, the plan is set, and the costs land in the same place.\n\n💬 Comment “ROOM” if your group needs this.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #partyplanning #festivalseason #friends #nightout #splitthebill #birthdayparty #groupdinner #friendsbelike #reels #goodtimes #lifehacks"
+   "payoff": 6,
+   "caption": "🍗 Klöße, Rotkohl, Nachtisch – und keiner weiß, wer was mitbringt.\n\nStartet im EVENTUN-Gruppenraum eine Umfrage, wer welchen Teil vom Festessen übernimmt. Danach trägt jeder seinen Einkauf ein, und der Ausgleich verrät, welche Überweisung noch offen ist. Anmelden klappt bloß mit Username.\n\n👇 Markier deine Cousine, die jedes Jahr „nur Servietten“ mitbringt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #weihnachtsessen #festessen #weihnachten #familie #feiertage #umfrage #kostenteilen #gruppenkasse #humor #reels #weihnachtszeit"
   }
  },
  {

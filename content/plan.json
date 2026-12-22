@@ -1091,87 +1091,97 @@
  },
  {
   "post": {
-   "template": "pov",
-   "palette": "sunset",
-   "text": "Your friend says <i>“I’ll send it later”</i> and EVENTUN remembers.",
-   "caption": "Later never comes. Unless EVENTUN is involved 😌\n\nEvery expense stays in your group room until it’s settled. No awkward reminders needed.\n\n👯 Tag the friend this is about. You know who.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #relatable #friendsbelike #memes #funny #grouptrip #splitthebill #moneytips #roommateproblems #travelmemes #friendship #lifehacks"
+   "template": "heroword",
+   "look": "glow",
+   "palette": "midnight",
+   "emoji": "⏳",
+   "text": "Irgendwann?|Kein|<i>Datum.</i>",
+   "alt": "Nachtblaues Neon-Plakat, Riesenlettern: Irgendwann? Kein Datum. Dazu eine Sanduhr und Lichterketten.",
+   "caption": "⏳ „Überweis ich dir zwischen den Jahren.“ Welche Jahre genau?\n\nIn EVENTUN bleibt jeder vorgestreckte Betrag im Raum eurer Gruppe sichtbar, bis er beglichen ist – die Bilanz verrät jederzeit, welche Schulden offen sind. Keiner muss sich Summen merken, keiner muss unangenehm nachhaken. Kostet nichts, blendet keine Banner ein.\n\n🔁 Schick den Beitrag deinem Glühwein-Schuldner vom Weihnachtsmarkt.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #weihnachten #weihnachtsmarkt #freunde #kostenteilen #gruppenkasse #geldsparen #studentenleben #wgleben #humor #lifehacks #madeingermany"
   },
   "story": {
-   "template": "glass",
-   "lines": [
-    "We never",
-    "forget.",
-    "*Unlike Tom.*"
-   ]
+   "template": "hero",
+   "look": "paper",
+   "palette": "violet",
+   "emoji": "🧾",
+   "text": "Vergessen?|<i>Wir nicht.</i>",
+   "sticker": "Steht drin"
   },
   "story2": {
-   "template": "search",
-   "palette": "violet",
-   "query": "is it rude to ask friends to pay back",
-   "suggestions": [
-    "is it rude to remind friends about money",
-    "how to ask for money politely",
-    "eventun.de"
+   "template": "herosplit",
+   "look": "magazine",
+   "palette": "neon",
+   "before": [
+    "🙈",
+    "Verdrängt"
    ],
-   "text": "Not rude. <i>Just fair.</i>"
+   "after": [
+    "📌",
+    "Vermerkt"
+   ],
+   "labels": [
+    "OHNE PLAN",
+    "MIT EVENTUN"
+   ]
   },
   "reel": {
-   "palette": "sunset",
-   "music": "sleigh",
+   "look": "pop",
+   "palette": "xmas",
+   "music": "jingle",
    "scenes": [
     {
-     "type": "hook",
-     "palette": "sunset",
+     "type": "cover",
      "lines": [
-      "Your group trip,",
-      "<i>but organised.</i>"
-     ]
-    },
-    {
-     "type": "app",
-     "palette": "night",
-     "text": "Every cost <i>in one room.</i>",
-     "room": "Road Trip",
-     "items": [
-      [
-       "Jonas",
-       "Fuel",
-       "95 €"
-      ],
-      [
-       "Lea",
-       "Camping spot",
-       "60 €"
-      ],
-      [
-       "You",
-       "Snacks",
-       "24 €"
-      ]
+      "„Ich zahl's",
+      "dir später.“",
+      "<i>Wann genau?</i>"
      ],
-     "balance": [
-      "Lea owes Jonas",
-      "19,70 €"
+     "emoji": "⏳",
+     "bar": "Der Kalender schweigt 🙃"
+    },
+    {
+     "type": "loop",
+     "emoji": "💸",
+     "text": "Wohin verschwindet <i>„später“?</i>"
+    },
+    {
+     "type": "beats",
+     "words": [
+      "Glühwein.",
+      "Geschenk.",
+      "Taxi.",
+      "<i>Später…</i>"
      ]
     },
     {
-     "type": "features",
-     "palette": "violet",
-     "title": "Done? <i>Export it.</i>",
-     "items": [
-      "PDF report",
-      "CSV export",
-      "Fair settlement"
+     "type": "interrupt",
+     "word": "Psst!",
+     "emoji": "🤫"
+    },
+    {
+     "type": "herosplit",
+     "before": [
+      "🤷",
+      "Keine Ahnung"
+     ],
+     "after": [
+      "📲",
+      "Steht drin"
      ]
+    },
+    {
+     "type": "hero",
+     "emoji": "🧾",
+     "text": "Jede Ausgabe|<i>bleibt.</i>",
+     "sticker": "Gruppenraum"
     },
     {
      "type": "cta",
-     "palette": "sunset",
-     "text": "Trip done. <i>Money done.</i>",
-     "sub": "Free · no email · no ads"
+     "text": "Auflösung: Es wartet <i>im Gruppenraum.</i>"
     }
    ],
-   "caption": "Road trip energy, zero spreadsheet energy 🚐\n\nTrack every cost in one EVENTUN room, settle up fairly and export a PDF report or CSV when you’re done.\n\n💾 Save this for your next group trip.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #grouptrip #travelwithfriends #roadtrip #travelhacks #splitthebill #friendstrip #tripplanning #travelbudget #reels #moneytips #wanderlust"
+   "payoff": 6,
+   "caption": "💸 Glühwein vorgestreckt, Geschenk mitbezahlt, Taxi übernommen – und alle sagen: „Später.“\n\nIn EVENTUN wird jede Auslage eingetragen und verschwindet nicht, bis ihr abgerechnet habt. Zum Schluss ist klar, welche Überweisungen noch ausstehen. Registrieren klappt bloß per Username, E-Mail überflüssig.\n\n💬 Kommentier „SPÄTER“, wenn du auch noch auf Geld wartest.\n\n— EVENTUN · Tune your events, balance your life.\n\n#eventun #weihnachten #glühwein #weihnachtsmarkt #freunde #kostenteilen #gruppenkasse #geldsparen #humor #reels #weihnachtszeit #lifehacks"
   }
  },
  {

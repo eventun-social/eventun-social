@@ -157,6 +157,9 @@ def t_heroword(e, s, kind, H, anim=None):
     top = 320 if kind != "post" else 270
     bottom = 340 if kind == "story" else (150 if kind == "post" else 300)
     cap = 420 if kind != "post" else 330
+    # never let the stacked lines grow taller than their box (they would run into the brand / the emoji)
+    avail = H - (top + 40) - (bottom + ((340 if kind != "post" else 280) if e.get("emoji") else 0))
+    cap = min(cap, int(avail / max(1, len(lines)) / 1.0))
     rows = "".join(f'<div style="{an(anim,"pop",.12 + i*.28,.5)}">{fitline(l, s, cap, "w%d" % i, "left")}</div>' for i, l in enumerate(lines))
     emo = ""
     sz = 340 if kind != "post" else 280

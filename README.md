@@ -6,6 +6,8 @@ Replaces all earlier routines (docs-old-routine.md, render.py, reel.py, plan.jso
 Eventun (eventun.de): group event planning and expense splitting. Audience 18-35. Witty, sharp, relatable, punchy, zero fluff. Everything public in natural **German** (du).
 
 ## Daily volume and schedule (Europe/Berlin)
+
+The daily routine runs at 02:00 Europe/Berlin and prepares and schedules all 8 posts for that same calendar day; Buffer publishes them automatically at the times below.
 1 Carousel + 1 animated Reel + 6 Stories.
 12:15 Story 1 · 12:16 Story 2 (hook + poll question) · 14:00 Carousel · 15:30 Story 3 · 15:31 Story 4 (humour / scale question / teaser) · 17:30 Story 5 (UI mockup, still image) · 18:30 Reel · 20:00 Story 6 (soft CTA + link https://eventun.de)
 

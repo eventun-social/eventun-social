@@ -2,136 +2,61 @@
  "metadata": {
   "date": "2026-12-28",
   "pillar": "Day 2: Problem -> Solution Demo",
-  "primary_goal": "Saves",
-  "best_post_time": "18:00 CET",
+  "primary_goal": "Comments",
   "language": "de",
-  "topic": "Silvester-Kosten teilen",
-  "schedule_cet": {
-   "story_1": "10:00",
-   "story_2": "12:30",
-   "carousel": "15:00",
-   "story_3": "16:30",
-   "reel": "18:00",
-   "story_4": "20:00"
-  }
+  "topic": "Feiertags-Raclette Kosten teilen",
+  "angle": "eine Person zahlt nichts, Ratespiel",
+  "theme": "Weihnachten"
  },
  "reel": {
-  "duration_s": 21.5,
-  "table": [
-   {
-    "time": "0.0-3.0",
-    "visual": "Endless receipt unrolls on obsidian #0B0E14, popping Sekt bottle. [OPEN LOOP]",
-    "interrupt_cue": "[ZOOM PUNCH 115%] coral #F43F5E flash",
-    "sfx_music": "Cork pop, house 124 BPM starts",
-    "on_screen_text": "Einer schuldet 22,50 €. Wer?",
-    "voiceover": "Wer zahlt eigentlich Silvester?"
-   },
-   {
-    "time": "3.0-6.0",
-    "visual": "Glass chat bubbles: Mia, Ben, Ali",
-    "interrupt_cue": "[UI POP-UP OVERLAY] bubbles slam in",
-    "sfx_music": "[SFX: POP x3]",
-    "on_screen_text": "Raclette. Sekt. Deko.",
-    "voiceover": "Mia Raclette, Ben Sekt, Ali Deko."
-   },
-   {
-    "time": "6.0-8.5",
-    "visual": "Full-screen stop sign",
-    "interrupt_cue": "[COLOR INVERT FLASH] freeze and shake",
-    "sfx_music": "[SFX: RECORD SCRATCH], music cuts",
-    "on_screen_text": "STOPP.",
-    "voiceover": "Stopp!"
-   },
-   {
-    "time": "8.5-11.5",
-    "visual": "Phone mockup: group room Silvester, three expenses (Beispiel)",
-    "interrupt_cue": "[B-ROLL CUT] whip pan",
-    "sfx_music": "[SFX: WHOOSH], beat returns",
-    "on_screen_text": "Alles in einen Raum.",
-    "voiceover": "Alles kommt in einen Gruppenraum."
-   },
-   {
-    "time": "11.5-14.5",
-    "visual": "Settlement view, debtor names blurred, mint #10B981 rows",
-    "interrupt_cue": "[ZOOM PUNCH 115%] rows light up",
-    "sfx_music": "[SFX: DING x3]",
-    "on_screen_text": "Wer wem was schuldet.",
-    "voiceover": "EVENTUN zeigt, wer wem was schuldet."
-   },
-   {
-    "time": "14.5-17.5",
-    "visual": "Four glass avatars, spotlight jumps between them",
-    "interrupt_cue": "Spotlight cut every 1 s",
-    "sfx_music": "Drum roll, clock ticks",
-    "on_screen_text": "Rate jetzt. Letzte Chance.",
-    "voiceover": "Mia? Ben? Ali? Oder Jule?"
-   },
-   {
-    "time": "17.5-20.0",
-    "visual": "Jule revealed holding only confetti",
-    "interrupt_cue": "[COLOR INVERT FLASH] zoom out",
-    "sfx_music": "Confetti burst",
-    "on_screen_text": "Jule. Mitgebracht: gute Laune.",
-    "voiceover": "Jule! Sie brachte gute Laune."
-   },
-   {
-    "time": "20.0-21.5",
-    "visual": "Confetti turns into the receipt of frame 1. [SEAMLESS LOOP BRIDGE]",
-    "interrupt_cue": "Match cut to first frame",
-    "sfx_music": "Riser into cork pop",
-    "on_screen_text": "Und nächstes Jahr wieder:",
-    "voiceover": "Und nächstes Jahr wieder:"
-   }
-  ],
-  "cover": {
-   "bg": "obsidian",
-   "emoji": "🍾",
-   "headline": "Einer zahlt|<i>nix.</i> 👀",
-   "tag": "Silvester"
-  },
+  "music": "sleigh",
   "scenes": [
    {
     "start": 0,
-    "end": 3,
-    "bg": "obsidian",
-    "tag": "Silvester",
+    "end": 3.5,
+    "voiceover": "Wer zahlt eigentlich das Raclette?",
+    "bg": "midnight",
+    "tag": "✨ Feiertags-Raclette",
     "emoji": "🧾",
-    "headline": "Einer schuldet|<i>22,50 €.</i> Wer?"
+    "headline": "Einer schuldet <i>22,50 €.</i> Wer?"
    },
    {
-    "start": 3,
-    "end": 6,
-    "bg": "light",
+    "start": 3.5,
+    "end": 6.5,
+    "voiceover": "Mia Raclette, Ben Punsch, Ali Deko.",
+    "bg": "snow",
+    "tag": "Beispiel",
     "bubbles": [
      [
       "Mia",
-      "Raclette: 48 €"
+      "Raclettekäse: 48 € 🧀"
      ],
      [
       "Ben",
-      "Sekt: 30 €"
+      "Punsch: 30 € ☕"
      ],
      [
       "Ali",
-      "Deko: 12 €"
+      "Deko: 12 € ✨"
      ]
     ],
-    "headline": "Raclette. Sekt. <i>Deko.</i>",
-    "tag": "Beispiel"
+    "headline": "Käse. Punsch. <i>Deko.</i>"
    },
    {
-    "start": 6,
-    "end": 8.5,
+    "start": 6.5,
+    "end": 9.5,
+    "voiceover": "Stopp!",
     "bg": "coral",
     "emoji": "🛑",
-    "headline": "STOPP."
+    "headline": "STOPP. Wer <i>rechnet?</i>"
    },
    {
-    "start": 8.5,
-    "end": 11.5,
+    "start": 9.5,
+    "end": 13.0,
+    "voiceover": "Alles kommt in einen Gruppenraum.",
     "bg": "indigo",
     "mock": {
-     "title": "Silvester",
+     "title": "Feiertags-Raclette",
      "total": "3 Ausgaben",
      "rows": [
       [
@@ -139,7 +64,7 @@
        "48 €"
       ],
       [
-       "Ben · Sekt",
+       "Ben · Punsch",
        "30 €"
       ],
       [
@@ -148,14 +73,15 @@
       ]
      ]
     },
-    "headline": "Alles in einen Raum."
+    "headline": "Alles in einen <i>Raum.</i>"
    },
    {
-    "start": 11.5,
-    "end": 14.5,
-    "bg": "obsidian",
+    "start": 13.0,
+    "end": 16.5,
+    "voiceover": "EVENTUN zeigt, wer wem was schuldet.",
+    "bg": "midnight",
     "mock": {
-     "title": "Silvester",
+     "title": "Feiertags-Raclette",
      "total": "Gesamt 90 € · je 22,50 €",
      "rows": [
       [
@@ -172,75 +98,88 @@
       ]
      ]
     },
-    "headline": "Wer wem was schuldet."
+    "headline": "EVENTUN rechnet. <i>Ihr überweist.</i>"
    },
    {
-    "start": 14.5,
-    "end": 17.5,
-    "bg": "obsidian",
+    "start": 16.5,
+    "end": 20.0,
+    "voiceover": "Mia? Ben? Ali? Oder Jule?",
+    "bg": "gold",
+    "tag": "Beispiel",
     "avatars": [
-     "Mia",
-     "Ben",
-     "Ali",
-     "Jule"
+     [
+      "Mia",
+      "🧀"
+     ],
+     [
+      "Ben",
+      "☕"
+     ],
+     [
+      "Ali",
+      "✨"
+     ],
+     [
+      "Jule",
+      "😎"
+     ]
     ],
-    "headline": "Rate jetzt.|<i>Letzte Chance.</i>",
-    "tag": "Beispiel"
+    "headline": "Rate jetzt. <i>Letzte Chance!</i>"
    },
    {
-    "start": 17.5,
-    "end": 20,
+    "start": 20.0,
+    "end": 22.5,
+    "voiceover": "Jule! Sie brachte gute Laune.",
     "bg": "mint",
     "emoji": "🎉",
-    "headline": "Jule. Mitgebracht:|<i>gute Laune.</i>",
+    "headline": "Jule! Dabei: nur <i>Stimmung.</i>",
     "sub": "Überweisen muss sie selbst."
    },
    {
-    "start": 20,
-    "end": 21.5,
-    "bg": "obsidian",
-    "emoji": "🧾",
-    "headline": "Und nächstes|Jahr <i>wieder:</i>"
+    "start": 22.5,
+    "end": 25.0,
+    "voiceover": "Und nächstes Jahr wieder:",
+    "bg": "midnight",
+    "emoji": "🎁",
+    "headline": "Und an den <i>nächsten Feiertagen:</i>"
    }
-  ],
-  "music": "nye",
-  "voiceover_script": "Wer zahlt eigentlich Silvester? Mia Raclette, Ben Sekt, Ali Deko. Stopp! Alles kommt in einen Gruppenraum. EVENTUN zeigt, wer wem was schuldet. Mia? Ben? Ali? Oder Jule? Jule! Sie brachte gute Laune. Und nächstes Jahr wieder:"
+  ]
  },
  "carousel": [
   {
-   "bg": "obsidian",
+   "bg": "midnight",
    "emoji": "🧾",
-   "headline": "Silvester steht.|Wer zahlt <i>drauf?</i>",
-   "tag": "Antwort am Ende →"
+   "headline": "Raclette weg. Wer zahlt <i>drauf?</i>",
+   "tag": "✨ Antwort am Ende →"
   },
   {
-   "bg": "light",
+   "bg": "snow",
    "emoji": "🧀",
-   "headline": "„Ich hol kurz|<i>Raclettekäse.</i>“",
+   "headline": "„Ich hol kurz <i>Raclettekäse.</i>“",
    "sub": "Mia: 48 € (Beispiel)"
   },
   {
    "bg": "indigo",
-   "emoji": "🍾",
-   "headline": "„Sekt geht|auf <i>mich.</i> Erstmal.“",
+   "emoji": "☕",
+   "headline": "„Punsch geht auf <i>mich.</i> Erstmal.“",
    "sub": "Ben: 30 € (Beispiel)"
   },
   {
    "bg": "coral",
-   "emoji": "🎉",
+   "emoji": "✨",
    "headline": "„Deko?|Nur <i>12 Euro.</i>“",
    "sub": "Ali: 12 € (Beispiel)"
   },
   {
-   "bg": "obsidian",
+   "bg": "gold",
    "emoji": "😎",
-   "headline": "Jule: „Ich bring|<i>Stimmung</i> mit!“",
+   "headline": "Jule: „Ich bring <i>Stimmung</i> mit!“",
    "sub": "Jule: 0 € (Beispiel)"
   },
   {
-   "bg": "light",
+   "bg": "snow",
    "mock": {
-    "title": "Silvester",
+    "title": "Feiertags-Raclette",
     "total": "Gesamt 90 € · je 22,50 €",
     "rows": [
      [
@@ -258,24 +197,35 @@
     ]
    },
    "headline": "Ein Raum. <i>Alles sichtbar.</i>",
-   "sub": "Ausgleich sehen, selbst überweisen."
+   "sub": "EVENTUN rechnet, ihr überweist."
   },
   {
    "bg": "mint",
    "emoji": "🎉",
-   "headline": "Es war <i>Jule.</i>|Markier deine.",
-   "sub": "Speichern fürs nächste Mal"
+   "headline": "Es war <i>Jule.</i>",
+   "sub": "Und wer ist es bei euch?"
   }
  ],
  "stories": [
   {
-   "bg": "obsidian",
-   "emoji": "💸",
-   "headline": "Wer streckt|<i>immer</i> vor?",
-   "sub": "Antworte: „Ich, leider“ oder „Zum Glück nie“"
+   "time": "12:15",
+   "bg": "midnight",
+   "emoji": "🧀",
+   "tag": "✨ Feiertags-Frage",
+   "headline": "Wer kauft den <i>Raclettekäse?</i>",
+   "sub": "Antworte: A = immer ich · B = nie ich"
   },
   {
+   "time": "12:16",
    "bg": "coral",
+   "emoji": "🎁",
+   "tag": "Entweder oder",
+   "headline": "Was stresst <i>mehr?</i>",
+   "sub": "Antworte: A = Wichteln · B = Einkaufen"
+  },
+  {
+   "time": "15:30",
+   "bg": "gold",
    "emoji": "🫠",
    "bubbles": [
     [
@@ -284,59 +234,107 @@
     ]
    ],
    "headline": "Gleich. Also <i>2027.</i>",
-   "sub": "Wie bekannt? Antworte 1–10."
+   "sub": "Wie bekannt? Antworte 1–10 ✨"
   },
   {
+   "time": "15:31",
    "bg": "indigo",
-   "mock": {
-    "title": "Silvester",
-    "total": "Gesamt 90 € · je 22,50 €",
-    "rows": [
-     [
-      "??? → Mia",
-      "22,50 €"
-     ],
-     [
-      "Ali → Mia",
-      "3,00 €"
-     ],
-     [
-      "Ali → Ben",
-      "7,50 €"
-     ]
-    ]
-   },
-   "headline": "Eintragen. Ausgleich ansehen. <i>Fertig.</i>",
-   "sub": "Überwiesen wird selbst."
+   "emoji": "🔔",
+   "headline": "22,50 € offen. Schon <i>geraten?</i>",
+   "sub": "Heute 18:30 im Reel 👀"
   },
   {
-   "bg": "obsidian",
+   "time": "17:30",
+   "scenes": [
+    {
+     "start": 0,
+     "end": 3,
+     "bg": "indigo",
+     "tag": "So geht's",
+     "mock": {
+      "title": "Feiertags-Raclette",
+      "total": "3 Ausgaben",
+      "rows": [
+       [
+        "Mia · Raclette",
+        "48 €"
+       ],
+       [
+        "Ben · Punsch",
+        "30 €"
+       ],
+       [
+        "Ali · Deko",
+        "12 €"
+       ]
+      ]
+     },
+     "headline": "Ausgaben <i>eintragen.</i>"
+    },
+    {
+     "start": 3,
+     "end": 6,
+     "bg": "midnight",
+     "mock": {
+      "title": "Feiertags-Raclette",
+      "total": "Gesamt 90 € · je 22,50 €",
+      "rows": [
+       [
+        "??? → Mia",
+        "22,50 €"
+       ],
+       [
+        "Ali → Mia",
+        "3,00 €"
+       ],
+       [
+        "Ali → Ben",
+        "7,50 €"
+       ]
+      ]
+     },
+     "headline": "Ausgleich <i>ansehen.</i>"
+    },
+    {
+     "start": 6,
+     "end": 9,
+     "bg": "coral",
+     "emoji": "💰",
+     "headline": "Selbst <i>überweisen.</i>",
+     "sub": "EVENTUN bewegt kein Geld."
+    }
+   ],
+   "headline": "",
+   "music": "sleigh"
+  },
+  {
+   "time": "20:00",
+   "bg": "midnight",
    "emoji": "🥂",
-   "headline": "Kostenlos.|Nur <i>Username</i> nötig.",
+   "headline": "Kostenlos. Nur <i>Username</i> nötig.",
    "sub": "Raum starten ↓"
   }
  ],
- "caption": {
-  "line_1": "Einer feiert gratis. Und ihr kennt die Person. 🥂",
-  "body": [
-   "Raclette, Sekt, Deko: Silvester kosten teilen, ohne Zettel.",
-   "EVENTUN ist eure Gruppenkasse zum Nachschauen: Ausgaben unter Freunden eintragen und sehen, wer wem Geld schuldet. Überwiesen wird selbst."
-  ],
-  "cta": "💬 Kommentier „SEKT“ oder schick das der Person, die nie den Geldbeutel findet.",
-  "signature": "— EVENTUN · Tune your events, balance your life.",
-  "seo_keywords": [
-   "Silvester Kosten teilen",
-   "Gruppenkasse",
-   "Ausgaben unter Freunden",
-   "wer wem Geld schuldet"
-  ],
-  "hashtags": [
-   "#silvesterparty",
-   "#silvestermitfreunden",
-   "#kostenteilen",
-   "#gruppenkasse",
-   "#ausgabenteilen",
-   "#wgleben"
-  ]
+ "captions": {
+  "carousel": {
+   "text": "Raclette weg, Rechnung da. 🧀✨\n\nBeispielrunde: Drei zahlen ein, eine Person liefert „Stimmung“. EVENTUN rechnet aus, wer wem was schuldet, überweisen müsst ihr selbst.\n\nWas bringt die Jule in eurer Runde mit, außer Hunger?",
+   "hashtags": [
+    "#weihnachten",
+    "#raclette",
+    "#feiertage",
+    "#kostenteilen",
+    "#wgleben"
+   ]
+  },
+  "reel": {
+   "text": "22,50 € und plötzlich schauen alle auf den Käse. 👀\n\nEVENTUN ist eure Gruppenkasse zum Nachschauen: eintragen, Ausgleich ansehen, selbst überweisen. Namen und Beträge sind ein Beispiel.\n\nHand aufs Herz: Wer streckt bei euch an den Feiertagen immer vor und sieht das Geld nie ganz wieder?",
+   "hashtags": [
+    "#weihnachten",
+    "#raclette",
+    "#feiertage",
+    "#kostenteilen",
+    "#wgleben"
+   ]
+  }
  }
 }

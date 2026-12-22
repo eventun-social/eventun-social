@@ -1,74 +1,109 @@
 #!/usr/bin/env python3
 """Dark-glassmorphism renderer for the daily package (content/daily/DATE.json).
 
-  python3 tools/glass.py images DATE   -> posts/DATE-carousel-N.png, stories/DATE-story-N.png, posts/DATE-cover.png
+  python3 tools/glass.py images DATE   -> posts/DATE-carousel-N.png, stories/DATE-story-N.png
+  python3 tools/glass.py story DATE    -> stories/DATE-story-N.mp4 (stories with "scenes")
+  python3 tools/glass.py md DATE       -> content/daily/DATE.md
   python3 tools/glass.py reel DATE     -> reels/DATE-reel.mp4 (music from tools/music.py)
   python3 tools/glass.py check DATE    -> exit 1 on word limits, timing, hashtags or repeats from content_history.json
   python3 tools/glass.py log DATE      -> adds/updates DATE in content/content_history.json
 
-Item fields: bg (obsidian|light|indigo|coral|mint), emoji, headline (<i>accent</i>, | = line break), sub,
-tag (small pill), bubbles [[name,text]], mock {title,total,rows[[who,amount]]}, avatars [names].
+Item fields: bg (midnight|snow|indigo|coral|mint|gold), emoji, headline (<i>accent</i>, | = line break), sub,
+tag (small pill), bubbles [[name,text]], mock {title,total,rows[[who,amount]]}, avatars [[name, emoji]], time, scenes (animated story).
 """
-import datetime, html, json, os, re, shutil, subprocess, sys, tempfile
+import datetime, html, json, os, random, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import emojifont
 HIST = os.path.join(ROOT, "content", "content_history.json")
-BG = dict(obsidian=("#0B0E14", "#FFFFFF", "#6366F1"), light=("#F8FAFC", "#0B0E14", "#6366F1"),
-          indigo=("#6366F1", "#FFFFFF", "#0B0E14"), coral=("#F43F5E", "#FFFFFF", "#0B0E14"), mint=("#10B981", "#0B0E14", "#FFFFFF"))
+BG = dict(midnight=("#0F172A", "#F8FAFC", "#818CF8"), snow=("#F8FAFC", "#0F172A", "#6366F1"), indigo=("#6366F1", "#FFFFFF", "#FACC15"),
+          coral=("#FF4D6D", "#FFFFFF", "#0F172A"), mint=("#34D399", "#0F172A", "#FFFFFF"), gold=("#FACC15", "#0F172A", "#6366F1"))
 LOGO = "file://" + os.path.join(ROOT, "assets", "logo.png")
 
 def esc(t):
     return html.escape(t or "", quote=False).replace("&lt;i&gt;", "<i>").replace("&lt;/i&gt;", "</i>").replace("|", "<br>")
 
+def festive(h):
+    """Christmas layer: garland lights, falling snow, sparkles (class amb = runs on the global clock)."""
+    r = random.Random(7); out = ""
+    for i in range(17):
+        x = i * 66 + 4; y = 14 + 26 * abs((i % 6) - 2.5) / 2.5; c = ["#FACC15", "#FF4D6D", "#6366F1", "#34D399"][i % 4]
+        out += f'<div class="amb" style="position:absolute;left:{x}px;top:{y}px;width:24px;height:34px;border-radius:50%;background:{c};box-shadow:0 0 30px 10px {c}88;animation:twinkle 1.3s {-i*0.21}s infinite alternate"></div>'
+    for i in range(46):
+        sz = r.randint(6, 16); d = r.uniform(6, 12)
+        out += f'<div class="amb" style="position:absolute;left:{r.randint(0,1070)}px;top:-30px;width:{sz}px;height:{sz}px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;opacity:{r.uniform(.45,.95):.2f};animation:snow {d:.2f}s linear {-r.uniform(0,d):.2f}s infinite;--fall:{h+80}px"></div>'
+    for i, (x, y) in enumerate([(70, .13), (960, .2), (90, .82), (950, .76), (880, .55)]):
+        out += f'<div class="amb" style="position:absolute;left:{x}px;top:{int(h*y)}px;font-size:52px;color:#FACC15;text-shadow:0 0 22px #FACC15;animation:twinkle 1.1s {-i*0.37}s infinite alternate">✦</div>'
+    return out
+
+def kinetic(text, start=250):
+    """Word-by-word bouncy headline; keeps <i> accents and | line breaks."""
+    out = []; acc = False; k = 0
+    for line in (text or "").split("|"):
+        ws = []
+        for w in line.split(" "):
+            if "<i>" in w: acc = True
+            clean = html.escape(w.replace("<i>", "").replace("</i>", ""), quote=False)
+            ws.append(f'<span class="word" style="animation-delay:{start+k*110}ms">{"<i>" + clean + "</i>" if acc else clean}</span>'); k += 1
+            if "</i>" in w: acc = False
+        out.append(" ".join(ws))
+    return "<br>".join(out)
+
 def page(e, w, h, top=0, bottom=0, progress=None, zoom=False, flash=False):
-    bg, fg, acc = BG[e.get("bg", "obsidian")]
-    dark = e.get("bg", "obsidian") == "obsidian"
-    if dark: acc = "#8B8DF8"
-    glass = ("background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.22)" if e.get("bg") not in ("light",)
-             else "background:rgba(99,102,241,.08);border:2px solid rgba(11,14,20,.12)")
-    n = lambda i: f'class="in" style="animation-delay:{i*140}ms;'
+    name = e.get("bg", "midnight"); bg, fg, acc = BG[name]
+    pale = name in ("snow", "mint", "gold")
+    glass = ("background:rgba(99,102,241,.10);border:2px solid rgba(15,23,42,.12)" if pale
+             else "background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.32)")
+    n = lambda i: f'class="in" style="animation-delay:{i*180}ms;'
     body = ""
-    if e.get("tag"): body += f'<div {n(0)}align-self:center;{glass};border-radius:99px;padding:14px 34px;font-size:34px;font-weight:700">{esc(e["tag"])}</div>'
-    if e.get("emoji"): body += f'<div class="pop emo" style="font-size:{300 if h > 1500 else 250}px;line-height:1.05;text-align:center">{e["emoji"]}</div>'
+    if e.get("tag"): body += f'<div {n(0)}align-self:center;{glass};border-radius:99px;padding:14px 34px;font-size:36px;font-weight:800">{esc(e["tag"])}</div>'
+    if e.get("emoji"): body += f'<div class="pop" style="margin:24px 0"><div class="emo float" style="font-size:{300 if h > 1500 else 240}px;line-height:1.05;text-align:center">{e["emoji"]}</div></div>'
     for i, (who, txt) in enumerate(e.get("bubbles", [])):
-        body += (f'<div {n(i*3+1)}align-self:{"flex-start" if i % 2 == 0 else "flex-end"};{glass};border-radius:38px;padding:24px 38px;font-size:46px;font-weight:600">'
+        body += (f'<div class="side" style="animation-delay:{i*550}ms;align-self:{"flex-start" if i % 2 == 0 else "flex-end"};{glass};border-radius:40px;padding:24px 40px;font-size:48px;font-weight:700">'
                  f'<b style="color:{acc}">{esc(who)}</b><br>{esc(txt)}</div>')
     if e.get("avatars"):
-        body += '<div style="display:flex;justify-content:center;gap:28px">' + "".join(
-            f'<div class="spot" style="animation-delay:{i*700}ms;width:200px;height:230px;{glass};border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px;font-weight:800">'
-            f'<div style="font-size:90px">?</div>{esc(a)}</div>' for i, a in enumerate(e["avatars"])) + "</div>"
+        body += '<div style="display:flex;justify-content:center;gap:26px;margin-top:36px">' + "".join(
+            f'<div class="spot" style="animation-delay:{i*600}ms;width:204px;height:250px;{glass};border-radius:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:46px;font-weight:800">'
+            f'<div class="emo float" style="font-size:96px">{f}</div>{esc(a)}</div>' for i, (a, f) in enumerate(e["avatars"])) + "</div>"
     if e.get("mock"):
         m = e["mock"]
-        rows = "".join(f'<div {n(i+1)}display:flex;justify-content:space-between;background:rgba(16,185,129,.16);border-radius:24px;padding:26px 30px;font-size:40px;font-weight:700">'
-                       f'<span>{esc(a)}</span><span style="color:#10B981">{esc(b)}</span></div>' for i, (a, b) in enumerate(m["rows"]))
-        body += (f'<div style="background:#151A26;color:#fff;border:2px solid rgba(255,255,255,.18);border-radius:52px;padding:40px;display:flex;flex-direction:column;gap:18px;box-shadow:0 40px 90px rgba(0,0,0,.45)">'
+        rows = "".join(f'<div class="side" style="animation-delay:{300+i*550}ms;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.12);border-left:14px solid #34D399;border-radius:26px;padding:28px 30px;font-size:42px;font-weight:700">'
+                       f'<span>{esc(a)}</span><span style="background:#34D399;color:#0F172A;border-radius:99px;padding:4px 24px">{esc(b)}</span></div>' for i, (a, b) in enumerate(m["rows"]))
+        body += (f'<div class="pop" style="background:linear-gradient(160deg,#1E1B4B,#312E81);color:#fff;border:3px solid #818CF8;border-radius:56px;padding:40px;display:flex;flex-direction:column;gap:20px;box-shadow:0 40px 90px rgba(15,23,42,.45)">'
                  f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:52px">{esc(m["title"])}</b>'
-                 f'<span style="background:#6366F1;border-radius:99px;padding:8px 24px;font-size:28px;font-weight:700">Beispiel</span></div>'
-                 f'<div style="font-size:34px;opacity:.7">{esc(m["total"])}</div>{rows}</div>')
+                 f'<span style="background:#FACC15;color:#0F172A;border-radius:99px;padding:8px 24px;font-size:30px;font-weight:800">Beispiel</span></div>'
+                 f'<div style="font-size:36px;opacity:.8">{esc(m["total"])}</div>{rows}</div>')
     if e.get("headline"):
-        size = 150 if not (e.get("mock") or e.get("bubbles")) else 92
-        body += f'<div {n(2)}font-size:{size}px;font-weight:800;line-height:1.04;letter-spacing:-.03em;text-align:center" data-fit>{esc(e["headline"])}</div>'
-    if e.get("sub"): body += f'<div {n(4)}font-size:44px;font-weight:600;text-align:center;opacity:.88">{esc(e["sub"])}</div>'
-    bar = f'<div style="position:absolute;left:0;top:0;height:14px;width:{progress*100:.2f}%;background:#10B981"></div>' if progress is not None else ""
+        size = 140 if not (e.get("mock") or e.get("bubbles")) else 90
+        body += f'<div style="font-size:{size}px;font-weight:800;line-height:1.08;letter-spacing:-.03em;text-align:center" data-fit>{kinetic(e["headline"])}</div>'
+    if e.get("sub"): body += f'<div {n(5)}align-self:center;{glass};border-radius:36px;padding:18px 34px;font-size:44px;font-weight:700;text-align:center">{esc(e["sub"])}</div>'
+    bar = (f'<div id="bar" style="position:absolute;left:0;top:0;height:16px;width:{progress*100:.2f}%;background:linear-gradient(90deg,#FF4D6D,#FACC15,#34D399)"></div>') if progress is not None else ""
     fl = '<div class="flash"></div>' if flash else ""
+    glow = lambda pos, c: f'<div class="amb" style="position:absolute;width:1000px;height:1000px;{pos};border-radius:50%;background:radial-gradient(circle,{c},transparent 68%);animation:breathe 3s ease-in-out infinite alternate"></div>'
+    glows = "" if pale and name != "snow" else glow("left:-330px;top:-280px", "rgba(99,102,241,.55)") + glow("right:-360px;bottom:-300px", "rgba(255,77,109,.45)")
     return emojifont.inject(f'''<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{margin:0;padding:0}}*{{box-sizing:border-box}}i{{font-style:normal;color:{acc}}}
-.emo{{font-family:'EVEmoji','Noto Color Emoji'}}
-@keyframes in{{from{{opacity:0;transform:translateY(50px)}}to{{opacity:1;transform:none}}}}
-@keyframes pop{{0%{{transform:scale(.6);opacity:0}}70%{{transform:scale(1.08);opacity:1}}100%{{transform:scale(1)}}}}
-@keyframes zoom{{0%{{transform:scale(1.15)}}12%,100%{{transform:scale(1)}}}}
-@keyframes flash{{from{{opacity:.9}}to{{opacity:0}}}}
-@keyframes spot{{0%,30%{{background:#6366F1;transform:scale(1.08)}}45%,100%{{transform:none}}}}
-.in{{animation:in .35s both}}.pop{{animation:pop .45s both}}.spot{{animation:spot 2.8s infinite}}
-.flash{{position:absolute;inset:0;background:#fff;animation:flash .22s both;pointer-events:none}}
+.emo{{font-family:'EVEmoji','Noto Color Emoji'}}.word{{display:inline-block}}
+@keyframes in{{from{{opacity:0;transform:translateY(60px)}}to{{opacity:1;transform:none}}}}
+@keyframes word{{0%{{opacity:0;transform:translateY(70px) scale(.5) rotate(-8deg)}}65%{{opacity:1;transform:translateY(-12px) scale(1.12) rotate(2deg)}}100%{{opacity:1;transform:none}}}}
+@keyframes side{{0%{{opacity:0;transform:translateX(260px) scale(.8)}}70%{{opacity:1;transform:translateX(-18px) scale(1.03)}}100%{{opacity:1;transform:none}}}}
+@keyframes pop{{0%{{transform:scale(.3) rotate(-14deg);opacity:0}}65%{{transform:scale(1.14) rotate(4deg);opacity:1}}100%{{transform:none;opacity:1}}}}
+@keyframes float{{from{{transform:translateY(-16px) rotate(-5deg)}}to{{transform:translateY(16px) rotate(5deg)}}}}
+@keyframes zoom{{0%{{transform:scale(1.15)}}14%{{transform:scale(1)}}100%{{transform:scale(1.05)}}}}
+@keyframes flash{{from{{opacity:.95}}to{{opacity:0}}}}
+@keyframes spot{{0%,30%{{transform:translateY(-34px) scale(1.1);box-shadow:0 0 50px 14px #FACC15}}45%,100%{{transform:none;box-shadow:none}}}}
+@keyframes snow{{from{{transform:translate(0,0)}}50%{{transform:translate(34px,calc(var(--fall)/2))}}to{{transform:translate(0,var(--fall))}}}}
+@keyframes twinkle{{from{{opacity:.35;transform:scale(.75)}}to{{opacity:1;transform:scale(1.15)}}}}
+@keyframes breathe{{from{{transform:scale(.9)}}to{{transform:scale(1.12)}}}}
+.in{{animation:in .4s both}}.word{{animation:word .45s both}}.side{{animation:side .5s both}}.pop{{animation:pop .55s both}}
+.float{{animation:float .9s ease-in-out infinite alternate}}.spot{{animation:spot 2.4s infinite}}
+.flash{{position:absolute;inset:0;background:#fff;animation:flash .25s both;pointer-events:none}}
 </style></head><body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;background:{bg};color:{fg};font-family:'Plus Jakarta Sans','Inter Display','Inter',sans-serif">
-<div style="position:absolute;width:900px;height:900px;left:-300px;top:-250px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.55),transparent 68%)"></div>
-<div style="position:absolute;width:900px;height:900px;right:-350px;bottom:-280px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.35),transparent 68%)"></div>
-<div style="position:absolute;inset:0;{"animation:zoom 3s both" if zoom else ""}">
-<div style="position:absolute;left:0;right:0;top:{top+60}px;display:flex;justify-content:center;align-items:center;gap:18px;font-size:40px;font-weight:800;letter-spacing:.24em"><img src="{LOGO}" style="width:70px;height:70px;border-radius:18px">EVENTUN</div>
-<div id="box" style="position:absolute;left:80px;right:80px;top:{top+180}px;bottom:{bottom+140}px;display:flex;flex-direction:column;justify-content:center;gap:40px">{body}</div>
-<div style="position:absolute;left:0;right:0;bottom:{bottom+50}px;text-align:center;font-size:40px;font-weight:800">eventun.de</div></div>{bar}{fl}</div>
+{glows}<div style="position:absolute;inset:0;{"animation:zoom 3.5s both" if zoom else ""}">
+<div style="position:absolute;left:0;right:0;top:{top+100}px;display:flex;justify-content:center;align-items:center;gap:18px;font-size:40px;font-weight:800;letter-spacing:.24em"><img src="{LOGO}" style="width:70px;height:70px;border-radius:18px">EVENTUN</div>
+<div id="box" style="position:absolute;left:80px;right:80px;top:{top+210}px;bottom:{bottom+130}px;display:flex;flex-direction:column;justify-content:center;gap:36px">{body}</div>
+<div style="position:absolute;left:0;right:0;bottom:{bottom+46}px;text-align:center;font-size:40px;font-weight:800">eventun.de</div></div>
+<div style="position:absolute;inset:0;pointer-events:none">{festive(h)}</div>{bar}{fl}</div>
 <script>document.fonts.ready.then(function(){{[].forEach.call(document.querySelectorAll('[data-fit]'),function(el){{var s=parseFloat(el.style.fontSize);
 while(el.scrollWidth>el.clientWidth&&s>40){{s-=4;el.style.fontSize=s+'px'}}var b=document.getElementById('box');
 while(b.scrollHeight>b.clientHeight&&s>40){{s-=4;el.style.fontSize=s+'px'}}}});document.body.dataset.ready=1}})</script></body></html>''')
@@ -82,83 +117,115 @@ def opened(pg, tmp, h):
 def images(date):
     from playwright.sync_api import sync_playwright
     d = load(date); tmp = tempfile.mkdtemp(dir=ROOT)
-    jobs = [(c, 1080, 1350, f"posts/{date}-carousel-{i+1}.png", 0, 0) for i, c in enumerate(d["carousel"])]
-    jobs += [(c, 1080, 1920, f"stories/{date}-story-{i+1}.png", 120, 220) for i, c in enumerate(d["stories"])]
-    jobs += [(d["reel"]["cover"], 1080, 1920, f"posts/{date}-cover.png", 285, 285)]
+    jobs = [(c, 1080, 1350, f"posts/{date}-carousel-{i+1}.png", -40, 0) for i, c in enumerate(d["carousel"])]
+    jobs += [(c, 1080, 1920, f"stories/{date}-story-{i+1}.png", 110, 200) for i, c in enumerate(d["stories"]) if "scenes" not in c]
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch()
             for e, w, h, out, t, bt in jobs:
                 pg = b.new_page(viewport={"width": w, "height": h}); opened(pg, tmp, page(e, w, h, t, bt))
-                pg.evaluate("document.getAnimations().forEach(a=>{a.pause();a.currentTime=9000});")
-                if e.get("avatars"): pg.evaluate("document.getAnimations().forEach(a=>a.cancel())")
+                pg.evaluate("document.getAnimations().forEach(a=>{a.pause();a.currentTime=a.animationName==='spot'?100:9000})")
                 pg.screenshot(path=os.path.join(ROOT, out)); pg.close(); print(out)
     finally: shutil.rmtree(tmp, ignore_errors=True)
 
-def reel(date):
+def video(scenes, out, style, seed):
     from playwright.sync_api import sync_playwright
     import music
-    d = load(date); r = d["reel"]; total = r["scenes"][-1]["end"]; FPS = 30
+    total = scenes[-1]["end"]; FPS = 30
     tmp = tempfile.mkdtemp(dir=ROOT); silent = os.path.join(tmp, "v.mp4"); wav = os.path.join(tmp, "m.wav")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", "-c:v", "libx264",
-                           "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+                           "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1920})
-            for k, s in enumerate(r["scenes"]):
+            for k, s in enumerate(scenes):
                 a, z = int(round(s["start"] * FPS)), int(round(s["end"] * FPS))
-                opened(pg, tmp, page(s, 1080, 1920, 120, 220, progress=0, zoom=k not in (0, len(r["scenes"]) - 1), flash=k > 0))
-                pg.evaluate("window.bar=document.querySelector('[style*=\"height:14px\"]');document.getAnimations().forEach(x=>x.pause())")
+                opened(pg, tmp, page(s, 1080, 1920, 110, 200, progress=0, zoom=k > 0, flash=k > 0))
+                pg.evaluate("window.anims=document.getAnimations();anims.forEach(x=>x.pause())")
                 for f in range(a, z):
+                    g = f / FPS * 1000
                     t = (f - a) / FPS * 1000
-                    # first scene starts fully visible: it is the cover frame and the loop target
-                    t = t + 2000 if k == 0 else t
-                    pg.evaluate("([t,p])=>{document.getAnimations().forEach(x=>x.currentTime=t);bar.style.width=p+'%'}", [t, 100 * f / FPS / total])
+                    if k == 0: t += 1600  # first frame already readable: cover frame and loop target
+                    pg.evaluate("([t,g,p])=>{anims.forEach(x=>x.currentTime=x.effect.target.classList.contains('amb')?g:t);document.getElementById('bar').style.width=p+'%'}",
+                                [t, g, 100 * f / FPS / total])
                     ff.stdin.write(pg.screenshot(type="jpeg", quality=92))
         ff.stdin.close()
         if ff.wait(): raise SystemExit("ffmpeg failed")
-        print(music.make_track(wav, total, r["music"], date, [s["start"] for s in r["scenes"][1:]]))
-        out = os.path.join(ROOT, "reels", date + "-reel.mp4")
+        print(music.make_track(wav, total, style, seed, [s["start"] for s in scenes[1:]]))
+        out = os.path.join(ROOT, out)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
                         "-b:a", "160k", "-t", str(total), "-movflags", "+faststart", out], check=True)
         print(out, total)
     finally: shutil.rmtree(tmp, ignore_errors=True)
 
+def reel(date):
+    d = load(date); video(d["reel"]["scenes"], f"reels/{date}-reel.mp4", d["reel"]["music"], date)
+
+def story(date):
+    """Animated stories: every story item that has "scenes"."""
+    d = load(date)
+    for i, c in enumerate(d["stories"]):
+        if "scenes" in c: video(c["scenes"], f"stories/{date}-story-{i+1}.mp4", c.get("music", "sleigh"), date + "s")
+
+def md(date):
+    d = load(date)
+    def table(h, rs): return "\n".join(["| " + " | ".join(h) + " |", "|" + "---|" * len(h)] + ["| " + " | ".join(str(x).replace("|", " ") for x in r) + " |" for r in rs])
+    clean = lambda t: re.sub(r"</?i>", "", (t or "").replace("|", " "))
+    out = [f"# Eventun {date}", "## Metadaten", table(["key", "value"], [(k, v) for k, v in d["metadata"].items()]),
+           "## Reel", table(["Zeit", "Text", "Voiceover"], [(f'{s["start"]}-{s["end"]} s', clean(s.get("headline")), s.get("voiceover", "")) for s in d["reel"]["scenes"]]),
+           "## Carousel", table(["Slide", "Text", "Zusatz"], [(i + 1, clean(c.get("headline")), c.get("sub", "")) for i, c in enumerate(d["carousel"])]),
+           "## Stories", table(["Nr", "Zeit", "Text", "Zusatz"], [(i + 1, c["time"], clean(c.get("headline") or " / ".join(clean(x.get("headline")) for x in c["scenes"])), c.get("sub", "")) for i, c in enumerate(d["stories"])]),
+           "## Captions"]
+    for k in ("carousel", "reel"):
+        c = d["captions"][k]; out += [f"**{k}**", c["text"] + "\n\n" + " ".join(c["hashtags"])]
+    open(os.path.join(ROOT, "content", "daily", date + ".md"), "w").write("\n\n".join(out) + "\n")
+
 def words(s): return re.findall(r"[a-zäöüß0-9]+", re.sub(r"<[^>]+>|\|", " ", (s or "").lower()))
 
+BANNED = ["markier", "schick das", "schick es", "schickt das", "send this", "leite das", "an die person", "1 tap", "1-tap", "ein tap", "ein klick", "mit einem tipp"]
+
 def hooks(d):
-    return [d["reel"]["scenes"][0]["headline"], d["reel"]["cover"]["headline"], d["carousel"][0]["headline"], d["stories"][0]["headline"], d["caption"]["line_1"]]
+    return [d["reel"]["scenes"][0]["headline"], d["carousel"][0]["headline"], d["stories"][0]["headline"], d["stories"][1]["headline"],
+            d["captions"]["carousel"]["text"].split("\n")[0], d["captions"]["reel"]["text"].split("\n")[0]]
 
 def history(): return json.load(open(HIST)) if os.path.exists(HIST) else []
 
 def check(date):
-    d = load(date); err = []; prev = 0
-    for s in d["reel"]["scenes"]:
+    d = load(date); err = []; prev = 0; sc = d["reel"]["scenes"]
+    for s in sc:
         if s["start"] != prev or s["end"] - s["start"] > 3.5: err.append(f"timing at {s['start']}")
         prev = s["end"]
-        if len(words(s.get("headline"))) > 6: err.append("reel text > 6 words: " + s["headline"])
+        if len(words(s.get("headline"))) > 7: err.append("reel text too long: " + s["headline"])
     if not 15 <= prev <= 35: err.append("reel length must be 15-35 s")
+    if len(d["stories"]) != 6: err.append("need exactly 6 stories")
+    if "scenes" not in d["stories"][4]: err.append("story 5 must be animated (scenes)")
+    if not 5 <= len(d["carousel"]) <= 7: err.append("need 5-7 carousel slides")
     for c in d["carousel"] + d["stories"]:
         if len(words(c.get("headline"))) > 7: err.append("headline > 7 words: " + c["headline"])
-    if not 5 <= len(d["carousel"]) <= 7 or len(d["stories"]) != 4: err.append("need 5-7 carousel slides and 4 stories")
-    if not 5 <= len(d["caption"]["hashtags"]) <= 7: err.append("need 5-7 hashtags")
+    for k in ("carousel", "reel"):
+        c = d["captions"][k]
+        if not c["text"].rstrip().endswith("?"): err.append(k + " caption must end with a question")
+        if len(c["hashtags"]) > 5 or "#" in c["text"]: err.append(k + ": max 5 hashtags, only in the hashtag list")
+    blob = json.dumps(d, ensure_ascii=False).lower()
+    err += ["banned phrase: " + x for x in BANNED if x in blob]
     day = datetime.date.fromisoformat(date)
-    old = [h for h in history() if h["date"] != date]
     grams = lambda t: {" ".join(words(t)[i:i+3]) for i in range(len(words(t)) - 2)}
     mine = set().union(*map(grams, hooks(d)))
-    for h in old:
-        if h["topic"].lower() == d["metadata"]["topic"].lower(): err.append("topic already used on " + h["date"])
+    for h in history():
+        if h["date"] == date: continue
+        gap = abs((day - datetime.date.fromisoformat(h["date"])).days)
+        for key in ("topic", "angle"):
+            if h.get(key) and h[key].lower() == d["metadata"][key].lower(): err.append(f"{key} already used on {h['date']}")
         rep = mine & set().union(set(), *map(grams, h["hooks"]))
-        if rep and abs((day - datetime.date.fromisoformat(h["date"])).days) <= 60: err.append(f"hook phrase repeats {h['date']}: {sorted(rep)}")
-        if h.get("pillar") and abs((day - datetime.date.fromisoformat(h["date"])).days) == 1 and h["pillar"] == d["metadata"]["pillar"]:
-            err.append("same pillar as the neighbouring day " + h["date"])
+        if rep and gap <= 60: err.append(f"hook phrase repeats {h['date']}: {sorted(rep)}")
+        if h.get("pillar") == d["metadata"]["pillar"] and gap == 1: err.append("same pillar as neighbouring day " + h["date"])
     print("\n".join(err) or "OK"); sys.exit(1 if err else 0)
 
 def log(date, status="scheduled"):
     d = load(date); m = d["metadata"]
     rows = [h for h in history() if h["date"] != date]
-    rows.append(dict(date=date, status=status, topic=m["topic"], pillar=m["pillar"], goal=m["primary_goal"], format="reel+carousel+4 stories", hooks=hooks(d)))
+    rows.append(dict(date=date, status=status, topic=m["topic"], angle=m["angle"], pillar=m["pillar"], goal=m["primary_goal"], format="carousel+reel+6 stories", hooks=hooks(d)))
     json.dump(sorted(rows, key=lambda h: h["date"]), open(HIST, "w"), ensure_ascii=False, indent=1); print("history:", len(rows))
 
 if __name__ == "__main__":
-    dict(images=images, reel=reel, check=check, log=log)[sys.argv[1]](*sys.argv[2:])
+    dict(images=images, reel=reel, story=story, md=md, check=check, log=log)[sys.argv[1]](*sys.argv[2:])

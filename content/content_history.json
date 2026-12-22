@@ -221,20 +221,5 @@
    "„Ich zahl's dir später.“ <i>Wann genau?</i>",
    "⏳ „Überweis ich dir zwischen den Jahren.“ Welche Jahre genau?"
   ]
- },
- {
-  "date": "2026-12-28",
-  "status": "scheduled",
-  "topic": "Silvester-Kosten teilen",
-  "pillar": "Day 2: Problem -> Solution Demo",
-  "goal": "Saves",
-  "format": "reel+carousel+4 stories",
-  "hooks": [
-   "Einer schuldet|<i>22,50 €.</i> Wer?",
-   "Einer zahlt|<i>nix.</i> 👀",
-   "Silvester steht.|Wer zahlt <i>drauf?</i>",
-   "Wer streckt|<i>immer</i> vor?",
-   "Einer feiert gratis. Und ihr kennt die Person. 🥂"
-  ]
  }
 ]

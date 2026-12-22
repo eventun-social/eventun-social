@@ -1,0 +1,342 @@
+{
+ "metadata": {
+  "date": "2026-12-28",
+  "pillar": "Day 2: Problem -> Solution Demo",
+  "primary_goal": "Saves",
+  "best_post_time": "18:00 CET",
+  "language": "de",
+  "topic": "Silvester-Kosten teilen",
+  "schedule_cet": {
+   "story_1": "10:00",
+   "story_2": "12:30",
+   "carousel": "15:00",
+   "story_3": "16:30",
+   "reel": "18:00",
+   "story_4": "20:00"
+  }
+ },
+ "reel": {
+  "duration_s": 21.5,
+  "table": [
+   {
+    "time": "0.0-3.0",
+    "visual": "Endless receipt unrolls on obsidian #0B0E14, popping Sekt bottle. [OPEN LOOP]",
+    "interrupt_cue": "[ZOOM PUNCH 115%] coral #F43F5E flash",
+    "sfx_music": "Cork pop, house 124 BPM starts",
+    "on_screen_text": "Einer schuldet 22,50 €. Wer?",
+    "voiceover": "Wer zahlt eigentlich Silvester?"
+   },
+   {
+    "time": "3.0-6.0",
+    "visual": "Glass chat bubbles: Mia, Ben, Ali",
+    "interrupt_cue": "[UI POP-UP OVERLAY] bubbles slam in",
+    "sfx_music": "[SFX: POP x3]",
+    "on_screen_text": "Raclette. Sekt. Deko.",
+    "voiceover": "Mia Raclette, Ben Sekt, Ali Deko."
+   },
+   {
+    "time": "6.0-8.5",
+    "visual": "Full-screen stop sign",
+    "interrupt_cue": "[COLOR INVERT FLASH] freeze and shake",
+    "sfx_music": "[SFX: RECORD SCRATCH], music cuts",
+    "on_screen_text": "STOPP.",
+    "voiceover": "Stopp!"
+   },
+   {
+    "time": "8.5-11.5",
+    "visual": "Phone mockup: group room Silvester, three expenses (Beispiel)",
+    "interrupt_cue": "[B-ROLL CUT] whip pan",
+    "sfx_music": "[SFX: WHOOSH], beat returns",
+    "on_screen_text": "Alles in einen Raum.",
+    "voiceover": "Alles kommt in einen Gruppenraum."
+   },
+   {
+    "time": "11.5-14.5",
+    "visual": "Settlement view, debtor names blurred, mint #10B981 rows",
+    "interrupt_cue": "[ZOOM PUNCH 115%] rows light up",
+    "sfx_music": "[SFX: DING x3]",
+    "on_screen_text": "Wer wem was schuldet.",
+    "voiceover": "EVENTUN zeigt, wer wem was schuldet."
+   },
+   {
+    "time": "14.5-17.5",
+    "visual": "Four glass avatars, spotlight jumps between them",
+    "interrupt_cue": "Spotlight cut every 1 s",
+    "sfx_music": "Drum roll, clock ticks",
+    "on_screen_text": "Rate jetzt. Letzte Chance.",
+    "voiceover": "Mia? Ben? Ali? Oder Jule?"
+   },
+   {
+    "time": "17.5-20.0",
+    "visual": "Jule revealed holding only confetti",
+    "interrupt_cue": "[COLOR INVERT FLASH] zoom out",
+    "sfx_music": "Confetti burst",
+    "on_screen_text": "Jule. Mitgebracht: gute Laune.",
+    "voiceover": "Jule! Sie brachte gute Laune."
+   },
+   {
+    "time": "20.0-21.5",
+    "visual": "Confetti turns into the receipt of frame 1. [SEAMLESS LOOP BRIDGE]",
+    "interrupt_cue": "Match cut to first frame",
+    "sfx_music": "Riser into cork pop",
+    "on_screen_text": "Und nächstes Jahr wieder:",
+    "voiceover": "Und nächstes Jahr wieder:"
+   }
+  ],
+  "cover": {
+   "bg": "obsidian",
+   "emoji": "🍾",
+   "headline": "Einer zahlt|<i>nix.</i> 👀",
+   "tag": "Silvester"
+  },
+  "scenes": [
+   {
+    "start": 0,
+    "end": 3,
+    "bg": "obsidian",
+    "tag": "Silvester",
+    "emoji": "🧾",
+    "headline": "Einer schuldet|<i>22,50 €.</i> Wer?"
+   },
+   {
+    "start": 3,
+    "end": 6,
+    "bg": "light",
+    "bubbles": [
+     [
+      "Mia",
+      "Raclette: 48 €"
+     ],
+     [
+      "Ben",
+      "Sekt: 30 €"
+     ],
+     [
+      "Ali",
+      "Deko: 12 €"
+     ]
+    ],
+    "headline": "Raclette. Sekt. <i>Deko.</i>",
+    "tag": "Beispiel"
+   },
+   {
+    "start": 6,
+    "end": 8.5,
+    "bg": "coral",
+    "emoji": "🛑",
+    "headline": "STOPP."
+   },
+   {
+    "start": 8.5,
+    "end": 11.5,
+    "bg": "indigo",
+    "mock": {
+     "title": "Silvester",
+     "total": "3 Ausgaben",
+     "rows": [
+      [
+       "Mia · Raclette",
+       "48 €"
+      ],
+      [
+       "Ben · Sekt",
+       "30 €"
+      ],
+      [
+       "Ali · Deko",
+       "12 €"
+      ]
+     ]
+    },
+    "headline": "Alles in einen Raum."
+   },
+   {
+    "start": 11.5,
+    "end": 14.5,
+    "bg": "obsidian",
+    "mock": {
+     "title": "Silvester",
+     "total": "Gesamt 90 € · je 22,50 €",
+     "rows": [
+      [
+       "??? → Mia",
+       "22,50 €"
+      ],
+      [
+       "Ali → Mia",
+       "3,00 €"
+      ],
+      [
+       "Ali → Ben",
+       "7,50 €"
+      ]
+     ]
+    },
+    "headline": "Wer wem was schuldet."
+   },
+   {
+    "start": 14.5,
+    "end": 17.5,
+    "bg": "obsidian",
+    "avatars": [
+     "Mia",
+     "Ben",
+     "Ali",
+     "Jule"
+    ],
+    "headline": "Rate jetzt.|<i>Letzte Chance.</i>",
+    "tag": "Beispiel"
+   },
+   {
+    "start": 17.5,
+    "end": 20,
+    "bg": "mint",
+    "emoji": "🎉",
+    "headline": "Jule. Mitgebracht:|<i>gute Laune.</i>",
+    "sub": "Überweisen muss sie selbst."
+   },
+   {
+    "start": 20,
+    "end": 21.5,
+    "bg": "obsidian",
+    "emoji": "🧾",
+    "headline": "Und nächstes|Jahr <i>wieder:</i>"
+   }
+  ],
+  "music": "nye",
+  "voiceover_script": "Wer zahlt eigentlich Silvester? Mia Raclette, Ben Sekt, Ali Deko. Stopp! Alles kommt in einen Gruppenraum. EVENTUN zeigt, wer wem was schuldet. Mia? Ben? Ali? Oder Jule? Jule! Sie brachte gute Laune. Und nächstes Jahr wieder:"
+ },
+ "carousel": [
+  {
+   "bg": "obsidian",
+   "emoji": "🧾",
+   "headline": "Silvester steht.|Wer zahlt <i>drauf?</i>",
+   "tag": "Antwort am Ende →"
+  },
+  {
+   "bg": "light",
+   "emoji": "🧀",
+   "headline": "„Ich hol kurz|<i>Raclettekäse.</i>“",
+   "sub": "Mia: 48 € (Beispiel)"
+  },
+  {
+   "bg": "indigo",
+   "emoji": "🍾",
+   "headline": "„Sekt geht|auf <i>mich.</i> Erstmal.“",
+   "sub": "Ben: 30 € (Beispiel)"
+  },
+  {
+   "bg": "coral",
+   "emoji": "🎉",
+   "headline": "„Deko?|Nur <i>12 Euro.</i>“",
+   "sub": "Ali: 12 € (Beispiel)"
+  },
+  {
+   "bg": "obsidian",
+   "emoji": "😎",
+   "headline": "Jule: „Ich bring|<i>Stimmung</i> mit!“",
+   "sub": "Jule: 0 € (Beispiel)"
+  },
+  {
+   "bg": "light",
+   "mock": {
+    "title": "Silvester",
+    "total": "Gesamt 90 € · je 22,50 €",
+    "rows": [
+     [
+      "??? → Mia",
+      "22,50 €"
+     ],
+     [
+      "Ali → Mia",
+      "3,00 €"
+     ],
+     [
+      "Ali → Ben",
+      "7,50 €"
+     ]
+    ]
+   },
+   "headline": "Ein Raum. <i>Alles sichtbar.</i>",
+   "sub": "Ausgleich sehen, selbst überweisen."
+  },
+  {
+   "bg": "mint",
+   "emoji": "🎉",
+   "headline": "Es war <i>Jule.</i>|Markier deine.",
+   "sub": "Speichern fürs nächste Mal"
+  }
+ ],
+ "stories": [
+  {
+   "bg": "obsidian",
+   "emoji": "💸",
+   "headline": "Wer streckt|<i>immer</i> vor?",
+   "sub": "Antworte: „Ich, leider“ oder „Zum Glück nie“"
+  },
+  {
+   "bg": "coral",
+   "emoji": "🫠",
+   "bubbles": [
+    [
+     "Du, 03:12",
+     "Ich überweis gleich."
+    ]
+   ],
+   "headline": "Gleich. Also <i>2027.</i>",
+   "sub": "Wie bekannt? Antworte 1–10."
+  },
+  {
+   "bg": "indigo",
+   "mock": {
+    "title": "Silvester",
+    "total": "Gesamt 90 € · je 22,50 €",
+    "rows": [
+     [
+      "??? → Mia",
+      "22,50 €"
+     ],
+     [
+      "Ali → Mia",
+      "3,00 €"
+     ],
+     [
+      "Ali → Ben",
+      "7,50 €"
+     ]
+    ]
+   },
+   "headline": "Eintragen. Ausgleich ansehen. <i>Fertig.</i>",
+   "sub": "Überwiesen wird selbst."
+  },
+  {
+   "bg": "obsidian",
+   "emoji": "🥂",
+   "headline": "Kostenlos.|Nur <i>Username</i> nötig.",
+   "sub": "Raum starten ↓"
+  }
+ ],
+ "caption": {
+  "line_1": "Einer feiert gratis. Und ihr kennt die Person. 🥂",
+  "body": [
+   "Raclette, Sekt, Deko: Silvester kosten teilen, ohne Zettel.",
+   "EVENTUN ist eure Gruppenkasse zum Nachschauen: Ausgaben unter Freunden eintragen und sehen, wer wem Geld schuldet. Überwiesen wird selbst."
+  ],
+  "cta": "💬 Kommentier „SEKT“ oder schick das der Person, die nie den Geldbeutel findet.",
+  "signature": "— EVENTUN · Tune your events, balance your life.",
+  "seo_keywords": [
+   "Silvester Kosten teilen",
+   "Gruppenkasse",
+   "Ausgaben unter Freunden",
+   "wer wem Geld schuldet"
+  ],
+  "hashtags": [
+   "#silvesterparty",
+   "#silvestermitfreunden",
+   "#kostenteilen",
+   "#gruppenkasse",
+   "#ausgabenteilen",
+   "#wgleben"
+  ]
+ }
+}

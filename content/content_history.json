@@ -221,5 +221,22 @@
    "„Ich zahl's dir später.“ <i>Wann genau?</i>",
    "⏳ „Überweis ich dir zwischen den Jahren.“ Welche Jahre genau?"
   ]
+ },
+ {
+  "date": "2026-12-28",
+  "status": "partial",
+  "topic": "Feiertags-Raclette Kosten teilen",
+  "angle": "eine Person zahlt nichts, Ratespiel",
+  "pillar": "Day 2: Problem -> Solution Demo",
+  "goal": "Comments",
+  "format": "carousel+reel+6 stories",
+  "hooks": [
+   "Einer schuldet <i>22,50 €.</i> Wer?",
+   "Raclette weg. Wer zahlt <i>drauf?</i>",
+   "Wer kauft den <i>Raclettekäse?</i>",
+   "Was stresst <i>mehr?</i>",
+   "Raclette weg, Rechnung da. 🧀✨",
+   "22,50 € und plötzlich schauen alle auf den Käse. 👀"
+  ]
  }
 ]

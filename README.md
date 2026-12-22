@@ -9,6 +9,10 @@ Eventun (eventun.de): group event planning and expense splitting. Audience 18-35
 1 Carousel + 1 animated Reel + 6 Stories.
 12:15 Story 1 · 12:16 Story 2 (hook + poll question) · 14:00 Carousel · 15:30 Story 3 · 15:31 Story 4 (humour / scale question / teaser) · 17:30 Story 5 (animated UI demo, video) · 18:30 Reel · 20:00 Story 6 (soft CTA + link https://eventun.de)
 
+## Buffer limit
+Free plan: at most 10 scheduled posts. Only ever schedule the current day, never ahead.
+28.12 is already prepared as Buffer drafts (content/daily/2026-12-28.buffer.json). On 28.12, do not create them again: turn each draft into a scheduled post (edit_post, saveToDraft false, mode customScheduled, dueAt), then create the missing 20:00 Story 6.
+
 ## Season
 Until 31 December everything is Christmas / festive winter: Weihnachtsmarkt, Glühwein, Wichteln, Weihnachtseinkäufe, Raclette, holidays with friends and family, year-end gatherings. tools/glass.py adds lights, snow and sparkles. From 1 January remove the festive layer.
 

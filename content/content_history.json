@@ -210,21 +210,7 @@
  },
  {
   "date": "2026-12-22",
-  "status": "old routine",
-  "topic": "old routine plan[15]",
-  "pillar": null,
-  "goal": null,
-  "format": "old routine",
-  "hooks": [
-   "Irgendwann?|Kein|<i>Datum.</i>",
-   "Vergessen?|<i>Wir nicht.</i>",
-   "„Ich zahl's dir später.“ <i>Wann genau?</i>",
-   "⏳ „Überweis ich dir zwischen den Jahren.“ Welche Jahre genau?"
-  ]
- },
- {
-  "date": "2026-12-22",
-  "status": "partial",
+  "status": "scheduled",
   "topic": "Feiertags-Raclette Kosten teilen",
   "angle": "eine Person zahlt nichts, Ratespiel",
   "pillar": "Day 2: Problem -> Solution Demo",

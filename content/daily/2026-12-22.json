@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "date": "2026-12-28",
+  "date": "2026-12-22",
   "pillar": "Day 2: Problem -> Solution Demo",
   "primary_goal": "Comments",
   "language": "de",
@@ -244,68 +244,27 @@
    "sub": "Heute 18:30 im Reel 👀"
   },
   {
-   "time": "17:30",
-   "scenes": [
-    {
-     "start": 0,
-     "end": 3,
-     "bg": "indigo",
-     "tag": "So geht's",
-     "mock": {
-      "title": "Feiertags-Raclette",
-      "total": "3 Ausgaben",
-      "rows": [
-       [
-        "Mia · Raclette",
-        "48 €"
-       ],
-       [
-        "Ben · Punsch",
-        "30 €"
-       ],
-       [
-        "Ali · Deko",
-        "12 €"
-       ]
-      ]
-     },
-     "headline": "Ausgaben <i>eintragen.</i>"
-    },
-    {
-     "start": 3,
-     "end": 6,
-     "bg": "midnight",
-     "mock": {
-      "title": "Feiertags-Raclette",
-      "total": "Gesamt 90 € · je 22,50 €",
-      "rows": [
-       [
-        "??? → Mia",
-        "22,50 €"
-       ],
-       [
-        "Ali → Mia",
-        "3,00 €"
-       ],
-       [
-        "Ali → Ben",
-        "7,50 €"
-       ]
-      ]
-     },
-     "headline": "Ausgleich <i>ansehen.</i>"
-    },
-    {
-     "start": 6,
-     "end": 9,
-     "bg": "coral",
-     "emoji": "💰",
-     "headline": "Selbst <i>überweisen.</i>",
-     "sub": "EVENTUN bewegt kein Geld."
-    }
-   ],
-   "headline": "",
-   "music": "sleigh"
+   "bg": "midnight",
+   "mock": {
+    "title": "Feiertags-Raclette",
+    "total": "Gesamt 90 € · je 22,50 €",
+    "rows": [
+     [
+      "??? → Mia",
+      "22,50 €"
+     ],
+     [
+      "Ali → Mia",
+      "3,00 €"
+     ],
+     [
+      "Ali → Ben",
+      "7,50 €"
+     ]
+    ]
+   },
+   "headline": "Ausgleich <i>ansehen.</i>",
+   "time": "17:30"
   },
   {
    "time": "20:00",

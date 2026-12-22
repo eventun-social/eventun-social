@@ -7,11 +7,13 @@ Eventun (eventun.de): group event planning and expense splitting. Audience 18-35
 
 ## Daily volume and schedule (Europe/Berlin)
 1 Carousel + 1 animated Reel + 6 Stories.
-12:15 Story 1 · 12:16 Story 2 (hook + poll question) · 14:00 Carousel · 15:30 Story 3 · 15:31 Story 4 (humour / scale question / teaser) · 17:30 Story 5 (animated UI demo, video) · 18:30 Reel · 20:00 Story 6 (soft CTA + link https://eventun.de)
+12:15 Story 1 · 12:16 Story 2 (hook + poll question) · 14:00 Carousel · 15:30 Story 3 · 15:31 Story 4 (humour / scale question / teaser) · 17:30 Story 5 (UI mockup, still image) · 18:30 Reel · 20:00 Story 6 (soft CTA + link https://eventun.de)
 
 ## Buffer limit
 Free plan: at most 10 scheduled posts. Only ever schedule the current day, never ahead.
-28.12 is already prepared as Buffer drafts (content/daily/2026-12-28.buffer.json). On 28.12, do not create them again: turn each draft into a scheduled post (edit_post, saveToDraft false, mode customScheduled, dueAt), then create the missing 20:00 Story 6.
+
+## One video per day
+The Reel is the only video. All 6 stories are still images (Story 5 = still UI mockup).
 
 ## Season
 Until 31 December everything is Christmas / festive winter: Weihnachtsmarkt, Glühwein, Wichteln, Weihnachtseinkäufe, Raclette, holidays with friends and family, year-end gatherings. tools/glass.py adds lights, snow and sparkles. From 1 January remove the festive layer.
@@ -40,11 +42,10 @@ Only true facts (rooms, expenses, fixed costs, who-owes-whom, chat, polls, PDF, 
 1 & 4 group/bill humour · 2 & 5 problem -> solution demo · 3 etiquette debate · 6 feature spotlight · 7 recap / community question / behind the scenes.
 
 ## Files and steps
-content/daily/DATE.json = whole package (copy the structure of 2026-12-28.json). content/content_history.json = date, topic, angle, pillar, hooks, status: read first, never repeat topic, angle or hook.
+content/daily/DATE.json = whole package (copy the structure of 2026-12-22.json). content/content_history.json = date, topic, angle, pillar, hooks, status: read first, never repeat topic, angle or hook.
     python3 tools/glass.py check DATE    # exit 0 required
     python3 tools/glass.py images DATE   # look at every image
     python3 tools/glass.py reel DATE     # look at frames of every scene
-    python3 tools/glass.py story DATE    # animated story 5
     python3 tools/glass.py md DATE
     python3 tools/glass.py log DATE      # after scheduling (scheduled | partial | failed)
 Voiceover (ElevenLabs): at most every second day, one take (~260 chars, free plan 10,000/month), sentences placed on scene starts in a sandbox node, music at 0.32.

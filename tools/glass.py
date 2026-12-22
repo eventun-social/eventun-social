@@ -198,7 +198,7 @@ def check(date):
         if len(words(s.get("headline"))) > 7: err.append("reel text too long: " + s["headline"])
     if not 15 <= prev <= 35: err.append("reel length must be 15-35 s")
     if len(d["stories"]) != 6: err.append("need exactly 6 stories")
-    if "scenes" not in d["stories"][4]: err.append("story 5 must be animated (scenes)")
+    if any("scenes" in s for s in d["stories"]): err.append("only one video per day (the Reel): stories must be still images")
     if not 5 <= len(d["carousel"]) <= 7: err.append("need 5-7 carousel slides")
     for c in d["carousel"] + d["stories"]:
         if len(words(c.get("headline"))) > 7: err.append("headline > 7 words: " + c["headline"])

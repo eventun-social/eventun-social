@@ -38,5 +38,5 @@ content/content_history.json records date, topic, pillar, hooks, status. Read it
     python3 tools/glass.py images DATE  # view every image
     python3 tools/glass.py reel DATE    # view frames of every scene
     python3 tools/glass.py log DATE     # after scheduling (status: scheduled | partial | failed)
-Voiceover (ElevenLabs, when available): check usage first (free plan 10,000 chars/month, about 250 per day is too much for daily use: use it at most every second day, one take), place sentences on scene starts in an ElevenLabs sandbox node with music at 0.32, upload the result's download_url to Buffer.
+Voiceover (ElevenLabs, when available): check usage first (free plan 10,000 chars/month, about 260 per reel), at most every second day, one take; place sentences on scene starts in an ElevenLabs sandbox node with music at 0.32 and upload the result's download_url to Buffer.
 Public media URL: https://raw.githubusercontent.com/eventun-social/eventun-social/<commit>/<path>

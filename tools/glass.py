@@ -64,7 +64,7 @@ def page(e, w, h, top=0, bottom=0, progress=None, zoom=False, flash=False):
              else "background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.32)")
     n = lambda i: f'class="in" style="animation-delay:{i*180}ms;'
     body = ""
-    if e.get("tag"): body += f'<div {n(0)}align-self:center;{glass};border-radius:99px;padding:14px 34px;font-size:36px;font-weight:800">{esc(e["tag"])}</div>'
+    if e.get("tag"): body += f'<div {n(0)}order:{-2 if e.get("flip") else 0};align-self:center;{glass};border-radius:99px;padding:14px 34px;font-size:36px;font-weight:800">{esc(e["tag"])}</div>'
     if e.get("sticker"): body += f'<div class="pop" style="text-align:center"><div class="float">{stick(e["sticker"], 560 if h > 1500 else 440)}</div></div>'
     elif e.get("emoji"): body += f'<div class="pop" style="margin:24px 0"><div class="emo float" style="font-size:{300 if h > 1500 else 240}px;line-height:1.05;text-align:center">{e["emoji"]}</div></div>'
     for i, (who, txt) in enumerate(e.get("bubbles", [])):
@@ -84,7 +84,7 @@ def page(e, w, h, top=0, bottom=0, progress=None, zoom=False, flash=False):
                  f'<div style="font-size:36px;opacity:.8">{esc(m["total"])}</div>{rows}</div>')
     if e.get("headline"):
         size = 140 if not (e.get("mock") or e.get("bubbles")) else 90
-        body += f'<div style="font-size:{size}px;font-weight:800;line-height:1.08;letter-spacing:-.03em;text-align:center" data-fit>{kinetic(e["headline"])}</div>'
+        body += f'<div style="order:{-1 if e.get("flip") else 0};font-size:{size}px;font-weight:800;line-height:1.08;letter-spacing:-.03em;text-align:center" data-fit>{kinetic(e["headline"])}</div>'
     if e.get("sub"): body += f'<div {n(5)}align-self:center;{glass};border-radius:36px;padding:18px 34px;font-size:44px;font-weight:700;text-align:center">{esc(e["sub"])}</div>'
     bar = (f'<div id="bar" style="position:absolute;left:0;top:0;height:16px;width:{progress*100:.2f}%;background:linear-gradient(90deg,#FF4D6D,#FACC15,#34D399)"></div>') if progress is not None else ""
     fl = '<div class="flash"></div>' if flash else ""
@@ -127,7 +127,7 @@ def opened(pg, tmp, h):
 def images(date):
     from playwright.sync_api import sync_playwright
     d = load(date); tmp = tempfile.mkdtemp(dir=ROOT)
-    jobs = [(c, 1080, 1350, f"posts/{date}-carousel-{i+1}.png", -40, 0) for i, c in enumerate(d["carousel"])]
+    jobs = [({**c, "flip": i == 0}, 1080, 1350, f"posts/{date}-carousel-{i+1}.png", -40, 0) for i, c in enumerate(d["carousel"])]
     jobs += [(c, 1080, 1920, f"stories/{date}-story-{i+1}.png", 110, 200) for i, c in enumerate(d["stories"]) if "scenes" not in c]
     try:
         with sync_playwright() as pw:
@@ -200,6 +200,10 @@ def hooks(d):
 
 def history(): return json.load(open(HIST)) if os.path.exists(HIST) else []
 
+def covers(d):
+    """[background, sticker] of the two feed covers (carousel slide 1, first reel scene): they sit side by side in the grid."""
+    return [[e.get("bg", "midnight"), e.get("sticker")] for e in (d["carousel"][0], d["reel"]["scenes"][0])]
+
 def check(date):
     d = load(date); err = []; prev = 0; sc = d["reel"]["scenes"]
     for s in sc:
@@ -207,7 +211,7 @@ def check(date):
         prev = s["end"]
         if len(words(s.get("headline"))) > 7: err.append("reel text too long: " + s["headline"])
     if not 15 <= prev <= 35: err.append("reel length must be 15-35 s")
-    if len(d["stories"]) != 6: err.append("need exactly 6 stories")
+    if not 1 <= len(d["stories"]) <= 3: err.append("at most 3 stories per day")
     if any("scenes" in s for s in d["stories"]): err.append("only one video per day (the Reel): stories must be still images")
     if not 5 <= len(d["carousel"]) <= 7: err.append("need 5-7 carousel slides")
     for c in d["carousel"] + d["stories"]:
@@ -216,6 +220,20 @@ def check(date):
         c = d["captions"][k]
         if not c["text"].rstrip().endswith("?"): err.append(k + " caption must end with a question")
         if len(c["hashtags"]) > 5 or "#" in c["text"]: err.append(k + ": max 5 hashtags, only in the hashtag list")
+    car, rl = covers(d)
+    if not car[1] or not rl[1]: err.append("both covers need a sticker")
+    if car[0] == rl[0]: err.append("carousel and reel cover need different backgrounds")
+    if car[1] == rl[1]: err.append("carousel and reel cover need different stickers")
+    tri = lambda t: {" ".join(words(t)[i:i+3]) for i in range(len(words(t)) - 2)}
+    if tri(d["carousel"][0]["headline"]) & tri(sc[0]["headline"]): err.append("carousel and reel cover headlines are too similar")
+    for h in history():
+        ago = (datetime.date.fromisoformat(date) - datetime.date.fromisoformat(h["date"])).days
+        old = h.get("covers")
+        if not old or ago == 0: continue
+        for new in (car, rl):
+            if abs(ago) <= 14 and new in old: err.append(f"cover look {new} already used on {h['date']}")
+            if abs(ago) <= 3 and new[1] in [o[1] for o in old]: err.append(f"cover sticker {new[1]} used on {h['date']}")
+        if ago == 1 and car[0] == old[1][0]: err.append(f"carousel cover background equals the reel cover of {h['date']}")
     blob = json.dumps(d, ensure_ascii=False).lower()
     err += ["banned phrase: " + x for x in BANNED if x in blob]
     day = datetime.date.fromisoformat(date)
@@ -234,7 +252,7 @@ def check(date):
 def log(date, status="scheduled"):
     d = load(date); m = d["metadata"]
     rows = [h for h in history() if h["date"] != date]
-    rows.append(dict(date=date, status=status, topic=m["topic"], angle=m["angle"], pillar=m["pillar"], goal=m["primary_goal"], format="carousel+reel+6 stories", hooks=hooks(d)))
+    rows.append(dict(date=date, status=status, topic=m["topic"], angle=m["angle"], pillar=m["pillar"], goal=m["primary_goal"], format=f"carousel+reel+{len(d['stories'])} stories", hooks=hooks(d), covers=covers(d)))
     json.dump(sorted(rows, key=lambda h: h["date"]), open(HIST, "w"), ensure_ascii=False, indent=1); print("history:", len(rows))
 
 if __name__ == "__main__":

@@ -7,15 +7,18 @@ Eventun (eventun.de): group event planning and expense splitting. Audience 18-35
 
 ## Daily volume and schedule (Europe/Berlin)
 
-The daily routine runs at 02:00 Europe/Berlin and prepares and schedules all 8 posts for that same calendar day; Buffer publishes them automatically at the times below.
-1 Carousel + 1 animated Reel + 6 Stories.
-12:15 Story 1 · 12:16 Story 2 (hook + poll question) · 14:00 Carousel · 15:30 Story 3 · 15:31 Story 4 (humour / scale question / teaser) · 17:30 Story 5 (UI mockup, still image) · 18:30 Reel · 20:00 Story 6 (soft CTA + link https://eventun.de)
+The daily routine runs at 02:00 Europe/Berlin and prepares and schedules all 5 posts for that same calendar day; Buffer publishes them automatically at the times below.
+1 Carousel + 1 animated Reel + 3 Stories (never more than 3 stories a day).
+12:15 Story 1 (hook + question) · 14:00 Carousel · 16:00 Story 2 (humour / UI mockup / reel teaser) · 18:30 Reel · 20:00 Story 3 (soft CTA + link https://eventun.de)
 
 ## Buffer limit
 Free plan: at most 10 scheduled posts. Only ever schedule the current day, never ahead.
 
 ## One video per day
-The Reel is the only video. All 6 stories are still images (Story 5 = still UI mockup).
+The Reel is the only video. All stories are still images.
+
+## Covers must never look alike
+Carousel slide 1 and the first reel scene sit side by side in the profile grid. Every day they need: different background colour, different sticker, different headline (the renderer also puts the carousel headline above the sticker, the reel headline below). No cover look (background + sticker) again within 14 days, no cover sticker again within 3 days, and today's carousel background differs from yesterday's reel cover. `glass.py check` enforces this.
 
 ## Season
 Until 31 December everything is Christmas / festive winter: Weihnachtsmarkt, Glühwein, Wichteln, Weihnachtseinkäufe, Raclette, holidays with friends and family, year-end gatherings. tools/glass.py adds lights, snow and sparkles. From 1 January remove the festive layer.
@@ -47,7 +50,7 @@ Only true facts (rooms, expenses, fixed costs, who-owes-whom, chat, polls, PDF, 
 1 & 4 group/bill humour · 2 & 5 problem -> solution demo · 3 etiquette debate · 6 feature spotlight · 7 recap / community question / behind the scenes.
 
 ## Files and steps
-content/daily/DATE.json = whole package (copy the structure of 2026-12-22.json). content/content_history.json = date, topic, angle, pillar, hooks, status: read first, never repeat topic, angle or hook.
+content/daily/DATE.json = whole package (copy the structure of 2026-12-22.json, but only 3 stories). content/content_history.json = date, topic, angle, pillar, hooks, status: read first, never repeat topic, angle or hook.
     python3 tools/glass.py check DATE    # exit 0 required
     python3 tools/glass.py images DATE   # look at every image
     python3 tools/glass.py reel DATE     # look at frames of every scene

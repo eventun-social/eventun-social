@@ -20,6 +20,14 @@ BG = dict(midnight=("#0F172A", "#F8FAFC", "#818CF8"), snow=("#F8FAFC", "#0F172A"
           coral=("#FF4D6D", "#FFFFFF", "#0F172A"), mint=("#34D399", "#0F172A", "#FFFFFF"), gold=("#FACC15", "#0F172A", "#6366F1"))
 LOGO = "file://" + os.path.join(ROOT, "assets", "logo.png")
 
+STICKERS = os.path.join(ROOT, "assets", "stickers")
+CAST = {"Mia": "headset", "Ben": "cowboy", "Ali": "zwinker", "Jule": "cool-blau"}  # example names keep one face
+
+def stick(name, size, style=""):
+    """Eventun avatar sticker (the ones users can pick on eventun.de)."""
+    return (f'<img src="file://{STICKERS}/{name}.png" style="width:{size}px;height:{size}px;object-fit:contain;'
+            f'vertical-align:middle;filter:drop-shadow(0 18px 26px rgba(15,23,42,.35));{style}">')
+
 def esc(t):
     return html.escape(t or "", quote=False).replace("&lt;i&gt;", "<i>").replace("&lt;/i&gt;", "</i>").replace("|", "<br>")
 
@@ -57,18 +65,19 @@ def page(e, w, h, top=0, bottom=0, progress=None, zoom=False, flash=False):
     n = lambda i: f'class="in" style="animation-delay:{i*180}ms;'
     body = ""
     if e.get("tag"): body += f'<div {n(0)}align-self:center;{glass};border-radius:99px;padding:14px 34px;font-size:36px;font-weight:800">{esc(e["tag"])}</div>'
-    if e.get("emoji"): body += f'<div class="pop" style="margin:24px 0"><div class="emo float" style="font-size:{300 if h > 1500 else 240}px;line-height:1.05;text-align:center">{e["emoji"]}</div></div>'
+    if e.get("sticker"): body += f'<div class="pop" style="text-align:center"><div class="float">{stick(e["sticker"], 560 if h > 1500 else 440)}</div></div>'
+    elif e.get("emoji"): body += f'<div class="pop" style="margin:24px 0"><div class="emo float" style="font-size:{300 if h > 1500 else 240}px;line-height:1.05;text-align:center">{e["emoji"]}</div></div>'
     for i, (who, txt) in enumerate(e.get("bubbles", [])):
         body += (f'<div class="side" style="animation-delay:{i*550}ms;align-self:{"flex-start" if i % 2 == 0 else "flex-end"};{glass};border-radius:40px;padding:24px 40px;font-size:48px;font-weight:700">'
-                 f'<b style="color:{acc}">{esc(who)}</b><br>{esc(txt)}</div>')
+                 f'<div style="display:flex;align-items:center;gap:26px">{stick(CAST[who], 150) if who in CAST else ""}<div><b style="color:{acc}">{esc(who)}</b><br>{esc(txt)}</div></div></div>')
     if e.get("avatars"):
         body += '<div style="display:flex;justify-content:center;gap:26px;margin-top:36px">' + "".join(
             f'<div class="spot" style="animation-delay:{i*600}ms;width:204px;height:250px;{glass};border-radius:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:46px;font-weight:800">'
-            f'<div class="emo float" style="font-size:96px">{f}</div>{esc(a)}</div>' for i, (a, f) in enumerate(e["avatars"])) + "</div>"
+            f'<div class="emo float" style="font-size:96px">{stick(CAST[a], 170) if a in CAST else f}</div>{esc(a)}</div>' for i, (a, f) in enumerate(e["avatars"])) + "</div>"
     if e.get("mock"):
         m = e["mock"]
         rows = "".join(f'<div class="side" style="animation-delay:{300+i*550}ms;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.12);border-left:14px solid #34D399;border-radius:26px;padding:28px 30px;font-size:42px;font-weight:700">'
-                       f'<span>{esc(a)}</span><span style="background:#34D399;color:#0F172A;border-radius:99px;padding:4px 24px">{esc(b)}</span></div>' for i, (a, b) in enumerate(m["rows"]))
+                       f'<span style="display:flex;align-items:center;gap:18px">{stick(CAST[a.split()[0]], 84) if a.split()[0] in CAST else ""}{esc(a)}</span><span style="background:#34D399;color:#0F172A;border-radius:99px;padding:4px 24px">{esc(b)}</span></div>' for i, (a, b) in enumerate(m["rows"]))
         body += (f'<div class="pop" style="background:linear-gradient(160deg,#1E1B4B,#312E81);color:#fff;border:3px solid #818CF8;border-radius:56px;padding:40px;display:flex;flex-direction:column;gap:20px;box-shadow:0 40px 90px rgba(15,23,42,.45)">'
                  f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:52px">{esc(m["title"])}</b>'
                  f'<span style="background:#FACC15;color:#0F172A;border-radius:99px;padding:8px 24px;font-size:30px;font-weight:800">Beispiel</span></div>'
@@ -113,6 +122,7 @@ def load(date): return json.load(open(os.path.join(ROOT, "content", "daily", dat
 def opened(pg, tmp, h):
     p = os.path.join(tmp, "p.html"); open(p, "w").write(h)
     pg.goto("file://" + p); emojifont.wait(pg); pg.wait_for_selector("body[data-ready]")
+    pg.wait_for_function("[...document.images].every(i=>i.complete&&i.naturalWidth>0)")
 
 def images(date):
     from playwright.sync_api import sync_playwright

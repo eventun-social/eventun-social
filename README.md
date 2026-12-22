@@ -22,6 +22,9 @@ Until 31 December everything is Christmas / festive winter: Weihnachtsmarkt, Gl�
 NO dark, olive, forest or muddy green, also not as a blend (no gold glow on navy, no green tint on dark). No dark-green emojis (tree, champagne bottle, banknotes).
 #22C55E / #34D399 bright green · #6366F1 indigo · #FF4D6D coral · #FACC15 gold · #F8FAFC snow · #0F172A midnight. Glassmorphism, bold sans, max 7 words per headline.
 
+## Stickers (every post)
+The avatar stickers from eventun.de live in assets/stickers/ (held-blau rockstar zauberer hexe cowboy ninja prinzessin astronautin dschinn vampir heldin-rot astronaut baeckerin koenig detektivin cool-blau vampirin koch headset zwinker). Put a "sticker" on every carousel slide without a mockup, every story and at least half of the reel scenes; use different ones each day and pick them to fit the joke. Example names have a fixed face (CAST in tools/glass.py). Zauberer works well for Christmas.
+
 ## Retention
 - Reels motion-driven: kinetic words, animated UI, bouncy pop-ups, floating icons, falling snow. Pattern interrupt every 2.5-3.5 s. 15-35 s.
 - Double hook in the first 3 s, open loop in 0-3 s, answered only in the last 20% of the reel and on the last carousel slide. Seamless loop: last spoken line flows into the first.

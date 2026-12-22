@@ -18,7 +18,8 @@
     "bg": "midnight",
     "tag": "✨ Feiertags-Raclette",
     "emoji": "🧾",
-    "headline": "Einer schuldet <i>22,50 €.</i> Wer?"
+    "headline": "Einer schuldet <i>22,50 €.</i> Wer?",
+    "sticker": "detektivin"
    },
    {
     "start": 3.5,
@@ -48,7 +49,8 @@
     "voiceover": "Stopp!",
     "bg": "coral",
     "emoji": "🛑",
-    "headline": "STOPP. Wer <i>rechnet?</i>"
+    "headline": "STOPP. Wer <i>rechnet?</i>",
+    "sticker": "heldin-rot"
    },
    {
     "start": 9.5,
@@ -133,7 +135,8 @@
     "bg": "mint",
     "emoji": "🎉",
     "headline": "Jule! Dabei: nur <i>Stimmung.</i>",
-    "sub": "Überweisen muss sie selbst."
+    "sub": "Überweisen muss sie selbst.",
+    "sticker": "cool-blau"
    },
    {
     "start": 22.5,
@@ -141,7 +144,8 @@
     "voiceover": "Und nächstes Jahr wieder:",
     "bg": "midnight",
     "emoji": "🎁",
-    "headline": "Und an den <i>nächsten Feiertagen:</i>"
+    "headline": "Und an den <i>nächsten Feiertagen:</i>",
+    "sticker": "zauberer"
    }
   ]
  },
@@ -150,31 +154,36 @@
    "bg": "midnight",
    "emoji": "🧾",
    "headline": "Raclette weg. Wer zahlt <i>drauf?</i>",
-   "tag": "✨ Antwort am Ende →"
+   "tag": "✨ Antwort am Ende →",
+   "sticker": "detektivin"
   },
   {
    "bg": "snow",
    "emoji": "🧀",
    "headline": "„Ich hol kurz <i>Raclettekäse.</i>“",
-   "sub": "Mia: 48 € (Beispiel)"
+   "sub": "Mia: 48 € (Beispiel)",
+   "sticker": "headset"
   },
   {
    "bg": "indigo",
    "emoji": "☕",
    "headline": "„Punsch geht auf <i>mich.</i> Erstmal.“",
-   "sub": "Ben: 30 € (Beispiel)"
+   "sub": "Ben: 30 € (Beispiel)",
+   "sticker": "cowboy"
   },
   {
    "bg": "coral",
    "emoji": "✨",
    "headline": "„Deko?|Nur <i>12 Euro.</i>“",
-   "sub": "Ali: 12 € (Beispiel)"
+   "sub": "Ali: 12 € (Beispiel)",
+   "sticker": "zwinker"
   },
   {
    "bg": "gold",
    "emoji": "😎",
    "headline": "Jule: „Ich bring <i>Stimmung</i> mit!“",
-   "sub": "Jule: 0 € (Beispiel)"
+   "sub": "Jule: 0 € (Beispiel)",
+   "sticker": "cool-blau"
   },
   {
    "bg": "snow",
@@ -203,7 +212,8 @@
    "bg": "mint",
    "emoji": "🎉",
    "headline": "Es war <i>Jule.</i>",
-   "sub": "Und wer ist es bei euch?"
+   "sub": "Und wer ist es bei euch?",
+   "sticker": "cool-blau"
   }
  ],
  "stories": [
@@ -213,7 +223,8 @@
    "emoji": "🧀",
    "tag": "✨ Feiertags-Frage",
    "headline": "Wer kauft den <i>Raclettekäse?</i>",
-   "sub": "Antworte: A = immer ich · B = nie ich"
+   "sub": "Antworte: A = immer ich · B = nie ich",
+   "sticker": "koch"
   },
   {
    "time": "12:16",
@@ -221,7 +232,8 @@
    "emoji": "🎁",
    "tag": "Entweder oder",
    "headline": "Was stresst <i>mehr?</i>",
-   "sub": "Antworte: A = Wichteln · B = Einkaufen"
+   "sub": "Antworte: A = Wichteln · B = Einkaufen",
+   "sticker": "zauberer"
   },
   {
    "time": "15:30",
@@ -234,14 +246,16 @@
     ]
    ],
    "headline": "Gleich. Also <i>2027.</i>",
-   "sub": "Wie bekannt? Antworte 1–10 ✨"
+   "sub": "Wie bekannt? Antworte 1–10 ✨",
+   "sticker": "ninja"
   },
   {
    "time": "15:31",
    "bg": "indigo",
    "emoji": "🔔",
    "headline": "22,50 € offen. Schon <i>geraten?</i>",
-   "sub": "Heute 18:30 im Reel 👀"
+   "sub": "Heute 18:30 im Reel 👀",
+   "sticker": "detektivin"
   },
   {
    "bg": "midnight",
@@ -271,7 +285,8 @@
    "bg": "midnight",
    "emoji": "🥂",
    "headline": "Kostenlos. Nur <i>Username</i> nötig.",
-   "sub": "Raum starten ↓"
+   "sub": "Raum starten ↓",
+   "sticker": "koenig"
   }
  ],
  "captions": {

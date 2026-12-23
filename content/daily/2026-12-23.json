@@ -1,0 +1,49 @@
+{
+ "metadata": {
+  "date": "2026-12-23",
+  "pillar": "Day 4: Group/Bill Humour",
+  "primary_goal": "Comments",
+  "language": "de",
+  "topic": "Last-Minute-Großeinkauf am 23.12.",
+  "angle": "drei Ausreden beim Zurückzahlen, eine stimmt wirklich",
+  "theme": "Weihnachten"
+ },
+ "reel": {
+  "music": "jingle",
+  "scenes": [
+   {"start": 0, "end": 3.0, "voiceover": "Drei Ausreden. Nur eine stimmt.", "bg": "indigo", "tag": "✨ Großeinkauf am 23.", "emoji": "🛒", "headline": "Drei Ausreden. <i>Eine stimmt.</i>", "sticker": "dschinn"},
+   {"start": 3.0, "end": 6.0, "voiceover": "Mia kauft für alle ein, Ben holt Wein.", "bg": "snow", "tag": "Beispiel", "bubbles": [["Mia", "Einkauf für alle: 72 € 🛒"], ["Ben", "Wein: 24 € 🍷"]], "headline": "Mia kauft. Ben holt <i>Wein.</i>"},
+   {"start": 6.0, "end": 9.0, "voiceover": "Ausrede eins: Wir sind quitt.", "bg": "coral", "tag": "Ausrede 1 · Ben", "headline": "„Wein geholt. Wir sind <i>quitt!</i>“", "sticker": "cowboy"},
+   {"start": 9.0, "end": 12.0, "voiceover": "Ausrede zwei: nach den Feiertagen.", "bg": "gold", "tag": "Ausrede 2 · Ali", "headline": "„Überweis ich nach den <i>Feiertagen.</i>“", "sticker": "zwinker"},
+   {"start": 12.0, "end": 15.0, "voiceover": "Ausrede drei: nur einen Fünfziger dabei.", "bg": "mint", "tag": "Ausrede 3 · Jule", "headline": "„Hab nur einen <i>Fünfziger.</i>“", "sticker": "cool-blau"},
+   {"start": 15.0, "end": 18.0, "voiceover": "Alles eintragen. EVENTUN rechnet.", "bg": "midnight", "mock": {"title": "Feiertagseinkauf", "total": "Gesamt 96 € · je 24 €", "rows": [["Mia · Einkauf", "72 €"], ["Ben · Wein", "24 €"]]}, "headline": "Eingetragen. <i>EVENTUN rechnet.</i>"},
+   {"start": 18.0, "end": 21.0, "voiceover": "Wer sagt die Wahrheit?", "bg": "coral", "tag": "Beispiel", "avatars": [["Ben", "🍷"], ["Ali", "🗓️"], ["Jule", "🪙"]], "headline": "Wer sagt die <i>Wahrheit?</i>"},
+   {"start": 21.0, "end": 24.0, "voiceover": "Ben! Wein gegen Anteil, wirklich quitt.", "bg": "snow", "mock": {"title": "Feiertagseinkauf", "total": "Gesamt 96 € · je 24 €", "rows": [["Ali → Mia", "24 €"], ["Jule → Mia", "24 €"], ["Ben", "quitt"]]}, "headline": "Ben! <i>Wirklich quitt.</i>", "sub": "Überweisen müsst ihr selbst."},
+   {"start": 24.0, "end": 26.5, "voiceover": "Und welche drei Ausreden hört ihr?", "bg": "midnight", "emoji": "🎁", "headline": "Und eure <i>Ausreden?</i>", "sticker": "zauberer"}
+  ]
+ },
+ "carousel": [
+  {"bg": "coral", "emoji": "🛒", "headline": "Großeinkauf am 23. Wer <i>zahlt zurück?</i>", "tag": "✨ Antwort am Ende →", "sticker": "zauberer"},
+  {"bg": "snow", "emoji": "🛍️", "headline": "„Ich geh schnell <i>für alle.</i>“", "sub": "Mia: 72 € (Beispiel)", "sticker": "headset"},
+  {"bg": "indigo", "emoji": "🍷", "headline": "„Wein geholt. Wir sind <i>quitt.</i>“", "sub": "Ben: 24 € (Beispiel)", "sticker": "cowboy"},
+  {"bg": "gold", "emoji": "🗓️", "headline": "„Überweis ich nach den <i>Feiertagen.</i>“", "sub": "Ali: 0 € (Beispiel)", "sticker": "zwinker"},
+  {"bg": "mint", "emoji": "🪙", "headline": "„Hab nur einen <i>Fünfziger.</i>“", "sub": "Jule: 0 € (Beispiel)", "sticker": "cool-blau"},
+  {"bg": "midnight", "mock": {"title": "Feiertagseinkauf", "total": "Gesamt 96 € · je 24 €", "rows": [["Ali → Mia", "24 €"], ["Jule → Mia", "24 €"], ["???", "quitt"]]}, "headline": "Eine Ausrede <i>stimmt.</i>", "sub": "EVENTUN rechnet, ihr überweist."},
+  {"bg": "snow", "emoji": "🍷", "headline": "Ben hatte <i>recht.</i>", "sub": "24 € Wein = 24 € Anteil (Beispiel)", "sticker": "cowboy"}
+ ],
+ "stories": [
+  {"time": "12:15", "bg": "snow", "emoji": "🛒", "tag": "✨ Feiertags-Frage", "headline": "Wer muss heute <i>einkaufen?</i>", "sub": "Antworte: A = ich, wie immer · B = nie ich", "sticker": "koch"},
+  {"time": "16:00", "bg": "gold", "emoji": "🫠", "bubbles": [["Ali", "Überweis ich nach den Feiertagen."]], "headline": "Welche Feiertage? <i>Ostern?</i>", "sub": "Heute 18:30: eine Ausrede stimmt 👀", "sticker": "hexe"},
+  {"time": "20:00", "bg": "midnight", "emoji": "✨", "headline": "Wer schuldet was? <i>Einfach nachsehen.</i>", "sub": "Kostenlos · nur Username · eventun.de", "sticker": "astronautin"}
+ ],
+ "captions": {
+  "carousel": {
+   "text": "Großeinkauf am 23., drei Ausreden, eine davon stimmt. 🛒✨\n\nBeispielrunde: Mia kauft für alle ein, Ben holt Wein, Ali und Jule haben … Gründe. EVENTUN rechnet aus, wer wem was schuldet, überweisen müsst ihr selbst.\n\nWelche Ausrede hast du dieses Jahr schon gehört und welche hast du selbst benutzt?",
+   "hashtags": ["#weihnachten", "#weihnachtseinkauf", "#feiertage", "#kostenteilen", "#freunde"]
+  },
+  "reel": {
+   "text": "„Wir sind quitt.“ Manchmal stimmt das sogar. 🍷\n\nAlles in einen Raum, EVENTUN zeigt, wer wem was schuldet, überweisen macht ihr selbst. Namen und Beträge sind ein Beispiel.\n\nEhrlich: Welche Ausrede zieht bei dir am 23. Dezember garantiert nicht mehr?",
+   "hashtags": ["#weihnachten", "#heiligabend", "#feiertage", "#kostenteilen", "#wgleben"]
+  }
+ }
+}

@@ -234,5 +234,32 @@
     "detektivin"
    ]
   ]
+ },
+ {
+  "date": "2026-12-23",
+  "status": "scheduled",
+  "topic": "Last-Minute-Großeinkauf am 23.12.",
+  "angle": "drei Ausreden beim Zurückzahlen, eine stimmt wirklich",
+  "pillar": "Day 4: Group/Bill Humour",
+  "goal": "Comments",
+  "format": "carousel+reel+3 stories",
+  "hooks": [
+   "Drei Ausreden. <i>Eine stimmt.</i>",
+   "Großeinkauf am 23. Wer <i>zahlt zurück?</i>",
+   "Wer muss heute <i>einkaufen?</i>",
+   "Welche Feiertage? <i>Ostern?</i>",
+   "Großeinkauf am 23., drei Ausreden, eine davon stimmt. 🛒✨",
+   "„Wir sind quitt.“ Manchmal stimmt das sogar. 🍷"
+  ],
+  "covers": [
+   [
+    "coral",
+    "zauberer"
+   ],
+   [
+    "indigo",
+    "dschinn"
+   ]
+  ]
  }
 ]

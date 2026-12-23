@@ -14,11 +14,11 @@ The daily routine runs at 02:00 Europe/Berlin and prepares and schedules all 5 p
 ## Buffer limit
 Free plan: at most 10 scheduled posts. Only ever schedule the current day, never ahead.
 
-## One video per day
-The Reel is the only video. All stories are still images.
-
 ## Covers must never look alike
-Carousel slide 1 and the first reel scene sit side by side in the profile grid. Every day they need: different background colour, different sticker, different headline (the renderer also puts the carousel headline above the sticker, the reel headline below). No cover look (background + sticker) again within 14 days, no cover sticker again within 3 days, and today's carousel background differs from yesterday's reel cover. `glass.py check` enforces this.
+Carousel slide 1 and the first reel scene sit side by side in the profile grid. Every day they need: different background colour, different main visual, different headline. No cover look (background + visual) again within 14 days, no cover visual again within 3 days, and today's carousel background differs from yesterday's reel cover. `glass.py check` enforces this.
+
+## Stories are short videos with music (from 2026-12-24)
+Stories are rendered as 7 s animated videos with our own music (`glass.py story DATE`). The Reel plus 3 stories are the videos of the day. Instagram library music can only go on Reels and needs the channel connected to Buffer through Facebook Login; try search_instagram_audio on each run and use it for the Reel once it works. Never bake commercial songs into a video file.
 
 ## Season
 Until 31 December everything is Christmas / festive winter: Weihnachtsmarkt, Glühwein, Wichteln, Weihnachtseinkäufe, Raclette, holidays with friends and family, year-end gatherings. tools/glass.py adds lights, snow and sparkles. From 1 January remove the festive layer.
@@ -27,8 +27,8 @@ Until 31 December everything is Christmas / festive winter: Weihnachtsmarkt, Gl�
 NO dark, olive, forest or muddy green, also not as a blend (no gold glow on navy, no green tint on dark). No dark-green emojis (tree, champagne bottle, banknotes).
 #22C55E / #34D399 bright green · #6366F1 indigo · #FF4D6D coral · #FACC15 gold · #F8FAFC snow · #0F172A midnight. Glassmorphism, bold sans, max 7 words per headline.
 
-## Stickers (every post)
-The avatar stickers from eventun.de live in assets/stickers/ (held-blau rockstar zauberer hexe cowboy ninja prinzessin astronautin dschinn vampir heldin-rot astronaut baeckerin koenig detektivin cool-blau vampirin koch headset zwinker). Put a "sticker" on every carousel slide without a mockup, every story and at least half of the reel scenes; use different ones each day and pick them to fit the joke. Example names have a fixed face (CAST in tools/glass.py). Zauberer works well for Christmas.
+## Variety first: avatars are the exception (owner feedback 2026-12-23)
+Avatar stickers (assets/stickers/) are NOT on every post. At most one carousel slide, one story and one reel scene per day, never on both covers; some days none at all. Everything else gets a different creative visual: "art" (receipt, bignum, checklist, notify, versus, gift; fields in art() in tools/glass.py), UI mockup, chat bubbles, big emoji. Avoid repeating yesterday's mix, and feel free to add new art types to glass.py. Example names show initials/no face unless an item sets "faces": true (that counts as its one avatar).
 
 ## Retention
 - Reels motion-driven: kinetic words, animated UI, bouncy pop-ups, floating icons, falling snow. Pattern interrupt every 2.5-3.5 s. 15-35 s.
@@ -54,6 +54,7 @@ content/daily/DATE.json = whole package (copy the structure of 2026-12-22.json, 
     python3 tools/glass.py check DATE    # exit 0 required
     python3 tools/glass.py images DATE   # look at every image
     python3 tools/glass.py reel DATE     # look at frames of every scene
+    python3 tools/glass.py story DATE    # 3 story videos; look at a frame of each
     python3 tools/glass.py md DATE
     python3 tools/glass.py log DATE      # after scheduling (scheduled | partial | failed)
 Voiceover (ElevenLabs): at most every second day, one take (~260 chars, free plan 10,000/month), sentences placed on scene starts in a sandbox node, music at 0.32.

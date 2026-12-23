@@ -57,6 +57,45 @@ def kinetic(text, start=250):
         out.append(" ".join(ws))
     return "<br>".join(out)
 
+ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift")
+
+def art(e):
+    """Avatar-free visuals. e["art"] = {"type": one of ART, ...}."""
+    a = e["art"]; t = a["type"]
+    card = "background:#fff;color:#0F172A;border-radius:44px;box-shadow:0 40px 80px rgba(15,23,42,.35)"
+    pill = lambda c: f"background:{c};border-radius:99px;padding:6px 26px"
+    if t == "receipt":    # title, lines [[label, value]], total
+        rows = "".join(f'<div class="side" style="animation-delay:{300+i*350}ms;display:flex;justify-content:space-between;gap:30px"><span>{esc(l)}</span><b>{esc(v)}</b></div>' for i, (l, v) in enumerate(a["lines"]))
+        return (f'<div class="pop" style="align-self:center;width:760px;{card};border-radius:20px;padding:44px 52px;font-size:42px;display:flex;flex-direction:column;gap:20px;transform-origin:top;rotate:-3deg">'
+                f'<b style="text-align:center;font-size:50px;letter-spacing:.1em">{esc(a["title"])}</b><div style="border-top:5px dashed #6366F1"></div>{rows}'
+                f'<div style="border-top:5px dashed #6366F1"></div><div style="display:flex;justify-content:space-between;font-size:54px"><b>Summe</b><b>{esc(a["total"])}</b></div>'
+                f'<div style="text-align:center;font-size:32px;font-weight:800">Beispiel</div></div>')
+    if t == "bignum":     # value, label
+        return (f'<div class="pop" style="text-align:center"><div class="float" style="font-size:{a.get("size", 330)}px;font-weight:900;line-height:1;letter-spacing:-.05em;color:#FACC15;-webkit-text-stroke:10px #0F172A;paint-order:stroke fill">{esc(a["value"])}</div>'
+                f'<div style="font-size:48px;font-weight:800;margin-top:16px">{esc(a.get("label"))}</div></div>')
+    if t == "checklist":  # items [[text, done]]
+        rows = "".join(f'<div class="side" style="animation-delay:{250+i*450}ms;{card};padding:28px 36px;display:flex;align-items:center;gap:30px;font-size:46px;font-weight:700">'
+                       f'<span style="width:68px;height:68px;border-radius:20px;border:6px solid {"#22C55E" if d else "#FF4D6D"};background:{"#34D399" if d else "#fff"};display:flex;align-items:center;justify-content:center;flex:none">{"✓" if d else ""}</span>{esc(x)}</div>' for i, (x, d) in enumerate(a["items"]))
+        return f'<div style="display:flex;flex-direction:column;gap:24px">{rows}</div>'
+    if t == "notify":     # clock, items [[app, text]]
+        rows = "".join(f'<div class="side" style="animation-delay:{400+i*600}ms;{card};padding:28px 36px;font-size:40px"><div style="display:flex;justify-content:space-between;font-size:30px;font-weight:800;color:#6366F1"><span>{esc(x)}</span><span>jetzt</span></div>{esc(y)}</div>' for i, (x, y) in enumerate(a["items"]))
+        return f'<div style="display:flex;flex-direction:column;gap:22px"><div class="pop" style="text-align:center;font-size:170px;font-weight:800;line-height:1">{esc(a.get("clock", "23:47"))}</div>{rows}</div>'
+    if t == "versus":     # left [emoji, text], right [emoji, text]
+        side = lambda x, c, r: f'<div class="pop" style="flex:1;{card};background:{c};padding:44px 20px;text-align:center;rotate:{r}deg"><div class="emo float" style="font-size:170px">{x[0]}</div><b style="font-size:46px">{esc(x[1])}</b></div>'
+        return (f'<div style="display:flex;align-items:center;gap:20px">{side(a["left"], "#FACC15", -4)}<b class="pop" style="font-size:70px;{pill("#fff")};color:#0F172A">VS</b>{side(a["right"], "#34D399", 4)}</div>')
+    if t == "gift":       # label
+        return (f'<div class="pop" style="align-self:center;text-align:center"><div class="float" style="width:420px;height:340px;margin:60px auto 0;background:#FF4D6D;border-radius:36px;position:relative;box-shadow:0 40px 80px rgba(15,23,42,.4)">'
+                f'<div style="position:absolute;left:175px;top:0;width:70px;height:100%;background:#FACC15"></div><div style="position:absolute;left:-30px;top:-50px;width:480px;height:100px;border-radius:24px;background:#6366F1"></div>'
+                f'<div style="position:absolute;left:135px;top:-130px;font-size:150px;line-height:1" class="emo">🎀</div></div><div style="margin-top:34px;{pill("#fff")};color:#0F172A;font-size:44px;font-weight:800;display:inline-block">{esc(a.get("label"))}</div></div>')
+    raise SystemExit("unknown art type " + t)
+
+def has_avatar(e):
+    """True if this item shows an avatar sticker (at most one per carousel, stories and reel each)."""
+    return bool(e.get("sticker") or (e.get("faces") and (e.get("bubbles") or e.get("mock") or e.get("avatars"))))
+
+def visual(e):
+    return e.get("sticker") or (e.get("art") or {}).get("type") or ("mock" if e.get("mock") else "bubbles" if e.get("bubbles") else e.get("emoji"))
+
 def page(e, w, h, top=0, bottom=0, progress=None, zoom=False, flash=False):
     name = e.get("bg", "midnight"); bg, fg, acc = BG[name]
     pale = name in ("snow", "mint", "gold")
@@ -64,26 +103,28 @@ def page(e, w, h, top=0, bottom=0, progress=None, zoom=False, flash=False):
              else "background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.32)")
     n = lambda i: f'class="in" style="animation-delay:{i*180}ms;'
     body = ""
+    faces = CAST if e.get("faces") else {}   # avatar faces are opt-in
     if e.get("tag"): body += f'<div {n(0)}order:{-2 if e.get("flip") else 0};align-self:center;{glass};border-radius:99px;padding:14px 34px;font-size:36px;font-weight:800">{esc(e["tag"])}</div>'
     if e.get("sticker"): body += f'<div class="pop" style="text-align:center"><div class="float">{stick(e["sticker"], 560 if h > 1500 else 440)}</div></div>'
     elif e.get("emoji"): body += f'<div class="pop" style="margin:24px 0"><div class="emo float" style="font-size:{300 if h > 1500 else 240}px;line-height:1.05;text-align:center">{e["emoji"]}</div></div>'
+    if e.get("art"): body += art(e)
     for i, (who, txt) in enumerate(e.get("bubbles", [])):
         body += (f'<div class="side" style="animation-delay:{i*550}ms;align-self:{"flex-start" if i % 2 == 0 else "flex-end"};{glass};border-radius:40px;padding:24px 40px;font-size:48px;font-weight:700">'
-                 f'<div style="display:flex;align-items:center;gap:26px">{stick(CAST[who], 150) if who in CAST else ""}<div><b style="color:{acc}">{esc(who)}</b><br>{esc(txt)}</div></div></div>')
+                 f'<div style="display:flex;align-items:center;gap:26px">{stick(faces[who], 150) if who in faces else ""}<div><b style="color:{acc}">{esc(who)}</b><br>{esc(txt)}</div></div></div>')
     if e.get("avatars"):
         body += '<div style="display:flex;justify-content:center;gap:26px;margin-top:36px">' + "".join(
             f'<div class="spot" style="animation-delay:{i*600}ms;width:204px;height:250px;{glass};border-radius:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:46px;font-weight:800">'
-            f'<div class="emo float" style="font-size:96px">{stick(CAST[a], 170) if a in CAST else f}</div>{esc(a)}</div>' for i, (a, f) in enumerate(e["avatars"])) + "</div>"
+            f'<div class="emo float" style="font-size:96px">{stick(faces[a], 170) if a in faces else f}</div>{esc(a)}</div>' for i, (a, f) in enumerate(e["avatars"])) + "</div>"
     if e.get("mock"):
         m = e["mock"]
         rows = "".join(f'<div class="side" style="animation-delay:{300+i*550}ms;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.12);border-left:14px solid #34D399;border-radius:26px;padding:28px 30px;font-size:42px;font-weight:700">'
-                       f'<span style="display:flex;align-items:center;gap:18px">{stick(CAST[a.split()[0]], 84) if a.split()[0] in CAST else ""}{esc(a)}</span><span style="background:#34D399;color:#0F172A;border-radius:99px;padding:4px 24px">{esc(b)}</span></div>' for i, (a, b) in enumerate(m["rows"]))
+                       f'<span style="display:flex;align-items:center;gap:18px">{stick(faces[a.split()[0]], 84) if a.split()[0] in faces else ""}{esc(a)}</span><span style="background:#34D399;color:#0F172A;border-radius:99px;padding:4px 24px">{esc(b)}</span></div>' for i, (a, b) in enumerate(m["rows"]))
         body += (f'<div class="pop" style="background:linear-gradient(160deg,#1E1B4B,#312E81);color:#fff;border:3px solid #818CF8;border-radius:56px;padding:40px;display:flex;flex-direction:column;gap:20px;box-shadow:0 40px 90px rgba(15,23,42,.45)">'
                  f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:52px">{esc(m["title"])}</b>'
                  f'<span style="background:#FACC15;color:#0F172A;border-radius:99px;padding:8px 24px;font-size:30px;font-weight:800">Beispiel</span></div>'
                  f'<div style="font-size:36px;opacity:.8">{esc(m["total"])}</div>{rows}</div>')
     if e.get("headline"):
-        size = 140 if not (e.get("mock") or e.get("bubbles")) else 90
+        size = 140 if not (e.get("mock") or e.get("bubbles") or e.get("art")) else 90
         body += f'<div style="order:{-1 if e.get("flip") else 0};font-size:{size}px;font-weight:800;line-height:1.08;letter-spacing:-.03em;text-align:center" data-fit>{kinetic(e["headline"])}</div>'
     if e.get("sub"): body += f'<div {n(5)}align-self:center;{glass};border-radius:36px;padding:18px 34px;font-size:44px;font-weight:700;text-align:center">{esc(e["sub"])}</div>'
     bar = (f'<div id="bar" style="position:absolute;left:0;top:0;height:16px;width:{progress*100:.2f}%;background:linear-gradient(90deg,#FF4D6D,#FACC15,#34D399)"></div>') if progress is not None else ""
@@ -174,8 +215,10 @@ def reel(date):
 def story(date):
     """Animated stories: every story item that has "scenes"."""
     d = load(date)
+    styles = ["jingle", "sleigh", "auto"]
     for i, c in enumerate(d["stories"]):
-        if "scenes" in c: video(c["scenes"], f"stories/{date}-story-{i+1}.mp4", c.get("music", "sleigh"), date + "s")
+        scenes = c.get("scenes") or [{**c, "start": 0, "end": 7}]
+        video(scenes, f"stories/{date}-story-{i+1}.mp4", c.get("music", styles[i % 3]), f"{date}s{i}")
 
 def md(date):
     d = load(date)
@@ -202,7 +245,7 @@ def history(): return json.load(open(HIST)) if os.path.exists(HIST) else []
 
 def covers(d):
     """[background, sticker] of the two feed covers (carousel slide 1, first reel scene): they sit side by side in the grid."""
-    return [[e.get("bg", "midnight"), e.get("sticker")] for e in (d["carousel"][0], d["reel"]["scenes"][0])]
+    return [[e.get("bg", "midnight"), visual(e)] for e in (d["carousel"][0], d["reel"]["scenes"][0])]
 
 def check(date):
     d = load(date); err = []; prev = 0; sc = d["reel"]["scenes"]
@@ -212,7 +255,10 @@ def check(date):
         if len(words(s.get("headline"))) > 7: err.append("reel text too long: " + s["headline"])
     if not 15 <= prev <= 35: err.append("reel length must be 15-35 s")
     if not 1 <= len(d["stories"]) <= 3: err.append("at most 3 stories per day")
-    if any("scenes" in s for s in d["stories"]): err.append("only one video per day (the Reel): stories must be still images")
+    for label, items in (("carousel", d["carousel"]), ("stories", d["stories"]), ("reel", sc)):
+        if sum(map(has_avatar, items)) > 1: err.append(label + ": avatar on at most one item")
+        if len({"avatar" if has_avatar(e) else visual(e) for e in items}) < min(3, len(items)): err.append(label + ": needs at least 3 different visuals")
+    if has_avatar(d["carousel"][0]) and has_avatar(sc[0]): err.append("avatar on at most one of the two covers")
     if not 5 <= len(d["carousel"]) <= 7: err.append("need 5-7 carousel slides")
     for c in d["carousel"] + d["stories"]:
         if len(words(c.get("headline"))) > 7: err.append("headline > 7 words: " + c["headline"])
@@ -221,9 +267,9 @@ def check(date):
         if not c["text"].rstrip().endswith("?"): err.append(k + " caption must end with a question")
         if len(c["hashtags"]) > 5 or "#" in c["text"]: err.append(k + ": max 5 hashtags, only in the hashtag list")
     car, rl = covers(d)
-    if not car[1] or not rl[1]: err.append("both covers need a sticker")
+    if not car[1] or not rl[1]: err.append("both covers need a visual")
     if car[0] == rl[0]: err.append("carousel and reel cover need different backgrounds")
-    if car[1] == rl[1]: err.append("carousel and reel cover need different stickers")
+    if car[1] == rl[1]: err.append("carousel and reel cover need different visuals")
     tri = lambda t: {" ".join(words(t)[i:i+3]) for i in range(len(words(t)) - 2)}
     if tri(d["carousel"][0]["headline"]) & tri(sc[0]["headline"]): err.append("carousel and reel cover headlines are too similar")
     for h in history():
@@ -232,7 +278,7 @@ def check(date):
         if not old or ago == 0: continue
         for new in (car, rl):
             if abs(ago) <= 14 and new in old: err.append(f"cover look {new} already used on {h['date']}")
-            if abs(ago) <= 3 and new[1] in [o[1] for o in old]: err.append(f"cover sticker {new[1]} used on {h['date']}")
+            if abs(ago) <= 3 and new[1] in [o[1] for o in old]: err.append(f"cover visual {new[1]} used on {h['date']}")
         if ago == 1 and car[0] == old[1][0]: err.append(f"carousel cover background equals the reel cover of {h['date']}")
     blob = json.dumps(d, ensure_ascii=False).lower()
     err += ["banned phrase: " + x for x in BANNED if x in blob]

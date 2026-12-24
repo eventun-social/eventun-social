@@ -275,7 +275,6 @@
  },
  "photo": {
   "bg": "gold",
-  "tag": "Beispiel",
   "art": {
    "type": "receipt",
    "title": "HEILIGABEND",
@@ -291,15 +290,11 @@
     [
      "Sara · Deko",
      "16 €"
-    ],
-    [
-     "Jonas · gute Laune",
-     "0 €"
     ]
    ],
    "total": "100 €"
   },
   "headline": "Bescherung mit Bons. <i>Wer kriegt was?</i>",
-  "sub": "Auflösung im Reel 👀"
+  "sub": "4 Leute, 3 Bons. Auflösung im Reel 👀"
  }
 }

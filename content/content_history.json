@@ -261,5 +261,32 @@
     "dschinn"
    ]
   ]
+ },
+ {
+  "date": "2026-12-24",
+  "status": "scheduled",
+  "topic": "Heiligabend-Festessen mit drei Kassenbons",
+  "angle": "wer bekommt am Ende nur 1 € zurück",
+  "pillar": "Day 5: Problem -> Solution Demo",
+  "goal": "Comments",
+  "format": "carousel+reel+3 stories",
+  "hooks": [
+   "Wer kriegt nur <i>1 € zurück?</i>",
+   "Bescherung mit Bons. <i>Wer kriegt was?</i>",
+   "Wer zahlt heute <i>das Festessen?</i>",
+   "Laune ist <i>kein Betrag.</i>",
+   "Drei Bons unterm Baum, vier Leute am Tisch. 🧾✨",
+   "Heiligabend, drei Bons, eine Frage: Wer kriegt nur 1 € zurück? 🎁"
+  ],
+  "covers": [
+   [
+    "gold",
+    "receipt"
+   ],
+   [
+    "midnight",
+    "bignum"
+   ]
+  ]
  }
 ]

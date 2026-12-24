@@ -6,44 +6,300 @@
   "language": "de",
   "topic": "Heiligabend-Festessen mit drei Kassenbons",
   "angle": "wer bekommt am Ende nur 1 € zurück",
-  "theme": "Weihnachten"
+  "theme": "Weihnachten",
+  "voice": "Nicholas (jPjMxBzkPlrGkkr7Q5I3)"
  },
  "reel": {
-  "music": "sleigh",
+  "music": "heist",
   "scenes": [
-   {"start": 0, "end": 3.0, "voiceover": "Wer kriegt heute nur einen Euro zurück?", "bg": "midnight", "tag": "✨ Heiligabend-Abrechnung", "art": {"type": "bignum", "value": "1 €", "label": "Beispiel", "size": 300}, "headline": "Wer kriegt nur <i>1 € zurück?</i>"},
-   {"start": 3.0, "end": 6.0, "voiceover": "Drei Bons, vier Leute.", "bg": "gold", "art": {"type": "receipt", "title": "HEILIGABEND", "lines": [["Lena · Essen", "58 €"], ["Tom · Getränke", "26 €"], ["Sara · Deko", "16 €"]], "total": "100 €"}, "headline": "Drei Bons. <i>Vier Leute.</i>"},
-   {"start": 6.0, "end": 9.0, "voiceover": "Und Jonas bringt gute Laune mit.", "bg": "coral", "tag": "Beispiel", "bubbles": [["Jonas", "Ich bring gute Laune mit 🎅"], ["Lena", "Und 25 €? 👀"]], "headline": "Jonas zahlt in <i>Laune.</i>"},
-   {"start": 9.0, "end": 12.0, "voiceover": "Kopfrechnen unterm Baum? Lieber nicht.", "bg": "snow", "art": {"type": "versus", "left": ["🧾", "Zettelchaos"], "right": ["🤯", "Kopfrechnen"]}, "headline": "Rechnen <i>unterm Baum?</i>"},
-   {"start": 12.0, "end": 15.0, "voiceover": "Alles in einen Raum.", "bg": "indigo", "art": {"type": "checklist", "items": [["Raum erstellen", true], ["Bons eintragen", true], ["Ausgleich ansehen", true]]}, "headline": "Alles in <i>einen Raum.</i>"},
-   {"start": 15.0, "end": 18.0, "voiceover": "EVENTUN rechnet aus, wer wem was schuldet.", "bg": "midnight", "mock": {"title": "Heiligabend", "total": "Gesamt 100 € · je 25 €", "rows": [["Jonas → Lena", "25 €"], ["Sara → Lena", "8 €"], ["Sara → ???", "1 €"]]}, "headline": "EVENTUN <i>rechnet aus.</i>"},
-   {"start": 18.0, "end": 21.0, "voiceover": "Und wer kriegt den einen Euro?", "bg": "mint", "art": {"type": "gift", "label": "Rate mal 👀"}, "headline": "Wer kriegt den <i>Euro?</i>"},
-   {"start": 21.0, "end": 24.0, "voiceover": "Tom! 26 gezahlt, 25 Anteil.", "bg": "snow", "sticker": "koenig", "headline": "Tom! 26 € gezahlt, <i>25 € Anteil.</i>", "sub": "Überweisen macht ihr selbst."},
-   {"start": 24.0, "end": 26.5, "voiceover": "Und wer ist bei euch der Jonas?", "bg": "coral", "emoji": "✨", "headline": "Wer ist euer <i>Jonas?</i>"}
+   {
+    "start": 0,
+    "end": 3.0,
+    "voiceover": "Ho ho ho! Wer kriegt heute nur einen Euro zurück?",
+    "bg": "midnight",
+    "tag": "✨ Heiligabend-Abrechnung",
+    "art": {
+     "type": "bignum",
+     "value": "1 €",
+     "label": "Beispiel",
+     "size": 300
+    },
+    "headline": "Wer kriegt nur <i>1 € zurück?</i>"
+   },
+   {
+    "start": 3.0,
+    "end": 6.0,
+    "voiceover": "Drei Bons, vier Leute.",
+    "bg": "gold",
+    "art": {
+     "type": "receipt",
+     "title": "HEILIGABEND",
+     "lines": [
+      [
+       "Lena · Essen",
+       "58 €"
+      ],
+      [
+       "Tom · Getränke",
+       "26 €"
+      ],
+      [
+       "Sara · Deko",
+       "16 €"
+      ]
+     ],
+     "total": "100 €"
+    },
+    "headline": "Drei Bons. <i>Vier Leute.</i>"
+   },
+   {
+    "start": 6.0,
+    "end": 9.0,
+    "voiceover": "Und Jonas? Zahlt in guter Laune!",
+    "bg": "coral",
+    "tag": "Beispiel",
+    "bubbles": [
+     [
+      "Jonas",
+      "Ich bring gute Laune mit 🎅"
+     ],
+     [
+      "Lena",
+      "Und 25 €? 👀"
+     ]
+    ],
+    "headline": "Jonas zahlt in <i>Laune.</i>"
+   },
+   {
+    "start": 9.0,
+    "end": 12.0,
+    "voiceover": "Kopfrechnen unterm Baum? Nein danke!",
+    "bg": "snow",
+    "art": {
+     "type": "versus",
+     "left": [
+      "🧾",
+      "Zettelchaos"
+     ],
+     "right": [
+      "🤯",
+      "Kopfrechnen"
+     ]
+    },
+    "headline": "Rechnen <i>unterm Baum?</i>"
+   },
+   {
+    "start": 12.0,
+    "end": 15.0,
+    "voiceover": "",
+    "bg": "indigo",
+    "art": {
+     "type": "checklist",
+     "items": [
+      [
+       "Raum erstellen",
+       true
+      ],
+      [
+       "Bons eintragen",
+       true
+      ],
+      [
+       "Ausgleich ansehen",
+       true
+      ]
+     ]
+    },
+    "headline": "Alles in <i>einen Raum.</i>"
+   },
+   {
+    "start": 15.0,
+    "end": 18.0,
+    "voiceover": "EVENTUN rechnet aus, wer wem was schuldet.",
+    "bg": "midnight",
+    "mock": {
+     "title": "Heiligabend",
+     "total": "Gesamt 100 € · je 25 €",
+     "rows": [
+      [
+       "Jonas → Lena",
+       "25 €"
+      ],
+      [
+       "Sara → Lena",
+       "8 €"
+      ],
+      [
+       "Sara → ???",
+       "1 €"
+      ]
+     ]
+    },
+    "headline": "EVENTUN <i>rechnet aus.</i>"
+   },
+   {
+    "start": 18.0,
+    "end": 21.0,
+    "voiceover": "Und der eine Euro?",
+    "bg": "mint",
+    "art": {
+     "type": "gift",
+     "label": "Rate mal 👀"
+    },
+    "headline": "Wer kriegt den <i>Euro?</i>"
+   },
+   {
+    "start": 21.0,
+    "end": 24.0,
+    "voiceover": "Geht an Tom!",
+    "bg": "snow",
+    "sticker": "koenig",
+    "headline": "Tom! 26 € gezahlt, <i>25 € Anteil.</i>",
+    "sub": "Überweisen macht ihr selbst."
+   },
+   {
+    "start": 24.0,
+    "end": 26.5,
+    "voiceover": "Und wer ist euer Jonas?",
+    "bg": "coral",
+    "emoji": "✨",
+    "headline": "Wer ist euer <i>Jonas?</i>"
+   }
+  ],
+  "voice_cuts": [
+   [
+    0,
+    4.42,
+    0.05
+   ],
+   [
+    4.48,
+    6.82,
+    4.5
+   ],
+   [
+    6.9,
+    9.52,
+    6.9
+   ],
+   [
+    9.6,
+    12.36,
+    9.6
+   ],
+   [
+    12.42,
+    15.36,
+    13.6
+   ],
+   [
+    15.44,
+    16.95,
+    18.3
+   ],
+   [
+    17.03,
+    18.05,
+    21.2
+   ],
+   [
+    18.1,
+    19.6,
+    24.1
+   ]
   ]
  },
- "carousel": [
-  {"bg": "gold", "art": {"type": "receipt", "title": "HEILIGABEND", "lines": [["Essen", "58 €"], ["Getränke", "26 €"], ["Deko", "16 €"]], "total": "100 €"}, "headline": "Bescherung mit Bons. <i>Wer kriegt was?</i>", "tag": "✨ Auflösung auf Slide 7 →"},
-  {"bg": "snow", "art": {"type": "notify", "clock": "17:40", "items": [["Gruppenchat", "Lena: Essen gekauft, 58 € 🛒"], ["Gruppenchat", "Tom: Getränke, 26 € 🥂"]]}, "headline": "Die Bons <i>trudeln ein.</i>", "sub": "Beispiel"},
-  {"bg": "coral", "bubbles": [["Sara", "Deko war 16 €. Zählt das? 🕯️"], ["Jonas", "Ich bring gute Laune mit 🎅"]], "headline": "Und dann kommt <i>Jonas.</i>", "sub": "Beispiel"},
-  {"bg": "indigo", "art": {"type": "bignum", "value": "100 €", "label": "4 Leute · je 25 € (Beispiel)", "size": 260}, "headline": "Wer schuldet hier <i>wem was?</i>"},
-  {"bg": "mint", "art": {"type": "checklist", "items": [["Raum erstellen", true], ["Bons eintragen", true], ["Ausgleich ansehen", true], ["Selbst überweisen", false]]}, "headline": "So läuft's <i>mit EVENTUN.</i>"},
-  {"bg": "midnight", "mock": {"title": "Heiligabend", "total": "Gesamt 100 € · je 25 €", "rows": [["Jonas → Lena", "25 €"], ["Sara → Lena", "8 €"], ["Sara → ???", "1 €"]]}, "headline": "EVENTUN rechnet. <i>Ihr überweist.</i>"},
-  {"bg": "snow", "sticker": "koenig", "headline": "Tom kriegt <i>genau 1 €.</i>", "sub": "26 € gezahlt, 25 € Anteil (Beispiel)"}
- ],
  "stories": [
-  {"time": "12:15", "bg": "indigo", "art": {"type": "gift", "label": "Festessen 🍽️"}, "headline": "Wer zahlt heute <i>das Festessen?</i>", "sub": "Antworte: A = einer für alle · B = alle teilen", "music": "jingle"},
-  {"time": "16:00", "bg": "snow", "art": {"type": "notify", "clock": "16:00", "items": [["Gruppenchat", "Jonas: Ich bring gute Laune mit 🎅"], ["Gruppenchat", "Lena: Und 25 €? 👀"]]}, "headline": "Laune ist <i>kein Betrag.</i>", "sub": "Heute 18:30: Wer kriegt nur 1 €? (Beispiel)", "music": "sleigh"},
-  {"time": "20:00", "bg": "coral", "emoji": "🕯️", "headline": "Schöne Bescherung. <i>Klare Rechnung.</i>", "sub": "Kostenlos · ohne Werbung · eventun.de", "music": "auto"}
+  {
+   "time": "12:15",
+   "bg": "indigo",
+   "art": {
+    "type": "gift",
+    "label": "Festessen 🍽️"
+   },
+   "headline": "Wer zahlt heute <i>das Festessen?</i>",
+   "sub": "Antworte: A = einer für alle · B = alle teilen",
+   "music": "gospel"
+  },
+  {
+   "time": "16:00",
+   "bg": "snow",
+   "art": {
+    "type": "notify",
+    "clock": "16:00",
+    "items": [
+     [
+      "Gruppenchat",
+      "Jonas: Ich bring gute Laune mit 🎅"
+     ],
+     [
+      "Gruppenchat",
+      "Lena: Und 25 €? 👀"
+     ]
+    ]
+   },
+   "headline": "Laune ist <i>kein Betrag.</i>",
+   "sub": "Heute 18:30: Wer kriegt nur 1 €? (Beispiel)",
+   "music": "reggaeton"
+  },
+  {
+   "time": "20:00",
+   "bg": "coral",
+   "emoji": "🕯️",
+   "headline": "Schöne Bescherung. <i>Klare Rechnung.</i>",
+   "sub": "Kostenlos · ohne Werbung · eventun.de",
+   "music": "musicbox"
+  }
  ],
  "captions": {
-  "carousel": {
+  "photo": {
    "text": "Drei Bons unterm Baum, vier Leute am Tisch. 🧾✨\n\nBeispiel: Lena kauft das Essen (58 €), Tom die Getränke (26 €), Sara die Deko (16 €), Jonas bringt gute Laune. EVENTUN rechnet aus, wer wem was schuldet, überweisen macht ihr selbst.\n\nWer sammelt bei euch heute Abend die Bons ein und wer „vergisst“ sie zufällig?",
-   "hashtags": ["#heiligabend", "#weihnachten", "#festessen", "#kostenteilen", "#familie"]
+   "hashtags": [
+    "#heiligabend",
+    "#weihnachten",
+    "#festessen",
+    "#kostenteilen",
+    "#familie"
+   ]
   },
   "reel": {
    "text": "Heiligabend, drei Bons, eine Frage: Wer kriegt nur 1 € zurück? 🎁\n\nAlle Bons in einen Raum, EVENTUN zeigt, wer wem was schuldet, überweisen macht ihr selbst. Namen und Beträge sind ein Beispiel.\n\nUnd mal ehrlich: Wer zahlt bei euch heute Abend in guter Laune statt in Euro?",
-   "hashtags": ["#heiligabend", "#weihnachten", "#weihnachtsessen", "#kostenteilen", "#freunde"]
+   "hashtags": [
+    "#heiligabend",
+    "#weihnachten",
+    "#weihnachtsessen",
+    "#kostenteilen",
+    "#freunde"
+   ]
   }
+ },
+ "photo": {
+  "bg": "gold",
+  "tag": "Beispiel",
+  "art": {
+   "type": "receipt",
+   "title": "HEILIGABEND",
+   "lines": [
+    [
+     "Lena · Essen",
+     "58 €"
+    ],
+    [
+     "Tom · Getränke",
+     "26 €"
+    ],
+    [
+     "Sara · Deko",
+     "16 €"
+    ],
+    [
+     "Jonas · gute Laune",
+     "0 €"
+    ]
+   ],
+   "total": "100 €"
+  },
+  "headline": "Bescherung mit Bons. <i>Wer kriegt was?</i>",
+  "sub": "Auflösung im Reel 👀"
  }
 }

@@ -269,7 +269,7 @@
   "angle": "wer bekommt am Ende nur 1 € zurück",
   "pillar": "Day 5: Problem -> Solution Demo",
   "goal": "Comments",
-  "format": "carousel+reel+3 stories",
+  "format": "photo+reel+3 stories",
   "hooks": [
    "Wer kriegt nur <i>1 € zurück?</i>",
    "Bescherung mit Bons. <i>Wer kriegt was?</i>",
@@ -287,6 +287,13 @@
     "midnight",
     "bignum"
    ]
-  ]
+  ],
+  "music": [
+   "heist",
+   "gospel",
+   "reggaeton",
+   "musicbox"
+  ],
+  "voice": "Nicholas (jPjMxBzkPlrGkkr7Q5I3)"
  }
 ]

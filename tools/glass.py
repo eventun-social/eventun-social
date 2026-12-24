@@ -224,7 +224,7 @@ def story(date):
         video(scenes, f"stories/{date}-story-{i+1}.mp4", c["music"], f"{date}s{i}", date[5:7] == "12")
 
 def mix(date):
-    """Prints the ffmpeg command for the ElevenLabs sandbox (inputs: clip.mp4 = pushed reel, voice.mp3 = speech).
+    """Prints the script for an eleven_sandbox node ($CLIP = pushed reel, $VOICE = speech node, output out.mp4). See README "Voice".
     reel.voice_cuts = [[from, to, at], ...]: seconds in the voice file -> second in the reel, one entry per sentence."""
     r = load(date)["reel"]; cuts = r["voice_cuts"]; total = r["scenes"][-1]["end"]; end = 0
     for a, b, t in cuts:
@@ -234,11 +234,10 @@ def mix(date):
     f = f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit={n}" + "".join(f"[i{k}]" for k in range(n)) + ";"
     for k, (a, b, t) in enumerate(cuts):
         f += f"[i{k}]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b-a-0.04:.3f}:d=0.04,adelay={int(t*1000)}:all=1[v{k}];"
-    f += "".join(f"[v{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,loudnorm=I=-15:TP=-1.5,aresample=44100,apad=whole_dur={total},asplit=2[vo][key];"
+    f += "".join(f"[v{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,dynaudnorm=f=200:g=5:m=8:p=0.9,loudnorm=I=-15:TP=-1.5,aresample=44100,apad=whole_dur={total},asplit=2[vo][key];"
     f += ("[0:a]volume=0.6[m];[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=350[d];"  # music dips under the voice, comes back in the gaps
           "[d][vo]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]")
-    print(f'ffmpeg -y -loglevel error -i in/clip.mp4 -i in/voice.mp3 -filter_complex "{f}" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t {total} -movflags +faststart "$OUT/reel.mp4" '
-          f'&& ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 "$OUT/reel.mp4" && ffmpeg -hide_banner -i "$OUT/reel.mp4" -af ebur128 -f null - 2>&1 | tail -12')
+    print(f'set -euo pipefail\nffmpeg -y -loglevel error -i "$CLIP" -i "$VOICE" -filter_complex "{f}" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t {total} -movflags +faststart "$OUT/out.mp4"')
 
 def md(date):
     d = load(date)

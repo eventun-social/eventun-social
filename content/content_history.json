@@ -295,5 +295,39 @@
    "musicbox"
   ],
   "voice": "Nicholas (jPjMxBzkPlrGkkr7Q5I3)"
+ },
+ {
+  "date": "2026-12-25",
+  "status": "scheduled",
+  "topic": "1. Weihnachtstag: Oma kommt in den Familienraum",
+  "angle": "was man zum Mitmachen alles nicht braucht (Einladung per QR/Link, Anmeldung nur mit Benutzername)",
+  "pillar": "Day 6: Feature Spotlight",
+  "goal": "Comments",
+  "format": "photo+reel+3 stories",
+  "hooks": [
+   "Was braucht Oma <i>zum Mitmachen?</i>",
+   "Oma, scan <i>mal das hier.</i>",
+   "Was gibt's heute <i>bei euch?</i>",
+   "Opa hat <i>Fragen.</i>",
+   "1. Weihnachtstag, die ganze Familie am Tisch und Oma will auch in den Raum. 🎁",
+   "E-Mail? App? Kreditkarte? Oma braucht nichts davon. 👵🎁"
+  ],
+  "covers": [
+   [
+    "indigo",
+    "qr"
+   ],
+   [
+    "mint",
+    "👵"
+   ]
+  ],
+  "music": [
+   "swing",
+   "jingle",
+   "chiptune",
+   "lofi"
+  ],
+  "voice": "Lotte (Hd5gIq4mVkoFXV4qmsRZ)"
  }
 ]

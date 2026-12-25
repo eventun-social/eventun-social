@@ -58,7 +58,7 @@ def kinetic(text, start=250):
         out.append(" ".join(ws))
     return "<br>".join(out)
 
-ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift")
+ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift", "qr", "signup")
 
 def art(e):
     """Avatar-free visuals. e["art"] = {"type": one of ART, ...}."""
@@ -88,6 +88,29 @@ def art(e):
         return (f'<div class="pop" style="align-self:center;text-align:center"><div class="float" style="width:420px;height:340px;margin:60px auto 0;background:#FF4D6D;border-radius:36px;position:relative;box-shadow:0 40px 80px rgba(15,23,42,.4)">'
                 f'<div style="position:absolute;left:175px;top:0;width:70px;height:100%;background:#FACC15"></div><div style="position:absolute;left:-30px;top:-50px;width:480px;height:100px;border-radius:24px;background:#6366F1"></div>'
                 f'<div style="position:absolute;left:135px;top:-130px;font-size:150px;line-height:1" class="emo">🎀</div></div><div style="margin-top:34px;{pill("#fff")};color:#0F172A;font-size:44px;font-weight:800;display:inline-block">{esc(a.get("label"))}</div></div>')
+    if t == "qr":         # label, title: invite card with a decorative (not scannable) QR-like pattern, marked Beispiel
+        r = random.Random(a.get("seed", 3)); n = 21; cells = ""; c = a.get("cell", 24)
+        fin = lambda x, y: any(ox <= x < ox + 7 and oy <= y < oy + 7 for ox, oy in ((0, 0), (14, 0), (0, 14)))
+        for y in range(n):
+            for x in range(n):
+                if fin(x, y):
+                    lx, ly = x % 7 if x < 7 else (x - 14) % 7, y % 7 if y < 7 else (y - 14) % 7
+                    on = lx in (0, 6) or ly in (0, 6) or (2 <= lx <= 4 and 2 <= ly <= 4)
+                else: on = r.random() < .48
+                if on: cells += f'<div style="position:absolute;left:{x*c}px;top:{y*c}px;width:{c}px;height:{c}px;background:#0F172A;border-radius:5px"></div>'
+        return (f'<div class="pop" style="align-self:center;{card};padding:46px 46px 34px;text-align:center;rotate:3deg">'
+                f'<div style="font-size:40px;font-weight:800;margin-bottom:26px">{esc(a.get("title", "Einladung"))}</div>'
+                f'<div style="position:relative;width:{n*c}px;height:{n*c}px;margin:0 auto">{cells}'
+                f'<div class="float emo" style="position:absolute;left:50%;top:50%;margin:-52px 0 0 -52px;width:104px;height:104px;background:#fff;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:70px">{a.get("icon", "⭐")}</div></div>'
+                f'<div style="margin-top:26px;display:flex;justify-content:center;gap:16px;font-size:32px;font-weight:800"><span style="{pill("#FACC15")}">Beispiel</span><span style="{pill("#E0E7FF")}">{esc(a.get("label", "QR oder Link"))}</span></div></div>')
+    if t == "signup":     # title, fields [[label, value, needed]]: sign-up form mockup, unneeded fields struck through
+        rows = "".join(f'<div class="side" style="animation-delay:{300+i*500}ms;display:flex;justify-content:space-between;align-items:center;gap:24px;border-radius:24px;padding:24px 30px;font-size:42px;font-weight:700;'
+                       f'{"background:#DCFCE7;border:5px solid #22C55E" if ok else "background:#F1F5F9;border:5px dashed #CBD5E1;color:#94A3B8"}">'
+                       f'<span style="{"" if ok else "text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:#FF4D6D"}">{esc(l)}</span>'
+                       f'<span style="font-size:36px">{esc(v)} {"✓" if ok else "✗"}</span></div>' for i, (l, v, ok) in enumerate(a["fields"]))
+        return (f'<div class="pop" style="{card};padding:44px;display:flex;flex-direction:column;gap:22px">'
+                f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:50px">{esc(a.get("title", "Registrieren"))}</b>'
+                f'<span style="{pill("#FACC15")};font-size:30px;font-weight:800">Beispiel</span></div>{rows}</div>')
     raise SystemExit("unknown art type " + t)
 
 def has_avatar(e):

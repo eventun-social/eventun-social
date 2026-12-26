@@ -329,5 +329,39 @@
    "lofi"
   ],
   "voice": "Lotte (Hd5gIq4mVkoFXV4qmsRZ)"
+ },
+ {
+  "date": "2026-12-26",
+  "status": "scheduled",
+  "topic": "2. Weihnachtstag: Kassensturz nach drei Festtagen",
+  "angle": "die eine Ausgabe, die jede Familie vergisst (Tankfüllung zu Oma) und wie sie die Abrechnung dreht",
+  "pillar": "Day 7: Recap / Community Question",
+  "goal": "Comments",
+  "format": "photo+reel+3 stories",
+  "hooks": [
+   "Eine Ausgabe <i>vergisst jede Familie.</i>",
+   "Kassensturz nach <i>drei Festtagen.</i>",
+   "Wie viele Bons <i>liegen bei dir?</i>",
+   "Gefunden im <i>Handschuhfach.</i>",
+   "Drei Festtage, drei Bons im Raum und eine Zeile fehlt. ⛽🎁",
+   "Eine Tankfüllung, 39 € Unterschied für Ali. 🧾⛽"
+  ],
+  "covers": [
+   [
+    "snow",
+    "recap"
+   ],
+   [
+    "coral",
+    "⛽"
+   ]
+  ],
+  "music": [
+   "epic",
+   "dreampop",
+   "funk",
+   "sleigh"
+  ],
+  "voice": "Tessa Dorn (oc0M07Py5aq6uqLaDMew)"
  }
 ]

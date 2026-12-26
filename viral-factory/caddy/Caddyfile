@@ -1,0 +1,13 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Nur die fertigen Videos sind öffentlich (Instagram lädt sie von hier).
+	# Alle anderen Endpunkte des Renderers bleiben intern.
+	handle /videos/* {
+		reverse_proxy video-renderer:8000
+	}
+
+	handle {
+		reverse_proxy n8n:5678
+	}
+}

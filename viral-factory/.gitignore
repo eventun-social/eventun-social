@@ -1,0 +1,6 @@
+# Geheimnisse und Laufzeitdaten gehören nie ins Repository
+.env
+data/*
+!data/.gitkeep
+music/*
+!music/.gitkeep

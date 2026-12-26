@@ -1,0 +1,95 @@
+name: viral-factory
+
+services:
+  # ---------------------------------------------------------------------------
+  # n8n: tägliche Steuerung (Claude, fal.ai, ElevenLabs, Telegram, Instagram)
+  # ---------------------------------------------------------------------------
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:-2.49.9}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      N8N_HOST: ${DOMAIN:?DOMAIN fehlt in der .env}
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: https
+      N8N_PROXY_HOPS: "1"
+      # 0.0.0.0 statt "::", sonst startet n8n auf Servern ohne IPv6 nicht
+      N8N_LISTEN_ADDRESS: 0.0.0.0
+      WEBHOOK_URL: https://${DOMAIN}/
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?N8N_ENCRYPTION_KEY fehlt in der .env}
+      GENERIC_TIMEZONE: ${TZ:-Europe/Berlin}
+      TZ: ${TZ:-Europe/Berlin}
+      # Der Workflow liest die Schlüssel mit $env.NAME direkt aus der .env
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DEFAULT_BINARY_DATA_MODE: filesystem
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "336"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      video-renderer:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  # ---------------------------------------------------------------------------
+  # video-renderer: FFmpeg + faster-whisper, nur intern erreichbar
+  # ---------------------------------------------------------------------------
+  video-renderer:
+    build: ./video-renderer
+    image: viral-factory/video-renderer:1.0.0
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_THREADS: ${WHISPER_THREADS:-0}
+      X264_PRESET: ${X264_PRESET:-medium}
+      X264_CRF: ${X264_CRF:-19}
+      MUSIC_LUFS: ${MUSIC_LUFS:--23}
+      KEEP_DAYS: ${KEEP_DAYS:-30}
+      INTERNAL_BASE_URL: http://video-renderer:8000
+      PUBLIC_BASE_URL: https://${DOMAIN}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/data
+      - ./music:/music:ro
+      - whisper_models:/models
+    security_opt:
+      - no-new-privileges:true
+
+  # ---------------------------------------------------------------------------
+  # Caddy: automatisches HTTPS. Telegram-Buttons und Instagram brauchen eine
+  # öffentliche https-Adresse. Läuft schon ein eigener Reverse Proxy (nginx,
+  # Traefik ...), in der .env COMPOSE_PROFILES leer lassen.
+  # ---------------------------------------------------------------------------
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["proxy"]
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - n8n
+      - video-renderer
+
+volumes:
+  n8n_data:
+  whisper_models:
+  caddy_data:
+  caddy_config:

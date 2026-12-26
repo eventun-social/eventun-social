@@ -1,0 +1,191 @@
+{
+ "metadata": {
+  "date": "2026-12-26",
+  "pillar": "Day 7: Recap / Community Question",
+  "primary_goal": "Comments",
+  "language": "de",
+  "topic": "2. Weihnachtstag: Kassensturz nach drei Festtagen",
+  "angle": "die eine Ausgabe, die jede Familie vergisst (Tankfüllung zu Oma) und wie sie die Abrechnung dreht",
+  "theme": "Weihnachten",
+  "voice": "Tessa Dorn (oc0M07Py5aq6uqLaDMew)"
+ },
+ "reel": {
+  "music": "epic",
+  "scenes": [
+   {
+    "start": 0,
+    "end": 3.0,
+    "voiceover": "Eine Ausgabe vergisst jede Familie an Weihnachten. Welche?",
+    "bg": "coral",
+    "tag": "✨ 2. Weihnachtstag",
+    "emoji": "⛽",
+    "headline": "Eine Ausgabe <i>vergisst jede Familie.</i>"
+   },
+   {
+    "start": 3.0,
+    "end": 6.0,
+    "voiceover": "Zweiter Weihnachtstag. Zeit für den Kassensturz.",
+    "bg": "snow",
+    "art": {
+     "type": "notify",
+     "clock": "26.12.",
+     "items": [
+      ["Familienchat", "Mia: Wer hat noch Bons? 🧾"],
+      ["Familienchat", "Ben: Ich! Die Getränke 🥂"]
+     ]
+    },
+    "headline": "Zeit für den <i>Kassensturz.</i>"
+   },
+   {
+    "start": 6.0,
+    "end": 9.0,
+    "voiceover": "Großeinkauf, Getränke. Alles drin?",
+    "bg": "indigo",
+    "art": {
+     "type": "checklist",
+     "items": [
+      ["Großeinkauf · Mia", true],
+      ["Getränke · Ben", true],
+      ["Sonst noch was?", false]
+     ]
+    },
+    "headline": "Alles <i>eingetragen?</i>"
+   },
+   {
+    "start": 9.0,
+    "end": 12.0,
+    "voiceover": "Macht 128 Euro. Durch vier: 32 pro Kopf.",
+    "bg": "gold",
+    "art": {
+     "type": "bignum",
+     "value": "128 €",
+     "size": 280,
+     "label": "Beispiel · 4 Leute · 32 € pro Kopf"
+    },
+    "headline": "Klingt <i>fair, oder?</i>"
+   },
+   {
+    "start": 12.0,
+    "end": 15.0,
+    "voiceover": "Doch Ali wird stutzig.",
+    "bg": "snow",
+    "tag": "Beispiel",
+    "bubbles": [
+     ["Ali", "Moment mal … 🤔"],
+     ["Jule", "Was denn jetzt?"]
+    ],
+    "headline": "Ali wird <i>stutzig.</i>"
+   },
+   {
+    "start": 15.0,
+    "end": 18.0,
+    "voiceover": "[flüstert] Wer ist eigentlich zu Oma gefahren?",
+    "bg": "midnight",
+    "emoji": "🤫",
+    "headline": "Wer ist <i>zu Oma gefahren?</i>"
+   },
+   {
+    "start": 18.0,
+    "end": 21.0,
+    "voiceover": "Die Tankfüllung! 52 Euro. Vergessen.",
+    "bg": "mint",
+    "art": {
+     "type": "versus",
+     "left": ["⛽", "Tanken 52 €"],
+     "right": ["🙈", "Vergessen"]
+    },
+    "headline": "Die <i>Tankfüllung!</i>"
+   },
+   {
+    "start": 21.0,
+    "end": 24.5,
+    "voiceover": "Eingetragen, und Ali kriegt sieben Euro zurück, statt 32 zu zahlen.",
+    "bg": "indigo",
+    "mock": {
+     "title": "Wer schuldet wem?",
+     "total": "180 € · 45 € pro Kopf",
+     "rows": [
+      ["Jule → Mia", "45 €"],
+      ["Ben → Ali", "7 €"],
+      ["Ben → Mia", "2 €"]
+     ]
+    },
+    "headline": "Mit Tanken: <i>ganz anders.</i>"
+   },
+   {
+    "start": 24.5,
+    "end": 27.5,
+    "voiceover": "Und welche Ausgabe vergesst ihr immer?",
+    "bg": "coral",
+    "emoji": "🧾",
+    "headline": "Was vergesst <i>ihr immer?</i>",
+    "sub": "EVENTUN rechnet · ihr überweist selbst"
+   }
+  ],
+  "voice_cuts": []
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "bg": "midnight",
+   "art": {
+    "type": "bignum",
+    "value": "3",
+    "label": "Feiertage · wie viele Bons?"
+   },
+   "headline": "Wie viele Bons <i>liegen bei dir?</i>",
+   "sub": "Antworte mit einer Zahl 🧾",
+   "music": "dreampop"
+  },
+  {
+   "time": "16:00",
+   "bg": "coral",
+   "art": {
+    "type": "receipt",
+    "title": "TANKSTELLE",
+    "lines": [
+     ["Super E10", "52,00 €"],
+     ["Fundort", "Handschuhfach"],
+     ["Zustand", "zerknittert"]
+    ],
+    "total": "52,00 €"
+   },
+   "headline": "Gefunden im <i>Handschuhfach.</i>",
+   "sub": "Heute 18:30: Wer sie vergisst, zahlt drauf",
+   "music": "funk"
+  },
+  {
+   "time": "20:00",
+   "bg": "indigo",
+   "emoji": "🎁",
+   "headline": "Feiertage vorbei? <i>Kassensturz rein.</i>",
+   "sub": "Kostenlos · ohne Werbung · eventun.de",
+   "music": "sleigh"
+  }
+ ],
+ "captions": {
+  "photo": {
+   "text": "Drei Festtage, drei Bons im Raum und eine Zeile fehlt. ⛽🎁\n\nBeispiel: Mia hat den Großeinkauf bezahlt (92 €), Ben die Getränke (36 €), Ali ist zu Oma gefahren und hat getankt (52 €), Jule hat nichts ausgelegt. Ohne die Tankfüllung müsste Ali 32 € zahlen, mit ihr bekommt er 7 € zurück. EVENTUN rechnet aus, wer wem was schuldet, überweisen macht ihr selbst.\n\nWelche Ausgabe rutscht bei euch jedes Jahr durch?",
+   "hashtags": ["#weihnachten", "#zweiterweihnachtstag", "#kostenteilen", "#familie", "#gruppenkasse"]
+  },
+  "reel": {
+   "text": "Eine Tankfüllung, 39 € Unterschied für Ali. 🧾⛽\n\nAlle Ausgaben in einen Raum, auch die vergessenen. EVENTUN zeigt, wer wem was schuldet, überweisen macht ihr selbst. Namen und Beträge sind ein Beispiel.\n\nParkticket, Geschenkpapier oder Tanken: Was vergisst bei euch garantiert jemand?",
+   "hashtags": ["#weihnachten", "#weihnachtsfeiertage", "#kassensturz", "#kostenteilen", "#familienzeit"]
+  }
+ },
+ "photo": {
+  "bg": "snow",
+  "art": {
+   "type": "recap",
+   "title": "Kassensturz 24.–26.12.",
+   "rows": [
+    ["🛒", "Großeinkauf · Mia", "92 €", false],
+    ["🥂", "Getränke · Ben", "36 €", false],
+    ["⛽", "Tanken zu Oma · Ali", "fehlt!", true]
+   ],
+   "foot": "4 Leute · wer schuldet wem?"
+  },
+  "headline": "Kassensturz nach <i>drei Festtagen.</i>",
+  "sub": "Was die Lücke ändert: Reel 18:30 👀"
+ }
+}

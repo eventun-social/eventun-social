@@ -58,7 +58,7 @@ def kinetic(text, start=250):
         out.append(" ".join(ws))
     return "<br>".join(out)
 
-ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift", "qr", "signup")
+ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift", "qr", "signup", "recap")
 
 def art(e):
     """Avatar-free visuals. e["art"] = {"type": one of ART, ...}."""
@@ -111,6 +111,15 @@ def art(e):
         return (f'<div class="pop" style="{card};padding:44px;display:flex;flex-direction:column;gap:22px">'
                 f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:50px">{esc(a.get("title", "Registrieren"))}</b>'
                 f'<span style="{pill("#FACC15")};font-size:30px;font-weight:800">Beispiel</span></div>{rows}</div>')
+    if t == "recap":      # title, rows [[emoji, label, value, missing]]: holiday tally card, a missing row gets a coral dashed outline and a stamp
+        rows = "".join(f'<div class="side" style="animation-delay:{300+i*450}ms;display:flex;align-items:center;gap:24px;border-radius:26px;padding:20px 28px;font-size:40px;font-weight:700;'
+                       f'{"border:5px dashed #FF4D6D;background:#FFF1F2" if miss else "background:#EEF2FF"}">'
+                       f'<span class="emo" style="font-size:60px">{em}</span><span style="flex:1">{esc(l)}</span>'
+                       f'<b style="{pill("#FF4D6D") + ";color:#fff" if miss else pill("#34D399")}">{esc(v)}</b></div>' for i, (em, l, v, miss) in enumerate(a["rows"]))
+        return (f'<div class="pop" style="{card};padding:42px 44px;display:flex;flex-direction:column;gap:20px;rotate:-2deg">'
+                f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:46px">{esc(a.get("title", "Kassensturz"))}</b>'
+                f'<span style="{pill("#FACC15")};font-size:30px;font-weight:800">Beispiel</span></div>{rows}'
+                f'<div style="text-align:center;font-size:34px;font-weight:800;color:#6366F1">{esc(a.get("foot", ""))}</div></div>')
     raise SystemExit("unknown art type " + t)
 
 def has_avatar(e):

@@ -14,107 +14,165 @@
   "scenes": [
    {
     "start": 0,
-    "end": 3.0,
-    "voiceover": "Eine Ausgabe vergisst jede Familie an Weihnachten. Welche?",
+    "end": 3.5,
+    "voiceover": "Eine Ausgabe vergisst jede Familie. Welche?",
     "bg": "coral",
     "tag": "✨ 2. Weihnachtstag",
     "emoji": "⛽",
     "headline": "Eine Ausgabe <i>vergisst jede Familie.</i>"
    },
    {
-    "start": 3.0,
-    "end": 6.0,
+    "start": 3.5,
+    "end": 6.9,
     "voiceover": "Zweiter Weihnachtstag. Zeit für den Kassensturz.",
     "bg": "snow",
     "art": {
      "type": "notify",
      "clock": "26.12.",
      "items": [
-      ["Familienchat", "Mia: Wer hat noch Bons? 🧾"],
-      ["Familienchat", "Ben: Ich! Die Getränke 🥂"]
+      [
+       "Familienchat",
+       "Mia: Wer hat noch Bons? 🧾"
+      ],
+      [
+       "Familienchat",
+       "Ben: Ich! Die Getränke 🥂"
+      ]
      ]
     },
     "headline": "Zeit für den <i>Kassensturz.</i>"
    },
    {
-    "start": 6.0,
-    "end": 9.0,
+    "start": 6.9,
+    "end": 9.9,
     "voiceover": "Großeinkauf, Getränke. Alles drin?",
     "bg": "indigo",
     "art": {
      "type": "checklist",
      "items": [
-      ["Großeinkauf · Mia", true],
-      ["Getränke · Ben", true],
-      ["Sonst noch was?", false]
+      [
+       "Großeinkauf · Mia",
+       true
+      ],
+      [
+       "Getränke · Ben",
+       true
+      ],
+      [
+       "Sonst noch was?",
+       false
+      ]
      ]
     },
     "headline": "Alles <i>eingetragen?</i>"
    },
    {
-    "start": 9.0,
-    "end": 12.0,
-    "voiceover": "Macht 128 Euro. Durch vier: 32 pro Kopf.",
+    "start": 9.9,
+    "end": 12.4,
+    "voiceover": "Macht 128 Euro.",
     "bg": "gold",
     "art": {
      "type": "bignum",
      "value": "128 €",
      "size": 280,
-     "label": "Beispiel · 4 Leute · 32 € pro Kopf"
+     "label": "Beispiel · Summe für 4 Leute"
     },
     "headline": "Klingt <i>fair, oder?</i>"
    },
    {
-    "start": 12.0,
-    "end": 15.0,
+    "voiceover": "Durch vier: 32 pro Kopf.",
+    "bg": "midnight",
+    "tag": "Beispiel",
+    "emoji": "🧮",
+    "headline": "Durch vier: <i>32 € pro Kopf.</i>",
+    "start": 12.4,
+    "end": 15.1
+   },
+   {
+    "start": 15.1,
+    "end": 17.2,
     "voiceover": "Doch Ali wird stutzig.",
     "bg": "snow",
     "tag": "Beispiel",
     "bubbles": [
-     ["Ali", "Moment mal … 🤔"],
-     ["Jule", "Was denn jetzt?"]
+     [
+      "Ali",
+      "Moment mal … 🤔"
+     ],
+     [
+      "Jule",
+      "Was denn jetzt?"
+     ]
     ],
     "headline": "Ali wird <i>stutzig.</i>"
    },
    {
-    "start": 15.0,
-    "end": 18.0,
+    "start": 17.2,
+    "end": 19.8,
     "voiceover": "[flüstert] Wer ist eigentlich zu Oma gefahren?",
     "bg": "midnight",
     "emoji": "🤫",
     "headline": "Wer ist <i>zu Oma gefahren?</i>"
    },
    {
-    "start": 18.0,
-    "end": 21.0,
-    "voiceover": "Die Tankfüllung! 52 Euro. Vergessen.",
+    "start": 19.8,
+    "end": 23.3,
+    "voiceover": "Tankfüllung! 52 Euro. Vergessen.",
     "bg": "mint",
     "art": {
      "type": "versus",
-     "left": ["⛽", "Tanken 52 €"],
-     "right": ["🙈", "Vergessen"]
+     "left": [
+      "⛽",
+      "Tanken 52 €"
+     ],
+     "right": [
+      "🙈",
+      "Vergessen"
+     ]
     },
     "headline": "Die <i>Tankfüllung!</i>"
    },
    {
-    "start": 21.0,
-    "end": 24.5,
-    "voiceover": "Eingetragen, und Ali kriegt sieben Euro zurück, statt 32 zu zahlen.",
+    "start": 23.3,
+    "end": 26.6,
+    "voiceover": "Eingetragen, und Ali kriegt sieben Euro zurück,",
     "bg": "indigo",
     "mock": {
      "title": "Wer schuldet wem?",
      "total": "180 € · 45 € pro Kopf",
      "rows": [
-      ["Jule → Mia", "45 €"],
-      ["Ben → Ali", "7 €"],
-      ["Ben → Mia", "2 €"]
+      [
+       "Jule → Mia",
+       "45 €"
+      ],
+      [
+       "Ben → Ali",
+       "7 €"
+      ],
+      [
+       "Ben → Mia",
+       "2 €"
+      ]
      ]
     },
     "headline": "Mit Tanken: <i>ganz anders.</i>"
    },
    {
-    "start": 24.5,
-    "end": 27.5,
+    "voiceover": "statt 32 zu zahlen.",
+    "bg": "gold",
+    "art": {
+     "type": "bignum",
+     "value": "+7 €",
+     "size": 300,
+     "label": "statt −32 € · Beispiel"
+    },
+    "headline": "Ali kriegt <i>Geld zurück.</i>",
+    "start": 26.6,
+    "end": 28.6
+   },
+   {
+    "start": 28.6,
+    "end": 31.0,
     "voiceover": "Und welche Ausgabe vergesst ihr immer?",
     "bg": "coral",
     "emoji": "🧾",
@@ -122,7 +180,73 @@
     "sub": "EVENTUN rechnet · ihr überweist selbst"
    }
   ],
-  "voice_cuts": []
+  "voice_cuts": [
+   [
+    0.12,
+    2.52,
+    0.0
+   ],
+   [
+    3.72,
+    4.74,
+    2.45
+   ],
+   [
+    5.05,
+    8.22,
+    3.55
+   ],
+   [
+    8.28,
+    11.1,
+    6.95
+   ],
+   [
+    11.15,
+    13.44,
+    9.95
+   ],
+   [
+    13.46,
+    16.1,
+    12.45
+   ],
+   [
+    16.2,
+    18.12,
+    15.15
+   ],
+   [
+    18.36,
+    20.56,
+    17.22
+   ],
+   [
+    20.94,
+    21.98,
+    19.8
+   ],
+   [
+    22.04,
+    24.52,
+    20.84
+   ],
+   [
+    24.6,
+    27.68,
+    23.4
+   ],
+   [
+    27.7,
+    29.42,
+    26.65
+   ],
+   [
+    30.2,
+    32.52,
+    28.65
+   ]
+  ]
  },
  "stories": [
   {
@@ -144,9 +268,18 @@
     "type": "receipt",
     "title": "TANKSTELLE",
     "lines": [
-     ["Super E10", "52,00 €"],
-     ["Fundort", "Handschuhfach"],
-     ["Zustand", "zerknittert"]
+     [
+      "Super E10",
+      "52,00 €"
+     ],
+     [
+      "Fundort",
+      "Handschuhfach"
+     ],
+     [
+      "Zustand",
+      "zerknittert"
+     ]
     ],
     "total": "52,00 €"
    },
@@ -166,11 +299,23 @@
  "captions": {
   "photo": {
    "text": "Drei Festtage, drei Bons im Raum und eine Zeile fehlt. ⛽🎁\n\nBeispiel: Mia hat den Großeinkauf bezahlt (92 €), Ben die Getränke (36 €), Ali ist zu Oma gefahren und hat getankt (52 €), Jule hat nichts ausgelegt. Ohne die Tankfüllung müsste Ali 32 € zahlen, mit ihr bekommt er 7 € zurück. EVENTUN rechnet aus, wer wem was schuldet, überweisen macht ihr selbst.\n\nWelche Ausgabe rutscht bei euch jedes Jahr durch?",
-   "hashtags": ["#weihnachten", "#zweiterweihnachtstag", "#kostenteilen", "#familie", "#gruppenkasse"]
+   "hashtags": [
+    "#weihnachten",
+    "#zweiterweihnachtstag",
+    "#kostenteilen",
+    "#familie",
+    "#gruppenkasse"
+   ]
   },
   "reel": {
    "text": "Eine Tankfüllung, 39 € Unterschied für Ali. 🧾⛽\n\nAlle Ausgaben in einen Raum, auch die vergessenen. EVENTUN zeigt, wer wem was schuldet, überweisen macht ihr selbst. Namen und Beträge sind ein Beispiel.\n\nParkticket, Geschenkpapier oder Tanken: Was vergisst bei euch garantiert jemand?",
-   "hashtags": ["#weihnachten", "#weihnachtsfeiertage", "#kassensturz", "#kostenteilen", "#familienzeit"]
+   "hashtags": [
+    "#weihnachten",
+    "#weihnachtsfeiertage",
+    "#kassensturz",
+    "#kostenteilen",
+    "#familienzeit"
+   ]
   }
  },
  "photo": {
@@ -179,9 +324,24 @@
    "type": "recap",
    "title": "Kassensturz 24.–26.12.",
    "rows": [
-    ["🛒", "Großeinkauf · Mia", "92 €", false],
-    ["🥂", "Getränke · Ben", "36 €", false],
-    ["⛽", "Tanken zu Oma · Ali", "fehlt!", true]
+    [
+     "🛒",
+     "Großeinkauf · Mia",
+     "92 €",
+     false
+    ],
+    [
+     "🥂",
+     "Getränke · Ben",
+     "36 €",
+     false
+    ],
+    [
+     "⛽",
+     "Tanken zu Oma · Ali",
+     "fehlt!",
+     true
+    ]
    ],
    "foot": "4 Leute · wer schuldet wem?"
   },

@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import httpx
+import numpy as np
 import pyphen
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
@@ -338,6 +339,11 @@ def transcribe(voice: Path) -> list[Word]:
     Auftrag freigegeben, damit der Server zwischen den Videos keinen RAM verliert."""
     from faster_whisper import WhisperModel
 
+    # Selbst dekodieren statt den Pfad zu übergeben: faster-whisper 1.2.1 ruft PyAV
+    # mit einem Parameter auf, den aktuelle PyAV-Versionen nicht mehr kennen.
+    samples = voice.with_suffix(".f32")
+    ffmpeg("-i", str(voice), "-ac", "1", "-ar", "16000", "-f", "f32le", str(samples))
+
     model = WhisperModel(
         WHISPER_MODEL,
         device="cpu",
@@ -347,7 +353,7 @@ def transcribe(voice: Path) -> list[Word]:
     )
     try:
         segments, _ = model.transcribe(
-            str(voice),
+            np.fromfile(samples, dtype=np.float32),
             language="de",
             beam_size=5,
             word_timestamps=True,
@@ -468,7 +474,9 @@ def time_words(script: list[str], voice: Path, duration: float, warnings: list[s
         a=[normalize(word) for word in script], b=[normalize(word.text) for word in heard], autojunk=False
     )
     if matcher.ratio() < 0.35:
-        warnings.append("Stimme und Skript passen kaum zusammen, bitte Video prüfen")
+        # Whisper erfindet bei unklarem Ton gern Sätze. Solchen Zeiten nicht vertrauen.
+        warnings.append("Stimme und Skript passen kaum zusammen, Zeitstempel geschätzt, bitte Video prüfen")
+        return estimate_words(script, voice, duration), "estimate"
     return align_script(script, heard, duration), "whisper"
 
 

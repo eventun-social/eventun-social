@@ -1,0 +1,375 @@
+{
+ "metadata": {
+  "date": "2026-12-27",
+  "pillar": "Day 1: Group/Bill Humour",
+  "primary_goal": "Comments",
+  "language": "de",
+  "topic": "Zwischen den Jahren: Silvesterplanung im Gruppenchat",
+  "angle": "die vier Typen in jedem Silvester-Chat (Planerin, Stiller, Später-Zahler, Rechner) und wer am Ende alles vorstreckt",
+  "theme": "Weihnachten / Silvester",
+  "voice": "Fiete Waterkant (kHfXYCwbOq00KgBegten)"
+ },
+ "reel": {
+  "music": "disco",
+  "scenes": [
+   {
+    "start": 0,
+    "end": 3.0,
+    "voiceover": "Vier Typen in jedem Silvester-Chat.",
+    "bg": "gold",
+    "tag": "✨ Zwischen den Jahren",
+    "emoji": "🥂",
+    "headline": "Vier Typen. <i>Ein Chat.</i>"
+   },
+   {
+    "start": 3.0,
+    "end": 5.6,
+    "voiceover": "Und einer zahlt am Ende alles.",
+    "bg": "indigo",
+    "emoji": "🙈",
+    "headline": "Und einer <i>zahlt alles.</i>"
+   },
+   {
+    "start": 5.6,
+    "end": 8.2,
+    "voiceover": "Typ eins: die Planerin.",
+    "bg": "snow",
+    "art": {
+     "type": "notify",
+     "clock": "27.12.",
+     "items": [
+      [
+       "Silvester 🥂",
+       "Lena: Wer ist dabei? Ich plane!"
+      ],
+      [
+       "Silvester 🥂",
+       "Lena: Umfrage: Fondue oder Buffet?"
+      ]
+     ]
+    },
+    "headline": "Typ 1: <i>die Planerin.</i>"
+   },
+   {
+    "start": 8.2,
+    "end": 10.4,
+    "voiceover": "Typ zwei: der Stille.",
+    "bg": "midnight",
+    "emoji": "😶",
+    "headline": "Typ 2: <i>der Stille.</i>"
+   },
+   {
+    "start": 10.4,
+    "end": 13.2,
+    "voiceover": "Gelesen um 23:47.",
+    "bg": "snow",
+    "tag": "Beispiel",
+    "bubbles": [
+     [
+      "Lena",
+      "Tom, bist du dabei? 🥂"
+     ],
+     [
+      "Tom",
+      "gelesen 23:47 ✓✓"
+     ]
+    ],
+    "headline": "Gelesen um <i>23:47.</i>"
+   },
+   {
+    "start": 13.2,
+    "end": 14.85,
+    "voiceover": "Antwort? Nie.",
+    "bg": "coral",
+    "emoji": "👻",
+    "headline": "Antwort? <i>Nie.</i>"
+   },
+   {
+    "start": 14.85,
+    "end": 16.85,
+    "voiceover": "Typ drei: Bin dabei!",
+    "bg": "midnight",
+    "art": {
+     "type": "versus",
+     "left": [
+      "🙋",
+      "Bin dabei!"
+     ],
+     "right": [
+      "⏳",
+      "Zahl später"
+     ]
+    },
+    "headline": "Typ 3: <i>der Später-Zahler.</i>"
+   },
+   {
+    "start": 16.85,
+    "end": 18.6,
+    "voiceover": "Zahlen? Später.",
+    "bg": "gold",
+    "emoji": "⏳",
+    "headline": "Zahlen? <i>Später.</i>"
+   },
+   {
+    "start": 18.6,
+    "end": 20.7,
+    "voiceover": "Typ vier: der Rechner.",
+    "bg": "mint",
+    "emoji": "🧮",
+    "headline": "Typ 4: <i>der Rechner.</i>"
+   },
+   {
+    "start": 20.7,
+    "end": 23.4,
+    "voiceover": "Zwanzig Euro pro Kopf, auf den Cent.",
+    "bg": "indigo",
+    "art": {
+     "type": "bignum",
+     "value": "20,00 €",
+     "size": 250,
+     "label": "120 € ÷ 6 · Beispiel"
+    },
+    "headline": "Auf den <i>Cent genau.</i>"
+   },
+   {
+    "start": 23.4,
+    "end": 25.3,
+    "voiceover": "[flüstert] Und wer zahlt am Ende alles?",
+    "bg": "midnight",
+    "emoji": "🤫",
+    "headline": "Und wer <i>zahlt alles?</i>"
+   },
+   {
+    "start": 25.3,
+    "end": 27.6,
+    "voiceover": "Die Planerin. Natürlich.",
+    "bg": "coral",
+    "emoji": "📋",
+    "headline": "Die <i>Planerin.</i> Natürlich."
+   },
+   {
+    "start": 27.6,
+    "end": 30.6,
+    "voiceover": "Außer, alle Ausgaben landen in einem Raum.",
+    "bg": "mint",
+    "emoji": "🧾",
+    "headline": "Außer: alles <i>in einen Raum.</i>"
+   },
+   {
+    "start": 30.6,
+    "end": 33.3,
+    "voiceover": "EVENTUN rechnet, wer wem was schuldet.",
+    "bg": "snow",
+    "mock": {
+     "title": "Silvester-Raum",
+     "total": "120 € · 6 Leute · 20 € pro Kopf",
+     "rows": [
+      [
+       "Tom → Lena",
+       "20 €"
+      ],
+      [
+       "Kai → Lena",
+       "20 €"
+      ],
+      [
+       "3 weitere → Lena",
+       "je 20 €"
+      ]
+     ]
+    },
+    "headline": "EVENTUN <i>rechnet.</i>"
+   },
+   {
+    "start": 33.3,
+    "end": 35.0,
+    "voiceover": "Welcher der vier bist du?",
+    "bg": "gold",
+    "emoji": "🥂",
+    "headline": "Welcher Typ <i>bist du?</i>",
+    "sub": "EVENTUN rechnet · ihr überweist selbst"
+   }
+  ],
+  "voice_cuts": [
+   [
+    0.14,
+    3.02,
+    0.0
+   ],
+   [
+    3.18,
+    5.47,
+    3.05
+   ],
+   [
+    5.66,
+    7.86,
+    5.65
+   ],
+   [
+    10.82,
+    12.9,
+    8.25
+   ],
+   [
+    12.9,
+    15.7,
+    10.45
+   ],
+   [
+    15.74,
+    17.3,
+    13.28
+   ],
+   [
+    17.38,
+    19.2,
+    14.9
+   ],
+   [
+    19.4,
+    21.06,
+    16.9
+   ],
+   [
+    22.38,
+    24.34,
+    18.65
+   ],
+   [
+    24.38,
+    26.97,
+    20.72
+   ],
+   [
+    27.02,
+    28.6,
+    23.4
+   ],
+   [
+    29.66,
+    31.78,
+    25.38
+   ],
+   [
+    31.86,
+    34.82,
+    27.6
+   ],
+   [
+    34.98,
+    37.62,
+    30.62
+   ],
+   [
+    38.38,
+    39.86,
+    33.35
+   ]
+  ]
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "bg": "midnight",
+   "art": {
+    "type": "checklist",
+    "items": [
+     [
+      "Wo feiern wir?",
+      true
+     ],
+     [
+      "Wer bringt was mit?",
+      false
+     ],
+     [
+      "Wer zahlt was?",
+      false
+     ]
+    ]
+   },
+   "headline": "Silvester schon <i>geplant?</i>",
+   "sub": "Antworte: ja, nein oder „mal schauen“ 🥂",
+   "music": "trap"
+  },
+  {
+   "time": "16:00",
+   "bg": "mint",
+   "tag": "Beispiel",
+   "bubbles": [
+    [
+     "Lena",
+     "Wer schuldet mir noch was? 🧾"
+    ],
+    [
+     "Tom",
+     "gelesen ✓✓"
+    ]
+   ],
+   "headline": "Gelesen. <i>Keine Antwort.</i>",
+   "sub": "Heute 18:30: die vier Typen 👀",
+   "music": "latin"
+  },
+  {
+   "time": "20:00",
+   "bg": "indigo",
+   "emoji": "🥳",
+   "headline": "Silvester planen? <i>Raum statt Chaos.</i>",
+   "sub": "Umfragen · Ausgaben · wer schuldet wem · eventun.de",
+   "music": "synthwave"
+  }
+ ],
+ "captions": {
+  "photo": {
+   "text": "Jeder Silvester-Chat hat sie: die Planerin, den Stillen, den Später-Zahler und den Rechner. 🎆\n\nUnd oft streckt am Ende die Planerin alles vor. In einem EVENTUN-Raum stimmt ihr per Umfrage ab und tragt eure Ausgaben ein, EVENTUN rechnet aus, wer wem was schuldet. Überweisen macht ihr selbst.\n\nEhrlich: Welcher der vier bist du?",
+   "hashtags": [
+    "#silvester",
+    "#zwischendenjahren",
+    "#gruppenchat",
+    "#kostenteilen",
+    "#freunde"
+   ]
+  },
+  "reel": {
+   "text": "Gelesen um 23:47. Antwort? Nie. 👀🎆\n\nVier Typen, ein Silvester-Chat und eine Person, die am Ende alles vorstreckt. Mit EVENTUN landen Umfragen und Ausgaben in einem Raum, EVENTUN rechnet, wer wem was schuldet, überweisen macht ihr selbst. Namen und Beträge sind ein Beispiel.\n\nWer ist bei euch der Stille, und weiß er es selbst?",
+   "hashtags": [
+    "#silvester",
+    "#silvesterparty",
+    "#gruppenkasse",
+    "#kostenteilen",
+    "#freundeskreis"
+   ]
+  }
+ },
+ "photo": {
+  "bg": "indigo",
+  "art": {
+   "type": "types",
+   "items": [
+    [
+     "📋",
+     "Die Planerin",
+     "Umfrage steht schon"
+    ],
+    [
+     "👀",
+     "Der Stille",
+     "gelesen 23:47"
+    ],
+    [
+     "⏳",
+     "Der Später-Zahler",
+     "„Zahl ich dir zurück!“"
+    ],
+    [
+     "🧮",
+     "Der Rechner",
+     "auf den Cent genau"
+    ]
+   ]
+  },
+  "headline": "Welcher Typ bist du <i>im Silvester-Chat?</i>",
+  "sub": "Wer am Ende alles zahlt: Reel 18:30 👀"
+ }
+}

@@ -58,7 +58,7 @@ def kinetic(text, start=250):
         out.append(" ".join(ws))
     return "<br>".join(out)
 
-ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift", "qr", "signup", "recap")
+ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift", "qr", "signup", "recap", "types")
 
 def art(e):
     """Avatar-free visuals. e["art"] = {"type": one of ART, ...}."""
@@ -120,6 +120,13 @@ def art(e):
                 f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:46px">{esc(a.get("title", "Kassensturz"))}</b>'
                 f'<span style="{pill("#FACC15")};font-size:30px;font-weight:800">Beispiel</span></div>{rows}'
                 f'<div style="text-align:center;font-size:34px;font-weight:800;color:#6366F1">{esc(a.get("foot", ""))}</div></div>')
+    if t == "types":      # items [[emoji, name, quote]] (4): 2x2 grid of character cards ("which one are you?"), marked Beispiel
+        cols = ["#FACC15", "#34D399", "#FF4D6D", "#E0E7FF"]
+        tiles = "".join(f'<div class="pop" style="animation-delay:{250+i*350}ms;{card};padding:30px 22px 26px;text-align:center;rotate:{(-3,2,2,-3)[i%4]}deg;border-top:22px solid {cols[i%4]}">'
+                        f'<div class="emo float" style="font-size:120px;line-height:1.1">{em}</div><b style="display:block;font-size:40px;margin-top:8px">{esc(nm)}</b>'
+                        f'<div style="font-size:31px;font-weight:600;color:#475569;margin-top:6px">{esc(q)}</div></div>' for i, (em, nm, q) in enumerate(a["items"]))
+        return (f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{tiles}</div>'
+                f'<div class="in" style="align-self:center;{pill("#FACC15")};color:#0F172A;font-size:30px;font-weight:800;margin-top:-12px">Beispiel</div>')
     raise SystemExit("unknown art type " + t)
 
 def has_avatar(e):

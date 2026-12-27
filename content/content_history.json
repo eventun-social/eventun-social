@@ -363,5 +363,39 @@
    "sleigh"
   ],
   "voice": "Tessa Dorn (oc0M07Py5aq6uqLaDMew)"
+ },
+ {
+  "date": "2026-12-27",
+  "status": "scheduled",
+  "topic": "Zwischen den Jahren: Silvesterplanung im Gruppenchat",
+  "angle": "die vier Typen in jedem Silvester-Chat (Planerin, Stiller, Später-Zahler, Rechner) und wer am Ende alles vorstreckt",
+  "pillar": "Day 1: Group/Bill Humour",
+  "goal": "Comments",
+  "format": "photo+reel+3 stories",
+  "hooks": [
+   "Vier Typen. <i>Ein Chat.</i>",
+   "Welcher Typ bist du <i>im Silvester-Chat?</i>",
+   "Silvester schon <i>geplant?</i>",
+   "Gelesen. <i>Keine Antwort.</i>",
+   "Jeder Silvester-Chat hat sie: die Planerin, den Stillen, den Später-Zahler und den Rechner. 🎆",
+   "Gelesen um 23:47. Antwort? Nie. 👀🎆"
+  ],
+  "covers": [
+   [
+    "indigo",
+    "types"
+   ],
+   [
+    "gold",
+    "🥂"
+   ]
+  ],
+  "music": [
+   "disco",
+   "trap",
+   "latin",
+   "synthwave"
+  ],
+  "voice": "Fiete Waterkant (kHfXYCwbOq00KgBegten)"
  }
 ]

@@ -397,5 +397,39 @@
    "synthwave"
   ],
   "voice": "Fiete Waterkant (kHfXYCwbOq00KgBegten)"
+ },
+ {
+  "date": "2026-12-28",
+  "status": "scheduled",
+  "topic": "Silvester-Städtetrip nach Prag: Ausgaben in Euro und Kronen",
+  "angle": "zwei Währungen durcheinander, und am Ende reichen drei Überweisungen (Umrechnung in EVENTUN)",
+  "pillar": "Day 2: Problem -> Solution Demo",
+  "goal": "Comments",
+  "format": "photo+reel+3 stories",
+  "hooks": [
+   "Euro, Kronen, <i>ein Chaos.</i>",
+   "Prag-Trip: <i>Wer schuldet wem?</i>",
+   "Silvester <i>auswärts?</i>",
+   "Kopfrechnen <i>im Urlaub.</i>",
+   "Silvester in Prag: Unterkunft in Euro, Abendessen und Eintritt in Kronen. 🎆",
+   "Vier Freunde, zwei Währungen, eine Frage: Wie viele Überweisungen? 💶🎆"
+  ],
+  "covers": [
+   [
+    "coral",
+    "convert"
+   ],
+   [
+    "midnight",
+    "🎆"
+   ]
+  ],
+  "music": [
+   "heist",
+   "afro",
+   "reggaeton",
+   "musicbox"
+  ],
+  "voice": "Laura - Upbeat & Energetic (LB5G0Z4EP98YaEgL654m)"
  }
 ]

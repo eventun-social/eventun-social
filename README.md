@@ -3,7 +3,16 @@
 Replaces all earlier routines (docs-old-routine.md, render.py, reel.py, plan.json are not used).
 
 ## Brand
-Eventun (eventun.de): group event planning and expense splitting. Audience 18-35. Witty, sharp, relatable, punchy, zero fluff. Everything public in natural **German** (du).
+Eventun (eventun.de): group event planning and expense splitting. Audience 18-35, focus Gen Z (18-27). Witty, sharp, relatable, punchy, zero fluff. Everything public in natural **German** (du).
+
+## Tone: Gen Z comedy first (owner, 2026-12-28)
+From 2026-12-29 every package is **really funny** content for Gen Z, about everyday life in Germany. Funny beats informative: the product appears only as the punchline or the way out, never as a sales pitch.
+- **Everyday Germany:** WG-Einkauf und Putzplan, Pfandflaschen-Diskussion, Döner- oder Lieferando-Sammelbestellung, Deutsche Bahn mit Verspätung auf dem Gruppentrip, Späti-Runde, Festival-Camp, Geburtstagsgeschenk sammeln, Streaming-Abo teilen, Mallorca/Ballermann mit 18+, Grillen im Park, Shisha-Bar-Rechnung, "Ich zahl dich morgen zurück". Seasonal hooks still apply (until 31.12 festive).
+- **Formats that work:** POV, "Niemand: / Ich:", "Typen von …", Mini-Sketch with 2-3 characters, fake documentary / nature-film voice about the WG, news-anchor parody, overdramatic slow-motion, plot twist at the end. Each reel is a tiny story with a punchline, not an explainer.
+- **Language:** natural youth slang, used the way people really talk, not in every word: digga, alter, bro, safe, wild, lost, cringe, sus, no cap, lowkey, Ehrenmann/Ehrenfrau, bodenlos, gönn dir, flex, Aura, "ich kann nicht mehr", "wer hat gefragt". Short, fast sentences, exaggeration, self-irony. No swearing beyond "alter/digga", no insults, nothing mocking groups of people (origin, gender, looks, religion), no alcohol pressure, nothing aimed at minors.
+- **Very animated:** every scene moves: kinetic words that bounce/shake, emoji reactions popping in, zooms on the punchline, meme-style captions ("*schaut weg*", "Ehm… 👀"), fast cuts every 2-3 s, a visual gag on the payoff. Stories too: one joke each.
+- **Voices:** funny character voices, not neutral narrators: overdramatic movie-trailer voice, gossip/"Tratsch" voice, tired WG mum, hyped streamer, nature-documentary narrator, sleepy/lost bro. Lots of eleven_v4 tags: [lacht], [kichert], [genervt], [übertrieben dramatisch], [flüstert], [seufzt], [schreit fast]. Still never imitate a real person, and still a different voice every day.
+- Compliance below still applies in full: EVENTUN calculates, people transfer themselves; example names/amounts marked "Beispiel"; no invented stats; no "1 tap".
 
 ## Daily volume and schedule (Europe/Berlin)
 
@@ -28,7 +37,7 @@ tools/music.py has 23 styles (see STYLES). Pick by hand what fits the mood of ea
 Always try a German ElevenLabs voice; no voice only if the tools are missing, credits are short or it fails twice (then publish with music only and say so in the summary).
 1. Load the tools with ToolSearch (`mcp__Elevenlabs_MCP__...`; the server can take a minute to connect). `account_get_usage`: since 2026-12-24 the account has the Starter plan (commercial licence, 40,000 credits a month, eleven_v4 about 0.5 credit per character). Check `tier`: if it is `free` again, voices may not be used commercially, so publish with music only and tell the owner by push. Daily budget = remaining credits / days until reset, at most 1,000; normal use is 150-300 for one take of 250-450 characters, a second take only if the first is flawed. Never buy credits or change the plan.
 2. Script = the scene `voiceover` lines joined: hook in the first second, short spoken sentences, humour, suspense, a pause or whisper before the payoff, answer in the last 20 %, last line flows into the first. eleven_v4 tags such as [flüstert], [lacht], [begeistert], [dramatisch]. `creative_generate_speech` with generations_count 1, one take only.
-3. Voice that fits the topic, never the same two days running (`metadata.voice` = "Name (id)"): characters, narrators, creators from `creative_list_voices(languages=["de"])`. No imitation of real people.
+3. A funny character voice that fits the joke (see "Tone"), never the same two days running (`metadata.voice` = "Name (id)"): search `creative_list_voices(languages=["de"])` for characters, comedy, animation, hyped creators, dramatic trailer voices. No imitation of real people.
 4. Read the word times from `creative_get_flow_run_status`, set `reel.voice_cuts` = [[from, to, at second in reel], ...] per sentence so each one lands on its scene (the payoff exactly on its scene). Push the reel first.
 5. `creative_attach_reference_file` (raw URL of the reel, flow_id) -> `creative_add_flow_node` type sandbox, model eleven_sandbox, model_parameters {script: output of `glass.py mix DATE`, assets: {clip: {kind: video}, voice: {kind: audio}}, output: {filename: out.mp4, content_schema: {type: video}}, size: normal, timeout_seconds: 60} -> `creative_connect_flow_nodes` with target_port clip / voice -> `creative_run_flow_nodes` -> poll -> `upload_asset` with its download_url. (Files from `creative_execute_sandbox` have no download link: do not use it for the final file.)
 If ElevenLabs is busy: first schedule the reel with music only, so the day is safe, finish the rest, then `send_later` 15 minutes and try the mix again, then swap the video with `edit_post`.
@@ -49,6 +58,7 @@ Avatar stickers (assets/stickers/) are NOT on every post. At most one feed image
 
 ## Captions
 - NEVER "send this to a friend", "Schick das …", "Markier …" or similar.
+- Written in the same Gen Z voice as the reel (see "Tone"): short, funny, a bit of slang, emojis welcome.
 - The text ENDS with a sharp, relatable, curiosity-driven question that invites a like and a comment. Nothing after it except hashtags (no signature).
 - At most 5 high-impact German hashtags.
 

@@ -58,7 +58,7 @@ def kinetic(text, start=250):
         out.append(" ".join(ws))
     return "<br>".join(out)
 
-ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift", "qr", "signup", "recap", "types")
+ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift", "qr", "signup", "recap", "types", "convert")
 
 def art(e):
     """Avatar-free visuals. e["art"] = {"type": one of ART, ...}."""
@@ -127,6 +127,14 @@ def art(e):
                         f'<div style="font-size:31px;font-weight:600;color:#475569;margin-top:6px">{esc(q)}</div></div>' for i, (em, nm, q) in enumerate(a["items"]))
         return (f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{tiles}</div>'
                 f'<div class="in" style="align-self:center;{pill("#FACC15")};color:#0F172A;font-size:30px;font-weight:800;margin-top:-12px">Beispiel</div>')
+    if t == "convert":    # title, rows [[label, from, to]], foot: currency converter card (amount in its own currency -> euro), marked Beispiel
+        rows = "".join(f'<div class="side" style="animation-delay:{300+i*450}ms;display:flex;align-items:center;gap:18px;background:#EEF2FF;border-radius:26px;padding:20px 26px;font-size:38px;font-weight:700">'
+                       f'<span style="flex:1">{esc(l)}</span><span style="{pill("#FACC15")}">{esc(x)}</span><b class="emo" style="font-size:40px;color:#6366F1">➜</b>'
+                       f'<b style="{pill("#34D399")};min-width:170px;text-align:center">{esc(y)}</b></div>' for i, (l, x, y) in enumerate(a["rows"]))
+        return (f'<div class="pop" style="{card};padding:40px 40px 30px;display:flex;flex-direction:column;gap:18px;rotate:2deg">'
+                f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:46px">{esc(a.get("title", "Umrechnen"))}</b>'
+                f'<span style="{pill("#FACC15")};font-size:30px;font-weight:800">Beispiel</span></div>{rows}'
+                f'<div style="text-align:center;font-size:30px;font-weight:800;color:#6366F1">{esc(a.get("foot", ""))}</div></div>')
     raise SystemExit("unknown art type " + t)
 
 def has_avatar(e):
@@ -264,15 +272,17 @@ def story(date):
 
 def mix(date):
     """Prints the script for an eleven_sandbox node ($CLIP = pushed reel, $VOICE = speech node, output out.mp4). See README "Voice".
-    reel.voice_cuts = [[from, to, at], ...]: seconds in the voice file -> second in the reel, one entry per sentence."""
-    r = load(date)["reel"]; cuts = r["voice_cuts"]; total = r["scenes"][-1]["end"]; end = 0
+    reel.voice_cuts = [[from, to, at], ...]: seconds in the voice file -> second in the reel, one entry per sentence.
+    reel.voice_speed (optional, e.g. 1.1): plays every cut that much faster (atempo), so a cut lasts (to - from) / speed in the reel."""
+    r = load(date)["reel"]; cuts = r["voice_cuts"]; total = r["scenes"][-1]["end"]; end = 0; sp = r.get("voice_speed", 1)
     for a, b, t in cuts:
-        if t < end - 0.01 or b <= a or t + b - a > total: raise SystemExit(f"voice cut {[a, b, t]} overlaps or runs past the end")
-        end = t + b - a
+        if t < end - 0.01 or b <= a or t + (b - a) / sp > total + 0.01: raise SystemExit(f"voice cut {[a, b, t]} overlaps or runs past the end")
+        end = t + (b - a) / sp
     n = len(cuts)
     f = f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit={n}" + "".join(f"[i{k}]" for k in range(n)) + ";"
     for k, (a, b, t) in enumerate(cuts):
-        f += f"[i{k}]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b-a-0.04:.3f}:d=0.04,adelay={int(t*1000)}:all=1[v{k}];"
+        d = (b - a) / sp; tempo = f",atempo={sp}" if sp != 1 else ""
+        f += f"[i{k}]atrim={a}:{b},asetpts=PTS-STARTPTS{tempo},afade=t=in:d=0.02,afade=t=out:st={d-0.04:.3f}:d=0.04,adelay={int(t*1000)}:all=1[v{k}];"
     f += "".join(f"[v{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,dynaudnorm=f=200:g=5:m=8:p=0.9,loudnorm=I=-15:TP=-1.5,aresample=44100,apad=whole_dur={total},asplit=2[vo][key];"
     f += ("[0:a]volume=0.6[m];[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=350[d];"  # music dips under the voice, comes back in the gaps
           "[d][vo]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]")

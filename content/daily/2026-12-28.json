@@ -1,0 +1,326 @@
+{
+ "metadata": {
+  "date": "2026-12-28",
+  "pillar": "Day 2: Problem -> Solution Demo",
+  "primary_goal": "Comments",
+  "language": "de",
+  "topic": "Silvester-Städtetrip nach Prag: Ausgaben in Euro und Kronen",
+  "angle": "zwei Währungen durcheinander, und am Ende reichen drei Überweisungen (Umrechnung in EVENTUN)",
+  "theme": "Weihnachten / Silvester",
+  "voice": "Laura - Upbeat & Energetic (LB5G0Z4EP98YaEgL654m)"
+ },
+ "reel": {
+  "music": "heist",
+  "scenes": [
+   {
+    "start": 0.0,
+    "end": 3.5,
+    "voiceover": "Silvester in Prag. Vier Freunde, zwei Währungen.",
+    "bg": "midnight",
+    "tag": "✨ Silvester in Prag",
+    "emoji": "🎆",
+    "headline": "Euro, Kronen, <i>ein Chaos.</i>"
+   },
+   {
+    "start": 3.5,
+    "end": 7.0,
+    "voiceover": "Und am Ende nur eine Frage: Wie viele Überweisungen?",
+    "bg": "indigo",
+    "emoji": "🤔",
+    "headline": "Wie viele <i>Überweisungen?</i>"
+   },
+   {
+    "start": 7.0,
+    "end": 10.5,
+    "voiceover": "Lena zahlt die Unterkunft: dreihundertzwanzig Euro.",
+    "bg": "snow",
+    "tag": "Beispiel",
+    "bubbles": [
+     [
+      "Lena",
+      "Unterkunft bezahlt: 320 € 🏨"
+     ],
+     [
+      "Tom",
+      "Ehrenfrau 🙌"
+     ]
+    ],
+    "headline": "Lena: <i>320 € Unterkunft.</i>"
+   },
+   {
+    "start": 10.5,
+    "end": 14.0,
+    "voiceover": "Tom zahlt das Abendessen: zweitausendfünfhundert Kronen.",
+    "bg": "gold",
+    "art": {
+     "type": "bignum",
+     "value": "2.500 Kč",
+     "size": 210,
+     "label": "Abendessen · Tom · Beispiel"
+    },
+    "headline": "Tom zahlt <i>in Kronen.</i>"
+   },
+   {
+    "start": 14.0,
+    "end": 16.42,
+    "voiceover": "Kai: tausend Kronen Eintritt.",
+    "bg": "coral",
+    "emoji": "🎟️",
+    "headline": "Kai: <i>1.000 Kč Eintritt.</i>"
+   },
+   {
+    "start": 16.42,
+    "end": 18.74,
+    "voiceover": "Und Mia? Bisher: nichts.",
+    "bg": "midnight",
+    "emoji": "😇",
+    "headline": "Mia: <i>bisher nichts.</i>"
+   },
+   {
+    "start": 18.74,
+    "end": 21.95,
+    "voiceover": "Euro gegen Kronen im Kopf? [lacht] Nein danke.",
+    "bg": "snow",
+    "art": {
+     "type": "versus",
+     "left": [
+      "💶",
+      "Euro"
+     ],
+     "right": [
+      "🪙",
+      "Kronen"
+     ]
+    },
+    "headline": "Kopfrechnen? <i>Nein danke.</i>"
+   },
+   {
+    "start": 21.95,
+    "end": 24.16,
+    "voiceover": "EVENTUN rechnet alles in Euro um.",
+    "bg": "indigo",
+    "art": {
+     "type": "convert",
+     "title": "Prag-Raum",
+     "rows": [
+      [
+       "Abendessen",
+       "2.500 Kč",
+       "100 €"
+      ],
+      [
+       "Eintritt",
+       "1.000 Kč",
+       "40 €"
+      ]
+     ],
+     "foot": "Kurs vereinfacht: 25 Kč = 1 €"
+    },
+    "headline": "EVENTUN <i>rechnet um.</i>"
+   },
+   {
+    "start": 24.16,
+    "end": 25.86,
+    "voiceover": "[flüstert] Also… wie viele?",
+    "bg": "midnight",
+    "emoji": "🤫",
+    "headline": "Also… <i>wie viele?</i>"
+   },
+   {
+    "start": 25.86,
+    "end": 29.26,
+    "voiceover": "Drei. Alle an Lena. Überweisen macht ihr selbst.",
+    "bg": "mint",
+    "mock": {
+     "title": "Prag-Raum",
+     "total": "460 € · 4 Leute · 115 € pro Kopf",
+     "rows": [
+      [
+       "Mia → Lena",
+       "115 €"
+      ],
+      [
+       "Kai → Lena",
+       "75 €"
+      ],
+      [
+       "Tom → Lena",
+       "15 €"
+      ]
+     ]
+    },
+    "headline": "<i>Drei.</i> Alle an Lena."
+   },
+   {
+    "start": 29.26,
+    "end": 32.0,
+    "voiceover": "Und ihr? Auch Silvester in zwei Währungen?",
+    "bg": "gold",
+    "emoji": "🧳",
+    "headline": "Wie viele <i>Währungen</i> bei euch?",
+    "sub": "EVENTUN rechnet · ihr überweist selbst"
+   }
+  ],
+  "voice_cuts": [
+   [
+    0.05,
+    4.12,
+    0.0
+   ],
+   [
+    4.14,
+    7.88,
+    3.75
+   ],
+   [
+    7.9,
+    11.5,
+    7.21
+   ],
+   [
+    11.56,
+    15.46,
+    10.55
+   ],
+   [
+    15.47,
+    17.88,
+    14.15
+   ],
+   [
+    17.9,
+    20.36,
+    16.42
+   ],
+   [
+    20.5,
+    23.96,
+    18.74
+   ],
+   [
+    24.1,
+    26.44,
+    21.95
+   ],
+   [
+    26.41,
+    28.18,
+    24.16
+   ],
+   [
+    28.2,
+    31.88,
+    25.86
+   ],
+   [
+    31.9,
+    34.5,
+    29.26
+   ]
+  ],
+  "voice_speed": 1.12
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "bg": "gold",
+   "emoji": "🧳",
+   "headline": "Silvester <i>auswärts?</i>",
+   "sub": "Antworte: Wohin geht's bei dir? ✈️",
+   "music": "afro"
+  },
+  {
+   "time": "16:00",
+   "bg": "snow",
+   "tag": "Beispiel",
+   "bubbles": [
+    [
+     "Tom",
+     "Wie viel sind 2.500 Kronen? 🤯"
+    ],
+    [
+     "Kai",
+     "so 50 €? Oder 500?"
+    ]
+   ],
+   "headline": "Kopfrechnen <i>im Urlaub.</i>",
+   "sub": "Heute 18:30: die Auflösung 👀",
+   "music": "reggaeton"
+  },
+  {
+   "time": "20:00",
+   "bg": "indigo",
+   "art": {
+    "type": "receipt",
+    "title": "PRAG-TRIP",
+    "lines": [
+     [
+      "Unterkunft",
+      "320 €"
+     ],
+     [
+      "Abendessen",
+      "2.500 Kč"
+     ],
+     [
+      "Eintritt",
+      "1.000 Kč"
+     ]
+    ],
+    "total": "460 €"
+   },
+   "headline": "Jede Währung. <i>Ein Raum.</i>",
+   "sub": "16 Währungen · EZB-Kurse · eventun.de",
+   "music": "musicbox"
+  }
+ ],
+ "captions": {
+  "photo": {
+   "text": "Silvester in Prag: Unterkunft in Euro, Abendessen und Eintritt in Kronen. 🎆\n\nIn EVENTUN tragt ihr jede Ausgabe in ihrer Währung ein (16 Währungen, EZB-Kurse). EVENTUN rechnet um und zeigt, wer wem was schuldet. Im Beispiel: 460 € für vier, also 115 € pro Kopf, und am Ende nur drei Überweisungen, alle an Lena. Überweisen macht ihr selbst. Namen, Beträge und der vereinfachte Kurs sind ein Beispiel.\n\nWer rechnet bei euch im Urlaub im Kopf um und liegt trotzdem daneben?",
+   "hashtags": [
+    "#silvester",
+    "#prag",
+    "#städtetrip",
+    "#kostenteilen",
+    "#reisenmitfreunden"
+   ]
+  },
+  "reel": {
+   "text": "Vier Freunde, zwei Währungen, eine Frage: Wie viele Überweisungen? 💶🎆\n\nEVENTUN rechnet Kronen in Euro um und zeigt, wer wem was schuldet. Überweisen macht ihr selbst. Namen, Beträge und Kurs sind ein Beispiel.\n\nHättest du auf drei getippt?",
+   "hashtags": [
+    "#silvester",
+    "#silvesterreise",
+    "#prag",
+    "#gruppenkasse",
+    "#kostenteilen"
+   ]
+  }
+ },
+ "photo": {
+  "bg": "coral",
+  "art": {
+   "type": "convert",
+   "title": "Prag · Silvester",
+   "rows": [
+    [
+     "Unterkunft",
+     "320 €",
+     "320 €"
+    ],
+    [
+     "Abendessen",
+     "2.500 Kč",
+     "100 €"
+    ],
+    [
+     "Eintritt",
+     "1.000 Kč",
+     "40 €"
+    ]
+   ],
+   "foot": "Kurs vereinfacht: 25 Kč = 1 €"
+  },
+  "headline": "Prag-Trip: <i>Wer schuldet wem?</i>",
+  "sub": "Beispiel: 460 € · 115 € pro Kopf"
+ }
+}

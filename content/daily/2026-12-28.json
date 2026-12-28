@@ -4,323 +4,436 @@
   "pillar": "Day 2: Problem -> Solution Demo",
   "primary_goal": "Comments",
   "language": "de",
-  "topic": "Silvester-Städtetrip nach Prag: Ausgaben in Euro und Kronen",
-  "angle": "zwei Währungen durcheinander, und am Ende reichen drei Überweisungen (Umrechnung in EVENTUN)",
-  "theme": "Weihnachten / Silvester",
-  "voice": "Laura - Upbeat & Energetic (LB5G0Z4EP98YaEgL654m)"
+  "topic": "WG-Doku zwischen den Jahren: die Döner-Sammelbestellung",
+  "angle": "Tierdoku-Erzähler über die WG: einer bestellt für alle, alle sagen „ich zahl dich morgen zurück“, und morgen kommt nie",
+  "theme": "Weihnachten / Silvester, Gen-Z-Comedy",
+  "voice": "Markus Kästler (oYuK6X6xL9cwJKfgStee)"
  },
  "reel": {
-  "music": "heist",
+  "music": "phonk",
   "scenes": [
    {
     "start": 0.0,
-    "end": 3.5,
-    "voiceover": "Silvester in Prag. Vier Freunde, zwei Währungen.",
+    "end": 3.05,
+    "voiceover": "[flüstert] Zwischen den Jahren. Die WG hat seit drei Tagen nicht gekocht.",
     "bg": "midnight",
-    "tag": "✨ Silvester in Prag",
-    "emoji": "🎆",
-    "headline": "Euro, Kronen, <i>ein Chaos.</i>"
+    "tag": "🦁 WG-Doku · Folge 1",
+    "emoji": "🥙",
+    "headline": "POV: Keiner <i>kocht mehr.</i>",
+    "meme": "Tag 3 ohne Herd 💀",
+    "meme_at": 400,
+    "meme_y": 0.42
    },
    {
-    "start": 3.5,
-    "end": 7.0,
-    "voiceover": "Und am Ende nur eine Frage: Wie viele Überweisungen?",
-    "bg": "indigo",
-    "emoji": "🤔",
-    "headline": "Wie viele <i>Überweisungen?</i>"
-   },
-   {
-    "start": 7.0,
-    "end": 10.5,
-    "voiceover": "Lena zahlt die Unterkunft: dreihundertzwanzig Euro.",
+    "start": 3.05,
+    "end": 5.49,
+    "voiceover": "Ein mutiges Männchen greift zum Handy. Er bestellt. Für alle.",
     "bg": "snow",
+    "art": {
+     "type": "notify",
+     "clock": "21:14",
+     "items": [
+      [
+       "WG-Chat 🏠",
+       "Jonas: Ich bestell Döner. Wer will?"
+      ],
+      [
+       "WG-Chat 🏠",
+       "Alle: ICH 🙋🙋🙋🙋"
+      ]
+     ]
+    },
+    "headline": "Einer bestellt. <i>Für alle.</i>",
+    "react": "🙋 🙋‍♀️ 🙋‍♂️ 🥙"
+   },
+   {
+    "start": 5.49,
+    "end": 8.99,
+    "voiceover": "Die Herde meldet Sonderwünsche an. [seufzt] Sehr viele Sonderwünsche.",
+    "bg": "gold",
     "tag": "Beispiel",
     "bubbles": [
      [
-      "Lena",
-      "Unterkunft bezahlt: 320 € 🏨"
+      "Lea",
+      "ohne Zwiebeln, extra Soße pls 🙏"
      ],
      [
-      "Tom",
-      "Ehrenfrau 🙌"
+      "Kai",
+      "Dürüm, scharf, aber nicht ZU scharf"
      ]
     ],
-    "headline": "Lena: <i>320 € Unterkunft.</i>"
+    "headline": "Sonderwünsche: <i>unendlich.</i>",
+    "meme": "*Jonas schwitzt*",
+    "meme_y": 0.19
    },
    {
-    "start": 10.5,
-    "end": 14.0,
-    "voiceover": "Tom zahlt das Abendessen: zweitausendfünfhundert Kronen.",
-    "bg": "gold",
-    "art": {
-     "type": "bignum",
-     "value": "2.500 Kč",
-     "size": 210,
-     "label": "Abendessen · Tom · Beispiel"
-    },
-    "headline": "Tom zahlt <i>in Kronen.</i>"
-   },
-   {
-    "start": 14.0,
-    "end": 16.42,
-    "voiceover": "Kai: tausend Kronen Eintritt.",
-    "bg": "coral",
-    "emoji": "🎟️",
-    "headline": "Kai: <i>1.000 Kč Eintritt.</i>"
-   },
-   {
-    "start": 16.42,
-    "end": 18.74,
-    "voiceover": "Und Mia? Bisher: nichts.",
-    "bg": "midnight",
-    "emoji": "😇",
-    "headline": "Mia: <i>bisher nichts.</i>"
-   },
-   {
-    "start": 18.74,
-    "end": 21.95,
-    "voiceover": "Euro gegen Kronen im Kopf? [lacht] Nein danke.",
-    "bg": "snow",
-    "art": {
-     "type": "versus",
-     "left": [
-      "💶",
-      "Euro"
-     ],
-     "right": [
-      "🪙",
-      "Kronen"
-     ]
-    },
-    "headline": "Kopfrechnen? <i>Nein danke.</i>"
-   },
-   {
-    "start": 21.95,
-    "end": 24.16,
-    "voiceover": "EVENTUN rechnet alles in Euro um.",
+    "start": 8.99,
+    "end": 11.66,
+    "voiceover": "Fünfundvierzig Euro. Bezahlt von: Jonas.",
     "bg": "indigo",
     "art": {
-     "type": "convert",
-     "title": "Prag-Raum",
-     "rows": [
+     "type": "receipt",
+     "title": "DÖNER-RUN",
+     "lines": [
       [
-       "Abendessen",
-       "2.500 Kč",
-       "100 €"
+       "Döner ×3",
+       "22,50 €"
       ],
       [
-       "Eintritt",
-       "1.000 Kč",
-       "40 €"
+       "Dürüm ×1",
+       "8,50 €"
+      ],
+      [
+       "Falafel ×1",
+       "7,00 €"
+      ],
+      [
+       "Pommes ×2",
+       "7,00 €"
       ]
      ],
-     "foot": "Kurs vereinfacht: 25 Kč = 1 €"
+     "total": "45,00 €"
     },
-    "headline": "EVENTUN <i>rechnet um.</i>"
+    "headline": "Bezahlt von: <i>Jonas.</i>",
+    "react": "😬 🫠 💀"
    },
    {
-    "start": 24.16,
-    "end": 25.86,
-    "voiceover": "[flüstert] Also… wie viele?",
+    "start": 11.66,
+    "end": 13.86,
+    "voiceover": "Und dann… [übertrieben dramatisch] fällt der heilige Satz.",
     "bg": "midnight",
-    "emoji": "🤫",
-    "headline": "Also… <i>wie viele?</i>"
+    "emoji": "🙊",
+    "headline": "Und dann… <i>der Satz.</i>",
+    "shake": true,
+    "shake_at": 900
    },
    {
-    "start": 25.86,
-    "end": 29.26,
-    "voiceover": "Drei. Alle an Lena. Überweisen macht ihr selbst.",
+    "start": 13.86,
+    "end": 15.9,
+    "voiceover": "„Digga, ich zahl dich morgen zurück.“",
+    "bg": "coral",
+    "bubbles": [
+     [
+      "Lea",
+      "digga ich zahl dich morgen 🙏"
+     ],
+     [
+      "Mo",
+      "morgen safe, bro"
+     ],
+     [
+      "Mia",
+      "morgen!!! 🫶"
+     ]
+    ],
+    "headline": "„Ich zahl dich <i>morgen.</i>“",
+    "react": "🙏 🫶 🙏"
+   },
+   {
+    "start": 15.9,
+    "end": 18.59,
+    "voiceover": "Drei Tage später. [lacht leise] Morgen ist nie gekommen.",
+    "bg": "snow",
+    "art": {
+     "type": "bignum",
+     "value": "+3 Tage",
+     "size": 230,
+     "label": "Kontostand Jonas: 📉"
+    },
+    "headline": "Spoiler: <i>Morgen kam nie.</i>",
+    "meme": "*schaut weg*"
+   },
+   {
+    "start": 18.59,
+    "end": 21.12,
+    "voiceover": "Jonas ist lost. Minus fünfundvierzig Euro.",
     "bg": "mint",
+    "emoji": "😵‍💫",
+    "headline": "Jonas ist <i>lost.</i>",
+    "shake": true,
+    "shake_at": 300,
+    "meme": "−45 € 📉"
+   },
+   {
+    "voiceover": "Minus sehr viel Aura.",
+    "bg": "coral",
+    "art": {
+     "type": "bignum",
+     "value": "−∞",
+     "size": 300,
+     "label": "Aura-Stand Jonas"
+    },
+    "headline": "Minus sehr viel <i>Aura.</i>",
+    "shake": true,
+    "shake_at": 250,
+    "start": 21.12,
+    "end": 22.56
+   },
+   {
+    "start": 22.56,
+    "end": 24.97,
+    "voiceover": "[flüstert] Doch dann… entdeckt Jonas den Raum.",
+    "bg": "indigo",
+    "emoji": "✨",
+    "headline": "Doch dann… <i>der Raum.</i>",
+    "react": "✨ 👀 ✨"
+   },
+   {
+    "start": 24.97,
+    "end": 27.17,
+    "voiceover": "EVENTUN rechnet, wer wie viel schuldet.",
+    "bg": "gold",
     "mock": {
-     "title": "Prag-Raum",
-     "total": "460 € · 4 Leute · 115 € pro Kopf",
+     "title": "Döner-Raum",
+     "total": "45 € · 5 Leute · jeder zahlt seins",
      "rows": [
       [
-       "Mia → Lena",
-       "115 €"
+       "Kai → Jonas",
+       "9,90 €"
       ],
       [
-       "Kai → Lena",
-       "75 €"
+       "Lea + Mo → Jonas",
+       "je 8,90 €"
       ],
       [
-       "Tom → Lena",
-       "15 €"
+       "Mia → Jonas",
+       "8,40 €"
       ]
      ]
     },
-    "headline": "<i>Drei.</i> Alle an Lena."
+    "headline": "EVENTUN <i>rechnet.</i>"
    },
    {
-    "start": 29.26,
-    "end": 32.0,
-    "voiceover": "Und ihr? Auch Silvester in zwei Währungen?",
-    "bg": "gold",
-    "emoji": "🧳",
-    "headline": "Wie viele <i>Währungen</i> bei euch?",
-    "sub": "EVENTUN rechnet · ihr überweist selbst"
+    "voiceover": "Auf den Cent. No cap.",
+    "bg": "snow",
+    "emoji": "🧢",
+    "headline": "Auf den Cent. <i>No cap.</i>",
+    "react": "🧢 ✅ 💯",
+    "shake": true,
+    "shake_at": 500,
+    "start": 27.17,
+    "end": 28.78
+   },
+   {
+    "start": 28.78,
+    "end": 32.02,
+    "voiceover": "Überweisen müsst ihr selbst. Aber Ausreden? Ausgestorben.",
+    "bg": "coral",
+    "emoji": "🪦",
+    "headline": "Ausreden? <i>Ausgestorben.</i>",
+    "sub": "EVENTUN rechnet · ihr überweist selbst",
+    "meme": "F 🫡"
+   },
+   {
+    "start": 32.02,
+    "end": 34.4,
+    "voiceover": "Und bei euch? Wer sagt noch „morgen“?",
+    "bg": "midnight",
+    "emoji": "👀",
+    "headline": "Wer ist euer <i>Jonas?</i>",
+    "react": "👀 😂 💀"
    }
   ],
   "voice_cuts": [
    [
-    0.05,
-    4.12,
+    0.16,
+    1.36,
     0.0
    ],
    [
-    4.14,
-    7.88,
-    3.75
+    1.84,
+    4.24,
+    1.01
    ],
    [
-    7.9,
-    11.5,
-    7.21
+    4.48,
+    6.64,
+    3.05
    ],
    [
-    11.56,
-    15.46,
-    10.55
+    7.92,
+    8.6,
+    4.83
    ],
    [
-    15.47,
-    17.88,
-    14.15
+    8.8,
+    10.76,
+    5.49
    ],
    [
-    17.9,
-    20.36,
-    16.42
+    10.96,
+    13.28,
+    7.11
    ],
    [
-    20.5,
-    23.96,
-    18.74
+    13.52,
+    14.72,
+    9.09
    ],
    [
-    24.1,
-    26.44,
-    21.95
+    14.88,
+    16.68,
+    10.1
    ],
    [
-    26.41,
-    28.18,
-    24.16
+    16.88,
+    19.48,
+    11.66
    ],
    [
-    28.2,
-    31.88,
-    25.86
+    19.68,
+    22.08,
+    13.86
    ],
    [
-    31.9,
-    34.5,
-    29.26
+    22.13,
+    23.28,
+    15.9
+   ],
+   [
+    23.44,
+    25.44,
+    16.87
+   ],
+   [
+    25.52,
+    26.72,
+    18.59
+   ],
+   [
+    26.8,
+    28.56,
+    19.6
+   ],
+   [
+    28.76,
+    30.4,
+    21.12
+   ],
+   [
+    30.41,
+    33.28,
+    22.56
+   ],
+   [
+    33.48,
+    36.08,
+    24.97
+   ],
+   [
+    36.2,
+    37.28,
+    27.17
+   ],
+   [
+    37.36,
+    38.08,
+    28.09
+   ],
+   [
+    38.12,
+    39.68,
+    28.78
+   ],
+   [
+    39.72,
+    42.0,
+    30.08
+   ],
+   [
+    42.08,
+    42.96,
+    32.02
+   ],
+   [
+    43.04,
+    44.64,
+    32.78
    ]
   ],
-  "voice_speed": 1.12
+  "voice_speed": 1.25
  },
  "stories": [
   {
    "time": "12:15",
-   "bg": "gold",
-   "emoji": "🧳",
-   "headline": "Silvester <i>auswärts?</i>",
-   "sub": "Antworte: Wohin geht's bei dir? ✈️",
-   "music": "afro"
+   "bg": "coral",
+   "emoji": "🛋️",
+   "headline": "Tag 3 <i>ohne Kochen.</i>",
+   "sub": "Antworte: Was bestellst du heute? 🍕🥙🍜",
+   "meme": "*Reste sind alle*",
+   "react": "🍕 🥙 🍜 🤤",
+   "music": "tropical"
   },
   {
    "time": "16:00",
-   "bg": "snow",
-   "tag": "Beispiel",
-   "bubbles": [
-    [
-     "Tom",
-     "Wie viel sind 2.500 Kronen? 🤯"
+   "bg": "mint",
+   "art": {
+    "type": "versus",
+    "left": [
+     "🗣️",
+     "„Zahl dich morgen“"
     ],
-    [
-     "Kai",
-     "so 50 €? Oder 500?"
+    "right": [
+     "👻",
+     "Morgen: existiert nicht"
     ]
-   ],
-   "headline": "Kopfrechnen <i>im Urlaub.</i>",
-   "sub": "Heute 18:30: die Auflösung 👀",
+   },
+   "headline": "Bro, <i>welches Morgen?</i>",
+   "sub": "18:30: die WG-Doku 🎬",
+   "meme": "*schaut weg*",
    "music": "reggaeton"
   },
   {
    "time": "20:00",
    "bg": "indigo",
-   "art": {
-    "type": "receipt",
-    "title": "PRAG-TRIP",
-    "lines": [
-     [
-      "Unterkunft",
-      "320 €"
-     ],
-     [
-      "Abendessen",
-      "2.500 Kč"
-     ],
-     [
-      "Eintritt",
-      "1.000 Kč"
-     ]
-    ],
-    "total": "460 €"
-   },
-   "headline": "Jede Währung. <i>Ein Raum.</i>",
-   "sub": "16 Währungen · EZB-Kurse · eventun.de",
-   "music": "musicbox"
+   "emoji": "🧾",
+   "headline": "Schluss mit <i>„morgen“.</i>",
+   "sub": "Raum auf, Ausgaben rein · eventun.de",
+   "react": "✅ 🧾 🫡",
+   "music": "nye"
   }
  ],
  "captions": {
   "photo": {
-   "text": "Silvester in Prag: Unterkunft in Euro, Abendessen und Eintritt in Kronen. 🎆\n\nIn EVENTUN tragt ihr jede Ausgabe in ihrer Währung ein (16 Währungen, EZB-Kurse). EVENTUN rechnet um und zeigt, wer wem was schuldet. Im Beispiel: 460 € für vier, also 115 € pro Kopf, und am Ende nur drei Überweisungen, alle an Lena. Überweisen macht ihr selbst. Namen, Beträge und der vereinfachte Kurs sind ein Beispiel.\n\nWer rechnet bei euch im Urlaub im Kopf um und liegt trotzdem daneben?",
+   "text": "„Ich zahl dich morgen zurück.“ 🙏 Digga, welches Morgen? 💀\n\nZwischen den Jahren kocht keiner mehr, einer bestellt Döner für alle und plötzlich ist „morgen“ ein Lifestyle. Im EVENTUN-Raum landet jede Bestellung, EVENTUN rechnet aus, wer wem wie viel schuldet. Überweisen macht ihr selbst. Namen und Beträge sind ein Beispiel.\n\nSag ehrlich: Wer schuldet dir noch was aus 2026?",
    "hashtags": [
-    "#silvester",
-    "#prag",
-    "#städtetrip",
-    "#kostenteilen",
-    "#reisenmitfreunden"
+    "#wg",
+    "#wgleben",
+    "#döner",
+    "#zwischendenjahren",
+    "#kostenteilen"
    ]
   },
   "reel": {
-   "text": "Vier Freunde, zwei Währungen, eine Frage: Wie viele Überweisungen? 💶🎆\n\nEVENTUN rechnet Kronen in Euro um und zeigt, wer wem was schuldet. Überweisen macht ihr selbst. Namen, Beträge und Kurs sind ein Beispiel.\n\nHättest du auf drei getippt?",
+   "text": "Die WG-Doku, die keiner bestellt hat, aber alle brauchen. 🦁🥙\n\nEiner bestellt, fünf essen, einer wartet. EVENTUN rechnet aus, wer wie viel schuldet, auf den Cent. Überweisen macht ihr selbst. Namen und Beträge: Beispiel.\n\n👀 Wer ist bei euch der Jonas?",
    "hashtags": [
-    "#silvester",
-    "#silvesterreise",
-    "#prag",
+    "#wgleben",
+    "#döner",
+    "#genz",
     "#gruppenkasse",
     "#kostenteilen"
    ]
   }
  },
  "photo": {
-  "bg": "coral",
-  "art": {
-   "type": "convert",
-   "title": "Prag · Silvester",
-   "rows": [
-    [
-     "Unterkunft",
-     "320 €",
-     "320 €"
-    ],
-    [
-     "Abendessen",
-     "2.500 Kč",
-     "100 €"
-    ],
-    [
-     "Eintritt",
-     "1.000 Kč",
-     "40 €"
-    ]
+  "bg": "snow",
+  "tag": "Beispiel",
+  "bubbles": [
+   [
+    "Lea",
+    "digga ich zahl dich morgen 🙏"
    ],
-   "foot": "Kurs vereinfacht: 25 Kč = 1 €"
-  },
-  "headline": "Prag-Trip: <i>Wer schuldet wem?</i>",
-  "sub": "Beispiel: 460 € · 115 € pro Kopf"
+   [
+    "Mo",
+    "morgen safe, bro"
+   ],
+   [
+    "Mia",
+    "MORGEN!!! 🫶"
+   ]
+  ],
+  "headline": "Wann ist <i>„morgen“</i> eigentlich?",
+  "meme": "*Jonas wartet seit 3 Tagen* 💀",
+  "meme_y": 0.855
  }
 }

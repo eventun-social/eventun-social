@@ -193,18 +193,40 @@ html,body{{margin:0;padding:0}}*{{box-sizing:border-box}}i{{font-style:normal;co
 @keyframes snow{{from{{transform:translate(0,0)}}50%{{transform:translate(34px,calc(var(--fall)/2))}}to{{transform:translate(0,var(--fall))}}}}
 @keyframes twinkle{{from{{opacity:.35;transform:scale(.75)}}to{{opacity:1;transform:scale(1.15)}}}}
 @keyframes breathe{{from{{transform:scale(.9)}}to{{transform:scale(1.12)}}}}
+@keyframes wobble{{from{{transform:rotate(-4deg) scale(1)}}to{{transform:rotate(4deg) scale(1.08)}}}}
+@keyframes meme{{0%{{opacity:0;transform:scale(2.4) rotate(14deg)}}55%{{opacity:1;transform:scale(.9) rotate(-8deg)}}75%{{transform:scale(1.06) rotate(-3deg)}}100%{{opacity:1;transform:scale(1) rotate(-6deg)}}}}
+@keyframes wiggle{{0%,100%{{rotate:0deg}}25%{{rotate:-4deg}}75%{{rotate:4deg}}}}
+@keyframes rise{{0%{{opacity:0;transform:translate(0,0) scale(.4)}}12%{{opacity:1;transform:translate(0,-80px) scale(1.15)}}100%{{opacity:0;transform:translate(var(--dx),-1100px) scale(.8) rotate(var(--rot))}}}}
+@keyframes shake{{0%,100%{{transform:none}}10%{{transform:translate(-26px,8px) rotate(-1.5deg)}}25%{{transform:translate(22px,-10px) rotate(1.2deg)}}40%{{transform:translate(-16px,6px)}}55%{{transform:translate(12px,-4px)}}70%{{transform:translate(-6px,2px)}}}}
 .in{{animation:in .4s both}}.word{{animation:word .45s both}}.side{{animation:side .5s both}}.pop{{animation:pop .55s both}}
-.float{{animation:float .9s ease-in-out infinite alternate}}.spot{{animation:spot 2.4s infinite}}
+.float{{animation:float .9s ease-in-out infinite alternate}}.word i{{display:inline-block;animation:wobble .55s ease-in-out infinite alternate}}.meme{{animation:meme .5s both}}.meme>span{{display:inline-block;animation:wiggle .7s ease-in-out infinite}}.rise{{animation:rise 2.6s ease-out infinite}}.shake{{animation:shake .55s both}}.spot{{animation:spot 2.4s infinite}}
 .flash{{position:absolute;inset:0;background:#fff;animation:flash .25s both;pointer-events:none}}
 </style></head><body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;background:{bg};color:{fg};font-family:'Plus Jakarta Sans','Inter Display','Inter',sans-serif">
 {glows}<div style="position:absolute;inset:0;{"animation:zoom 3.5s both" if zoom else ""}">
 <div style="position:absolute;left:0;right:0;top:{top+100}px;display:flex;justify-content:center;align-items:center;gap:18px;font-size:40px;font-weight:800;letter-spacing:.24em"><img src="{LOGO}" style="width:70px;height:70px;border-radius:18px">EVENTUN</div>
-<div id="box" style="position:absolute;left:80px;right:80px;top:{top+210}px;bottom:{bottom+130}px;display:flex;flex-direction:column;justify-content:center;gap:36px">{body}</div>
+<div id="box" class="{"shake" if e.get("shake") else ""}" style="position:absolute;left:80px;right:80px;top:{top+210}px;bottom:{bottom+130}px;display:flex;flex-direction:column;justify-content:center;gap:36px{";animation-delay:" + str(e.get("shake_at", 700)) + "ms" if e.get("shake") else ""}">{body}</div>
 <div style="position:absolute;left:0;right:0;bottom:{bottom+46}px;text-align:center;font-size:40px;font-weight:800">eventun.de</div></div>
-<div style="position:absolute;inset:0;pointer-events:none">{festive(h)}</div>{bar}{fl}</div>
+<div style="position:absolute;inset:0;pointer-events:none">{festive(h)}</div>{extras(e, h, bottom)}{bar}{fl}</div>
 <script>document.fonts.ready.then(function(){{[].forEach.call(document.querySelectorAll('[data-fit]'),function(el){{var s=parseFloat(el.style.fontSize);
 while(el.scrollWidth>el.clientWidth&&s>40){{s-=4;el.style.fontSize=s+'px'}}var b=document.getElementById('box');
 while(b.scrollHeight>b.clientHeight&&s>40){{s-=4;el.style.fontSize=s+'px'}}}});document.body.dataset.ready=1}})</script></body></html>''')
+
+def extras(e, h, bottom=0):
+    """Meme layer: e["meme"] = sticker-like caption that slams in ("*schaut weg*"), e["react"] = emojis rising like live reactions."""
+    out = ""
+    if e.get("meme"):
+        top = e.get("meme_y", .30 if h > 1500 else .26)
+        out += (f'<div class="meme" style="position:absolute;right:60px;top:{int(h*top)}px;animation-delay:{e.get("meme_at", 900)}ms;z-index:5">'
+                f'<span style="background:#0F172A;color:#FACC15;border:5px solid #FACC15;border-radius:22px;padding:12px 28px;font-size:{46 if h > 1500 else 40}px;font-weight:900;'
+                f'font-style:italic;box-shadow:0 18px 40px rgba(15,23,42,.45);font-family:\'Plus Jakarta Sans\',sans-serif">{esc(e["meme"])}</span></div>')
+    if e.get("react"):
+        r = random.Random(len(e["react"])); em = list(e["react"]) if " " not in e["react"] else e["react"].split()
+        em = [x for x in em if x.strip() and x not in ("\ufe0f", "\u200d")]
+        for i in range(14):
+            x = em[i % len(em)]
+            out += (f'<div class="rise emo" style="position:absolute;right:{r.randint(40, 260)}px;bottom:{bottom+120}px;font-size:{r.randint(70, 110)}px;'
+                    f'animation-delay:{-r.uniform(0, 2.6):.2f}s;--dx:{r.randint(-120, 60)}px;--rot:{r.randint(-30, 30)}deg;opacity:0">{x}</div>')
+    return out
 
 def load(date):
     """Since 2026-12-24 the feed post is ONE photo ("photo", captions.photo); internally it stays a one-item "carousel"."""

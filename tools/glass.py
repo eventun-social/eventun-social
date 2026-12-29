@@ -21,6 +21,7 @@ BG = dict(midnight=("#0F172A", "#F8FAFC", "#818CF8"), snow=("#F8FAFC", "#0F172A"
           coral=("#FF4D6D", "#FFFFFF", "#0F172A"), mint=("#34D399", "#0F172A", "#FFFFFF"), gold=("#FACC15", "#0F172A", "#6366F1"))
 LOGO = "file://" + os.path.join(ROOT, "assets", "logo.png")
 REEL_TIME, REEL_DUE, STORY_TIMES = "18:00", "17:50", ["12:15", "20:00"]   # Europe/Berlin, every day; 1 reel + 2 stories, no photo (owner, 2026-12-29). REEL_DUE = time in Buffer, which publishes some minutes late
+FRAMINGS = ("selfie", "table", "side")   # talking scenes: large selfie, phone standing on something (waist-up), filmed by a friend from the side
 ENGINES = ("todernst", "gegner", "status", "falsche-logik", "bild-luege", "falscher-rahmen", "gestaendnis", "ragebait", "antiklimax", "vier-toene")   # joke engines, see HUMOR.md
 
 STICKERS = os.path.join(ROOT, "assets", "stickers")
@@ -308,15 +309,16 @@ def mix(date):
     """Prints the script for an eleven_sandbox node ($CLIP = pushed reel, $VOICE = speech node, output out.mp4). See README "Voice".
     reel.voice_cuts = [[from, to, at], ...]: seconds in the voice file -> second in the reel, one entry per sentence.
     reel.voice_speed (optional, e.g. 1.1): plays every cut that much faster (atempo), so a cut lasts (to - from) / speed in the reel."""
-    r = load(date)["reel"]; cuts = r["voice_cuts"]; total = r["scenes"][-1]["end"]; end = 0; sp = r.get("voice_speed", 1)
+    d = load(date); r = d["reel"]; cuts = r["voice_cuts"]; total = r["scenes"][-1]["end"]; end = 0; sp = r.get("voice_speed", 1)
     for a, b, t in cuts:
         if t < end - 0.01 or b <= a or t + (b - a) / sp > total + 0.01: raise SystemExit(f"voice cut {[a, b, t]} overlaps or runs past the end")
         end = t + (b - a) / sp
-    n = len(cuts)
+    n = len(cuts); heard = [(s["start"], s["end"]) for s in d.get("ai_reel", {}).get("scenes", []) if s.get("heard")]
+    box = ",highpass=f=450,highpass=f=450,lowpass=f=2800,lowpass=f=2800,volume=1.6"   # lines of an object sound like a small loudspeaker
     f = f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit={n}" + "".join(f"[i{k}]" for k in range(n)) + ";"
     for k, (a, b, t) in enumerate(cuts):
-        d = (b - a) / sp; tempo = f",atempo={sp}" if sp != 1 else ""
-        f += f"[i{k}]atrim={a}:{b},asetpts=PTS-STARTPTS{tempo},afade=t=in:d=0.02,afade=t=out:st={d-0.04:.3f}:d=0.04,adelay={int(t*1000)}:all=1[v{k}];"
+        dur = (b - a) / sp; tempo = f",atempo={sp}" if sp != 1 else ""
+        f += f"[i{k}]atrim={a}:{b},asetpts=PTS-STARTPTS{tempo}{box if any(x - .01 <= t < y - .01 for x, y in heard) else ''},afade=t=in:d=0.02,afade=t=out:st={dur-0.04:.3f}:d=0.04,adelay={int(t*1000)}:all=1[v{k}];"
     f += "".join(f"[v{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,dynaudnorm=f=200:g=5:m=8:p=0.9,loudnorm=I=-15:TP=-1.5,aresample=44100,apad=whole_dur={total},asplit=2[vo][key];"
     f += ("[0:a]volume=0.6[m];[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=350[d];"  # music dips under the voice, comes back in the gaps
           "[d][vo]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]")
@@ -362,7 +364,11 @@ def check_ai(d):
     for i, (s, r) in enumerate(zip(a["scenes"], sc)):
         if s.get("line") != r.get("voiceover"): err.append(f"ai_reel scene {i}: line differs from the voiceover")
         if not isinstance(s.get("talking"), bool): err.append(f"ai_reel scene {i}: \"talking\" must be true (the mouth of the main person is visible and speaks) or false")
-        if s.get("talking") and re.search(r"\[[^\]]*(schrei|brüll|kreisch|lacht)", s.get("line") or ""): err.append(f"ai_reel scene {i}: shouted or laughed words only in a scene without a mouth")
+        if s.get("talking"):
+            line = s.get("line") or ""
+            if re.search(r"\[[^\]]*(flüster|schrei|brüll|kreisch|lacht|kicher|wein|sing)", line) or re.search(r"(?i)\b(ha(ha)*|boah|ähm?|uff|hm+)\b", line): err.append(f"ai_reel scene {i}: no whispering, shouting, laughing, crying or sound words while the mouth is visible")
+            if s.get("heard"): err.append(f"ai_reel scene {i}: \"heard\" is for objects, not for a talking mouth")
+            if s.get("framing") not in FRAMINGS: err.append(f"ai_reel scene {i}: framing must be one of {', '.join(FRAMINGS)}")
         if s.get("keep_rendered"): continue
         if r.get("mock"): err.append(f"ai_reel scene {i}: the product mockup needs keep_rendered: true")
         if not s.get("image_prompt") or not s.get("motion_prompt"): err.append(f"ai_reel scene {i}: image_prompt and motion_prompt are needed"); continue
@@ -371,7 +377,9 @@ def check_ai(d):
         for y in re.findall(r"(\d+)[- ]years?[- ]old", p):
             if not 20 <= int(y) <= 60: err.append(f"ai_reel scene {i}: people must be 20 to 60 years old, not {y}")
     talk = sum(s.get("talking") is True for s in a["scenes"])
-    if talk > 7 or len(sc) - talk < 5: err.append(f"{talk} of {len(sc)} scenes show a talking mouth: at most 7, and at least 5 without one")
+    if talk > 5 or len(sc) - talk < 5: err.append(f"{talk} of {len(sc)} scenes show a talking mouth: at most 5, and at least 5 without one")
+    fr = [s.get("framing") for s in a["scenes"] if s.get("talking")]
+    if any(x == y for x, y in zip(fr, fr[1:])): err.append(f"two talking scenes after each other have the same framing: {fr}")
     return err
 
 def check_humour(d):

@@ -10,7 +10,7 @@ Eventun (eventun.de): group event planning and expense splitting. Audience 18-35
 ## Tone: really funny, silly, for Gen Z (owner, 2026-12-28 and 2026-12-29)
 Every package is **really funny and silly** comedy about everyday life in Germany; the product is only the set-up of a punchline or the way out, never a sales pitch. **How to write it: [HUMOR.md](HUMOR.md), read it before every script.** In short:
 - A normal person says absurd things **completely seriously**, a voice that is only heard (machine, intercom, hotline, notice) answers even more dryly and wins. It happens now, in front of the camera, never a retold story.
-- 60 to 80 spoken words, every scene a joke or needed for the next one, two jokes that exist only as a picture, one turn in the middle, the last line leads back into the first.
+- 60 to 80 spoken words, at most 5 talking faces, every scene a joke or needed for the next one, two jokes that exist only as a picture, one turn in the middle, the last line leads back into the first.
 - Calm and dry instead of shouting: funnier, and lips and teeth of the AI person look natural.
 - **One speaker on screen:** the main person talks, everybody else reacts silently, talking objects are only heard (see "AI reel with realistic people").
 - Change the format every day: POV, border control, therapy, hotline, Tatort questioning, wildlife film, job interview, house meeting, weather report.
@@ -24,9 +24,13 @@ The reel is an **AI reel with realistic, natural people in smartphone-video styl
 - **motzzeug first.** The PRO GPU quota (about 40 min a day) is shared with the account @motzzeug, which always has priority. The AI reel for EVENTUN is built in the motzzeug session's nightly step at 03:30, after motzzeug's own reel, with whatever quota is left. It never buys GPU time and never touches motzzeug's posts.
 - **Split of work:** this routine (02:00) writes the whole package, schedules the 2 stories (12:15, 20:00) and a code-rendered fallback reel (17:50), and writes `ai_reel` into content/daily/DATE.json (see "Day file"). The 03:30 step makes the clips, cuts in the same voice (never a second voice take), adds captions/meme stickers and swaps the videos of the three Buffer posts: story 1 first, then the reel (`buffer_reel_post`), then story 2 (about 7 s each, cut from the reel clips, text from `stories`). It never changes captions, so every time written in a caption or story must already be right.
 - **People:** only invented adults, 20 to 60 years old, who resemble no real or known person. No children. The AI people are sketch characters, never presented as real users or customers.
-- **Same main person in every scene**, described with the same words each time (age, hair, clothes in bright brand colours). Only this person speaks. Others react silently and funny (chewing, staring, sneaking away). Talking objects are only heard: show a close-up of the object, no face on it.
+- **Same main person in every scene**, described with the same words each time. Only this person speaks. Others react silently and funny (chewing, staring, sneaking away). Talking objects are only heard: show a close-up of the object, no face on it.
 - **Reel 30 to 35 s, scenes 2 to 3.5 s**, 9:16. Change the framing from scene to scene (close-up, half-close, silent reaction of a second person, detail of an object).
-- **Lips and teeth must look natural (owner, 2026-12-29):** every scene of `ai_reel` says `"talking": true` (the main person's mouth is visible and speaks) or `false`. At most 7 talking scenes, at least 5 without a mouth (object, hands, silent listeners, the person from behind). Loud or laughed words only in scenes without a mouth. Talking scenes: 2 to 8 words, calm and clear, face large and near, looking into the camera, lips closed at the start, nothing in front of the mouth.
+- **Lips and teeth must look natural (owner, 2026-12-29):** every scene of `ai_reel` says `"talking": true` (the main person's mouth is visible and speaks) or `false`. At most 5 talking scenes, at least 5 without a mouth. A talking scene is one complete calm sentence of 4 to 10 words, lips closed at the start, nothing in front of the mouth, no whispering, shouting, laughing, crying or sounds like "äh".
+- **Not the same selfie again and again:** a talking scene has a `"framing"`: `selfie` (large face), `table` (phone stands on something, person waist-up, 1.5 m away) or `side` (filmed by a friend from the side). Two talking scenes that follow each other never have the same one, and the image prompt says it too.
+- **An ordinary face:** main person 28 to 55, not handsome, no model look: face shape, nose, hair, one imperfection, one plain garment. A different person every day, no Santa hat.
+- **What the video model can do:** one person, one simple action, one object per scene, at most 3 people. Bad: exact hand work, handing things over, liquids, walking towards the camera, readable text. One or two everyday, slightly messy places per reel, daylight rather than fairy lights.
+- **`"heard": true`** marks a line that comes from an object (intercom, phone, loudspeaker). `glass.py mix` makes exactly these lines sound like a small loudspeaker; the 03:30 step should do the same.
 - **`image_prompt` (English):** "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16", everyday places (WG kitchen, hallway, supermarket, car, balcony). No readable text (receipts, phones, letters from behind or blurred; captions are added afterwards), no logos or brand marks, no celebrity or politician likeness, never dark/olive green, festive until 31.12.
 - **`motion_prompt` (English):** small natural movements of head, eyes, shoulders and hands, dry relaxed acting, no stiff arms, no big gestures.
 - **Product scenes stay rendered:** the EVENTUN mockup scene (`keep_rendered`) is cut from the fallback reel, never AI-generated, so numbers and UI stay exact.
@@ -129,10 +133,10 @@ Structure of content/daily/DATE.json (shortened: a real reel has 11 to 15 scenes
   "fallback_reel": "reels/2026-12-30-reel.mp4",
   "buffer_reel_post": "ID of the reel post (17:50), after scheduling",
   "scenes": [
-   {"start": 0.0, "end": 2.4, "talking": true, "line": "= voiceover", "caption": "= headline", "meme": "...",
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: a 27-year-old woman with short black hair and a coral knit sweater ...",
+   {"start": 0.0, "end": 2.4, "talking": true, "framing": "selfie", "line": "= voiceover", "caption": "= headline", "meme": "...",
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: large selfie of an ordinary 41-year-old woman, round face, broad nose, short straight black hair, slightly crooked glasses, plain coral sweater ...",
     "motion_prompt": "talks calmly to the camera, small nod, blinks"},
-   {"start": 2.4, "end": 5.6, "talking": false, "line": "= voiceover", "caption": "= headline", "meme": null, "keep_rendered": true}
+   {"start": 2.4, "end": 5.6, "talking": false, "heard": true, "line": "= voiceover", "caption": "= headline", "meme": null, "keep_rendered": true}
   ]
  }
 }

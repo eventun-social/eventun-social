@@ -13,8 +13,8 @@ Read this before every script. It wins over the README where the two differ on j
 **A normal person says absurd things completely seriously, and somebody or something answers even more dryly.** The calmer, the funnier. It is also what the video model does best: calm speech gives natural lips.
 
 1. **It happens now.** The person stands in the middle of the disaster (at the door, at the machine, in the hallway). Never retell something that happened earlier.
-2. **An opponent that is only heard:** intercom, machine, hotline, navigation, loudspeaker, notice on the wall, the neighbour behind the door. Same voice take with a tag such as [trocken, blechern]. It has the shorter sentences and it wins. While it talks we see the object, hands or silent people, never a mouth.
-3. **The picture tells the other half of the joke.** He says "Ich bin komplett ruhig", we see barrier tape around the fridge. If a joke works as a picture, delete the line.
+2. **An opponent that is only heard:** intercom, machine, hotline, navigation, loudspeaker, notice on the wall, the neighbour behind the door. Same voice take with a tag such as [trocken, blechern]. It has the shorter sentences and it wins. It sounds clearly different (loudspeaker, phone), so nobody expects a mouth: while it talks we see the object or silent people.
+3. **The picture tells the other half of the joke.** He says "Ich bin komplett ruhig", we see barrier tape around the fridge. If a joke works as a picture, delete the line. At least 5 scenes show one simple action or object that gets more absurd each time.
 4. **Three steps up:** small problem, bigger, ridiculous. Each step follows logically from the one before, that is why it is funny.
 5. **One turn in the middle** (second 14 to 18) that nobody saw coming, best as a picture.
 6. **Concrete beats general:** "elf Baguettes", "dritter Stock", "Dienstag" are funny, "viele", "irgendwo", "neulich" are not.
@@ -23,9 +23,9 @@ Read this before every script. It wins over the README where the two differ on j
 9. **Never explain a joke**, never announce it, never laugh about it.
 
 ## Numbers (`glass.py check` enforces them)
-- **60 to 80 spoken words**, 11 to 15 scenes, 30 to 35 s, voice speed at most 1.1. A scene has 2 to 8 words, never more than 11. A pause or a silent look is a scene too.
-- **At most 7 scenes with a talking face** (`"talking": true` in ai_reel), at least 5 without one. Words that are shouted or laughed only where no mouth is visible.
-- First line: at most 9 words, already inside the disaster, with a question in the viewer's head ("Why?"). The second joke comes before second 5.
+- **60 to 80 spoken words**, 11 to 15 scenes, 30 to 35 s, voice speed at most 1.1, never more than 11 words in a scene. A silent look is a scene too.
+- **At most 5 scenes with a talking face** (`"talking": true` in ai_reel), each with one complete calm sentence of 4 to 10 words, no snippets. No whispering, shouting, laughing, crying, singing and no sounds like "äh" or "boah" while the mouth is visible. The framing changes from one talking scene to the next. The main person may also talk while seen from behind.
+- First line: at most 9 words, about 2 seconds, dry face, already inside the disaster, with a question in the viewer's head ("Why?"). The second joke comes before second 5.
 - EVENTUN is said once, in the last 4 scenes, in at most 10 words, and it **is** a joke or sets up the punchline ("Laut EVENTUN schuldest du Mia sechzehn Euro." "Nehmt ihr auch Baguette?"). Never an explanation of the app.
 - Slang: 0 to 3 words in the whole reel, where it is funny because it does not fit (a caretaker says "Digga"). Check the words of the year with one search now and then, they age fast.
 
@@ -58,17 +58,17 @@ Limits: no real people, brands, parties, no jokes about origin, gender, looks, r
 Engines `gegner` + `falscher-rahmen`: the door intercom as border control. T = talking face, everything else is only heard.
 - T „Die lassen mich nicht rein. Wegen Baguette."
 - Sprechanlage: „Name. Und was bringst du mit?"
-- T „Tobi. Ein Baguette."
+- T „Tobi. Ich hab ein Baguette dabei."
 - Sprechanlage: „Davon haben wir elf." *(picture: a woman sits silently in a kitchen between eleven baguettes)*
-- T „Meins ist mit Körnern."
+- T „Ja, aber meins ist mit Körnern."
 - Sprechanlage: „Elf. Und eins mit Körnern."
 - T „Letztes Jahr hab ich sogar Eiswürfel gebracht."
 - Sprechanlage: „Auf den Balkon. Bei minus acht Grad."
-- T „Und wer hat Stimmung gemacht?"
+- Tobi, seen from behind: „Und wer hat Stimmung gemacht?"
 - Sprechanlage: „Der Raclettegrill."
-- Sprechanlage: „Und die hinter dir?" *(picture: four silent people in the snow, each with a baguette)*
+- Sprechanlage: „Und die hinter dir?" *(picture: three silent people in the snow, each with a baguette)*
 - Sprechanlage: „Laut EVENTUN schuldest du Mia sechzehn Euro."
 - T „Nehmt ihr auch Baguette?"
-- Sprechanlage: „Ja. Guten Rutsch." *(picture: a hand takes the baguette, the door closes, he stays outside, and it starts again)*
+- Sprechanlage: „Ja. Guten Rutsch." *(picture: the baguette slides slowly through the letter slot into the house, the door stays shut, and it starts again)*
 
 Why it works: it happens now, the opponent has the shorter lines, two jokes exist only as pictures, the app is the set-up of the punchline, everybody knows a Tobi.

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Dark-glassmorphism renderer for the daily package (content/daily/DATE.json).
 
-  python3 tools/glass.py images DATE   -> posts/DATE-photo.png (one photo, no carousel)
   python3 tools/glass.py story DATE    -> stories/DATE-story-N.mp4 (7 s each, own music style)
   python3 tools/glass.py md DATE       -> content/daily/DATE.md
   python3 tools/glass.py reel DATE     -> reels/DATE-reel.mp4 (music from tools/music.py)
   python3 tools/glass.py mix DATE      -> prints the ffmpeg command that lays the ElevenLabs voice on the reel
-  python3 tools/glass.py check DATE    -> exit 1 on word limits, timing, hashtags or repeats from content_history.json
+  python3 tools/glass.py check DATE    -> exit 1 on wrong volume or times, cartoon prompts, word limits, timing, hashtags or repeats from content_history.json
+  python3 tools/glass.py images DATE   -> only for packages up to 2026-12-29: posts/DATE-photo.png
   python3 tools/glass.py log DATE      -> adds/updates DATE in content/content_history.json
 
 Item fields: bg (midnight|snow|indigo|coral|mint|gold), emoji, headline (<i>accent</i>, | = line break), sub,
@@ -20,6 +20,7 @@ HIST = os.path.join(ROOT, "content", "content_history.json")
 BG = dict(midnight=("#0F172A", "#F8FAFC", "#818CF8"), snow=("#F8FAFC", "#0F172A", "#6366F1"), indigo=("#6366F1", "#FFFFFF", "#FACC15"),
           coral=("#FF4D6D", "#FFFFFF", "#0F172A"), mint=("#34D399", "#0F172A", "#FFFFFF"), gold=("#FACC15", "#0F172A", "#6366F1"))
 LOGO = "file://" + os.path.join(ROOT, "assets", "logo.png")
+REEL_TIME, STORY_TIMES = "18:00", ["12:15", "20:00"]   # Europe/Berlin, every day; 1 reel + 2 stories, no photo (owner, 2026-12-29)
 
 STICKERS = os.path.join(ROOT, "assets", "stickers")
 CAST = {"Mia": "headset", "Ben": "cowboy", "Ali": "zwinker", "Jule": "cool-blau"}  # example names keep one face
@@ -236,9 +237,10 @@ def extras(e, h, bottom=0):
     return out
 
 def load(date):
-    """Since 2026-12-24 the feed post is ONE photo ("photo", captions.photo); internally it stays a one-item "carousel"."""
+    """Since 2026-12-30 a package is 1 reel + 2 stories. Older ones also have a photo or a carousel; internally both are d["carousel"], now empty."""
     d = json.load(open(os.path.join(ROOT, "content", "daily", date + ".json")))
     if "photo" in d: d["carousel"] = [d["photo"]]; d["captions"]["carousel"] = d["captions"]["photo"]
+    d.setdefault("carousel", [])
     return d
 
 def opened(pg, tmp, h):
@@ -248,7 +250,9 @@ def opened(pg, tmp, h):
 
 def images(date):
     from playwright.sync_api import sync_playwright
-    d = load(date); tmp = tempfile.mkdtemp(dir=ROOT)
+    d = load(date)
+    if not d["carousel"]: raise SystemExit("no photo in this package: 1 reel + 2 stories a day")
+    tmp = tempfile.mkdtemp(dir=ROOT)
     jobs = [({**c, "flip": i == 0}, 1080, 1350, f"posts/{date}-photo.png" if "photo" in d else f"posts/{date}-carousel-{i+1}.png", -40, 0) for i, c in enumerate(d["carousel"])]
     try:
         with sync_playwright() as pw:
@@ -321,12 +325,13 @@ def md(date):
     d = load(date)
     def table(h, rs): return "\n".join(["| " + " | ".join(h) + " |", "|" + "---|" * len(h)] + ["| " + " | ".join(str(x).replace("|", " ") for x in r) + " |" for r in rs])
     clean = lambda t: re.sub(r"</?i>", "", (t or "").replace("|", " "))
+    car = d["carousel"]; name = "photo" if "photo" in d else "carousel"
     out = [f"# Eventun {date}", "## Metadaten", table(["key", "value"], [(k, v) for k, v in d["metadata"].items()]),
-           "## Reel", table(["Zeit", "Text", "Voiceover"], [(f'{s["start"]}-{s["end"]} s', clean(s.get("headline")), s.get("voiceover", "")) for s in d["reel"]["scenes"]]),
-           "## Foto" if "photo" in d else "## Carousel", table(["Slide", "Text", "Zusatz"], [(i + 1, clean(c.get("headline")), c.get("sub", "")) for i, c in enumerate(d["carousel"])]),
-           "## Stories", table(["Nr", "Zeit", "Text", "Zusatz"], [(i + 1, c["time"], clean(c.get("headline") or " / ".join(clean(x.get("headline")) for x in c["scenes"])), c.get("sub", "")) for i, c in enumerate(d["stories"])]),
-           "## Captions"]
-    for k in ("photo" if "photo" in d else "carousel", "reel"):
+           "## Reel" if car else f"## Reel ({REEL_TIME})", table(["Zeit", "Text", "Voiceover"], [(f'{s["start"]}-{s["end"]} s', clean(s.get("headline")), s.get("voiceover", "")) for s in d["reel"]["scenes"]])]
+    if car: out += ["## Foto" if name == "photo" else "## Carousel", table(["Slide", "Text", "Zusatz"], [(i + 1, clean(c.get("headline")), c.get("sub", "")) for i, c in enumerate(car)])]
+    out += ["## Stories", table(["Nr", "Zeit", "Text", "Zusatz"], [(i + 1, c["time"], clean(c.get("headline") or " / ".join(clean(x.get("headline")) for x in c["scenes"])), c.get("sub", "")) for i, c in enumerate(d["stories"])]),
+            "## Captions"]
+    for k in ([name] if car else []) + ["reel"]:
         c = d["captions"][k]; out += [f"**{k}**", c["text"] + "\n\n" + " ".join(c["hashtags"])]
     open(os.path.join(ROOT, "content", "daily", date + ".md"), "w").write("\n\n".join(out) + "\n")
 
@@ -335,48 +340,63 @@ def words(s): return re.findall(r"[a-zäöüß0-9]+", re.sub(r"<[^>]+>|\|", " ",
 BANNED = ["markier", "schick das", "schick es", "schickt das", "send this", "leite das", "an die person", "1 tap", "1-tap", "ein tap", "ein klick", "mit einem tipp"]
 
 def hooks(d):
-    return [d["reel"]["scenes"][0]["headline"], d["carousel"][0]["headline"], d["stories"][0]["headline"], d["stories"][1]["headline"],
-            d["captions"]["carousel"]["text"].split("\n")[0], d["captions"]["reel"]["text"].split("\n")[0]]
+    return ([d["reel"]["scenes"][0]["headline"]] + [c["headline"] for c in d["carousel"][:1]] + [c["headline"] for c in d["stories"][:2]]
+            + [d["captions"][k]["text"].split("\n")[0] for k in ("carousel", "reel") if k in d["captions"]])
 
 def history(): return json.load(open(HIST)) if os.path.exists(HIST) else []
 
 def tracks(d): return [d["reel"].get("music")] + [c.get("music") for c in d["stories"]]
 
 def covers(d):
-    """[background, sticker] of the two feed covers (carousel slide 1, first reel scene): they sit side by side in the grid."""
-    return [[e.get("bg", "midnight"), visual(e)] for e in (d["carousel"][0], d["reel"]["scenes"][0])]
+    """[background, visual] of every feed cover of the day; the reel (its first scene) is always the last one."""
+    return [[e.get("bg", "midnight"), visual(e)] for e in d["carousel"][:1] + d["reel"]["scenes"][:1]]
+
+def check_ai(d):
+    """The ai_reel section: the 03:30 step builds the reel and both stories from it (realistic people, never cartoon)."""
+    a = d.get("ai_reel"); sc = d["reel"]["scenes"]; err = []
+    if not a: return ["ai_reel is missing: the 03:30 step needs it"]
+    if [(s["start"], s["end"]) for s in a["scenes"]] != [(s["start"], s["end"]) for s in sc]:
+        return ["ai_reel.scenes must have the same start and end times as reel.scenes"]
+    for i, (s, r) in enumerate(zip(a["scenes"], sc)):
+        if s.get("line") != r.get("voiceover"): err.append(f"ai_reel scene {i}: line differs from the voiceover")
+        if s.get("keep_rendered"): continue
+        if r.get("mock"): err.append(f"ai_reel scene {i}: the product mockup needs keep_rendered: true")
+        if not s.get("image_prompt") or not s.get("motion_prompt"): err.append(f"ai_reel scene {i}: image_prompt and motion_prompt are needed"); continue
+        p = re.sub(r"\b(no|not|not an?|without)\s+(cartoons?|3d|illustrations?|children|kids)\b", " ", (s["image_prompt"] + " " + s["motion_prompt"]).lower())
+        for w in sorted(set(re.findall(r"\b(cartoon\w*|pixar\w*|3d|anime|illustration|child|children|kids?|teen\w*)\b", p))): err.append(f"ai_reel scene {i}: \"{w}\" (only realistic, invented adults)")
+        for y in re.findall(r"(\d+)[- ]years?[- ]old", p):
+            if not 20 <= int(y) <= 60: err.append(f"ai_reel scene {i}: people must be 20 to 60 years old, not {y}")
+    return err
 
 def check(date):
     d = load(date); err = []; prev = 0; sc = d["reel"]["scenes"]
     for s in sc:
-        if s["start"] != prev or s["end"] - s["start"] > 3.5: err.append(f"timing at {s['start']}")
+        if s["start"] != prev or not 1.99 < s["end"] - s["start"] < 3.51: err.append(f"timing at {s['start']}: scenes follow each other and last 2 to 3.5 s")
         prev = s["end"]
         if len(words(s.get("headline"))) > 7: err.append("reel text too long: " + s["headline"])
-    if not 15 <= prev <= 35: err.append("reel length must be 15-35 s")
-    if not 1 <= len(d["stories"]) <= 3: err.append("at most 3 stories per day")
-    for label, items in (("carousel", d["carousel"]), ("stories", d["stories"]), ("reel", sc)):
-        if sum(map(has_avatar, items)) > 1: err.append(label + ": avatar on at most one item")
-        if len({"avatar" if has_avatar(e) else visual(e) for e in items}) < min(3, len(items)): err.append(label + ": needs at least 3 different visuals")
-    if has_avatar(d["carousel"][0]) and has_avatar(sc[0]): err.append("avatar on at most one of the two covers")
-    if "photo" not in d: err.append("the feed post must be a single \"photo\" (no carousel)")
+    if not 30 <= prev <= 35: err.append("reel length must be 30-35 s")
+    if d["carousel"] or set(d["captions"]) != {"reel"}: err.append("no photo and no carousel any more: remove \"photo\" and captions.photo")
+    if [c.get("time") for c in d["stories"]] != STORY_TIMES: err.append(f"exactly 2 stories, in this order: {STORY_TIMES}")
+    if re.search(r"\b18[:.]30\b|halb sieben", json.dumps(d, ensure_ascii=False).lower()): err.append(f"the old reel time 18:30 is written somewhere: the reel is at {REEL_TIME}")
+    err += check_ai(d)
+    if sum(map(has_avatar, d["stories"] + sc)) > 1: err.append("avatar on at most one story or reel scene per day")
+    if has_avatar(sc[0]): err.append("no avatar on the reel cover")
+    for label, items in (("stories", d["stories"]), ("reel", sc)):
+        n = min(3, len(items))
+        if len({"avatar" if has_avatar(e) else visual(e) for e in items}) < n: err.append(f"{label}: needs at least {n} different visuals")
     import music
     ms = tracks(d)
     if len(set(ms)) < len(ms): err.append("reel and stories need different music styles")
     for m in ms:
         if m not in music.STYLES: err.append(f"unknown music style {m}")
     if not all(s.get("voiceover") is not None for s in sc): err.append("every reel scene needs a voiceover field (may be empty)")
-    for c in d["carousel"] + d["stories"]:
+    for c in d["stories"]:
         if len(words(c.get("headline"))) > 7: err.append("headline > 7 words: " + c["headline"])
-    for k in ("carousel", "reel"):
-        c = d["captions"][k]
-        if not c["text"].rstrip().endswith("?"): err.append(k + " caption must end with a question")
-        if len(c["hashtags"]) > 5 or "#" in c["text"]: err.append(k + ": max 5 hashtags, only in the hashtag list")
-    car, rl = covers(d)
-    if not car[1] or not rl[1]: err.append("both covers need a visual")
-    if car[0] == rl[0]: err.append("carousel and reel cover need different backgrounds")
-    if car[1] == rl[1]: err.append("carousel and reel cover need different visuals")
-    tri = lambda t: {" ".join(words(t)[i:i+3]) for i in range(len(words(t)) - 2)}
-    if tri(d["carousel"][0]["headline"]) & tri(sc[0]["headline"]): err.append("carousel and reel cover headlines are too similar")
+    c = d["captions"]["reel"]
+    if not c["text"].rstrip().endswith("?"): err.append("the caption must end with a question")
+    if len(c["hashtags"]) > 5 or "#" in c["text"]: err.append("max 5 hashtags, only in the hashtag list")
+    new = covers(d)[-1]
+    if not new[1]: err.append("the reel cover needs a visual")
     for h in history():
         gone = abs((datetime.date.fromisoformat(date) - datetime.date.fromisoformat(h["date"])).days)
         for m in set(ms) & set(h.get("music", [])) if 0 < gone <= 3 else (): err.append(f"music style {m} already used on {h['date']}")
@@ -384,10 +404,9 @@ def check(date):
         ago = (datetime.date.fromisoformat(date) - datetime.date.fromisoformat(h["date"])).days
         old = h.get("covers")
         if not old or ago == 0: continue
-        for new in (car, rl):
-            if abs(ago) <= 14 and new in old: err.append(f"cover look {new} already used on {h['date']}")
-            if abs(ago) <= 3 and new[1] in [o[1] for o in old]: err.append(f"cover visual {new[1]} used on {h['date']}")
-        if ago == 1 and car[0] == old[1][0]: err.append(f"carousel cover background equals the reel cover of {h['date']}")
+        if abs(ago) <= 14 and new in old: err.append(f"cover look {new} already used on {h['date']}")
+        if abs(ago) <= 3 and new[1] in [o[1] for o in old]: err.append(f"cover visual {new[1]} used on {h['date']}")
+        if ago == 1 and new[0] == old[-1][0]: err.append(f"cover background equals the reel cover of {h['date']}")
     blob = json.dumps(d, ensure_ascii=False).lower()
     err += ["banned phrase: " + x for x in BANNED if x in blob]
     day = datetime.date.fromisoformat(date)
@@ -406,7 +425,7 @@ def check(date):
 def log(date, status="scheduled"):
     d = load(date); m = d["metadata"]
     rows = [h for h in history() if h["date"] != date]
-    rows.append(dict(date=date, status=status, topic=m["topic"], angle=m["angle"], pillar=m["pillar"], goal=m["primary_goal"], format=f"{'photo' if 'photo' in d else 'carousel'}+reel+{len(d['stories'])} stories", hooks=hooks(d), covers=covers(d), music=tracks(d), voice=m.get("voice")))
+    rows.append(dict(date=date, status=status, topic=m["topic"], angle=m["angle"], pillar=m["pillar"], goal=m["primary_goal"], format="+".join((["photo" if "photo" in d else "carousel"] if d["carousel"] else []) + ["reel", f"{len(d['stories'])} stories"]), hooks=hooks(d), covers=covers(d), music=tracks(d), voice=m.get("voice")))
     json.dump(sorted(rows, key=lambda h: h["date"]), open(HIST, "w"), ensure_ascii=False, indent=1); print("history:", len(rows))
 
 if __name__ == "__main__":

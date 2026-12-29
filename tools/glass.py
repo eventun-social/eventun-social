@@ -58,7 +58,7 @@ def kinetic(text, start=250):
         out.append(" ".join(ws))
     return "<br>".join(out)
 
-ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift", "qr", "signup", "recap", "types", "convert")
+ART = ("receipt", "bignum", "checklist", "notify", "versus", "gift", "qr", "signup", "recap", "types", "convert", "screen")
 
 def art(e):
     """Avatar-free visuals. e["art"] = {"type": one of ART, ...}."""
@@ -135,6 +135,12 @@ def art(e):
                 f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:46px">{esc(a.get("title", "Umrechnen"))}</b>'
                 f'<span style="{pill("#FACC15")};font-size:30px;font-weight:800">Beispiel</span></div>{rows}'
                 f'<div style="text-align:center;font-size:30px;font-weight:800;color:#6366F1">{esc(a.get("foot", ""))}</div></div>')
+    if t == "screen":     # title, msg, icon, foot: machine with a blinking display (Pfandautomat, Fahrkartenautomat ...), marked Beispiel
+        return (f'<div class="pop" style="align-self:center;width:{a.get("width", 700)}px;background:linear-gradient(180deg,#F1F5F9,#CBD5E1);border-radius:48px;padding:36px 40px;box-shadow:0 40px 80px rgba(15,23,42,.4);text-align:center;color:#0F172A;rotate:{a.get("rot", -2)}deg">'
+                f'<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:36px;letter-spacing:.12em">{esc(a.get("title", "AUTOMAT"))}</b><span style="{pill("#FACC15")};font-size:28px;font-weight:800">Beispiel</span></div>'
+                f'<div style="margin:24px 0;background:#0F172A;border-radius:28px;padding:34px 26px;border:6px solid #64748B"><div class="blink" style="color:#FF4D6D;font-family:\'DejaVu Sans Mono\',monospace;font-size:{a.get("size", 54)}px;font-weight:900;line-height:1.15;text-shadow:0 0 18px #FF4D6D">{esc(a["msg"])}</div></div>'
+                f'<div style="margin:0 auto;width:{a.get("hole", 260)}px;height:{a.get("hole", 260)}px;border-radius:50%;background:#0F172A;border:16px solid #94A3B8;display:flex;align-items:center;justify-content:center;overflow:hidden"><span class="emo float" style="font-size:{int(a.get("hole", 260)*.5)}px">{a.get("icon", "🥤")}</span></div>'
+                f'<div style="margin-top:20px;font-size:32px;font-weight:800">{esc(a.get("foot", ""))}</div></div>')
     raise SystemExit("unknown art type " + t)
 
 def has_avatar(e):
@@ -197,9 +203,10 @@ html,body{{margin:0;padding:0}}*{{box-sizing:border-box}}i{{font-style:normal;co
 @keyframes meme{{0%{{opacity:0;transform:scale(2.4) rotate(14deg)}}55%{{opacity:1;transform:scale(.9) rotate(-8deg)}}75%{{transform:scale(1.06) rotate(-3deg)}}100%{{opacity:1;transform:scale(1) rotate(-6deg)}}}}
 @keyframes wiggle{{0%,100%{{rotate:0deg}}25%{{rotate:-4deg}}75%{{rotate:4deg}}}}
 @keyframes rise{{0%{{opacity:0;transform:translate(0,0) scale(.4)}}12%{{opacity:1;transform:translate(0,-80px) scale(1.15)}}100%{{opacity:0;transform:translate(var(--dx),-1100px) scale(.8) rotate(var(--rot))}}}}
+@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:.2}}}}
 @keyframes shake{{0%,100%{{transform:none}}10%{{transform:translate(-26px,8px) rotate(-1.5deg)}}25%{{transform:translate(22px,-10px) rotate(1.2deg)}}40%{{transform:translate(-16px,6px)}}55%{{transform:translate(12px,-4px)}}70%{{transform:translate(-6px,2px)}}}}
 .in{{animation:in .4s both}}.word{{animation:word .45s both}}.side{{animation:side .5s both}}.pop{{animation:pop .55s both}}
-.float{{animation:float .9s ease-in-out infinite alternate}}.word i{{display:inline-block;animation:wobble .55s ease-in-out infinite alternate}}.meme{{animation:meme .5s both}}.meme>span{{display:inline-block;animation:wiggle .7s ease-in-out infinite}}.rise{{animation:rise 2.6s ease-out infinite}}.shake{{animation:shake .55s both}}.spot{{animation:spot 2.4s infinite}}
+.float{{animation:float .9s ease-in-out infinite alternate}}.word i{{display:inline-block;animation:wobble .55s ease-in-out infinite alternate}}.meme{{animation:meme .5s both}}.meme>span{{display:inline-block;animation:wiggle .7s ease-in-out infinite}}.rise{{animation:rise 2.6s ease-out infinite}}.shake{{animation:shake .55s both}}.blink{{animation:blink .9s steps(1) infinite}}.spot{{animation:spot 2.4s infinite}}
 .flash{{position:absolute;inset:0;background:#fff;animation:flash .25s both;pointer-events:none}}
 </style></head><body><div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;background:{bg};color:{fg};font-family:'Plus Jakarta Sans','Inter Display','Inter',sans-serif">
 {glows}<div style="position:absolute;inset:0;{"animation:zoom 3.5s both" if zoom else ""}">

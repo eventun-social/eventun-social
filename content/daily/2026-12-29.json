@@ -1,0 +1,507 @@
+{
+ "metadata": {
+  "date": "2026-12-29",
+  "pillar": "Day 3: Etiquette Debate",
+  "primary_goal": "Comments",
+  "language": "de",
+  "topic": "Pfandautomat-Fehde nach den Feiertagen: wem gehört das Pfandgeld?",
+  "angle": "47 Flaschen seit Weihnachten, der Automat erkennt die eine Flasche nicht, persönliche Feindschaft mit dem Automaten, am Ende 8,01 € Pfandbon und plötzlich wollen alle was davon: wer schleppt, kassiert?",
+  "theme": "Weihnachten / Zwischen den Jahren, absurde Gen-Z-Comedy",
+  "voice": "Kalle - Crazy & Comic (ZLb7mLJF7nktaIs5wPzj)"
+ },
+ "reel": {
+  "music": "chiptune",
+  "scenes": [
+   {
+    "voiceover": "[schreit fast] Der Pfandautomat hat mich heute emotional verletzt.",
+    "bg": "coral",
+    "tag": "🚨 BREAKING NEWS",
+    "emoji": "🤖",
+    "headline": "Der Pfandautomat hat mich <i>blockiert.</i>",
+    "meme": "emotional verletzt 💔",
+    "meme_at": 300,
+    "meme_y": 0.405,
+    "start": 0.0,
+    "end": 2.14
+   },
+   {
+    "voiceover": "Siebenundvierzig Flaschen. Seit Weihnachten auf dem Balkon.",
+    "bg": "snow",
+    "art": {
+     "type": "bignum",
+     "value": "47",
+     "size": 320,
+     "label": "auf dem Balkon 🎄"
+    },
+    "headline": "47 Flaschen. <i>Seit Heiligabend.</i>",
+    "meme": "*Balkon ächzt*",
+    "meme_y": 0.2,
+    "start": 2.14,
+    "end": 4.65
+   },
+   {
+    "voiceover": "[flüstert] Die haben angefangen zu reden.",
+    "bg": "mint",
+    "emoji": "🗣️",
+    "headline": "Die Flaschen <i>reden jetzt.</i>",
+    "meme": "„bring uns zurück…“ 🫙",
+    "meme_y": 0.2,
+    "react": "🫙 🥤 😶",
+    "start": 4.65,
+    "end": 6.21
+   },
+   {
+    "voiceover": "[roboterhaft als Pfandautomat] Flasche. Nicht. Erkannt.",
+    "bg": "midnight",
+    "art": {
+     "type": "screen",
+     "title": "PFANDAUTOMAT",
+     "msg": "FLASCHE NICHT|ERKANNT",
+     "icon": "🥤",
+     "foot": "Bitte entnehmen."
+    },
+    "headline": "Flasche nicht <i>erkannt.</i>",
+    "shake": true,
+    "shake_at": 1200,
+    "start": 6.21,
+    "end": 7.83
+   },
+   {
+    "voiceover": "[genervt] Bro, das ist DIESELBE Flasche!",
+    "bg": "coral",
+    "emoji": "😤",
+    "headline": "Bro, das ist <i>DIESELBE Flasche!</i>",
+    "shake": true,
+    "shake_at": 500,
+    "react": "😤 🙄 😤",
+    "start": 7.83,
+    "end": 9.19
+   },
+   {
+    "voiceover": "Ich hab sie gedreht, gestreichelt, ihr gut zugeredet!",
+    "bg": "gold",
+    "art": {
+     "type": "checklist",
+     "items": [
+      [
+       "gerade reingeschoben",
+       false
+      ],
+      [
+       "Etikett gedreht",
+       false
+      ],
+      [
+       "Flasche gestreichelt",
+       false
+      ],
+      [
+       "gut zugeredet 🥺",
+       false
+      ]
+     ]
+    },
+    "headline": "Versuch <i>Nummer zwölf.</i>",
+    "meme": "Schlange hinter mir: 9 💀",
+    "meme_y": 0.16,
+    "meme_at": 1500,
+    "start": 9.19,
+    "end": 11.69
+   },
+   {
+    "voiceover": "[völlig ernst] Ab heute sind wir Feinde. Ich weiß, wo du wohnst. Im Supermarkt.",
+    "bg": "indigo",
+    "emoji": "🥊",
+    "headline": "Ab heute: <i>Feinde.</i>",
+    "sub": "Ich weiß, wo du wohnst. Im Supermarkt.",
+    "shake": true,
+    "shake_at": 400,
+    "react": "😤 🥊 🤖",
+    "start": 11.69,
+    "end": 14.96
+   },
+   {
+    "voiceover": "[schreit] Versuch dreizehn… [lacht hysterisch] ER NIMMT SIE!",
+    "bg": "mint",
+    "emoji": "😭",
+    "headline": "Versuch 13: <i>ER NIMMT SIE.</i>",
+    "shake": true,
+    "shake_at": 700,
+    "react": "😭 🙏 🎉 💀",
+    "meme": "NEIN.",
+    "meme_at": 200,
+    "meme_y": 0.22,
+    "start": 14.96,
+    "end": 17.08
+   },
+   {
+    "voiceover": "Vierzig Minuten. [übertrieben dramatisch] Acht Euro und ein Cent.",
+    "bg": "snow",
+    "art": {
+     "type": "receipt",
+     "title": "PFANDBON",
+     "lines": [
+      [
+       "Mehrweg 22 × 0,08 €",
+       "1,76 €"
+      ],
+      [
+       "Einweg 25 × 0,25 €",
+       "6,25 €"
+      ]
+     ],
+     "total": "8,01 €"
+    },
+    "headline": "40 Minuten für <i>8,01 €.</i>",
+    "meme": "Stundenlohn: 12 € 💀",
+    "meme_y": 0.8,
+    "meme_at": 1300,
+    "start": 17.08,
+    "end": 19.5
+   },
+   {
+    "voiceover": "[piepsig als Pfandbon] Und wem gehöre ich jetzt eigentlich?",
+    "bg": "coral",
+    "emoji": "🧾",
+    "headline": "„Wem gehöre ich <i>eigentlich?</i>“",
+    "sub": "– der Pfandbon, 0,00 g schwer",
+    "react": "🤔 🧾 👀",
+    "start": 19.5,
+    "end": 21.13
+   },
+   {
+    "voiceover": "Plötzlich hat JEDER die Cola bezahlt. [seufzt] Getragen hat sie keiner.",
+    "bg": "gold",
+    "tag": "Beispiel",
+    "bubbles": [
+     [
+      "Lea",
+      "ICH hab die Cola bezahlt 👀"
+     ],
+     [
+      "Mo",
+      "nein ICH 😤"
+     ],
+     [
+      "Mia",
+      "ich hab sie getrunken, zählt das?"
+     ]
+    ],
+    "headline": "Plötzlich hat <i>JEDER</i> bezahlt.",
+    "meme": "*getragen hat keiner*",
+    "meme_y": 0.13,
+    "meme_at": 1600,
+    "start": 21.13,
+    "end": 24.26
+   },
+   {
+    "voiceover": "Studien zeigen: Wer schleppt, kassiert. [flüstert] Quelle: ich.",
+    "bg": "midnight",
+    "emoji": "💪",
+    "headline": "Wer schleppt, <i>kassiert.</i>",
+    "sub": "Studie: ich · Teilnehmer: ich",
+    "meme": "peer reviewed von mir 🤓",
+    "meme_y": 0.2,
+    "shake": true,
+    "shake_at": 500,
+    "start": 24.26,
+    "end": 27.24
+   },
+   {
+    "voiceover": "Getränke rein in den EVENTUN-Raum, und der rechnet aus, wer wem was schuldet.",
+    "bg": "indigo",
+    "mock": {
+     "title": "Silvester-Raum",
+     "total": "Getränke 48 € · 4 Leute · bezahlt hat Kai",
+     "rows": [
+      [
+       "Lea → Kai",
+       "12,00 €"
+      ],
+      [
+       "Mo → Kai",
+       "12,00 €"
+      ],
+      [
+       "Mia → Kai",
+       "12,00 €"
+      ]
+     ]
+    },
+    "headline": "Getränke? <i>Fair geteilt.</i>",
+    "start": 27.24,
+    "end": 30.56
+   },
+   {
+    "voiceover": "Das Pfand? [lacht] Klärt ihr im Duell am Automaten.",
+    "bg": "coral",
+    "emoji": "⚔️",
+    "headline": "Das Pfand? <i>Duell am Automaten.</i>",
+    "sub": "EVENTUN rechnet · ihr überweist selbst",
+    "meme": "Pfand ist Krieg 🫡",
+    "meme_y": 0.2,
+    "start": 30.56,
+    "end": 32.43
+   },
+   {
+    "voiceover": "Wem gehört bei euch das Pfand? Weil… [schreit fast] der Pfandautomat…",
+    "bg": "snow",
+    "emoji": "👀",
+    "headline": "Wem gehört <i>euer Pfand?</i>",
+    "react": "👀 😂 💀 🤖",
+    "start": 32.43,
+    "end": 34.56
+   }
+  ],
+  "voice_cuts": [
+   [
+    0.14,
+    1.44,
+    0.0
+   ],
+   [
+    1.6,
+    2.96,
+    1.04
+   ],
+   [
+    3.2,
+    3.92,
+    2.14
+   ],
+   [
+    4.08,
+    4.68,
+    2.72
+   ],
+   [
+    4.88,
+    6.68,
+    3.2
+   ],
+   [
+    7.02,
+    8.96,
+    4.65
+   ],
+   [
+    9.35,
+    10,
+    6.21
+   ],
+   [
+    10.24,
+    10.8,
+    6.73
+   ],
+   [
+    10.96,
+    11.76,
+    7.18
+   ],
+   [
+    12.19,
+    13.28,
+    7.83
+   ],
+   [
+    13.44,
+    14.04,
+    8.71
+   ],
+   [
+    14.24,
+    17.36,
+    9.19
+   ],
+   [
+    17.68,
+    19.41,
+    11.69
+   ],
+   [
+    19.47,
+    20.77,
+    13.08
+   ],
+   [
+    20.83,
+    21.87,
+    14.13
+   ],
+   [
+    22.05,
+    23.36,
+    14.96
+   ],
+   [
+    23.6,
+    24.92,
+    16.02
+   ],
+   [
+    24.96,
+    26.41,
+    17.08
+   ],
+   [
+    26.53,
+    26.72,
+    18.24
+   ],
+   [
+    26.88,
+    27.44,
+    18.4
+   ],
+   [
+    27.6,
+    28.4,
+    18.85
+   ],
+   [
+    28.64,
+    30.68,
+    19.5
+   ],
+   [
+    30.87,
+    33.32,
+    21.13
+   ],
+   [
+    34.16,
+    35.61,
+    23.1
+   ],
+   [
+    35.68,
+    36.16,
+    24.26
+   ],
+   [
+    36.48,
+    38.41,
+    24.65
+   ],
+   [
+    38.48,
+    39.77,
+    26.2
+   ],
+   [
+    39.91,
+    40.8,
+    27.24
+   ],
+   [
+    40.96,
+    44.21,
+    27.96
+   ],
+   [
+    44.27,
+    44.92,
+    30.56
+   ],
+   [
+    45.49,
+    46.48,
+    31.09
+   ],
+   [
+    46.64,
+    47.32,
+    31.88
+   ],
+   [
+    47.36,
+    48.85,
+    32.43
+   ],
+   [
+    49.44,
+    50.45,
+    33.63
+   ]
+  ],
+  "voice_speed": 1.25
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "bg": "mint",
+   "emoji": "🫣",
+   "headline": "Wie viele Flaschen <i>stehen bei dir?</i>",
+   "sub": "Antworte mit einer Zahl. Wir urteilen nicht. (doch)",
+   "meme": "*Balkon kurz vorm Einsturz*",
+   "meme_y": 0.2,
+   "music": "heist"
+  },
+  {
+   "time": "16:00",
+   "bg": "coral",
+   "art": {
+    "type": "screen",
+    "title": "PFANDAUTOMAT",
+    "msg": "ICH MAG|DICH NICHT",
+    "icon": "🙂",
+    "foot": "Versuch 12 von ∞",
+    "hole": 220
+   },
+   "headline": "Er hasst mich <i>persönlich.</i>",
+   "sub": "18:30: die ganze Fehde 🎬",
+   "music": "swing"
+  },
+  {
+   "time": "20:00",
+   "bg": "gold",
+   "emoji": "🧾",
+   "headline": "Getränke teilen <i>ohne Drama.</i>",
+   "sub": "Raum auf, Ausgaben rein · eventun.de",
+   "meme": "Pfand-Duell: eure Sache 🥊",
+   "meme_y": 0.2,
+   "music": "lofi"
+  }
+ ],
+ "captions": {
+  "photo": {
+   "text": "47 Flaschen. 40 Minuten am Automaten. 8,01 € Pfandbon. Und plötzlich hat JEDER die Cola bezahlt. 💀\n\nIch hab geschleppt, ich hab gekämpft, ich hab mit einem Automaten Schluss gemacht. Die Getränke selbst rechnet EVENTUN im Raum fair auf (überweisen macht ihr selbst). Das Pfand? Ehrenkodex. Zahlen: Beispiel.\n\nWer kriegt bei euch das Pfandgeld: wer schleppt oder wer bezahlt hat?",
+   "hashtags": [
+    "#pfand",
+    "#wgleben",
+    "#zwischendenjahren",
+    "#deutscherhumor",
+    "#genz"
+   ]
+  },
+  "reel": {
+   "text": "Der Pfandautomat und ich sind offiziell Feinde. 🤖🥊\n\n12 Versuche, eine Flasche, null Respekt. Am Ende 8,01 € und eine WG, die plötzlich ALLES bezahlt haben will. EVENTUN rechnet aus, wer wem was für die Getränke schuldet, überweisen macht ihr selbst. Beträge: Beispiel.\n\nWelche Flasche hat DICH schon mal abgelehnt?",
+   "hashtags": [
+    "#pfandautomat",
+    "#pfand",
+    "#deutscherhumor",
+    "#wgleben",
+    "#lustig"
+   ]
+  }
+ },
+ "photo": {
+  "bg": "indigo",
+  "tag": "Beispiel · Etikette-Frage",
+  "art": {
+   "type": "versus",
+   "left": [
+    "💪",
+    "hat geschleppt"
+   ],
+   "right": [
+    "💳",
+    "hat bezahlt"
+   ]
+  },
+  "headline": "Wem gehört <i>das Pfandgeld?</i>",
+  "meme": "Pfandbon: 8,01 € 🧾",
+  "meme_y": 0.79
+ }
+}

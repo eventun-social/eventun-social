@@ -1,4 +1,4 @@
-# EVENTUN Social — rulebook (updated 2026-12-24)
+# EVENTUN Social — rulebook (updated 2026-12-29)
 
 Replaces all earlier routines (docs-old-routine.md, render.py, reel.py, plan.json are not used).
 
@@ -25,6 +25,19 @@ The owner wants it MUCH funnier and weirder: everyday German stuff, roasted, wit
 - **Visual gags:** meme stickers on almost every scene, shake on every punchline, react emojis on reactions, a big "💀" / "???" / "NEIN." smash-cut scene, fake "BREAKING NEWS" or "TATORT" tags, zoomed-in reaction faces (emoji).
 - Hooks in the first second must be weird enough to stop the scroll ("Der Pfandautomat hat mich heute emotional verletzt.").
 
+## AI-animated reel from Hugging Face (owner, 2026-12-29)
+The owner finds the code-rendered reels not attractive enough. From 2026-12-29 the 18:30 reel is an **AI-animated cartoon reel**: talking 3D-cartoon characters (Pixar-like, bright colours), lip-synced to the ElevenLabs voice, made with LTX-2.5 (`naicoi/ltx25-image-audio-to-video`) and images from Hugging Face, on the owner's Hugging Face PRO quota.
+- **motzzeug first.** The PRO GPU quota (about 40 min a day) is shared with the account @motzzeug, which always has priority. The AI reel for EVENTUN is built in the motzzeug session's nightly step at 03:30, after motzzeug's own reel, with whatever quota is left. It never buys GPU time and never touches motzzeug's posts.
+- **Split of work:** this routine (02:00) still writes the whole package and schedules photo, 3 stories and a code-rendered fallback reel at 18:30, and writes `ai_reel` into content/daily/DATE.json: per scene the spoken line, a short German caption, an image prompt and a motion prompt (one recurring main character described the same way in every scene, talking objects as extra characters), plus the voice's ElevenLabs flow_id/session_id. The 03:30 step makes one clip per scene, cuts in the same voice (never a second voice take), adds captions/meme stickers, and swaps the video of the 18:30 Buffer post (`edit_post` on `buffer_reel_post`). If the quota runs out or quality fails, the fallback reel stays. Then it sets `ai_reel.status` to done/fallback.
+- **Product scenes stay rendered:** the EVENTUN mockup scene (`keep_rendered`) is cut from the fallback reel, never AI-generated, so numbers and UI stay exact.
+- **Stories:** with quota left after the reel, the 03:30 step may also swap story 2 (16:00) and story 3 (20:00) for one short AI clip each (same joke, same caption). Order of priority: motzzeug > EVENTUN reel > EVENTUN stories.
+- **Image rules:** no real people, no celebrity or politician likeness, no logos or brand marks, no text in generated images (captions are added afterwards), never dark/olive green, festive until 31.12.
+- **Humour (owner, 2026-12-29):** besides everyday Germany: light satire about how Germany works (Bürokratie, Faxgerät, Digitalisierung, Bürgeramt, Bahn, Formulare, "das haben wir schon immer so gemacht"), and friendly generation jokes (Boomer vs Millennial vs Gen Z: WhatsApp-Sprachnachrichten, Daumen-hoch-Emoji, Facebook, "früher war alles besser"). Never name, show or imitate real politicians or parties, no party-political messages, no mocking of groups; generations are teased lovingly, nobody is insulted.
+- **Voice budget (shared ElevenLabs account, Starter 40,000/month):** EVENTUN at most 400 credits a day (one take, ~800 characters), so that motzzeug keeps about 800 a episode. If remaining credits < days until reset × 1,200, EVENTUN drops to 250 a day and sends a push.
+
+## Subscription alerts (owner, 2026-12-29)
+Every run checks ElevenLabs (`account_get_usage`) and, when it fails, Hugging Face/Buffer. Send a push (in very simple Persian, first sentence = what is needed) when ElevenLabs remaining credits < days until reset × 1,200, when the tier is no longer paid, or when Buffer refuses the channel. Say: what is running out, how many days it still lasts for both accounts, which next plan or top-up would cover the month (look it up on https://elevenlabs.io/pricing at that moment, never from memory) and where to buy (subscription_url from `account_get_usage`, https://elevenlabs.io/app/subscription; Hugging Face https://huggingface.co/settings/billing; Buffer https://publish.buffer.com/settings/channels). Never buy anything yourself. The motzzeug 07:00 check already warns below 3,000 credits; do not send the same warning twice on one day.
+
 ## Daily volume and schedule (Europe/Berlin)
 
 The daily routine runs at 02:00 Europe/Berlin and prepares and schedules all 5 posts for that same calendar day; Buffer publishes them automatically at the times below.
@@ -33,7 +46,7 @@ The daily routine runs at 02:00 Europe/Berlin and prepares and schedules all 5 p
 12:15 Story 1 (hook + question) · 14:00 Photo · 16:00 Story 2 (humour / UI mockup / reel teaser) · 18:30 Reel · 20:00 Story 3 (soft CTA + link https://eventun.de)
 
 ## Buffer limit
-Free plan: at most 10 scheduled posts. Only ever schedule the current day, never ahead.
+Free plan: at most 10 scheduled posts per channel (eventun.de has its own 10, motzzeug its own). Only ever schedule the current day, never ahead.
 
 ## Covers must never look alike
 The photo and the first reel scene sit side by side in the profile grid. Every day they need: different background colour, different main visual, different headline. No cover look (background + visual) again within 14 days, no cover visual again within 3 days, and today's photo background differs from yesterday's reel cover. `glass.py check` enforces this.
@@ -46,7 +59,7 @@ tools/music.py has 23 styles (see STYLES). Pick by hand what fits the mood of ea
 
 ## Voice: every reel, whenever possible (owner, 2026-12-24)
 Always try a German ElevenLabs voice; no voice only if the tools are missing, credits are short or it fails twice (then publish with music only and say so in the summary).
-1. Load the tools with ToolSearch (`mcp__Elevenlabs_MCP__...`; the server can take a minute to connect). `account_get_usage`: since 2026-12-24 the account has the Starter plan (commercial licence, 40,000 credits a month, eleven_v4 about 0.5 credit per character). Check `tier`: if it is `free` again, voices may not be used commercially, so publish with music only and tell the owner by push. Daily budget = remaining credits / days until reset, at most 1,000; normal use is 150-300 for one take of 250-450 characters, a second take only if the first is flawed. Never buy credits or change the plan.
+1. Load the tools with ToolSearch (`mcp__Elevenlabs_MCP__...`; the server can take a minute to connect). `account_get_usage`: since 2026-12-24 the account has the Starter plan (commercial licence, 40,000 credits a month, eleven_v4 about 0.5 credit per character). Check `tier`: if it is `free` again, voices may not be used commercially, so publish with music only and tell the owner by push. The account is shared with @motzzeug: EVENTUN uses at most 400 credits a day (one take of up to ~800 characters, never a second take), see "AI-animated reel". Never buy credits or change the plan.
 2. Script = the scene `voiceover` lines joined: hook in the first second, short spoken sentences, humour, suspense, a pause or whisper before the payoff, answer in the last 20 %, last line flows into the first. eleven_v4 tags such as [flüstert], [lacht], [begeistert], [dramatisch]. `creative_generate_speech` with generations_count 1, one take only.
 3. A funny character voice that fits the joke (see "Tone"), never the same two days running (`metadata.voice` = "Name (id)"): search `creative_list_voices(languages=["de"])` for characters, comedy, animation, hyped creators, dramatic trailer voices. No imitation of real people.
 4. If the voice is longer than the reel: one cut per phrase (drops the pauses between sentences), `reel.voice_speed` up to 1.25 (fast comedy pace is fine), and split long scenes so each spoken joke gets its own scene. Read the word times from `creative_get_flow_run_status`, set `reel.voice_cuts` = [[from, to, at second in reel], ...] per sentence so each one lands on its scene (the payoff exactly on its scene). Push the reel first.

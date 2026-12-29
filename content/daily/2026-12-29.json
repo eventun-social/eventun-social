@@ -503,5 +503,155 @@
   "headline": "Wem gehört <i>das Pfandgeld?</i>",
   "meme": "Pfandbon: 8,01 € 🧾",
   "meme_y": 0.79
+ },
+ "ai_reel": {
+  "status": "planned",
+  "voice": {
+   "source": "ElevenLabs",
+   "flow_id": "Qvew0xVBcjYNVnF54qQ5",
+   "session_id": "sF5rl9xbs2e7WPFbBN62",
+   "node_id": "07Ntdfou2iB99e99f5Jd",
+   "name": "Kalle - Crazy & Comic (ZLb7mLJF7nktaIs5wPzj)",
+   "note": "Stimme schon bezahlt: wiederverwenden, keine neue erzeugen. Schnitte: reel.voice_cuts (Sekunde in der Stimme -> Sekunde im Reel), reel.voice_speed"
+  },
+  "fallback_reel": "reels/2026-12-29-reel.mp4 (schon in Buffer geplant, 18:30)",
+  "buffer_reel_post": "6b330a057cf40506c8662dfa",
+  "scenes": [
+   {
+    "start": 0.0,
+    "end": 2.14,
+    "line": "[schreit fast] Der Pfandautomat hat mich heute emotional verletzt.",
+    "caption": "Der Pfandautomat hat mich <i>blockiert.</i>",
+    "meme": "emotional verletzt 💔",
+    "image_prompt": "the same 21-year-old guy in every shot: messy curly brown hair, oversized lavender hoodie, tiny red Santa hat, expressive cartoon face stands next to a white bottle-return machine in a bright supermarket, hand on his chest, deeply offended and betrayed, talking to camera. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "dramatic talking, small camera push-in"
+   },
+   {
+    "start": 2.14,
+    "end": 4.65,
+    "line": "Siebenundvierzig Flaschen. Seit Weihnachten auf dem Balkon.",
+    "caption": "47 Flaschen. <i>Seit Heiligabend.</i>",
+    "meme": "*Balkon ächzt*",
+    "image_prompt": "a small snowy apartment balcony completely packed with dozens of empty plastic and glass bottles, fairy lights, cosy and absurd. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "slow pan across the bottles, snow falling"
+   },
+   {
+    "start": 4.65,
+    "end": 6.21,
+    "line": "[flüstert] Die haben angefangen zu reden.",
+    "caption": "Die Flaschen <i>reden jetzt.</i>",
+    "meme": "„bring uns zurück…“ 🫙",
+    "image_prompt": "a group of empty plastic bottles on a snowy balcony with cute cartoon faces, leaning together and whispering. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "bottles whisper and giggle, tiny bounces"
+   },
+   {
+    "start": 6.21,
+    "end": 7.83,
+    "line": "[roboterhaft als Pfandautomat] Flasche. Nicht. Erkannt.",
+    "caption": "Flasche nicht <i>erkannt.</i>",
+    "meme": null,
+    "image_prompt": "a white bottle-return machine with a grumpy robot face on its display and a glowing red error light, close-up, supermarket. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "machine speaks in a stiff robotic way, red light blinks"
+   },
+   {
+    "start": 7.83,
+    "end": 9.19,
+    "line": "[genervt] Bro, das ist DIESELBE Flasche!",
+    "caption": "Bro, das ist <i>DIESELBE Flasche!</i>",
+    "meme": null,
+    "image_prompt": "close-up of the same 21-year-old guy in every shot: messy curly brown hair, oversized lavender hoodie, tiny red Santa hat, expressive cartoon face absolutely furious, holding up one plastic bottle to the camera. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "angry shouting, shaking the bottle"
+   },
+   {
+    "start": 9.19,
+    "end": 11.69,
+    "line": "Ich hab sie gedreht, gestreichelt, ihr gut zugeredet!",
+    "caption": "Versuch <i>Nummer zwölf.</i>",
+    "meme": "Schlange hinter mir: 9 💀",
+    "image_prompt": "the same 21-year-old guy in every shot: messy curly brown hair, oversized lavender hoodie, tiny red Santa hat, expressive cartoon face gently stroking and whispering to a plastic bottle like a baby, kneeling in front of the bottle-return machine. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "tender, then frustrated"
+   },
+   {
+    "start": 11.69,
+    "end": 14.96,
+    "line": "[völlig ernst] Ab heute sind wir Feinde. Ich weiß, wo du wohnst. Im Supermarkt.",
+    "caption": "Ab heute: <i>Feinde.</i>",
+    "meme": null,
+    "image_prompt": "the same 21-year-old guy in every shot: messy curly brown hair, oversized lavender hoodie, tiny red Santa hat, expressive cartoon face and the bottle-return machine facing each other like a western stand-off in a supermarket aisle, tumbleweed made of receipt paper. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "tense stand-off, slow zoom, eyes narrowing"
+   },
+   {
+    "start": 14.96,
+    "end": 17.08,
+    "line": "[schreit] Versuch dreizehn… [lacht hysterisch] ER NIMMT SIE!",
+    "caption": "Versuch 13: <i>ER NIMMT SIE.</i>",
+    "meme": "NEIN.",
+    "image_prompt": "the same 21-year-old guy in every shot: messy curly brown hair, oversized lavender hoodie, tiny red Santa hat, expressive cartoon face screaming with joy, arms up, as the machine finally swallows the bottle, confetti. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "explosive celebration, jumping"
+   },
+   {
+    "start": 17.08,
+    "end": 19.5,
+    "line": "Vierzig Minuten. [übertrieben dramatisch] Acht Euro und ein Cent.",
+    "caption": "40 Minuten für <i>8,01 €.</i>",
+    "meme": "Stundenlohn: 12 € 💀",
+    "image_prompt": "the same 21-year-old guy in every shot: messy curly brown hair, oversized lavender hoodie, tiny red Santa hat, expressive cartoon face on his knees holding a tiny receipt up to the sky like a trophy, dramatic spotlight. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "overdramatic slow motion"
+   },
+   {
+    "start": 19.5,
+    "end": 21.13,
+    "line": "[piepsig als Pfandbon] Und wem gehöre ich jetzt eigentlich?",
+    "caption": "„Wem gehöre ich <i>eigentlich?</i>“",
+    "meme": null,
+    "image_prompt": "a tiny cute paper receipt character with big eyes and a squeaky face, sitting on a palm, curious. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "the receipt talks in a tiny squeaky voice, blinks"
+   },
+   {
+    "start": 21.13,
+    "end": 24.26,
+    "line": "Plötzlich hat JEDER die Cola bezahlt. [seufzt] Getragen hat sie keiner.",
+    "caption": "Plötzlich hat <i>JEDER</i> bezahlt.",
+    "meme": "*getragen hat keiner*",
+    "image_prompt": "four young roommates in a colourful shared-flat kitchen all raising their hands at the same time, each pointing at themselves, one cola bottle on the table. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "everyone talks at once, pointing at themselves"
+   },
+   {
+    "start": 24.26,
+    "end": 27.24,
+    "line": "Studien zeigen: Wer schleppt, kassiert. [flüstert] Quelle: ich.",
+    "caption": "Wer schleppt, <i>kassiert.</i>",
+    "meme": "peer reviewed von mir 🤓",
+    "image_prompt": "the same 21-year-old guy in every shot: messy curly brown hair, oversized lavender hoodie, tiny red Santa hat, expressive cartoon face wearing fake professor glasses in front of a whiteboard with doodles of bottles and arrows, very confident. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "smug explaining, adjusting glasses"
+   },
+   {
+    "start": 27.24,
+    "end": 30.56,
+    "line": "Getränke rein in den EVENTUN-Raum, und der rechnet aus, wer wem was schuldet.",
+    "caption": "Getränke? <i>Fair geteilt.</i>",
+    "meme": null,
+    "keep_rendered": true,
+    "note": "Produktszene: aus reels/2026-12-29-reel.mp4 übernehmen (Mockup bleibt exakt, nichts KI-generiert)"
+   },
+   {
+    "start": 30.56,
+    "end": 32.43,
+    "line": "Das Pfand? [lacht] Klärt ihr im Duell am Automaten.",
+    "caption": "Das Pfand? <i>Duell am Automaten.</i>",
+    "meme": "Pfand ist Krieg 🫡",
+    "image_prompt": "the same 21-year-old guy in every shot: messy curly brown hair, oversized lavender hoodie, tiny red Santa hat, expressive cartoon face and a roommate holding plastic bottles like swords, epic duel pose in front of the bottle-return machine, sparks. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "epic sword clash with bottles"
+   },
+   {
+    "start": 32.43,
+    "end": 34.56,
+    "line": "Wem gehört bei euch das Pfand? Weil… [schreit fast] der Pfandautomat…",
+    "caption": "Wem gehört <i>euer Pfand?</i>",
+    "meme": null,
+    "image_prompt": "the bottle-return machine with a grumpy robot face leaning towards the camera, menacing but funny. 3D animated comedy cartoon, Pixar-like, bright and saturated (coral pink, indigo, sunny yellow, light mint, snow white), warm Christmas fairy lights and light snow, vertical 9:16, subject large and centered, no text, no letters, no logos, no dark or olive green",
+    "motion_prompt": "machine leans in and whispers, red light blinks"
+   }
+  ]
  }
 }

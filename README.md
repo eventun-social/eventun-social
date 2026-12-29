@@ -2,41 +2,36 @@
 
 Replaces all earlier routines (docs-old-routine.md, render.py, reel.py, plan.json are not used). Day files up to 2026-12-29 show the old form (photo, 3 stories, cartoon prompts): never copy their structure, use "Day file" below.
 
-**Every day, always (owner, 2026-12-29), Europe/Berlin: Story 1 at 12:15 · Reel at 18:00 · Story 2 at 20:00.** Nothing else: no photo, no carousel, no third story. Realistic people, no cartoon.
+**Every day, always (owner, 2026-12-29), Europe/Berlin: Story 1 at 12:15 · Reel at 18:00 (scheduled in Buffer at 17:50, because Buffer publishes some minutes late) · Story 2 at 20:00.** Nothing else: no photo, no carousel, no third story. Realistic people, no cartoon.
 
 ## Brand
 Eventun (eventun.de): group event planning and expense splitting. Audience 18-35, focus Gen Z (18-27). Witty, sharp, relatable, punchy, zero fluff. Everything public in natural **German** (du).
 
-## Tone: Gen Z comedy first (owner, 2026-12-28)
-From 2026-12-29 every package is **really funny** content for Gen Z, about everyday life in Germany. Funny beats informative: the product appears only as the punchline or the way out, never as a sales pitch.
-- **Everyday Germany:** WG-Einkauf und Putzplan, Pfandflaschen-Diskussion, Döner- oder Lieferando-Sammelbestellung, Deutsche Bahn mit Verspätung auf dem Gruppentrip, Späti-Runde, Festival-Camp, Geburtstagsgeschenk sammeln, Streaming-Abo teilen, Mallorca/Ballermann mit 18+, Grillen im Park, Shisha-Bar-Rechnung, "Ich zahl dich morgen zurück". Seasonal hooks still apply (until 31.12 festive).
-- **One speaker:** the main person talks into the camera, everybody else reacts silently, talking objects are only heard (see "AI reel with realistic people").
-- **Formats that work:** POV, "Niemand: / Ich:", "Typen von …", Mini-Sketch (one talks, 1-2 others react silently), fake documentary / nature-film voice about the WG, news-anchor parody, overdramatic slow-motion, plot twist at the end. Each reel is a tiny story with a punchline, not an explainer.
-- **Language:** natural youth slang, used the way people really talk, not in every word: digga, alter, bro, safe, wild, lost, cringe, sus, no cap, lowkey, Ehrenmann/Ehrenfrau, bodenlos, gönn dir, flex, Aura, "ich kann nicht mehr", "wer hat gefragt". Short, fast sentences, exaggeration, self-irony. No swearing beyond "alter/digga", no insults, nothing mocking groups of people (origin, gender, looks, religion), no alcohol pressure, nothing aimed at minors.
-- **Very animated:** every scene moves: kinetic words that bounce/shake, emoji reactions popping in, zooms on the punchline, meme-style captions ("*schaut weg*", "Ehm… 👀"), fast cuts every 2-3 s, a visual gag on the payoff. Stories too: one joke each.
-- **Voices:** funny character voices that still sound like a real human and fit the main person (gender, age), not neutral narrators and not cartoon voices: overdramatic movie-trailer voice, gossip/"Tratsch" voice, tired WG mum, hyped streamer, nature-documentary narrator, sleepy/lost bro. Lots of eleven_v4 tags: [lacht], [kichert], [genervt], [übertrieben dramatisch], [flüstert], [seufzt], [schreit fast]. Still never imitate a real person, and still a different voice every day.
-- Compliance below still applies in full: EVENTUN calculates, people transfer themselves; example names/amounts marked "Beispiel"; no invented stats; no "1 tap".
-
-## Level up: absurd shitpost humour (owner feedback 2026-12-28, the 28.12 WG-Doku was "not funny enough")
-The owner wants it MUCH funnier and weirder: everyday German stuff, roasted, with lots of nonsense talk ("einfach Scheiße labern"). What was wrong on 28.12: too much story setup, a calm narrator, too much product, jokes only every few scenes. From 2026-12-29:
-- **A joke in EVERY scene, no exceptions.** Before rendering, read the script scene by scene and ask "would a 20-year-old laugh or send a 💀 here?" Rewrite every scene that is only setup or information.
-- **Absurd escalation:** start with a tiny normal thing, blow it up into something ridiculous (Pfandautomat nimmt die Flasche nicht → persönliche Fehde → "der Automat hat mich blockiert"; WG-Joghurt weg → Tatort-Ermittlung mit Absperrband; Bahn "Verzögerungen im Betriebsablauf" → Leben neu planen, Kinder bekommen, immer noch am Gleis). Wrong-scale comparisons, fake-serious statistics framed as obvious jokes ("Studien zeigen: niemand"), random non-sequiturs, unhinged inner monologue, talking objects (der Pfandbon, der Kühlschrank, die Gruppenkasse spricht).
-- **Relatable Germany ammo:** Pfandautomat, Sonntag alles zu, Bürgeramt-Termin, Hausflur-Zettel vom Nachbarn, Paket beim Nachbarn, Mülltrennung-Panik, Kassiererin im Speedrun-Modus beim Einpacken, "Nur Barzahlung" beim Döner, Ruhezeiten, WG-Kühlschrank-Diebe, Bahn, Spätzünder in der Gruppe, Mama ruft während der Party an, Vermieter-Mails, Geburtstagsgeschenk-Sammeln wo keiner antwortet.
-- **Talk nonsense on purpose:** rambling, overconfident, wrong conclusions, fake life advice, "Ich hab mal nachgedacht und…" followed by something stupid. Slang dense but natural. Mild words like "Scheiße", "krass", "verdammt" are OK now and then; still no hard swear words, no insults, nobody's group/looks/origin/religion/gender as a punchline, no drugs/alcohol pressure, nothing sexual, nothing aimed at minors.
-- **Product last, tiny, still funny:** EVENTUN only in the last 1-2 scenes (max 1 sentence spoken), ideally as part of the joke ("Sogar der Pfandautomat hat 'nen EVENTUN-Raum"). The rest is pure comedy. Captions: shitpost tone, first line is a joke on its own, product max one sentence.
-- **Voice delivery:** fast, unhinged, big emotion swings within a sentence: [schreit fast] → [flüstert] → [lacht hysterisch] → [völlig ernst]. Prefer hyped/young/comedic character voices over calm narrators; the same voice may also play a talking object that is only heard ([piepsig], [tief und bedrohlich], [als Pfandautomat, roboterhaft]). Loud, shouted or laughed words: only a few, and on scenes that show an object, hands or a listener, because lips and teeth of the AI person look wrong when shouting. Keep sentences very short so the cuts land.
-- **Visual gags:** meme stickers on almost every scene, shake on every punchline, react emojis on reactions, a big "💀" / "???" / "NEIN." smash-cut scene, fake "BREAKING NEWS" or "TATORT" tags, zoomed-in reaction faces (emoji).
-- Hooks in the first second must be weird enough to stop the scroll ("Der Pfandautomat hat mich heute emotional verletzt.").
+## Tone: really funny, silly, for Gen Z (owner, 2026-12-28 and 2026-12-29)
+Every package is **really funny and silly** comedy about everyday life in Germany; the product is only the set-up of a punchline or the way out, never a sales pitch. **How to write it: [HUMOR.md](HUMOR.md), read it before every script.** In short:
+- A normal person says absurd things **completely seriously**, a voice that is only heard (machine, intercom, hotline, notice) answers even more dryly and wins. It happens now, in front of the camera, never a retold story.
+- 60 to 80 spoken words, at most 5 talking faces, every scene a joke or needed for the next one, two jokes that exist only as a picture, one turn in the middle, the last line leads back into the first.
+- Calm and dry instead of shouting: funnier, and lips and teeth of the AI person look natural.
+- **One speaker on screen:** the main person talks, everybody else reacts silently, talking objects are only heard (see "AI reel with realistic people").
+- Change the format every day: POV, border control, therapy, hotline, Tatort questioning, wildlife film, job interview, house meeting, weather report.
+- **Captions and stories** are jokes of their own, first line funny even without the video, product at most one sentence.
+- **Visual gags** in the rendered layer: meme stickers, shake on the punchline, react emojis, tags like "BREAKING NEWS". At most one per scene, never over text, a mouth or the joke of the picture.
+- **Voices:** a dry, funny character voice that sounds like a real human and fits the main person (gender, age); no cartoon voice, no trailer shouting. The same voice also plays the object that is only heard ([trocken, blechern], [freundliche Hotline-Stimme]). Never imitate a real person, a different voice every day.
+- Limits: no hard swear words, no insults, nobody's origin, gender, looks or religion as a punchline, no alcohol or drug pressure, nothing sexual, nothing aimed at minors. Compliance below still applies in full.
 
 ## AI reel with realistic people (Hugging Face; owner, 2026-12-29, replaces the cartoon reel)
-The 18:00 reel is an **AI reel with realistic, natural people in smartphone-video style, no cartoon**, lip-synced to the ElevenLabs voice, made with LTX-2.5 (`naicoi/ltx25-image-audio-to-video`) and images from Hugging Face, on the owner's Hugging Face PRO quota.
+The reel is an **AI reel with realistic, natural people in smartphone-video style, no cartoon**, lip-synced to the ElevenLabs voice, made with LTX-2.5 (`naicoi/ltx25-image-audio-to-video`) and images from Hugging Face, on the owner's Hugging Face PRO quota.
 - **motzzeug first.** The PRO GPU quota (about 40 min a day) is shared with the account @motzzeug, which always has priority. The AI reel for EVENTUN is built in the motzzeug session's nightly step at 03:30, after motzzeug's own reel, with whatever quota is left. It never buys GPU time and never touches motzzeug's posts.
-- **Split of work:** this routine (02:00) writes the whole package, schedules the 2 stories (12:15, 20:00) and a code-rendered fallback reel (18:00), and writes `ai_reel` into content/daily/DATE.json (see "Day file"). The 03:30 step makes the clips, cuts in the same voice (never a second voice take), adds captions/meme stickers and swaps the videos of the three Buffer posts: story 1 first, then the reel (`buffer_reel_post`), then story 2 (about 7 s each, cut from the reel clips, text from `stories`). It never changes captions, so every time written in a caption or story must already be right.
+- **Split of work:** this routine (02:00) writes the whole package, schedules the 2 stories (12:15, 20:00) and a code-rendered fallback reel (17:50), and writes `ai_reel` into content/daily/DATE.json (see "Day file"). The 03:30 step makes the clips, cuts in the same voice (never a second voice take), adds captions/meme stickers and swaps the videos of the three Buffer posts: story 1 first, then the reel (`buffer_reel_post`), then story 2 (about 7 s each, cut from the reel clips, text from `stories`). It never changes captions, so every time written in a caption or story must already be right.
 - **People:** only invented adults, 20 to 60 years old, who resemble no real or known person. No children. The AI people are sketch characters, never presented as real users or customers.
-- **Same main person in every scene**, described with the same words each time (age, hair, clothes in bright brand colours). Only this person speaks. Others react silently and funny (chewing, staring, sneaking away). Talking objects are only heard: show a close-up of the object, no face on it.
+- **Same main person in every scene**, described with the same words each time. Only this person speaks. Others react silently and funny (chewing, staring, sneaking away). Talking objects are only heard: show a close-up of the object, no face on it.
 - **Reel 30 to 35 s, scenes 2 to 3.5 s**, 9:16. Change the framing from scene to scene (close-up, half-close, silent reaction of a second person, detail of an object).
-- **Lips and teeth must look natural (owner, 2026-12-29):** plan 5 to 6 scenes without a talking mouth (hands, object, listeners, the person from behind) and put the loud or laughed words there. Talking scenes: calm, clear speech, face large and near, looking into the camera.
-- **`image_prompt` (English):** "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16", everyday places (WG kitchen, hallway, supermarket, car, balcony). No readable text (receipts, phones, letters from behind or blurred; captions are added afterwards), no logos or brand marks, no celebrity or politician likeness, never dark/olive green, festive until 31.12.
+- **Lips and teeth must look natural (owner, 2026-12-29):** every scene of `ai_reel` says `"talking": true` (the main person's mouth is visible and speaks) or `false`. At most 5 talking scenes, at least 5 without a mouth. A talking scene lasts 2.5 to 3.5 s (a longer sentence runs on over a scene without a mouth) and is one complete calm sentence of 4 to 10 words, lips closed at the start, nothing in front of the mouth, no whispering, shouting, laughing, crying or sounds like "äh".
+- **Not the same selfie again and again:** a talking scene has a `"framing"`: `selfie` (large face), `table` (phone stands on something, person waist-up, 1.5 m away) or `side` (filmed by a friend from the side). Two talking scenes that follow each other never have the same one, and the image prompt says it too.
+- **An ordinary face:** main person 28 to 55, not handsome, no model look: face shape, nose, hairline, eyes, one imperfection, one plain garment. A different person every day, no Santa hat.
+- **What the video model can do:** one person, one simple action, one object per scene, at most 3 people. Bad: exact hand work, handing things over, liquids, walking towards the camera, readable text. One or two everyday, slightly messy places per reel, daylight rather than fairy lights.
+- **`"heard": true`** marks a line that comes from an object (intercom, phone, loudspeaker). `glass.py mix` makes exactly these lines sound like a small loudspeaker; the 03:30 step should do the same.
+- **`image_prompt` (English):** "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16", never "beautiful", "cinematic", "warm light" or fairy lights, everyday places (WG kitchen, hallway, supermarket, car, balcony). No readable text (receipts, phones, letters from behind or blurred; captions are added afterwards), no logos or brand marks, no celebrity or politician likeness, never dark/olive green, winter until 31.12. (snow, jacket).
 - **`motion_prompt` (English):** small natural movements of head, eyes, shoulders and hands, dry relaxed acting, no stiff arms, no big gestures.
 - **Product scenes stay rendered:** the EVENTUN mockup scene (`keep_rendered`) is cut from the fallback reel, never AI-generated, so numbers and UI stay exact.
 - If the quota runs out or the quality fails, the code-rendered fallback stays, unless the 03:30 step's own rules say to wait. Never schedule an old cartoon video.
@@ -50,8 +45,8 @@ Every run checks ElevenLabs (`account_get_usage`) and, when it fails, Hugging Fa
 
 The daily routine runs at 02:00 Europe/Berlin and prepares and schedules all 3 posts for that same calendar day; Buffer publishes them automatically at the times below.
 **1 Reel with voice + 2 Stories. No photo post, no carousel, no third story (owner, 2026-12-29).**
-12:15 Story 1 (hook + question or reel teaser: "18:00: ...") · 18:00 Reel · 20:00 Story 2 (soft CTA + link https://eventun.de)
-Whenever a story, caption or scene names the time of the reel, it is **18:00**. `glass.py check` stops on other story times, a photo or the old reel time.
+12:15 Story 1 (hook + question or reel teaser: "18:00: ...") · 18:00 Reel (dueAt **17:50**) · 20:00 Story 2 (soft CTA + link https://eventun.de)
+Whenever a story, caption or scene names the time of the reel, it is **18:00**, never 17:50. `glass.py check` stops on other story times, a photo or the old reel time.
 
 ## Buffer limit
 Free plan: at most 10 scheduled posts per channel (eventun.de has its own 10, motzzeug its own). Only ever schedule the current day, never ahead.
@@ -68,9 +63,9 @@ tools/music.py has 23 styles (see STYLES). Pick by hand what fits the mood of ea
 ## Voice: every reel, whenever possible (owner, 2026-12-24)
 Always try a German ElevenLabs voice; no voice only if the tools are missing, credits are short or it fails twice (then publish with music only and say so in the summary).
 1. Load the tools with ToolSearch (`mcp__Elevenlabs_MCP__...`; the server can take a minute to connect). `account_get_usage`: since 2026-12-24 the account has the Starter plan (commercial licence, 40,000 credits a month, eleven_v4 about 0.5 credit per character). Check `tier`: if it is `free` again, voices may not be used commercially, so publish with music only and tell the owner by push. The account is shared with @motzzeug: EVENTUN uses at most 400 credits a day (one take of up to ~800 characters, never a second take), see "AI reel with realistic people". Never buy credits or change the plan.
-2. Script = the scene `voiceover` lines joined: hook in the first second, short spoken sentences, humour, suspense, a pause or whisper before the payoff, answer in the last 20 %, last line flows into the first. eleven_v4 tags such as [flüstert], [lacht], [begeistert], [dramatisch]. `creative_generate_speech` with generations_count 1, one take only.
-3. A funny character voice that fits the joke (see "Tone"), never the same two days running (`metadata.voice` = "Name (id)"): search `creative_list_voices(languages=["de"])` for characters, comedy, animation, hyped creators, dramatic trailer voices. No imitation of real people.
-4. If the voice is longer than the reel: one cut per phrase (drops the pauses between sentences), `reel.voice_speed` up to 1.25 (fast comedy pace is fine), and split long scenes so each spoken joke gets its own scene. Read the word times from `creative_get_flow_run_status`, set `reel.voice_cuts` = [[from, to, at second in reel], ...] per sentence so each one lands on its scene (the payoff exactly on its scene). Whenever scene times change, copy them to `ai_reel.scenes` and run `check` again: the 03:30 step needs identical times. Push the reel first.
+2. Script = the scene `voiceover` lines joined (HUMOR.md: 60 to 80 words, short dry sentences, last line flows into the first). eleven_v4 tags for calm acting such as [trocken], [todernst], [ruhig], [seufzt], [kurze Pause], and one for the object that is only heard. No laughing tags on punchlines. `creative_generate_speech` with generations_count 1, one take only.
+3. A dry, funny voice that fits the main person and the joke (see "Tone"), never the same two days running (`metadata.voice` = "Name (id)"): search `creative_list_voices(languages=["de"])` for conversational, characters, comedy, deadpan. No imitation of real people.
+4. If the voice is longer than the reel: one cut per phrase (drops the pauses between sentences), `reel.voice_speed` at most 1.1 (faster ruins the timing of the jokes and the lips), shorten the pauses between lines but keep the one before the punchline, and split long scenes so each spoken joke gets its own scene. Still too long: the script has too many words. Read the word times from `creative_get_flow_run_status`, set `reel.voice_cuts` = [[from, to, at second in reel], ...] per sentence so each one lands on its scene (the payoff exactly on its scene). Whenever scene times change, copy them to `ai_reel.scenes` and run `check` again: the 03:30 step needs identical times. Push the reel first.
 5. `creative_attach_reference_file` (raw URL of the reel, flow_id) -> `creative_add_flow_node` type sandbox, model eleven_sandbox, model_parameters {script: output of `glass.py mix DATE`, assets: {clip: {kind: video}, voice: {kind: audio}}, output: {filename: out.mp4, content_schema: {type: video}}, size: normal, timeout_seconds: 60} -> `creative_connect_flow_nodes` with target_port clip / voice -> `creative_run_flow_nodes` -> poll -> `upload_asset` with its download_url. (Files from `creative_execute_sandbox` have no download link: do not use it for the final file.)
 If ElevenLabs is busy: first schedule the reel with music only, so the day is safe, finish the rest, then `send_later` 15 minutes and try the mix again, then swap the video with `edit_post`.
 
@@ -104,7 +99,7 @@ Only true facts (rooms, expenses, fixed costs, who-owes-whom, chat, polls, PDF, 
 1 & 4 group/bill humour · 2 & 5 problem -> solution demo · 3 etiquette debate · 6 feature spotlight · 7 recap / community question / behind the scenes.
 
 ## Files and steps
-content/daily/DATE.json = whole package, see "Day file". content/content_history.json = date, topic, angle, pillar, hooks, status: read first, never repeat topic, angle or hook.
+content/daily/DATE.json = whole package, see "Day file". content/content_history.json = date, topic, angle, pillar, hooks, engines, status: read first, never repeat topic, angle or hook. If content/drafts/DATE.json exists, it is the script for that day: copy it to content/daily/DATE.json, add voice, times and the Buffer ID, and change a line only if the new one is funnier.
     python3 tools/glass.py check DATE    # exit 0 required
     python3 tools/glass.py reel DATE     # look at frames of every scene
     python3 tools/glass.py story DATE    # 2 story videos; look at a frame of each
@@ -114,18 +109,18 @@ content/daily/DATE.json = whole package, see "Day file". content/content_history
 Public media URL: https://raw.githubusercontent.com/eventun-social/eventun-social/<commit>/<path>
 
 ## Day file
-Structure of content/daily/DATE.json (shortened: a real reel has 10 to 15 scenes that follow each other, 30 to 35 s together). Text fields and visuals of a scene or story: see the top of tools/glass.py.
+Structure of content/daily/DATE.json (shortened: a real reel has 11 to 15 scenes that follow each other, 30 to 35 s together). Text fields and visuals of a scene or story: see the top of tools/glass.py.
 ```json
 {
- "metadata": {"date": "2026-12-30", "pillar": "...", "primary_goal": "Comments", "language": "de", "topic": "...", "angle": "...", "theme": "...", "voice": "Name (id)"},
+ "metadata": {"date": "2026-12-30", "pillar": "...", "primary_goal": "Comments", "language": "de", "topic": "...", "angle": "...", "theme": "...", "joke": "the joke retold in one sentence", "engines": ["gegner", "bild-luege"], "quote": "the line people will write in the comments", "voice": "Name (id)"},
  "reel": {
   "music": "funk",
   "scenes": [
-   {"voiceover": "...", "bg": "gold", "emoji": "📦", "headline": "Max. 7 <i>Wörter.</i>", "meme": "...", "start": 0.0, "end": 2.4},
-   {"voiceover": "...", "bg": "indigo", "mock": {"title": "...", "total": "...", "rows": [["Lea → Kai", "12,00 €"]]}, "headline": "...", "start": 2.4, "end": 5.6}
+   {"voiceover": "...", "bg": "gold", "emoji": "📦", "headline": "Max. 7 <i>Wörter.</i>", "meme": "...", "start": 0.0, "end": 2.6},
+   {"voiceover": "...", "bg": "indigo", "mock": {"title": "...", "total": "...", "rows": [["Lea → Kai", "12,00 €"]]}, "headline": "...", "start": 2.6, "end": 5.8}
   ],
   "voice_cuts": [[0.14, 1.44, 0.0]],
-  "voice_speed": 1.25
+  "voice_speed": 1.0
  },
  "stories": [
   {"time": "12:15", "bg": "mint", "emoji": "🫣", "headline": "...", "sub": "18:00: die ganze Fehde 🎬", "music": "heist"},
@@ -136,12 +131,12 @@ Structure of content/daily/DATE.json (shortened: a real reel has 10 to 15 scenes
   "status": "planned",
   "voice": {"source": "ElevenLabs", "flow_id": "...", "session_id": "...", "node_id": "...", "name": "Name (id)", "note": "Stimme schon bezahlt: wiederverwenden, keine neue erzeugen."},
   "fallback_reel": "reels/2026-12-30-reel.mp4",
-  "buffer_reel_post": "ID of the 18:00 post, after scheduling",
+  "buffer_reel_post": "ID of the reel post (17:50), after scheduling",
   "scenes": [
-   {"start": 0.0, "end": 2.4, "line": "= voiceover", "caption": "= headline", "meme": "...",
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: a 27-year-old woman with short black hair and a coral knit sweater ...",
+   {"start": 0.0, "end": 2.6, "talking": true, "framing": "selfie", "line": "= voiceover", "caption": "= headline", "meme": "...",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: large selfie of an ordinary 41-year-old woman, round face, broad nose, short straight black hair, slightly crooked glasses, plain coral sweater ...",
     "motion_prompt": "talks calmly to the camera, small nod, blinks"},
-   {"start": 2.4, "end": 5.6, "line": "= voiceover", "caption": "= headline", "meme": null, "keep_rendered": true}
+   {"start": 2.6, "end": 5.8, "talking": false, "heard": true, "line": "= voiceover", "caption": "= headline", "meme": null, "keep_rendered": true}
   ]
  }
 }

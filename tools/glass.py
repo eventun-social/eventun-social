@@ -20,7 +20,9 @@ HIST = os.path.join(ROOT, "content", "content_history.json")
 BG = dict(midnight=("#0F172A", "#F8FAFC", "#818CF8"), snow=("#F8FAFC", "#0F172A", "#6366F1"), indigo=("#6366F1", "#FFFFFF", "#FACC15"),
           coral=("#FF4D6D", "#FFFFFF", "#0F172A"), mint=("#34D399", "#0F172A", "#FFFFFF"), gold=("#FACC15", "#0F172A", "#6366F1"))
 LOGO = "file://" + os.path.join(ROOT, "assets", "logo.png")
-REEL_TIME, STORY_TIMES = "18:00", ["12:15", "20:00"]   # Europe/Berlin, every day; 1 reel + 2 stories, no photo (owner, 2026-12-29)
+REEL_TIME, REEL_DUE, STORY_TIMES = "18:00", "17:50", ["12:15", "20:00"]   # Europe/Berlin, every day; 1 reel + 2 stories, no photo (owner, 2026-12-29). REEL_DUE = time in Buffer, which publishes some minutes late
+FRAMINGS = ("selfie", "table", "side")   # talking scenes: large selfie, phone standing on something (waist-up), filmed by a friend from the side
+ENGINES = ("todernst", "gegner", "status", "falsche-logik", "bild-luege", "falscher-rahmen", "gestaendnis", "ragebait", "antiklimax", "vier-toene")   # joke engines, see HUMOR.md
 
 STICKERS = os.path.join(ROOT, "assets", "stickers")
 CAST = {"Mia": "headset", "Ben": "cowboy", "Ali": "zwinker", "Jule": "cool-blau"}  # example names keep one face
@@ -307,15 +309,16 @@ def mix(date):
     """Prints the script for an eleven_sandbox node ($CLIP = pushed reel, $VOICE = speech node, output out.mp4). See README "Voice".
     reel.voice_cuts = [[from, to, at], ...]: seconds in the voice file -> second in the reel, one entry per sentence.
     reel.voice_speed (optional, e.g. 1.1): plays every cut that much faster (atempo), so a cut lasts (to - from) / speed in the reel."""
-    r = load(date)["reel"]; cuts = r["voice_cuts"]; total = r["scenes"][-1]["end"]; end = 0; sp = r.get("voice_speed", 1)
+    d = load(date); r = d["reel"]; cuts = r["voice_cuts"]; total = r["scenes"][-1]["end"]; end = 0; sp = r.get("voice_speed", 1)
     for a, b, t in cuts:
         if t < end - 0.01 or b <= a or t + (b - a) / sp > total + 0.01: raise SystemExit(f"voice cut {[a, b, t]} overlaps or runs past the end")
         end = t + (b - a) / sp
-    n = len(cuts)
+    n = len(cuts); heard = [(s["start"], s["end"]) for s in d.get("ai_reel", {}).get("scenes", []) if s.get("heard")]
+    box = ",highpass=f=450,highpass=f=450,lowpass=f=2800,lowpass=f=2800,volume=1.6"   # lines of an object sound like a small loudspeaker
     f = f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit={n}" + "".join(f"[i{k}]" for k in range(n)) + ";"
     for k, (a, b, t) in enumerate(cuts):
-        d = (b - a) / sp; tempo = f",atempo={sp}" if sp != 1 else ""
-        f += f"[i{k}]atrim={a}:{b},asetpts=PTS-STARTPTS{tempo},afade=t=in:d=0.02,afade=t=out:st={d-0.04:.3f}:d=0.04,adelay={int(t*1000)}:all=1[v{k}];"
+        dur = (b - a) / sp; tempo = f",atempo={sp}" if sp != 1 else ""
+        f += f"[i{k}]atrim={a}:{b},asetpts=PTS-STARTPTS{tempo}{box if any(x - .01 <= t < y - .01 for x, y in heard) else ''},afade=t=in:d=0.02,afade=t=out:st={dur-0.04:.3f}:d=0.04,adelay={int(t*1000)}:all=1[v{k}];"
     f += "".join(f"[v{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,dynaudnorm=f=200:g=5:m=8:p=0.9,loudnorm=I=-15:TP=-1.5,aresample=44100,apad=whole_dur={total},asplit=2[vo][key];"
     f += ("[0:a]volume=0.6[m];[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=350[d];"  # music dips under the voice, comes back in the gaps
           "[d][vo]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]")
@@ -327,7 +330,7 @@ def md(date):
     clean = lambda t: re.sub(r"</?i>", "", (t or "").replace("|", " "))
     car = d["carousel"]; name = "photo" if "photo" in d else "carousel"
     out = [f"# Eventun {date}", "## Metadaten", table(["key", "value"], [(k, v) for k, v in d["metadata"].items()]),
-           "## Reel" if car else f"## Reel ({REEL_TIME})", table(["Zeit", "Text", "Voiceover"], [(f'{s["start"]}-{s["end"]} s', clean(s.get("headline")), s.get("voiceover", "")) for s in d["reel"]["scenes"]])]
+           "## Reel" if car else f"## Reel ({REEL_TIME}, in Buffer {REEL_DUE})", table(["Zeit", "Text", "Voiceover"], [(f'{s["start"]}-{s["end"]} s', clean(s.get("headline")), s.get("voiceover", "")) for s in d["reel"]["scenes"]])]
     if car: out += ["## Foto" if name == "photo" else "## Carousel", table(["Slide", "Text", "Zusatz"], [(i + 1, clean(c.get("headline")), c.get("sub", "")) for i, c in enumerate(car)])]
     out += ["## Stories", table(["Nr", "Zeit", "Text", "Zusatz"], [(i + 1, c["time"], clean(c.get("headline") or " / ".join(clean(x.get("headline")) for x in c["scenes"])), c.get("sub", "")) for i, c in enumerate(d["stories"])]),
             "## Captions"]
@@ -337,6 +340,7 @@ def md(date):
 
 def words(s): return re.findall(r"[a-zäöüß0-9]+", re.sub(r"<[^>]+>|\|", " ", (s or "").lower()))
 
+WORN = ["studien zeigen", "studie zeigt", "quelle: ich", "emotional verletzt"]
 BANNED = ["markier", "schick das", "schick es", "schickt das", "send this", "leite das", "an die person", "1 tap", "1-tap", "ein tap", "ein klick", "mit einem tipp"]
 
 def hooks(d):
@@ -359,13 +363,44 @@ def check_ai(d):
         return ["ai_reel.scenes must have the same start and end times as reel.scenes"]
     for i, (s, r) in enumerate(zip(a["scenes"], sc)):
         if s.get("line") != r.get("voiceover"): err.append(f"ai_reel scene {i}: line differs from the voiceover")
+        if not isinstance(s.get("talking"), bool): err.append(f"ai_reel scene {i}: \"talking\" must be true (the mouth of the main person is visible and speaks) or false")
+        if s.get("talking"):
+            line = s.get("line") or ""
+            if re.search(r"\[[^\]]*(flüster|schrei|brüll|kreisch|lacht|kicher|wein|sing)", line) or re.search(r"(?i)\b(ha(ha)*|boah|ähm?|uff|hm+)\b", line): err.append(f"ai_reel scene {i}: no whispering, shouting, laughing, crying or sound words while the mouth is visible")
+            if s.get("heard"): err.append(f"ai_reel scene {i}: \"heard\" is for objects, not for a talking mouth")
+            if s.get("framing") not in FRAMINGS: err.append(f"ai_reel scene {i}: framing must be one of {', '.join(FRAMINGS)}")
+            if s["end"] - s["start"] < 2.49: err.append(f"ai_reel scene {i}: a talking scene lasts 2.5 to 3.5 s")
         if s.get("keep_rendered"): continue
         if r.get("mock"): err.append(f"ai_reel scene {i}: the product mockup needs keep_rendered: true")
         if not s.get("image_prompt") or not s.get("motion_prompt"): err.append(f"ai_reel scene {i}: image_prompt and motion_prompt are needed"); continue
         p = re.sub(r"\b(no|not|not an?|without)\s+(cartoons?|3d|illustrations?|children|kids)\b", " ", (s["image_prompt"] + " " + s["motion_prompt"]).lower())
         for w in sorted(set(re.findall(r"\b(cartoon\w*|pixar\w*|3d|anime|illustration|child|children|kids?|teen\w*)\b", p))): err.append(f"ai_reel scene {i}: \"{w}\" (only realistic, invented adults)")
+        for w in sorted(set(re.findall(r"\b(beautiful|cinematic|warm light|fairy lights|golden hour)\b", p))): err.append(f"ai_reel scene {i}: \"{w}\" looks like advertising, not like a phone video")
         for y in re.findall(r"(\d+)[- ]years?[- ]old", p):
             if not 20 <= int(y) <= 60: err.append(f"ai_reel scene {i}: people must be 20 to 60 years old, not {y}")
+    talk = sum(s.get("talking") is True for s in a["scenes"])
+    if talk > 5 or len(sc) - talk < 5: err.append(f"{talk} of {len(sc)} scenes show a talking mouth: at most 5, and at least 5 without one")
+    fr = [s.get("framing") for s in a["scenes"] if s.get("talking")]
+    if any(x == y for x, y in zip(fr, fr[1:])): err.append(f"two talking scenes after each other have the same framing: {fr}")
+    return err
+
+def check_humour(d):
+    """HUMOR.md: few words with room for the punchline, the app only once and late, a joke that can be named."""
+    m = d["metadata"]; sc = d["reel"]["scenes"]; err = []
+    spoken = [re.findall(r"[^\W\d_]+|\d+", re.sub(r"\[[^\]]*\]", " ", s.get("voiceover") or "")) for s in sc]; n = sum(map(len, spoken))
+    if not 60 <= n <= 80: err.append(f"{n} spoken words: 60 to 80, otherwise there is no time for the punchlines")
+    if not 11 <= len(sc) <= 15: err.append(f"{len(sc)} scenes: 11 to 15")
+    for i, w in enumerate(spoken):
+        if len(w) > 11: err.append(f"scene {i}: {len(w)} words, at most 11")
+    if len(spoken[0]) > 9: err.append("the first line has at most 9 words")
+    if d["reel"].get("voice_speed", 1) > 1.1: err.append("voice_speed at most 1.1: shorten the script instead")
+    app = [i for i, w in enumerate(spoken) for x in w if x.lower() == "eventun"]
+    if len(app) > 1 or app and app[0] < len(sc) - 4: err.append("EVENTUN is said once, in the last 4 scenes")
+    e = m.get("engines") or []
+    if len(set(e)) != 2 or set(e) - set(ENGINES): err.append(f"metadata.engines: two different ones of {', '.join(ENGINES)}")
+    for k in ("joke", "quote"):
+        if not m.get(k): err.append(f"metadata.{k} is missing (HUMOR.md, step 5)")
+    if any(x in json.dumps(d, ensure_ascii=False).lower() for x in WORN): err.append(f"worn-out phrase, one of: {', '.join(WORN)}")
     return err
 
 def check(date):
@@ -378,7 +413,8 @@ def check(date):
     if d["carousel"] or set(d["captions"]) != {"reel"}: err.append("no photo and no carousel any more: remove \"photo\" and captions.photo")
     if [c.get("time") for c in d["stories"]] != STORY_TIMES: err.append(f"exactly 2 stories, in this order: {STORY_TIMES}")
     if re.search(r"\b18[:.]30\b|halb sieben", json.dumps(d, ensure_ascii=False).lower()): err.append(f"the old reel time 18:30 is written somewhere: the reel is at {REEL_TIME}")
-    err += check_ai(d)
+    if "17:50" in json.dumps([sc, d["stories"], d["captions"]], ensure_ascii=False): err.append(f"texts say {REEL_TIME}, 17:50 is only the time in Buffer")
+    err += check_ai(d) + check_humour(d)
     if sum(map(has_avatar, d["stories"] + sc)) > 1: err.append("avatar on at most one story or reel scene per day")
     if has_avatar(sc[0]): err.append("no avatar on the reel cover")
     for label, items in (("stories", d["stories"]), ("reel", sc)):
@@ -400,6 +436,7 @@ def check(date):
     for h in history():
         gone = abs((datetime.date.fromisoformat(date) - datetime.date.fromisoformat(h["date"])).days)
         for m in set(ms) & set(h.get("music", [])) if 0 < gone <= 3 else (): err.append(f"music style {m} already used on {h['date']}")
+        if gone == 1 and set(h.get("engines") or []) == set(d["metadata"].get("engines") or [0]): err.append("same joke engines as " + h["date"])
         if gone == 1 and d["metadata"].get("voice") and d["metadata"]["voice"] == h.get("voice"): err.append("same voice as " + h["date"])
         ago = (datetime.date.fromisoformat(date) - datetime.date.fromisoformat(h["date"])).days
         old = h.get("covers")
@@ -425,7 +462,7 @@ def check(date):
 def log(date, status="scheduled"):
     d = load(date); m = d["metadata"]
     rows = [h for h in history() if h["date"] != date]
-    rows.append(dict(date=date, status=status, topic=m["topic"], angle=m["angle"], pillar=m["pillar"], goal=m["primary_goal"], format="+".join((["photo" if "photo" in d else "carousel"] if d["carousel"] else []) + ["reel", f"{len(d['stories'])} stories"]), hooks=hooks(d), covers=covers(d), music=tracks(d), voice=m.get("voice")))
+    rows.append(dict(date=date, status=status, topic=m["topic"], angle=m["angle"], pillar=m["pillar"], goal=m["primary_goal"], format="+".join((["photo" if "photo" in d else "carousel"] if d["carousel"] else []) + ["reel", f"{len(d['stories'])} stories"]), hooks=hooks(d), covers=covers(d), music=tracks(d), voice=m.get("voice"), **({"engines": m["engines"]} if m.get("engines") else {})))
     json.dump(sorted(rows, key=lambda h: h["date"]), open(HIST, "w"), ensure_ascii=False, indent=1); print("history:", len(rows))
 
 if __name__ == "__main__":

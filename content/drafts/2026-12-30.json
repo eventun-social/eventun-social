@@ -199,7 +199,7 @@
     "emoji": "🥺",
     "headline": "Nehmt ihr <i>auch Baguette?</i>",
     "start": 29.6,
-    "end": 32.0
+    "end": 32.1
    },
    {
     "voiceover": "[Sprechanlage] Ja. Guten Rutsch.",
@@ -208,7 +208,7 @@
     "headline": "Ja. <i>Guten Rutsch.</i>",
     "meme": "Baguette: drin. Tobi: nicht.",
     "meme_y": 0.2,
-    "start": 32.0,
+    "start": 32.1,
     "end": 34.5
    }
   ],
@@ -272,7 +272,7 @@
     "line": "[trocken, ernst] Die lassen mich nicht rein. Wegen Baguette.",
     "caption": "Kein Einlass. <i>Wegen Baguette.</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: large selfie close-up of the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, thinning light brown hair, dark circles under the eyes, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, face large and near, both eyes to the camera, mouth free, lips closed, dry serious expression, the end of one baguette sticks up at the lower edge of the picture, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: large selfie close-up of the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, high receding hairline, thinning light brown hair, small grey eyes with dark circles under them, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, face large and near, both eyes to the camera, mouth free, lips closed, dry serious expression, the end of one baguette sticks up at the lower edge of the picture, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "says one calm sentence with a completely serious face, blinks, head almost still"
    },
    {
@@ -283,7 +283,7 @@
     "line": "[blecherne Sprechanlage, gelangweilt] Name. Und was bringst du mit?",
     "caption": "Name. <i>Und was bringst du?</i>",
     "meme": "*Einlasskontrolle*",
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: close-up of a plain silver door intercom with a round speaker grille, one small glowing orange light and blank buttons on a slightly dirty light plaster wall, grey winter daylight, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, flat boring daylight, ordinary slightly worn surroundings, vertical 9:16: close-up of a plain silver door intercom with a round speaker grille, one small glowing orange light and blank buttons on a slightly dirty light plaster wall, grey winter daylight, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "the orange light flickers softly, a few snowflakes fall past, the camera is almost still"
    },
    {
@@ -294,7 +294,7 @@
     "line": "[stolz] Tobi. Ich hab ein Baguette dabei.",
     "caption": "Tobi. <i>Ein Baguette.</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: filmed by a phone that stands on a low wall, waist-up, about 1.5 m away: the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, thinning light brown hair, dark circles under the eyes, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, he looks into the camera, mouth free, lips closed, dry serious expression, he holds one baguette upright in one hand like a sword at rest, the other arm hangs down, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: filmed by a phone that stands on a low wall, waist-up, about 1.5 m away: the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, high receding hairline, thinning light brown hair, small grey eyes with dark circles under them, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, he looks into the camera, mouth free, lips closed, dry serious expression, he holds one baguette upright in one hand like a sword at rest, the other arm hangs down, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "says one calm sentence with a completely serious face, blinks, head almost still, stands very upright and proud"
    },
    {
@@ -305,7 +305,7 @@
     "line": "[blecherne Sprechanlage] Davon haben wir elf.",
     "caption": "Davon haben <i>wir elf.</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: a 45-year-old woman with a short grey bob, round glasses and a plain lavender sweater sits silently at a kitchen table that is completely covered with eleven baguettes, in an ordinary, slightly messy kitchen, daylight from the window, one paper streamer on the lamp, she stares at the camera with an empty look, both hands lie flat on the table, lips closed, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: a 45-year-old woman with a short grey bob, round glasses and a plain lavender sweater sits silently at a kitchen table that is completely covered with eleven baguettes, in an ordinary, slightly messy kitchen, daylight from the window, one paper streamer on the lamp, she stares at the camera with an empty look, both hands lie flat on the table, lips closed, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "she sits completely still and blinks once, one baguette slowly rolls towards the edge of the table, her lips stay closed"
    },
    {
@@ -316,7 +316,7 @@
     "line": "[beleidigt] Ja, aber meins ist mit Körnern.",
     "caption": "Meins ist <i>mit Körnern.</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: filmed by a friend from the side, half-close: the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, thinning light brown hair, dark circles under the eyes, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, he looks at the plain silver intercom next to the door, mouth free, lips closed, dry serious expression, one baguette is tucked under his arm, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: filmed by a friend from the side, half-close: the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, high receding hairline, thinning light brown hair, small grey eyes with dark circles under them, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, he looks at the plain silver intercom next to the door, mouth free, lips closed, dry serious expression, one baguette is tucked under his arm, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "says one calm sentence with a completely serious face, blinks, head almost still, raises one eyebrow"
    },
    {
@@ -327,7 +327,7 @@
     "line": "[Sprechanlage, notiert mit] Elf. Und eins mit Körnern.",
     "caption": "Elf. <i>Und eins mit Körnern.</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: extreme close-up of one single baguette covered with far too many seeds, it leans alone against a light blue door in the snow, grey winter daylight, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, flat boring daylight, ordinary slightly worn surroundings, vertical 9:16: extreme close-up of one single baguette covered with far too many seeds, it leans alone against a light blue door in the snow, grey winter daylight, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "a few seeds trickle down from the baguette into the snow, nothing else moves"
    },
    {
@@ -338,7 +338,7 @@
     "line": "[rechtfertigt sich, ruhig] Letztes Jahr hab ich sogar Eiswürfel gebracht.",
     "caption": "Letztes Jahr: <i>Eiswürfel.</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: large selfie close-up of the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, thinning light brown hair, dark circles under the eyes, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, face large and near, both eyes to the camera, mouth free, lips closed, dry serious expression, chin slightly raised, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: large selfie close-up of the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, high receding hairline, thinning light brown hair, small grey eyes with dark circles under them, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, face large and near, both eyes to the camera, mouth free, lips closed, dry serious expression, chin slightly raised, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "says one calm sentence with a completely serious face, blinks, head almost still"
    },
    {
@@ -349,7 +349,7 @@
     "line": "[Sprechanlage, trocken] Auf den Balkon. Bei minus acht Grad.",
     "caption": "Bei <i>minus acht Grad.</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: close-up of a clear plastic bag full of ice cubes that stands alone in deep snow, long icicles hang above it, grey winter daylight, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, flat boring daylight, ordinary slightly worn surroundings, vertical 9:16: close-up of a clear plastic bag full of ice cubes that stands alone in deep snow, long icicles hang above it, grey winter daylight, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "snow falls on the bag of ice cubes, nothing else moves"
    },
    {
@@ -359,7 +359,7 @@
     "line": "[ernst] Und wer hat Stimmung gemacht?",
     "caption": "Wer hat <i>Stimmung gemacht?</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: from behind, only the back of the head and the shoulders: the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, thinning light brown hair, dark circles under the eyes, plain mustard yellow winter jacket, no hat, no glasses, he stands very close to the plain silver intercom, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, his face is not visible, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: from behind, only the back of the head and the shoulders: the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, high receding hairline, thinning light brown hair, small grey eyes with dark circles under them, plain mustard yellow winter jacket, no hat, no glasses, he stands very close to the plain silver intercom, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, his face is not visible, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "he leans a few centimetres closer to the intercom, his face stays invisible"
    },
    {
@@ -370,7 +370,7 @@
     "line": "[Sprechanlage, ohne Pause] Der Raclettegrill.",
     "caption": "Der <i>Raclettegrill.</i>",
     "meme": "*Applaus*",
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: a raclette grill with a tiny paper party hat stands in the middle of a kitchen table, behind it two adults, a man with a red beard and a grey sweater and a woman with long brown hair and an orange cardigan, look at the grill full of love, in an ordinary, slightly messy kitchen, daylight from the window, one paper streamer on the lamp, hands under the table, lips closed, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: a raclette grill with a tiny paper party hat stands in the middle of a kitchen table, behind it two adults, a man with a red beard and a grey sweater and a woman with long brown hair and an orange cardigan, look at the grill full of love, in an ordinary, slightly messy kitchen, daylight from the window, one paper streamer on the lamp, hands under the table, lips closed, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "both slowly tilt their heads and look at the grill, nobody speaks, lips closed"
    },
    {
@@ -381,7 +381,7 @@
     "line": "[Sprechanlage, müde] Und die hinter dir?",
     "caption": "Und die <i>hinter dir?</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: three adults stand in a neat queue on a snowy pavement and look silently at the camera: a tall woman with red curls and a white coat, a man with a black beard and a blue parka, a woman with grey braids and a pink coat, each holds one baguette upright in one hand, the other hand hangs down, lips closed, grey winter daylight, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: three adults stand in a neat queue on a snowy pavement and look silently at the camera: a tall woman with red curls and a white coat, a man with a black beard and a blue parka, a woman with grey braids and a pink coat, each holds one baguette upright in one hand, the other hand hangs down, lips closed, grey winter daylight, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "the three stand completely still, only the snow falls, one of them blinks"
    },
    {
@@ -397,24 +397,24 @@
    },
    {
     "start": 29.6,
-    "end": 32.0,
+    "end": 32.1,
     "talking": true,
     "framing": "table",
     "line": "[todernst, nach kurzer Pause] Nehmt ihr auch Baguette?",
     "caption": "Nehmt ihr <i>auch Baguette?</i>",
     "meme": null,
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: filmed by a phone that stands on a low wall, waist-up, about 1.5 m away: the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, thinning light brown hair, dark circles under the eyes, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, he looks into the camera, mouth free, lips closed, dry serious expression, he holds the baguette with both hands in front of his belly, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: filmed by a phone that stands on a low wall, waist-up, about 1.5 m away: the same ordinary, not handsome 39-year-old man in every shot: long narrow face, slightly crooked nose, high receding hairline, thinning light brown hair, small grey eyes with dark circles under them, plain mustard yellow winter jacket, no hat, no glasses, outside the plain light blue front door of an ordinary, slightly worn German apartment house, grey winter afternoon daylight, a little snow on the ground, he looks into the camera, mouth free, lips closed, dry serious expression, he holds the baguette with both hands in front of his belly, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "waits a moment, then says one calm sentence with a completely serious face, blinks, head almost still"
    },
    {
-    "start": 32.0,
+    "start": 32.1,
     "end": 34.5,
     "talking": false,
     "heard": true,
     "line": "[Sprechanlage] Ja. Guten Rutsch.",
     "caption": "Ja. <i>Guten Rutsch.</i>",
     "meme": "Baguette: drin. Tobi: nicht.",
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: close-up of a closed light blue front door with a silver letter slot, one baguette sticks halfway in the letter slot, grey winter daylight, a little snow, no readable text, no letters, no logos, nothing green",
+    "image_prompt": "raw unedited iPhone video frame, flat boring daylight, ordinary slightly worn surroundings, vertical 9:16: close-up of a closed light blue front door with a silver letter slot, one baguette sticks halfway in the letter slot, grey winter daylight, a little snow, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "the baguette slides slowly and steadily through the letter slot into the house until it is gone, the door stays closed"
    }
   ]

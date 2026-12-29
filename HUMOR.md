@@ -24,7 +24,7 @@ Read this before every script. It wins over the README where the two differ on j
 
 ## Numbers (`glass.py check` enforces them)
 - **60 to 80 spoken words**, 11 to 15 scenes, 30 to 35 s, voice speed at most 1.1, never more than 11 words in a scene. A silent look is a scene too.
-- **At most 5 scenes with a talking face** (`"talking": true` in ai_reel), each with one complete calm sentence of 4 to 10 words, no snippets. No whispering, shouting, laughing, crying, singing and no sounds like "äh" or "boah" while the mouth is visible. The framing changes from one talking scene to the next. The main person may also talk while seen from behind.
+- **At most 5 scenes with a talking face** (`"talking": true` in ai_reel), each 2.5 to 3.5 s long with one complete calm sentence of 4 to 10 words, no snippets. No whispering, shouting, laughing, crying, singing and no sounds like "äh" or "boah" while the mouth is visible. The framing changes from one talking scene to the next. The main person may also talk while seen from behind.
 - First line: at most 9 words, about 2 seconds, dry face, already inside the disaster, with a question in the viewer's head ("Why?"). The second joke comes before second 5.
 - EVENTUN is said once, in the last 4 scenes, in at most 10 words, and it **is** a joke or sets up the punchline ("Laut EVENTUN schuldest du Mia sechzehn Euro." "Nehmt ihr auch Baguette?"). Never an explanation of the app.
 - Slang: 0 to 3 words in the whole reel, where it is funny because it does not fit (a caretaker says "Digga"). Check the words of the year with one search now and then, they age fast.

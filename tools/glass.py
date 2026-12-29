@@ -369,11 +369,13 @@ def check_ai(d):
             if re.search(r"\[[^\]]*(flüster|schrei|brüll|kreisch|lacht|kicher|wein|sing)", line) or re.search(r"(?i)\b(ha(ha)*|boah|ähm?|uff|hm+)\b", line): err.append(f"ai_reel scene {i}: no whispering, shouting, laughing, crying or sound words while the mouth is visible")
             if s.get("heard"): err.append(f"ai_reel scene {i}: \"heard\" is for objects, not for a talking mouth")
             if s.get("framing") not in FRAMINGS: err.append(f"ai_reel scene {i}: framing must be one of {', '.join(FRAMINGS)}")
+            if s["end"] - s["start"] < 2.49: err.append(f"ai_reel scene {i}: a talking scene lasts 2.5 to 3.5 s")
         if s.get("keep_rendered"): continue
         if r.get("mock"): err.append(f"ai_reel scene {i}: the product mockup needs keep_rendered: true")
         if not s.get("image_prompt") or not s.get("motion_prompt"): err.append(f"ai_reel scene {i}: image_prompt and motion_prompt are needed"); continue
         p = re.sub(r"\b(no|not|not an?|without)\s+(cartoons?|3d|illustrations?|children|kids)\b", " ", (s["image_prompt"] + " " + s["motion_prompt"]).lower())
         for w in sorted(set(re.findall(r"\b(cartoon\w*|pixar\w*|3d|anime|illustration|child|children|kids?|teen\w*)\b", p))): err.append(f"ai_reel scene {i}: \"{w}\" (only realistic, invented adults)")
+        for w in sorted(set(re.findall(r"\b(beautiful|cinematic|warm light|fairy lights|golden hour)\b", p))): err.append(f"ai_reel scene {i}: \"{w}\" looks like advertising, not like a phone video")
         for y in re.findall(r"(\d+)[- ]years?[- ]old", p):
             if not 20 <= int(y) <= 60: err.append(f"ai_reel scene {i}: people must be 20 to 60 years old, not {y}")
     talk = sum(s.get("talking") is True for s in a["scenes"])

@@ -26,12 +26,12 @@ The reel is an **AI reel with realistic, natural people in smartphone-video styl
 - **People:** only invented adults, 20 to 60 years old, who resemble no real or known person. No children. The AI people are sketch characters, never presented as real users or customers.
 - **Same main person in every scene**, described with the same words each time. Only this person speaks. Others react silently and funny (chewing, staring, sneaking away). Talking objects are only heard: show a close-up of the object, no face on it.
 - **Reel 30 to 35 s, scenes 2 to 3.5 s**, 9:16. Change the framing from scene to scene (close-up, half-close, silent reaction of a second person, detail of an object).
-- **Lips and teeth must look natural (owner, 2026-12-29):** every scene of `ai_reel` says `"talking": true` (the main person's mouth is visible and speaks) or `false`. At most 5 talking scenes, at least 5 without a mouth. A talking scene is one complete calm sentence of 4 to 10 words, lips closed at the start, nothing in front of the mouth, no whispering, shouting, laughing, crying or sounds like "äh".
+- **Lips and teeth must look natural (owner, 2026-12-29):** every scene of `ai_reel` says `"talking": true` (the main person's mouth is visible and speaks) or `false`. At most 5 talking scenes, at least 5 without a mouth. A talking scene lasts 2.5 to 3.5 s (a longer sentence runs on over a scene without a mouth) and is one complete calm sentence of 4 to 10 words, lips closed at the start, nothing in front of the mouth, no whispering, shouting, laughing, crying or sounds like "äh".
 - **Not the same selfie again and again:** a talking scene has a `"framing"`: `selfie` (large face), `table` (phone stands on something, person waist-up, 1.5 m away) or `side` (filmed by a friend from the side). Two talking scenes that follow each other never have the same one, and the image prompt says it too.
-- **An ordinary face:** main person 28 to 55, not handsome, no model look: face shape, nose, hair, one imperfection, one plain garment. A different person every day, no Santa hat.
+- **An ordinary face:** main person 28 to 55, not handsome, no model look: face shape, nose, hairline, eyes, one imperfection, one plain garment. A different person every day, no Santa hat.
 - **What the video model can do:** one person, one simple action, one object per scene, at most 3 people. Bad: exact hand work, handing things over, liquids, walking towards the camera, readable text. One or two everyday, slightly messy places per reel, daylight rather than fairy lights.
 - **`"heard": true`** marks a line that comes from an object (intercom, phone, loudspeaker). `glass.py mix` makes exactly these lines sound like a small loudspeaker; the 03:30 step should do the same.
-- **`image_prompt` (English):** "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16", everyday places (WG kitchen, hallway, supermarket, car, balcony). No readable text (receipts, phones, letters from behind or blurred; captions are added afterwards), no logos or brand marks, no celebrity or politician likeness, never dark/olive green, festive until 31.12.
+- **`image_prompt` (English):** "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16", never "beautiful", "cinematic", "warm light" or fairy lights, everyday places (WG kitchen, hallway, supermarket, car, balcony). No readable text (receipts, phones, letters from behind or blurred; captions are added afterwards), no logos or brand marks, no celebrity or politician likeness, never dark/olive green, winter until 31.12. (snow, jacket).
 - **`motion_prompt` (English):** small natural movements of head, eyes, shoulders and hands, dry relaxed acting, no stiff arms, no big gestures.
 - **Product scenes stay rendered:** the EVENTUN mockup scene (`keep_rendered`) is cut from the fallback reel, never AI-generated, so numbers and UI stay exact.
 - If the quota runs out or the quality fails, the code-rendered fallback stays, unless the 03:30 step's own rules say to wait. Never schedule an old cartoon video.
@@ -116,8 +116,8 @@ Structure of content/daily/DATE.json (shortened: a real reel has 11 to 15 scenes
  "reel": {
   "music": "funk",
   "scenes": [
-   {"voiceover": "...", "bg": "gold", "emoji": "📦", "headline": "Max. 7 <i>Wörter.</i>", "meme": "...", "start": 0.0, "end": 2.4},
-   {"voiceover": "...", "bg": "indigo", "mock": {"title": "...", "total": "...", "rows": [["Lea → Kai", "12,00 €"]]}, "headline": "...", "start": 2.4, "end": 5.6}
+   {"voiceover": "...", "bg": "gold", "emoji": "📦", "headline": "Max. 7 <i>Wörter.</i>", "meme": "...", "start": 0.0, "end": 2.6},
+   {"voiceover": "...", "bg": "indigo", "mock": {"title": "...", "total": "...", "rows": [["Lea → Kai", "12,00 €"]]}, "headline": "...", "start": 2.6, "end": 5.8}
   ],
   "voice_cuts": [[0.14, 1.44, 0.0]],
   "voice_speed": 1.0
@@ -133,10 +133,10 @@ Structure of content/daily/DATE.json (shortened: a real reel has 11 to 15 scenes
   "fallback_reel": "reels/2026-12-30-reel.mp4",
   "buffer_reel_post": "ID of the reel post (17:50), after scheduling",
   "scenes": [
-   {"start": 0.0, "end": 2.4, "talking": true, "framing": "selfie", "line": "= voiceover", "caption": "= headline", "meme": "...",
-    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: large selfie of an ordinary 41-year-old woman, round face, broad nose, short straight black hair, slightly crooked glasses, plain coral sweater ...",
+   {"start": 0.0, "end": 2.6, "talking": true, "framing": "selfie", "line": "= voiceover", "caption": "= headline", "meme": "...",
+    "image_prompt": "raw unedited iPhone video frame, visible pores, uneven skin tone, flat boring daylight, ordinary mess in the background, vertical 9:16: large selfie of an ordinary 41-year-old woman, round face, broad nose, short straight black hair, slightly crooked glasses, plain coral sweater ...",
     "motion_prompt": "talks calmly to the camera, small nod, blinks"},
-   {"start": 2.4, "end": 5.6, "talking": false, "heard": true, "line": "= voiceover", "caption": "= headline", "meme": null, "keep_rendered": true}
+   {"start": 2.6, "end": 5.8, "talking": false, "heard": true, "line": "= voiceover", "caption": "= headline", "meme": null, "keep_rendered": true}
   ]
  }
 }

@@ -1,0 +1,409 @@
+{
+ "metadata": {
+  "date": "2026-12-30",
+  "pillar": "Day 4: Group/Bill Humour",
+  "primary_goal": "Comments",
+  "language": "de",
+  "topic": "Silvester-Party: Alle bringen nur Baguette mit",
+  "angle": "Die Sprechanlage macht Grenzkontrolle: Tobi kommt mit dem zwölften Baguette nicht rein und will damit auch seinen Anteil bezahlen",
+  "theme": "Silvester, Winter, absurde Alltagskomik",
+  "joke": "Tobi kommt nicht auf die Silvesterparty, weil er das zwölfte Baguette bringt, am Ende darf nur das Baguette rein.",
+  "engines": [
+   "gegner",
+   "falscher-rahmen"
+  ],
+  "quote": "Nehmt ihr auch Baguette?",
+  "voice": "OFFEN: trockene, ruhige Männerstimme um die 30, nicht Kalle"
+ },
+ "reel": {
+  "music": "funk",
+  "scenes": [
+   {
+    "voiceover": "[trocken, ernst] Die lassen mich nicht rein. Wegen Baguette.",
+    "bg": "gold",
+    "emoji": "🥖",
+    "headline": "Kein Einlass. <i>Wegen Baguette.</i>",
+    "start": 0.0,
+    "end": 2.7
+   },
+   {
+    "voiceover": "[blecherne Sprechanlage, gelangweilt] Name. Und was bringst du mit?",
+    "bg": "midnight",
+    "emoji": "🛂",
+    "headline": "Name. <i>Und was bringst du?</i>",
+    "meme": "*Einlasskontrolle*",
+    "meme_y": 0.2,
+    "start": 2.7,
+    "end": 5.3
+   },
+   {
+    "voiceover": "[stolz] Tobi. Ein Baguette.",
+    "bg": "coral",
+    "emoji": "😌",
+    "headline": "Tobi. <i>Ein Baguette.</i>",
+    "start": 5.3,
+    "end": 7.4
+   },
+   {
+    "voiceover": "[blecherne Sprechanlage] Davon haben wir elf.",
+    "bg": "indigo",
+    "art": {
+     "type": "bignum",
+     "value": "11",
+     "size": 320,
+     "label": "Baguettes. Null Käse."
+    },
+    "headline": "Davon haben <i>wir elf.</i>",
+    "start": 7.4,
+    "end": 9.6
+   },
+   {
+    "voiceover": "[beleidigt, leise] Meins ist mit Körnern.",
+    "bg": "mint",
+    "emoji": "🌾",
+    "headline": "Meins ist <i>mit Körnern.</i>",
+    "start": 9.6,
+    "end": 11.6
+   },
+   {
+    "voiceover": "[Sprechanlage, notiert mit] Elf. Und eins mit Körnern.",
+    "bg": "snow",
+    "art": {
+     "type": "checklist",
+     "items": [
+      [
+       "Baguettes: elf",
+       true
+      ],
+      [
+       "mit Körnern: eins",
+       true
+      ],
+      [
+       "Käse",
+       false
+      ],
+      [
+       "irgendwas anderes",
+       false
+      ]
+     ]
+    },
+    "headline": "Elf. <i>Und eins mit Körnern.</i>",
+    "start": 11.6,
+    "end": 13.9
+   },
+   {
+    "voiceover": "[rechtfertigt sich] Letztes Jahr hab ich sogar Eiswürfel gebracht.",
+    "bg": "indigo",
+    "emoji": "🧊",
+    "headline": "Letztes Jahr: <i>Eiswürfel.</i>",
+    "start": 13.9,
+    "end": 16.6
+   },
+   {
+    "voiceover": "[Sprechanlage, trocken] Auf den Balkon. Bei minus acht Grad.",
+    "bg": "midnight",
+    "art": {
+     "type": "notify",
+     "clock": "−8°",
+     "items": [
+      [
+       "Balkon",
+       "1 Beutel Eiswürfel wurde geliefert."
+      ]
+     ]
+    },
+    "headline": "Bei <i>minus acht Grad.</i>",
+    "start": 16.6,
+    "end": 19.3
+   },
+   {
+    "voiceover": "[ernst] Und wer hat Stimmung gemacht?",
+    "bg": "coral",
+    "emoji": "🕺",
+    "headline": "Wer hat <i>Stimmung gemacht?</i>",
+    "start": 19.3,
+    "end": 21.4
+   },
+   {
+    "voiceover": "[Sprechanlage, ohne Pause] Der Raclettegrill.",
+    "bg": "gold",
+    "emoji": "🧀",
+    "headline": "Der <i>Raclettegrill.</i>",
+    "meme": "*Applaus*",
+    "meme_y": 0.2,
+    "start": 21.4,
+    "end": 23.5
+   },
+   {
+    "voiceover": "[Sprechanlage, müde] Und die hinter dir?",
+    "bg": "mint",
+    "art": {
+     "type": "types",
+     "items": [
+      [
+       "🥖",
+       "Lea",
+       "„selbst gekauft“"
+      ],
+      [
+       "🥖",
+       "Ben",
+       "„mit Butter“"
+      ],
+      [
+       "🥖",
+       "Cem",
+       "„ist warm“"
+      ],
+      [
+       "🥖",
+       "Ida",
+       "„ist glutenfrei“"
+      ]
+     ]
+    },
+    "headline": "Und die <i>hinter dir?</i>",
+    "start": 23.5,
+    "end": 26.3
+   },
+   {
+    "voiceover": "[Sprechanlage, amtlich] Laut EVENTUN schuldest du Mia sechzehn Euro.",
+    "bg": "indigo",
+    "mock": {
+     "title": "Silvester-Raum",
+     "total": "Raclette 96 € · 6 Leute · bezahlt hat Mia",
+     "rows": [
+      [
+       "Tobi → Mia",
+       "16,00 €"
+      ],
+      [
+       "Ben → Mia",
+       "16,00 €"
+      ],
+      [
+       "Lea → Mia",
+       "16,00 €"
+      ]
+     ]
+    },
+    "headline": "Sechzehn Euro, <i>kein Baguette.</i>",
+    "start": 26.3,
+    "end": 29.4
+   },
+   {
+    "voiceover": "[todernst, nach kurzer Pause] Nehmt ihr auch Baguette?",
+    "bg": "snow",
+    "emoji": "🥺",
+    "headline": "Nehmt ihr <i>auch Baguette?</i>",
+    "start": 29.4,
+    "end": 31.8
+   },
+   {
+    "voiceover": "[Sprechanlage] Ja. Guten Rutsch.",
+    "bg": "coral",
+    "emoji": "🚪",
+    "headline": "Ja. <i>Guten Rutsch.</i>",
+    "meme": "Baguette: drin. Tobi: nicht.",
+    "meme_y": 0.2,
+    "start": 31.8,
+    "end": 34.4
+   }
+  ],
+  "voice_cuts": [],
+  "voice_speed": 1.0
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "bg": "mint",
+   "bubbles": [
+    [
+     "Tobi",
+     "Ich bring was mit 😌"
+    ],
+    [
+     "Mia",
+     "Bitte kein Baguette."
+    ],
+    [
+     "Tobi",
+     "…"
+    ]
+   ],
+   "headline": "Er bringt <i>Baguette.</i>",
+   "sub": "18:00: Einlasskontrolle 🥖",
+   "music": "dreampop"
+  },
+  {
+   "time": "20:00",
+   "bg": "gold",
+   "emoji": "🥖",
+   "headline": "Zahlen <i>mit Baguette?</i>",
+   "sub": "Nein. Raum auf, Ausgaben rein · eventun.de",
+   "music": "gospel"
+  }
+ ],
+ "captions": {
+  "reel": {
+   "text": "Ich hab Baguette dabei. Ihr seid gerettet. 🥖\n\nZwölf Baguettes, null Käse und eine Sprechanlage ohne Mitgefühl. Wer wem was schuldet, rechnet EVENTUN aus, überwiesen wird selbst, und zwar in Euro. Beträge: Beispiel.\n\nWas bringst du morgen mit, und warum ist es Baguette?",
+   "hashtags": [
+    "#silvester",
+    "#raclette",
+    "#baguette",
+    "#deutscherhumor",
+    "#wgleben"
+   ]
+  }
+ },
+ "ai_reel": {
+  "status": "planned",
+  "voice": {},
+  "fallback_reel": "reels/2026-12-30-reel.mp4",
+  "buffer_reel_post": "",
+  "scenes": [
+   {
+    "start": 0.0,
+    "end": 2.7,
+    "talking": true,
+    "line": "[trocken, ernst] Die lassen mich nicht rein. Wegen Baguette.",
+    "caption": "Kein Einlass. <i>Wegen Baguette.</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: selfie close-up of the same 29-year-old man in every shot: short wavy dark blond hair, light stubble, friendly tired eyes, bright yellow puffer jacket, light blue knit scarf, no hat, no glasses, in front of the light blue front door of an ordinary German apartment house on a winter evening, warm lamp light, a few snowflakes, blurred warm fairy lights in the background, face large and near, both eyes to the camera, lips closed, calm serious expression, the end of one baguette visible at the lower edge of the picture, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "speaks calmly and completely seriously to the camera, small movements of the mouth, blinks, head almost still"
+   },
+   {
+    "start": 2.7,
+    "end": 5.3,
+    "talking": false,
+    "line": "[blecherne Sprechanlage, gelangweilt] Name. Und was bringst du mit?",
+    "caption": "Name. <i>Und was bringst du?</i>",
+    "meme": "*Einlasskontrolle*",
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: close-up of a plain silver door intercom with a round speaker grille, one small glowing orange light and blank buttons on a light plaster wall, a few snowflakes, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "the orange light flickers softly, snowflakes fall past, camera almost still"
+   },
+   {
+    "start": 5.3,
+    "end": 7.4,
+    "talking": true,
+    "line": "[stolz] Tobi. Ein Baguette.",
+    "caption": "Tobi. <i>Ein Baguette.</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: selfie close-up of the same 29-year-old man in every shot: short wavy dark blond hair, light stubble, friendly tired eyes, bright yellow puffer jacket, light blue knit scarf, no hat, no glasses, in front of the light blue front door of an ordinary German apartment house on a winter evening, warm lamp light, a few snowflakes, blurred warm fairy lights in the background, face large and near, both eyes to the camera, lips closed, calm serious expression, he holds one baguette upright next to his cheek with one hand, the mouth is free, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "speaks calmly and completely seriously to the camera, small movements of the mouth, blinks, head almost still, lifts the baguette a little"
+   },
+   {
+    "start": 7.4,
+    "end": 9.6,
+    "talking": false,
+    "line": "[blecherne Sprechanlage] Davon haben wir elf.",
+    "caption": "Davon haben <i>wir elf.</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: a 34-year-old woman with a short black bob, round glasses and a lavender sweater sits silently at a kitchen table that is completely covered with eleven baguettes, she stares at the camera with an empty look, both hands flat on the table, warm fairy lights, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "she sits completely still, blinks once, one baguette slowly rolls a few centimetres, her lips stay closed"
+   },
+   {
+    "start": 9.6,
+    "end": 11.6,
+    "talking": true,
+    "line": "[beleidigt, leise] Meins ist mit Körnern.",
+    "caption": "Meins ist <i>mit Körnern.</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: selfie close-up of the same 29-year-old man in every shot: short wavy dark blond hair, light stubble, friendly tired eyes, bright yellow puffer jacket, light blue knit scarf, no hat, no glasses, in front of the light blue front door of an ordinary German apartment house on a winter evening, warm lamp light, a few snowflakes, blurred warm fairy lights in the background, face large and near, both eyes to the camera, lips closed, calm serious expression, one eyebrow slightly raised, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "speaks calmly and completely seriously to the camera, small movements of the mouth, blinks, head almost still, tiny proud nod at the end"
+   },
+   {
+    "start": 11.6,
+    "end": 13.9,
+    "talking": false,
+    "line": "[Sprechanlage, notiert mit] Elf. Und eins mit Körnern.",
+    "caption": "Elf. <i>Und eins mit Körnern.</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: extreme close-up of one hand holding a baguette with seeds in the light of a small orange lamp, snowflakes land on the crust, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "the thumb slowly strokes over the seeds, a few seeds fall down"
+   },
+   {
+    "start": 13.9,
+    "end": 16.6,
+    "talking": true,
+    "line": "[rechtfertigt sich] Letztes Jahr hab ich sogar Eiswürfel gebracht.",
+    "caption": "Letztes Jahr: <i>Eiswürfel.</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: selfie close-up of the same 29-year-old man in every shot: short wavy dark blond hair, light stubble, friendly tired eyes, bright yellow puffer jacket, light blue knit scarf, no hat, no glasses, in front of the light blue front door of an ordinary German apartment house on a winter evening, warm lamp light, a few snowflakes, blurred warm fairy lights in the background, face large and near, both eyes to the camera, lips closed, calm serious expression, chin slightly raised, a little offended, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "speaks calmly and completely seriously to the camera, small movements of the mouth, blinks, head almost still"
+   },
+   {
+    "start": 16.6,
+    "end": 19.3,
+    "talking": false,
+    "line": "[Sprechanlage, trocken] Auf den Balkon. Bei minus acht Grad.",
+    "caption": "Bei <i>minus acht Grad.</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: a clear bag of ice cubes stands on a completely snowed-in, frozen balcony railing table, icicles hang above it, warm window light behind, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "snow falls on the bag of ice cubes, nothing else moves"
+   },
+   {
+    "start": 19.3,
+    "end": 21.4,
+    "talking": true,
+    "line": "[ernst] Und wer hat Stimmung gemacht?",
+    "caption": "Wer hat <i>Stimmung gemacht?</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: selfie close-up of the same 29-year-old man in every shot: short wavy dark blond hair, light stubble, friendly tired eyes, bright yellow puffer jacket, light blue knit scarf, no hat, no glasses, in front of the light blue front door of an ordinary German apartment house on a winter evening, warm lamp light, a few snowflakes, blurred warm fairy lights in the background, face large and near, both eyes to the camera, lips closed, calm serious expression, questioning look, very sure of himself, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "speaks calmly and completely seriously to the camera, small movements of the mouth, blinks, head almost still, raises the eyebrows at the end"
+   },
+   {
+    "start": 21.4,
+    "end": 23.5,
+    "talking": false,
+    "line": "[Sprechanlage, ohne Pause] Der Raclettegrill.",
+    "caption": "Der <i>Raclettegrill.</i>",
+    "meme": "*Applaus*",
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: three adults in their thirties, a man with a red beard and a grey sweater, a bald man with a white shirt, a woman with long brown hair and an orange dress, sit around a glowing raclette grill with a tiny paper party hat on top and look at it full of love, lips closed, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "cheese bubbles, the three smile softly at the grill, nobody speaks, lips closed"
+   },
+   {
+    "start": 23.5,
+    "end": 26.3,
+    "talking": false,
+    "line": "[Sprechanlage, müde] Und die hinter dir?",
+    "caption": "Und die <i>hinter dir?</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: view over the shoulder of the man in the yellow puffer jacket: behind him four adults stand in a neat row in the snow, a tall woman with red curls and a white coat, a man with a black beard and a blue parka, a man with grey hair and an orange jacket, a woman with a blonde braid and a pink coat, each holds one baguette upright in one hand, all look silently at the camera, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "the four stand still like in a queue, snow falls, one of them slowly lifts the baguette as a greeting, all lips closed"
+   },
+   {
+    "start": 26.3,
+    "end": 29.4,
+    "talking": false,
+    "line": "[Sprechanlage, amtlich] Laut EVENTUN schuldest du Mia sechzehn Euro.",
+    "caption": "Sechzehn Euro, <i>kein Baguette.</i>",
+    "meme": null,
+    "keep_rendered": true,
+    "note": "Produktszene: aus dem Ersatz-Reel übernehmen (Mockup bleibt exakt)"
+   },
+   {
+    "start": 29.4,
+    "end": 31.8,
+    "talking": true,
+    "line": "[todernst, nach kurzer Pause] Nehmt ihr auch Baguette?",
+    "caption": "Nehmt ihr <i>auch Baguette?</i>",
+    "meme": null,
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: selfie close-up of the same 29-year-old man in every shot: short wavy dark blond hair, light stubble, friendly tired eyes, bright yellow puffer jacket, light blue knit scarf, no hat, no glasses, in front of the light blue front door of an ordinary German apartment house on a winter evening, warm lamp light, a few snowflakes, blurred warm fairy lights in the background, face large and near, both eyes to the camera, lips closed, calm serious expression, hopeful look, he holds the baguette in front of his chest with one hand, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "waits a moment, then speaks calmly and completely seriously to the camera, small movements of the mouth, blinks, head almost still"
+   },
+   {
+    "start": 31.8,
+    "end": 34.4,
+    "talking": false,
+    "line": "[Sprechanlage] Ja. Guten Rutsch.",
+    "caption": "Ja. <i>Guten Rutsch.</i>",
+    "meme": "Baguette: drin. Tobi: nicht.",
+    "image_prompt": "realistic handheld smartphone photo, natural skin texture, natural light, vertical 9:16: the light blue front door is open only a crack, one arm in a lavender sleeve reaches out and holds the baguette, the man in the yellow puffer jacket stands outside in the snow, seen from behind, no readable text, no letters, no logos, nothing green",
+    "motion_prompt": "the arm pulls the baguette inside, the door closes, the man stays outside and does not move"
+   }
+  ]
+ }
+}

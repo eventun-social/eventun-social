@@ -431,5 +431,39 @@
    "nye"
   ],
   "voice": "Markus Kästler (oYuK6X6xL9cwJKfgStee)"
+ },
+ {
+  "date": "2026-12-29",
+  "status": "scheduled",
+  "topic": "Pfandautomat-Fehde nach den Feiertagen: wem gehört das Pfandgeld?",
+  "angle": "47 Flaschen seit Weihnachten, der Automat erkennt die eine Flasche nicht, persönliche Feindschaft mit dem Automaten, am Ende 8,01 € Pfandbon und plötzlich wollen alle was davon: wer schleppt, kassiert?",
+  "pillar": "Day 3: Etiquette Debate",
+  "goal": "Comments",
+  "format": "photo+reel+3 stories",
+  "hooks": [
+   "Der Pfandautomat hat mich <i>blockiert.</i>",
+   "Wem gehört <i>das Pfandgeld?</i>",
+   "Wie viele Flaschen <i>stehen bei dir?</i>",
+   "Er hasst mich <i>persönlich.</i>",
+   "47 Flaschen. 40 Minuten am Automaten. 8,01 € Pfandbon. Und plötzlich hat JEDER die Cola bezahlt. 💀",
+   "Der Pfandautomat und ich sind offiziell Feinde. 🤖🥊"
+  ],
+  "covers": [
+   [
+    "indigo",
+    "versus"
+   ],
+   [
+    "coral",
+    "🤖"
+   ]
+  ],
+  "music": [
+   "chiptune",
+   "heist",
+   "swing",
+   "lofi"
+  ],
+  "voice": "Kalle - Crazy & Comic (ZLb7mLJF7nktaIs5wPzj)"
  }
 ]

@@ -13,7 +13,7 @@
    "falscher-rahmen"
   ],
   "quote": "Nehmt ihr auch Baguette?",
-  "voice": "OFFEN: trockene, ruhige Männerstimme um die 40, nicht Kalle"
+  "voice": "Patrick - Calm (DXnPgGs5huxMEWkm71e9)"
  },
  "reel": {
   "music": "funk",
@@ -212,7 +212,78 @@
     "end": 34.5
    }
   ],
-  "voice_cuts": [],
+  "voice_cuts": [
+   [
+    0.06,
+    2.5,
+    0.1
+   ],
+   [
+    3.3,
+    5.1,
+    2.6
+   ],
+   [
+    5.2,
+    7.4,
+    5.0
+   ],
+   [
+    7.45,
+    8.75,
+    7.7
+   ],
+   [
+    8.9,
+    10.95,
+    9.9
+   ],
+   [
+    10.98,
+    13.08,
+    12.4
+   ],
+   [
+    13.12,
+    15.45,
+    14.8
+   ],
+   [
+    15.47,
+    18.06,
+    17.6
+   ],
+   [
+    18.1,
+    19.45,
+    20.25
+   ],
+   [
+    19.47,
+    20.78,
+    22.2
+   ],
+   [
+    20.8,
+    21.9,
+    24.3
+   ],
+   [
+    21.95,
+    25.05,
+    26.8
+   ],
+   [
+    25.55,
+    26.7,
+    30.2
+   ],
+   [
+    26.75,
+    28.4,
+    32.3
+   ]
+  ],
   "voice_speed": 1.0
  },
  "stories": [
@@ -260,9 +331,23 @@
  },
  "ai_reel": {
   "status": "planned",
-  "voice": {},
+  "voice": {
+   "source": "ElevenLabs",
+   "flow_id": "fHit9rv0eedLgbtxDbnN",
+   "session_id": "FQzgUBd18UTDQniOXeLW",
+   "node_id": "Kg2Th84vsa1GldAbxIQQ",
+   "generation_id": "NRZliT1uRsJZIyWAbAFi",
+   "name": "Patrick - Calm (DXnPgGs5huxMEWkm71e9)",
+   "model": "eleven_v4",
+   "duration_secs": 28.24,
+   "credits": 233,
+   "cuts": "reel.voice_cuts",
+   "note": "Stimme schon bezahlt: wiederverwenden, keine neue erzeugen. Download-Link per creative_get_flow_run_status holen.",
+   "mix_node_id": "JddMvXIjds7hvUu2vKwz",
+   "reel_reference_node_id": "z0z2dT9tYUXVDG8RXHY4"
+  },
   "fallback_reel": "reels/2026-12-30-reel.mp4",
-  "buffer_reel_post": "",
+  "buffer_reel_post": "6b345a83f825697b22867815",
   "scenes": [
    {
     "start": 0.0,
@@ -417,6 +502,11 @@
     "image_prompt": "raw unedited iPhone video frame, flat boring daylight, ordinary slightly worn surroundings, vertical 9:16: close-up of a closed light blue front door with a silver letter slot, one baguette sticks halfway in the letter slot, grey winter daylight, a little snow, no readable text, no letters, no logos, nothing green",
     "motion_prompt": "the baguette slides slowly and steadily through the letter slot into the house until it is gone, the door stays closed"
    }
-  ]
+  ],
+  "buffer_story_posts": {
+   "12:15": "6b345943816c717eb765fb19",
+   "20:00": "6b345944f825697b22860e61"
+  },
+  "fallback_reel_with_voice": "Buffer asset 6b345a7bb7bc0dfc3103d508 (ElevenLabs sandbox mix, flow fHit9rv0eedLgbtxDbnN, node JddMvXIjds7hvUu2vKwz)"
  }
 }

@@ -468,33 +468,39 @@
  },
  {
   "date": "2026-12-30",
-  "status": "scheduled",
-  "topic": "Silvester-Party: Alle bringen nur Baguette mit",
-  "angle": "Die Sprechanlage macht Grenzkontrolle: Tobi kommt mit dem zwölften Baguette nicht rein und will damit auch seinen Anteil bezahlen",
+  "status": "draft",
+  "topic": "Silvester im Schloss: zwölf Baguettes, null Käse",
+  "angle": "Der Vampir kommt mit Baguette nicht rein, der König hält einen Krisengipfel zum Käse, und der Vampir hatte ihn die ganze Zeit im Umhang",
   "pillar": "Day 4: Group/Bill Humour",
   "goal": "Comments",
-  "format": "reel+2 stories",
+  "format": "avatar cartoon: reel+2 stories",
   "hooks": [
-   "Kein Einlass. <i>Wegen Baguette.</i>",
-   "Er bringt <i>Baguette.</i>",
-   "Zahlen <i>mit Baguette?</i>",
+   "Digga, ich bin UNSTERBLICH. Und ich komm nicht rein.",
+   "WER HAT DEN KÄSE?",
+   "12 Baguettes. <i>0 Käse.</i>",
+   "Karte? <i>Nur Barguette.</i>",
    "Ich hab Baguette dabei. Ihr seid gerettet. 🥖"
   ],
-  "covers": [
-   [
-    "gold",
-    "🥖"
-   ]
-  ],
-  "music": [
-   "funk",
-   "dreampop",
-   "gospel"
-  ],
-  "voice": "Patrick - Calm (DXnPgGs5huxMEWkm71e9)",
   "engines": [
    "gegner",
-   "falscher-rahmen"
+   "falsche-logik"
+  ],
+  "cast": [
+   "Viktor",
+   "Heike",
+   "König",
+   "Bart",
+   "Udo",
+   "Hetti"
+  ],
+  "lead": "Viktor",
+  "set": "gate",
+  "ending": "answer",
+  "trend": [
+   "Digga",
+   "Ragebait",
+   "Schere",
+   "Sondervermögen"
   ]
  }
 ]

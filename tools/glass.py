@@ -1,28 +1,19 @@
 #!/usr/bin/env python3
-"""Dark-glassmorphism renderer for the daily package (content/daily/DATE.json).
+"""Dark-glassmorphism renderer. Since 2026-12-31 the daily package is made with tools/episode.py, which uses video() from here for the placeholder.
+The commands below only render packages up to 2026-12-30 again:
 
-  python3 tools/glass.py story DATE    -> stories/DATE-story-N.mp4 (7 s each, own music style)
-  python3 tools/glass.py md DATE       -> content/daily/DATE.md
-  python3 tools/glass.py reel DATE     -> reels/DATE-reel.mp4 (music from tools/music.py)
-  python3 tools/glass.py mix DATE      -> prints the ffmpeg command that lays the ElevenLabs voice on the reel
-  python3 tools/glass.py check DATE    -> exit 1 on wrong volume or times, cartoon prompts, word limits, timing, hashtags or repeats from content_history.json
-  python3 tools/glass.py images DATE   -> only for packages up to 2026-12-29: posts/DATE-photo.png
-  python3 tools/glass.py log DATE      -> adds/updates DATE in content/content_history.json
+  python3 tools/glass.py story DATE | reel DATE | images DATE
 
 Item fields: bg (midnight|snow|indigo|coral|mint|gold), emoji, headline (<i>accent</i>, | = line break), sub,
 tag (small pill), bubbles [[name,text]], mock {title,total,rows[[who,amount]]}, avatars [[name, emoji]], time, scenes (animated story).
 """
-import datetime, html, json, os, random, re, shutil, subprocess, sys, tempfile
+import html, json, os, random, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import emojifont
-HIST = os.path.join(ROOT, "content", "content_history.json")
 BG = dict(midnight=("#0F172A", "#F8FAFC", "#818CF8"), snow=("#F8FAFC", "#0F172A", "#6366F1"), indigo=("#6366F1", "#FFFFFF", "#FACC15"),
           coral=("#FF4D6D", "#FFFFFF", "#0F172A"), mint=("#34D399", "#0F172A", "#FFFFFF"), gold=("#FACC15", "#0F172A", "#6366F1"))
 LOGO = "file://" + os.path.join(ROOT, "assets", "logo.png")
-REEL_TIME, REEL_DUE, STORY_TIMES = "18:00", "17:50", ["12:15", "20:00"]   # Europe/Berlin, every day; 1 reel + 2 stories, no photo (owner, 2026-12-29). REEL_DUE = time in Buffer, which publishes some minutes late
-FRAMINGS = ("selfie", "table", "side")   # talking scenes: large selfie, phone standing on something (waist-up), filmed by a friend from the side
-ENGINES = ("todernst", "gegner", "status", "falsche-logik", "bild-luege", "falscher-rahmen", "gestaendnis", "ragebait", "antiklimax", "vier-toene")   # joke engines, see HUMOR.md
 
 STICKERS = os.path.join(ROOT, "assets", "stickers")
 CAST = {"Mia": "headset", "Ben": "cowboy", "Ali": "zwinker", "Jule": "cool-blau"}  # example names keep one face
@@ -145,13 +136,6 @@ def art(e):
                 f'<div style="margin:0 auto;width:{a.get("hole", 260)}px;height:{a.get("hole", 260)}px;border-radius:50%;background:#0F172A;border:16px solid #94A3B8;display:flex;align-items:center;justify-content:center;overflow:hidden"><span class="emo float" style="font-size:{int(a.get("hole", 260)*.5)}px">{a.get("icon", "🥤")}</span></div>'
                 f'<div style="margin-top:20px;font-size:32px;font-weight:800">{esc(a.get("foot", ""))}</div></div>')
     raise SystemExit("unknown art type " + t)
-
-def has_avatar(e):
-    """True if this item shows an avatar sticker (at most one per carousel, stories and reel each)."""
-    return bool(e.get("sticker") or (e.get("faces") and (e.get("bubbles") or e.get("mock") or e.get("avatars"))))
-
-def visual(e):
-    return e.get("sticker") or (e.get("art") or {}).get("type") or ("mock" if e.get("mock") else "bubbles" if e.get("bubbles") else e.get("emoji"))
 
 def page(e, w, h, top=0, bottom=0, progress=None, zoom=False, flash=False):
     name = e.get("bg", "midnight"); bg, fg, acc = BG[name]
@@ -305,165 +289,5 @@ def story(date):
         scenes = c.get("scenes") or [{**c, "start": 0, "end": 7}]
         video(scenes, f"stories/{date}-story-{i+1}.mp4", c["music"], f"{date}s{i}", date[5:7] == "12")
 
-def mix(date):
-    """Prints the script for an eleven_sandbox node ($CLIP = pushed reel, $VOICE = speech node, output out.mp4). See README "Voice".
-    reel.voice_cuts = [[from, to, at], ...]: seconds in the voice file -> second in the reel, one entry per sentence.
-    reel.voice_speed (optional, e.g. 1.1): plays every cut that much faster (atempo), so a cut lasts (to - from) / speed in the reel."""
-    d = load(date); r = d["reel"]; cuts = r["voice_cuts"]; total = r["scenes"][-1]["end"]; end = 0; sp = r.get("voice_speed", 1)
-    for a, b, t in cuts:
-        if t < end - 0.01 or b <= a or t + (b - a) / sp > total + 0.01: raise SystemExit(f"voice cut {[a, b, t]} overlaps or runs past the end")
-        end = t + (b - a) / sp
-    n = len(cuts); heard = [(s["start"], s["end"]) for s in d.get("ai_reel", {}).get("scenes", []) if s.get("heard")]
-    box = ",highpass=f=450,highpass=f=450,lowpass=f=2800,lowpass=f=2800,volume=1.6"   # lines of an object sound like a small loudspeaker
-    f = f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit={n}" + "".join(f"[i{k}]" for k in range(n)) + ";"
-    for k, (a, b, t) in enumerate(cuts):
-        dur = (b - a) / sp; tempo = f",atempo={sp}" if sp != 1 else ""
-        f += f"[i{k}]atrim={a}:{b},asetpts=PTS-STARTPTS{tempo}{box if any(x - .01 <= t < y - .01 for x, y in heard) else ''},afade=t=in:d=0.02,afade=t=out:st={dur-0.04:.3f}:d=0.04,adelay={int(t*1000)}:all=1[v{k}];"
-    f += "".join(f"[v{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,dynaudnorm=f=200:g=5:m=8:p=0.9,loudnorm=I=-15:TP=-1.5,aresample=44100,apad=whole_dur={total},asplit=2[vo][key];"
-    f += ("[0:a]volume=0.6[m];[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=350[d];"  # music dips under the voice, comes back in the gaps
-          "[d][vo]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]")
-    print(f'set -euo pipefail\nffmpeg -y -loglevel error -i "$CLIP" -i "$VOICE" -filter_complex "{f}" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t {total} -movflags +faststart "$OUT/out.mp4"')
-
-def md(date):
-    d = load(date)
-    def table(h, rs): return "\n".join(["| " + " | ".join(h) + " |", "|" + "---|" * len(h)] + ["| " + " | ".join(str(x).replace("|", " ") for x in r) + " |" for r in rs])
-    clean = lambda t: re.sub(r"</?i>", "", (t or "").replace("|", " "))
-    car = d["carousel"]; name = "photo" if "photo" in d else "carousel"
-    out = [f"# Eventun {date}", "## Metadaten", table(["key", "value"], [(k, v) for k, v in d["metadata"].items()]),
-           "## Reel" if car else f"## Reel ({REEL_TIME}, in Buffer {REEL_DUE})", table(["Zeit", "Text", "Voiceover"], [(f'{s["start"]}-{s["end"]} s', clean(s.get("headline")), s.get("voiceover", "")) for s in d["reel"]["scenes"]])]
-    if car: out += ["## Foto" if name == "photo" else "## Carousel", table(["Slide", "Text", "Zusatz"], [(i + 1, clean(c.get("headline")), c.get("sub", "")) for i, c in enumerate(car)])]
-    out += ["## Stories", table(["Nr", "Zeit", "Text", "Zusatz"], [(i + 1, c["time"], clean(c.get("headline") or " / ".join(clean(x.get("headline")) for x in c["scenes"])), c.get("sub", "")) for i, c in enumerate(d["stories"])]),
-            "## Captions"]
-    for k in ([name] if car else []) + ["reel"]:
-        c = d["captions"][k]; out += [f"**{k}**", c["text"] + "\n\n" + " ".join(c["hashtags"])]
-    open(os.path.join(ROOT, "content", "daily", date + ".md"), "w").write("\n\n".join(out) + "\n")
-
-def words(s): return re.findall(r"[a-zäöüß0-9]+", re.sub(r"<[^>]+>|\|", " ", (s or "").lower()))
-
-WORN = ["studien zeigen", "studie zeigt", "quelle: ich", "emotional verletzt"]
-BANNED = ["markier", "schick das", "schick es", "schickt das", "send this", "leite das", "an die person", "1 tap", "1-tap", "ein tap", "ein klick", "mit einem tipp"]
-
-def hooks(d):
-    return ([d["reel"]["scenes"][0]["headline"]] + [c["headline"] for c in d["carousel"][:1]] + [c["headline"] for c in d["stories"][:2]]
-            + [d["captions"][k]["text"].split("\n")[0] for k in ("carousel", "reel") if k in d["captions"]])
-
-def history(): return json.load(open(HIST)) if os.path.exists(HIST) else []
-
-def tracks(d): return [d["reel"].get("music")] + [c.get("music") for c in d["stories"]]
-
-def covers(d):
-    """[background, visual] of every feed cover of the day; the reel (its first scene) is always the last one."""
-    return [[e.get("bg", "midnight"), visual(e)] for e in d["carousel"][:1] + d["reel"]["scenes"][:1]]
-
-def check_ai(d):
-    """The ai_reel section: the 03:30 step builds the reel and both stories from it (realistic people, never cartoon)."""
-    a = d.get("ai_reel"); sc = d["reel"]["scenes"]; err = []
-    if not a: return ["ai_reel is missing: the 03:30 step needs it"]
-    if [(s["start"], s["end"]) for s in a["scenes"]] != [(s["start"], s["end"]) for s in sc]:
-        return ["ai_reel.scenes must have the same start and end times as reel.scenes"]
-    for i, (s, r) in enumerate(zip(a["scenes"], sc)):
-        if s.get("line") != r.get("voiceover"): err.append(f"ai_reel scene {i}: line differs from the voiceover")
-        if not isinstance(s.get("talking"), bool): err.append(f"ai_reel scene {i}: \"talking\" must be true (the mouth of the main person is visible and speaks) or false")
-        if s.get("talking"):
-            line = s.get("line") or ""
-            if re.search(r"\[[^\]]*(flüster|schrei|brüll|kreisch|lacht|kicher|wein|sing)", line) or re.search(r"(?i)\b(ha(ha)*|boah|ähm?|uff|hm+)\b", line): err.append(f"ai_reel scene {i}: no whispering, shouting, laughing, crying or sound words while the mouth is visible")
-            if s.get("heard"): err.append(f"ai_reel scene {i}: \"heard\" is for objects, not for a talking mouth")
-            if s.get("framing") not in FRAMINGS: err.append(f"ai_reel scene {i}: framing must be one of {', '.join(FRAMINGS)}")
-            if s["end"] - s["start"] < 2.49: err.append(f"ai_reel scene {i}: a talking scene lasts 2.5 to 3.5 s")
-        if s.get("keep_rendered"): continue
-        if r.get("mock"): err.append(f"ai_reel scene {i}: the product mockup needs keep_rendered: true")
-        if not s.get("image_prompt") or not s.get("motion_prompt"): err.append(f"ai_reel scene {i}: image_prompt and motion_prompt are needed"); continue
-        p = re.sub(r"\b(no|not|not an?|without)\s+(cartoons?|3d|illustrations?|children|kids)\b", " ", (s["image_prompt"] + " " + s["motion_prompt"]).lower())
-        for w in sorted(set(re.findall(r"\b(cartoon\w*|pixar\w*|3d|anime|illustration|child|children|kids?|teen\w*)\b", p))): err.append(f"ai_reel scene {i}: \"{w}\" (only realistic, invented adults)")
-        for w in sorted(set(re.findall(r"\b(beautiful|cinematic|warm light|fairy lights|golden hour)\b", p))): err.append(f"ai_reel scene {i}: \"{w}\" looks like advertising, not like a phone video")
-        for y in re.findall(r"(\d+)[- ]years?[- ]old", p):
-            if not 20 <= int(y) <= 60: err.append(f"ai_reel scene {i}: people must be 20 to 60 years old, not {y}")
-    talk = sum(s.get("talking") is True for s in a["scenes"])
-    if talk > 5 or len(sc) - talk < 5: err.append(f"{talk} of {len(sc)} scenes show a talking mouth: at most 5, and at least 5 without one")
-    fr = [s.get("framing") for s in a["scenes"] if s.get("talking")]
-    if any(x == y for x, y in zip(fr, fr[1:])): err.append(f"two talking scenes after each other have the same framing: {fr}")
-    return err
-
-def check_humour(d):
-    """HUMOR.md: few words with room for the punchline, the app only once and late, a joke that can be named."""
-    m = d["metadata"]; sc = d["reel"]["scenes"]; err = []
-    spoken = [re.findall(r"[^\W\d_]+|\d+", re.sub(r"\[[^\]]*\]", " ", s.get("voiceover") or "")) for s in sc]; n = sum(map(len, spoken))
-    if not 60 <= n <= 80: err.append(f"{n} spoken words: 60 to 80, otherwise there is no time for the punchlines")
-    if not 11 <= len(sc) <= 15: err.append(f"{len(sc)} scenes: 11 to 15")
-    for i, w in enumerate(spoken):
-        if len(w) > 11: err.append(f"scene {i}: {len(w)} words, at most 11")
-    if len(spoken[0]) > 9: err.append("the first line has at most 9 words")
-    if d["reel"].get("voice_speed", 1) > 1.1: err.append("voice_speed at most 1.1: shorten the script instead")
-    app = [i for i, w in enumerate(spoken) for x in w if x.lower() == "eventun"]
-    if len(app) > 1 or app and app[0] < len(sc) - 4: err.append("EVENTUN is said once, in the last 4 scenes")
-    e = m.get("engines") or []
-    if len(set(e)) != 2 or set(e) - set(ENGINES): err.append(f"metadata.engines: two different ones of {', '.join(ENGINES)}")
-    for k in ("joke", "quote"):
-        if not m.get(k): err.append(f"metadata.{k} is missing (HUMOR.md, step 5)")
-    if any(x in json.dumps(d, ensure_ascii=False).lower() for x in WORN): err.append(f"worn-out phrase, one of: {', '.join(WORN)}")
-    return err
-
-def check(date):
-    d = load(date); err = []; prev = 0; sc = d["reel"]["scenes"]
-    for s in sc:
-        if s["start"] != prev or not 1.99 < s["end"] - s["start"] < 3.51: err.append(f"timing at {s['start']}: scenes follow each other and last 2 to 3.5 s")
-        prev = s["end"]
-        if len(words(s.get("headline"))) > 7: err.append("reel text too long: " + s["headline"])
-    if not 30 <= prev <= 35: err.append("reel length must be 30-35 s")
-    if d["carousel"] or set(d["captions"]) != {"reel"}: err.append("no photo and no carousel any more: remove \"photo\" and captions.photo")
-    if [c.get("time") for c in d["stories"]] != STORY_TIMES: err.append(f"exactly 2 stories, in this order: {STORY_TIMES}")
-    if re.search(r"\b18[:.]30\b|halb sieben", json.dumps(d, ensure_ascii=False).lower()): err.append(f"the old reel time 18:30 is written somewhere: the reel is at {REEL_TIME}")
-    if "17:50" in json.dumps([sc, d["stories"], d["captions"]], ensure_ascii=False): err.append(f"texts say {REEL_TIME}, 17:50 is only the time in Buffer")
-    err += check_ai(d) + check_humour(d)
-    if sum(map(has_avatar, d["stories"] + sc)) > 1: err.append("avatar on at most one story or reel scene per day")
-    if has_avatar(sc[0]): err.append("no avatar on the reel cover")
-    for label, items in (("stories", d["stories"]), ("reel", sc)):
-        n = min(3, len(items))
-        if len({"avatar" if has_avatar(e) else visual(e) for e in items}) < n: err.append(f"{label}: needs at least {n} different visuals")
-    import music
-    ms = tracks(d)
-    if len(set(ms)) < len(ms): err.append("reel and stories need different music styles")
-    for m in ms:
-        if m not in music.STYLES: err.append(f"unknown music style {m}")
-    if not all(s.get("voiceover") is not None for s in sc): err.append("every reel scene needs a voiceover field (may be empty)")
-    for c in d["stories"]:
-        if len(words(c.get("headline"))) > 7: err.append("headline > 7 words: " + c["headline"])
-    c = d["captions"]["reel"]
-    if not c["text"].rstrip().endswith("?"): err.append("the caption must end with a question")
-    if len(c["hashtags"]) > 5 or "#" in c["text"]: err.append("max 5 hashtags, only in the hashtag list")
-    new = covers(d)[-1]
-    if not new[1]: err.append("the reel cover needs a visual")
-    for h in history():
-        gone = abs((datetime.date.fromisoformat(date) - datetime.date.fromisoformat(h["date"])).days)
-        for m in set(ms) & set(h.get("music", [])) if 0 < gone <= 3 else (): err.append(f"music style {m} already used on {h['date']}")
-        if gone == 1 and set(h.get("engines") or []) == set(d["metadata"].get("engines") or [0]): err.append("same joke engines as " + h["date"])
-        if gone == 1 and d["metadata"].get("voice") and d["metadata"]["voice"] == h.get("voice"): err.append("same voice as " + h["date"])
-        ago = (datetime.date.fromisoformat(date) - datetime.date.fromisoformat(h["date"])).days
-        old = h.get("covers")
-        if not old or ago == 0: continue
-        if abs(ago) <= 14 and new in old: err.append(f"cover look {new} already used on {h['date']}")
-        if abs(ago) <= 3 and new[1] in [o[1] for o in old]: err.append(f"cover visual {new[1]} used on {h['date']}")
-        if ago == 1 and new[0] == old[-1][0]: err.append(f"cover background equals the reel cover of {h['date']}")
-    blob = json.dumps(d, ensure_ascii=False).lower()
-    err += ["banned phrase: " + x for x in BANNED if x in blob]
-    day = datetime.date.fromisoformat(date)
-    grams = lambda t: {" ".join(words(t)[i:i+3]) for i in range(len(words(t)) - 2)}
-    mine = set().union(*map(grams, hooks(d)))
-    for h in history():
-        if h["date"] == date: continue
-        gap = abs((day - datetime.date.fromisoformat(h["date"])).days)
-        for key in ("topic", "angle"):
-            if h.get(key) and h[key].lower() == d["metadata"][key].lower(): err.append(f"{key} already used on {h['date']}")
-        rep = mine & set().union(set(), *map(grams, h["hooks"]))
-        if rep and gap <= 60: err.append(f"hook phrase repeats {h['date']}: {sorted(rep)}")
-        if h.get("pillar") == d["metadata"]["pillar"] and gap == 1: err.append("same pillar as neighbouring day " + h["date"])
-    print("\n".join(err) or "OK"); sys.exit(1 if err else 0)
-
-def log(date, status="scheduled"):
-    d = load(date); m = d["metadata"]
-    rows = [h for h in history() if h["date"] != date]
-    rows.append(dict(date=date, status=status, topic=m["topic"], angle=m["angle"], pillar=m["pillar"], goal=m["primary_goal"], format="+".join((["photo" if "photo" in d else "carousel"] if d["carousel"] else []) + ["reel", f"{len(d['stories'])} stories"]), hooks=hooks(d), covers=covers(d), music=tracks(d), voice=m.get("voice"), **({"engines": m["engines"]} if m.get("engines") else {})))
-    json.dump(sorted(rows, key=lambda h: h["date"]), open(HIST, "w"), ensure_ascii=False, indent=1); print("history:", len(rows))
-
 if __name__ == "__main__":
-    dict(images=images, reel=reel, mix=mix, story=story, md=md, check=check, log=log)[sys.argv[1]](*sys.argv[2:])
+    dict(images=images, reel=reel, story=story)[sys.argv[1]](*sys.argv[2:])

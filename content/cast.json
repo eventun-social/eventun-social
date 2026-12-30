@@ -1,0 +1,308 @@
+{
+ "about": "EVENTUN avatars as cartoon characters (owner, 2026-12-30). Bodies, names and voices stay the same for good, so that people recognise them. Voices: ElevenLabs, model eleven_v4; chosen by description, the first four are tested. An avatar whose picture is missing in assets/stickers cannot be used yet.",
+ "style": "Glossy 3D animated film cartoon in exactly the style of the reference avatar: rounded soft shapes, smooth toy-like skin, huge expressive eyes, big head on a small body, bold saturated colours, soft glowing rim light, vertical 9:16. No readable text, no letters, no logos, nothing green in the background.",
+ "cast": {
+  "Viktor": {
+   "avatar": "assets/stickers/vampir.png",
+   "what": "vampire",
+   "he": "he",
+   "body": "small round grown-up vampire: slicked-back black hair with widow's peak, pale lilac skin, pointed ears, red eyes, two small fangs, huge red-lined black cape with high collar, black suit, red bow tie, shiny shoes",
+   "voice": "posh, nasal, deeply offended nobleman",
+   "voice_id": "21C8jVoyRmSeavpBu7zv",
+   "color": "#FF5A6E",
+   "character": "400 Jahre alt, unsterblich und wegen allem beleidigt. Will nur dazugehören.",
+   "gag": "Kommt ohne Einladung durch keine Tür. Hat immer etwas im Umhang versteckt.",
+   "says": "Digga, ich bin UNSTERBLICH. Und ich komm nicht rein."
+  },
+  "Heike": {
+   "avatar": "assets/stickers/headset.png",
+   "what": "woman with the headset",
+   "he": "she",
+   "body": "small grown-up woman with a brown messy bun, large round tortoiseshell glasses, black headset with microphone, coral red blazer, yellow scarf, clipboard",
+   "voice": "dry, bored hotline, never loud",
+   "voice_id": "HwYMTNpEVtWEr6t0FDKA",
+   "color": "#FACC15",
+   "character": "Sitzt am Schalter von Schloss EVENTUN und weiß, wer wem was schuldet. Gewinnt immer.",
+   "gag": "Schaut nie hoch. Je größer die Katastrophe, desto gelangweilter.",
+   "says": "Der Link kam vor drei Wochen."
+  },
+  "König": {
+   "avatar": "assets/stickers/koenig.png",
+   "what": "king",
+   "he": "he",
+   "body": "small round grown-up king: golden crown with blue gems, brown side-parted hair, big brown eyes, red velvet cape with white trim, golden buckle shoes",
+   "voice": "gravelly, pompous speech, friendly when it gets awkward",
+   "voice_id": "U2swAVvmpE98PJAkPUMP",
+   "color": "#C08BFF",
+   "character": "König Karl-Heinz regiert das Schloss und bezahlt nichts. Redet wie jeder Politiker und keiner bestimmte.",
+   "gag": "Kündigt Großes an, dann bricht es ab. Die Krone rutscht ihm über die Augen.",
+   "says": "Das prüft eine ARBEITSGRUPPE."
+  },
+  "Bart": {
+   "avatar": "assets/stickers/zauberer.png",
+   "what": "wizard",
+   "he": "he",
+   "body": "small round old wizard: tall blue hat with golden stars and moon, long curly white beard, tiny golden glasses, long blue robe with golden stars, wooden wand with a glowing tip",
+   "voice": "absent-minded, warm, thrilled by himself",
+   "voice_id": "BjsDKUXtLmAu98RSzqH0",
+   "color": "#7CC4FF",
+   "character": "Professor Bart löst jedes Problem mit einem Zauber, und dann gibt es ein größeres.",
+   "gag": "Es kommt immer das Falsche aus dem Zauberstab, dafür riesig.",
+   "says": "Das WAR der Käsezauber. Schere."
+  },
+  "Udo": {
+   "avatar": "assets/stickers/cowboy.png",
+   "what": "cowboy",
+   "he": "he",
+   "body": "small grown-up cowboy: brown cowboy hat with a golden star, curly brown hair, freckles, red checked shirt, brown waistcoat, blue jeans, leather belt with a holster, brown boots",
+   "voice": "deep, rough, very slow and dry",
+   "voice_id": "VatflTWtrbEh3nBzvwpy",
+   "color": "#FF9F43",
+   "character": "Nimmt jeden Einkauf wie ein Duell. Spricht wenig, meint alles ernst.",
+   "gag": "Zieht alles aus dem Holster: Baguette, Banane, Kartenlesegerät, Zahnbürste.",
+   "says": "Diese Küche ist zu klein für uns zwei."
+  },
+  "Hetti": {
+   "avatar": "assets/stickers/hexe.png",
+   "what": "witch",
+   "he": "she",
+   "body": "small grown-up witch: purple pointed hat with a big golden star, long dark brown wavy hair, green eyes, purple dress, orange striped stockings, pointed boots",
+   "voice": "theatrical deep voice with a Viennese accent, sardonic",
+   "voice_id": "ybWVa0ALWEtzgD9nTdgr",
+   "color": "#B56CFF",
+   "character": "Kommt aus Wien, hat alles ausgelegt und vergisst keinen Cent.",
+   "gag": "Fliegt auf allem außer auf einem Besen: Baguette, Bügelbrett, Koffer, Sofa.",
+   "says": "Bist du deppat. Schon wieder ICH?"
+  },
+  "Harald": {
+   "avatar": "assets/stickers/held-blau.png",
+   "what": "superhero",
+   "he": "he",
+   "body": "small stocky grown-up superhero: brown swept-up hair, blue eye mask, tight blue suit with a plain empty yellow shield on the chest, a much too short yellow cape, yellow boots",
+   "voice": "overacted film-dubbing pathos, always a hero scene",
+   "voice_id": "JTpoNHy6INFLV7b5DDwt",
+   "color": "#4D8DFF",
+   "character": "Rettet nur Dinge, die gar nicht in Gefahr sind.",
+   "gag": "Heldenlandung, und der Boden geht kaputt. Danach ist es schlimmer als vorher.",
+   "says": "Keine Sorge. Ich hab den Müll GERETTET."
+  },
+  "Sabine": {
+   "avatar": "assets/stickers/heldin-rot.png",
+   "what": "superheroine",
+   "he": "she",
+   "body": "small strong grown-up superheroine: very long flowing light brown hair, red eye mask, red suit with golden belt, white boots, long red cape",
+   "voice": "soft, friendly, a bit naive understatement",
+   "voice_id": "1bTSxInd1eYcViQs9Lpm",
+   "color": "#FF4D6D",
+   "character": "Unglaublich stark und unglaublich lieb. Merkt nicht, was sie kaputt macht.",
+   "gag": "Sagt ganz sanft einen Satz und hält dabei die herausgerissene Tür in der Hand.",
+   "says": "Die Tür hat geklemmt. Jetzt nicht mehr."
+  },
+  "Roxy": {
+   "avatar": "assets/stickers/rockstar.png",
+   "what": "rock singer",
+   "he": "she",
+   "body": "small grown-up rock singer: long pink and purple layered hair, a yellow, blue and pink lightning bolt painted over one eye, glittering purple jacket, black trousers, silver platform boots, pink electric guitar",
+   "voice": "raspy, cheeky, full of energy",
+   "voice_id": "YSsw6Xh8H4vnTOiBI2n5",
+   "color": "#FF6FD8",
+   "character": "Für sie ist alles ein Konzert, auch das Entkalken.",
+   "gag": "Überall geht plötzlich Bühnenlicht an, die Gitarre bläst alle um.",
+   "says": "Hallo Waschkeller! Seid ihr da?"
+  },
+  "Penelope": {
+   "avatar": "assets/stickers/prinzessin.png",
+   "what": "princess",
+   "he": "she",
+   "body": "small grown-up princess: golden tiara with pink gems, light brown wavy hair, huge pink ball gown, white sneakers under the gown, long white gloves",
+   "voice": "spirited, teasing, instantly dramatic",
+   "voice_id": "Hd5gIq4mVkoFXV4qmsRZ",
+   "color": "#FF9BD2",
+   "character": "Erlebt jede Kleinigkeit als Staatsdrama in fünf Akten.",
+   "gag": "Sinkt in Ohnmacht, aber erst, wenn jemand ein Kissen hinlegt.",
+   "says": "Ich soll die Spülmaschine ausräumen. ICH."
+  },
+  "Astrid": {
+   "avatar": "assets/stickers/astronautin.png",
+   "what": "astronaut woman",
+   "he": "she",
+   "body": "small grown-up astronaut woman: shoulder-length brown hair with a fringe, headset, round glass bubble helmet with an orange striped ring, white space suit with orange stripes, magnetic boots",
+   "voice": "cool, calm mission control",
+   "voice_id": "iV1OKYxbmgRtpzJ2q8kx",
+   "color": "#FFB37C",
+   "character": "Wohnt in der Rakete auf dem Dach. Völlig ruhig, völlig zu spät.",
+   "gag": "Funkverzögerung: Sie antwortet immer auf die vorletzte Frage.",
+   "says": "Ja. Frohe Ostern."
+  },
+  "Olli": {
+   "avatar": "assets/stickers/astronaut.png",
+   "what": "astronaut man",
+   "he": "he",
+   "body": "small grown-up astronaut man: brown wavy quiff, sparkling brown eyes, headset, round glass bubble helmet with a sky-blue striped ring, white space suit with sky-blue stripes, untied magnetic boots",
+   "voice": "warm, naive, clumsy daydreamer",
+   "voice_id": "aHb0rsWUX1Fsr1L8EX7f",
+   "color": "#8FE3FF",
+   "character": "Findet alles super, auch wenn er gerade wegschwebt.",
+   "gag": "Schwebt mitten im Satz davon, jemand muss ihn an der Schnur festhalten.",
+   "says": "Läuft bei uns. Glaub ich."
+  },
+  "Genia": {
+   "avatar": "assets/stickers/dschinn.png",
+   "what": "genie",
+   "he": "she",
+   "body": "small grown-up genie woman: sky-blue skin, long dark navy ponytail with a golden ring, pointed ears, golden hoop earrings, violet jacket with golden buttons, instead of legs a swirl of lilac smoke that comes out of a dented golden teapot",
+   "voice": "bright, perfect saleswoman, very fast when it comes to the small print",
+   "voice_id": "LB5G0Z4EP98YaEgL654m",
+   "color": "#5AD1FF",
+   "character": "Erfüllt Wünsche, aber nur laut Kleingedrucktem.",
+   "gag": "Der Wunsch wird wörtlich erfüllt. Hinter ihr rollt eine endlose leere Papierrolle ab.",
+   "says": "Wunsch erfüllt. Rückgabe ausgeschlossen."
+  },
+  "Bea": {
+   "avatar": "assets/stickers/baeckerin.png",
+   "what": "baker",
+   "he": "she",
+   "body": "small grown-up baker: tall white baker's hat, brown wavy hair, cheeks dusted with flour, laughing eyes, coral apron over a white shirt, rolling pin",
+   "voice": "warm and friendly with a Saxon accent",
+   "voice_id": "WHC0PNPIwjx2cCk34Hm8",
+   "color": "#FFD8A8",
+   "character": "Backt gegen jedes Problem an und immer hundertmal zu viel.",
+   "gag": "Mehlexplosion. Danach sieht man nur noch zwei Augen.",
+   "says": "Ich hab nur schnell was Kleines gebacken."
+  },
+  "Dora": {
+   "avatar": "assets/stickers/detektivin.png",
+   "what": "detective",
+   "he": "she",
+   "body": "small grown-up detective: brown deerstalker hat with a bow on top, brown wavy hair, amber eyes, brown checked cape coat, a magnifying glass as big as her head",
+   "voice": "dramatic crime-film presence",
+   "voice_id": "Utm9RYMyBhvkjOgvnWNB",
+   "color": "#E0A96D",
+   "character": "Ermittelt in jedem Kühlschrank und verdächtigt immer die Falschen.",
+   "gag": "Riesenauge hinter der Lupe. Isst dabei das Beweismittel auf.",
+   "says": "Keiner verlässt das SCHLOSS."
+  },
+  "Kev": {
+   "avatar": "assets/stickers/cool-blau.png",
+   "what": "cool guy",
+   "he": "he",
+   "body": "small grown-up cool guy: spiky bright blue hair, black sunglasses, silver ear studs, oversized white hoodie, baggy blue jeans, chunky white sneakers",
+   "voice": "relaxed, casual, no excitement at all",
+   "voice_id": "VJ6RlQD1le620taxztQk",
+   "color": "#4DE1FF",
+   "character": "Sagt höchstens drei Wörter und hat damit recht.",
+   "gag": "Alles explodiert, er bewegt nur eine Augenbraue über der Sonnenbrille.",
+   "says": "Das ist nicht Peak."
+  },
+  "Valeria": {
+   "avatar": "assets/stickers/vampirin.png",
+   "what": "vampire lady",
+   "he": "she",
+   "body": "small grown-up vampire lady: straight black hair with a blunt fringe, very pale skin, pointed ears, two small fangs, silver bat earring, black and violet dress with a high collar, selfie stick with a glowing ring light",
+   "voice": "fast, bubbly social media host",
+   "voice_id": "egBwWoDtXGCSMgwiS3vn",
+   "color": "#D77CFF",
+   "character": "Influencerin ohne Spiegelbild. Filmt alles und ist auf keinem Bild drauf.",
+   "gag": "Auf jedem Selfie schwebt nur ein Kleid. Bei Sonne klappt sie den Regenschirm auf.",
+   "says": "Leute, ihr SEHT mich nicht, aber ich glänze."
+  },
+  "Detlef": {
+   "avatar": "assets/stickers/koch.png",
+   "what": "chef",
+   "he": "he",
+   "body": "small round grown-up chef: tall white chef's hat, curled brown moustache, brown curls, white double-breasted jacket, coral neckerchief, long wooden spoon",
+   "voice": "deep opera voice, every sentence a tragedy",
+   "voice_id": "qUshSPhEV0CeAvEdLFJq",
+   "color": "#FFE08A",
+   "character": "Weint, wenn jemand Ketchup sagt.",
+   "gag": "Der Schnurrbart zeigt seine Laune: gerollt, hängend oder steil nach oben.",
+   "says": "Du hast es in die MIKROWELLE gestellt?"
+  },
+  "Milo": {
+   "avatar": "assets/stickers/zwinker.png",
+   "what": "charming man",
+   "he": "he",
+   "body": "small grown-up charming man: thick curly black hair, short black beard, one eye winking, sunny yellow shirt, beige trousers, white sneakers",
+   "voice": "overdone heartthrob from a high-school film",
+   "voice_id": "5Axpbpycg8qWQ7LexavI",
+   "color": "#FFD43B",
+   "character": "Hält alles für den Anfang einer Liebesgeschichte, auch die Mülltrennung.",
+   "gag": "Zwinkert im falschsten Moment, und irgendwo geht ein Windventilator an.",
+   "says": "Du trennst Müll? Ich auch."
+  },
+  "Lola": {
+   "avatar": "assets/stickers/locken.png",
+   "what": "curly-haired woman",
+   "he": "she",
+   "body": "small grown-up woman: a huge cloud of dark brown curls, warm brown eyes, coral hoodie, high blue jeans, yellow sneakers",
+   "voice": "urban, playful, quick",
+   "voice_id": "HRIShmNY56JGHVU1vXIt",
+   "color": "#FF8A5C",
+   "character": "Die Einzige mit Plan. Organisiert alles und findet alles, meistens in ihren Locken.",
+   "gag": "Zieht Schlüssel, Handys und einmal eine ganze Stehlampe aus ihren Locken.",
+   "says": "Moment. Den Grill hab ich HIER irgendwo."
+  }
+ },
+ "sets": {
+  "gate": {
+   "prompt": "in front of a big round-topped lilac castle gate with golden fittings, orange glowing windows, colourful paper lanterns swinging in the wind, deep violet starry evening sky",
+   "winter": ", thick snow like icing, snowflakes in the air",
+   "use": "Tor von Schloss EVENTUN mit Heikes Schalter: Einlass, Einladungslink, Abrechnung"
+  },
+  "counter": {
+   "prompt": "at a little lit ticket window built into the lilac castle gate, yellow wooden shutters, beside it a brass loudspeaker horn",
+   "winter": ", snow on the window ledge",
+   "use": "Heikes Schalter von nah"
+  },
+  "hall": {
+   "prompt": "in a warm colourful castle hall with a golden throne, garlands, balloons and orange candle light",
+   "winter": "",
+   "use": "Thronsaal und Partysaal: Krisengipfel, Pressekonferenz, Abstimmung"
+  },
+  "kitchen": {
+   "prompt": "in a crazy round castle kitchen with copper pots hanging from the ceiling, a coral oven with a face-like door, a huge fridge glowing from inside, candy-coloured tiles",
+   "winter": "",
+   "use": "WG-Küche: Kühlschrank, Abwasch, wer hat gekocht und wer gegessen"
+  },
+  "laundry": {
+   "prompt": "in a vaulted castle laundry cellar with dancing round washing machines, soap bubbles, coloured socks on ropes, warm lamp light",
+   "winter": "",
+   "use": "Waschkeller: verlorene Socken, Waschplan"
+  },
+  "roof": {
+   "prompt": "on the lilac castle roof next to a small shiny white and orange rocket, crooked chimneys, huge moon, stars very close",
+   "winter": ", thick snow like icing, snowflakes in the air",
+   "use": "Rakete auf dem Dach: Astrid und Olli"
+  },
+  "tower": {
+   "prompt": "in a crooked round tower room full of flying books, bubbling pink cauldron, glass bottles with glitter, purple light",
+   "winter": "",
+   "use": "Turm von Hetti und Bart: Zauber, die schiefgehen"
+  },
+  "kiosk": {
+   "prompt": "at a tiny candy-coloured night kiosk in the castle courtyard, glowing striped awning, jars full of sweets, colourful string of lamps",
+   "winter": ", thick snow like icing, snowflakes in the air",
+   "use": "Späti im Schlosshof: Einkauf, Preise, wer zahlt"
+  },
+  "office": {
+   "prompt": "in a castle office where paper piles reach the ceiling, a counter with a huge brass stamp, a tired snail on a waiting-room chair, dusty golden light",
+   "winter": "",
+   "use": "Schloss-Bürgeramt: Nummer ziehen, Formular, Stempel"
+  },
+  "station": {
+   "prompt": "on a toy-like castle railway platform, a chubby red cartoon train with a sleepy face, floating clock without digits, colourful lamps",
+   "winter": ", thick snow like icing, snowflakes in the air",
+   "use": "Schlossbahnhof: Verspätung und Durchsagen, nie eine echte Bahn"
+  },
+  "garden": {
+   "prompt": "in a colourful castle garden with candy-striped deckchairs, a smoking round barbecue, a paddling pool, giant flowers, bright blue sky",
+   "winter": "",
+   "use": "Schlossgarten: Grillen, Urlaub, Sommer (Mai bis September)"
+  },
+  "clock": {
+   "prompt": "on the balcony of the castle clock tower in front of a gigantic glowing clock face without digits, golden gears turning, deep violet starry sky",
+   "winter": ", thick snow like icing, snowflakes in the air",
+   "use": "Turmuhr: zu spät kommen, Jahreswechsel, Fristen"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "about": "The running mini series of eventun.de. Read before every script. The 02:00 run updates `so_far`, `open` and `next` of the running case after writing a new part. Nothing here may contradict an earlier part.",
+ "running": "Der Käse-Fall",
+ "people": {
+  "Mia": "asks the one question nobody wants to hear, always friendly, always at the worst moment",
+  "Can": "eats. Denies everything while chewing. Is suspicious without doing anything",
+  "Lena": "organises everything, dry, three words are enough for her, uses EVENTUN",
+  "Jonas": "suffers in silence for years, then a voice message at midnight. Half of his story is true",
+  "Nele": "Jonas' ex. Calm, elegant, comes with proof. Appears since part 1, name since part 2",
+  "Tim": "only ever 'schreibt …' in the chat and never sends anything"
+ },
+ "voices": {
+  "Erzählerin": {"voice_id": "RMDEjuHXo5bcQLkbu6MB", "how": "young, close, like telling it to a friend, dry"},
+  "Jonas": {"voice_id": "K5ZVtkkBnuPY6YqXs70E", "how": "voice message, hurt, tired, outside in the cold"}
+ },
+ "cases": [
+  {
+   "name": "Der Käse-Fall",
+   "parts": "3 to 5",
+   "so_far": [
+    "Teil 1 (2026-12-31): Silvester, raclette, 8 people, cheese for 80 euros. Mia asks who paid. Jonas leaves the group. Can claims he only had potatoes, a photo shows him with three pans. Jonas by voice message: he has paid every year for four years. Lena splits it with EVENTUN, 10 euros each, 70 back to Jonas. Then Jonas' ex stands at the door with the receipt: SHE paid.",
+    "Teil 2 (2027-01-01): Jonas had only paid with the card of his ex Nele ('unsere gemeinsame Karte', only the PIN was shared). Nele gets 80 back because she ate nothing, Jonas has to pay his 10 like everybody else. Then Nele turns the receipt over: a mobile number on the back. Can stops chewing."
+   ],
+   "open": "Whose number is on the receipt, and why does Can stop chewing?",
+   "next": "Teil 3: it is Can's number, and everybody thinks he and Nele have a thing. Truth: for four years he secretly sent her his cheese orders ('mehr Trüffel'). So the man with the potatoes ordered all the cheese. Keep it harmless and funny. The part ends with the next open question."
+  }
+ ],
+ "ideas_for_new_cases": [
+  "Der Kautions-Fall: the holiday flat, 200 euros deposit, one broken lamp, six people who were 'gar nicht im Zimmer'",
+  "Der Geschenk-Fall: twelve people sign the birthday card, four have paid, the present is a voucher over 11 euros",
+  "Der Bus-Fall: somebody booked the trip for eight, nine stand at the stop",
+  "Der Pizza-Fall: one pizza too many, nobody ordered it, everybody ate it"
+ ],
+ "library": {
+  "raclette-kaese-kartoffel": "close-up: melted raclette cheese flows from a pan over a potato, candles, warm bokeh",
+  "can-drei-pfaennchen": "Can, dark sweater, wide eyes, cheese strings from mouth to three raclette pans, party guests laughing behind him",
+  "freunde-am-handy-leerer-stuhl": "five friends with golden party hats look silently at their phones, empty chair with a hat in front, fireworks outside",
+  "jonas-sprachnachricht-schnee": "Jonas from the side, beige coat, red scarf, holds the phone flat to his mouth at night in the snow, fireworks behind houses",
+  "ex-kassenbon-tuer": "Nele in the open door at night, black coat with snow, small smile, holds a very long blank receipt",
+  "film:kaese": "film 3 s: cheese pan is emptied over the potatoes, friends laugh",
+  "film:handy": "film 3 s: a phone on the table lights up, fork above it",
+  "film:pfaennchen": "film 3 s: three pans at once",
+  "film:stuhl": "film 3 s: empty chair, the party hat falls over",
+  "film:tisch": "film 3 s: whole table from the side, everybody lit by the phone, nobody speaks"
+ }
+}

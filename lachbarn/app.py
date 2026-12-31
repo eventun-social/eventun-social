@@ -146,7 +146,7 @@ def video(item: dict):
     if "usage" in item:  # what the account used, written by the workflow; answered only with the access key
         volume.reload()
         try:
-            return {n: open(f"/models/{n}.json").read() for n in ("summary", "report")}
+            return {n: open(f"/models/{n}.json").read() for n in ("summary", "report", "rates")}
         except OSError as e:
             return JSONResponse({"error": str(e)}, status_code=500)
     if "get" in item:

@@ -43,5 +43,6 @@ jobs:
         if: always()
         run: |
           modal billing summary --json > summary.json 2>&1 || true
-          modal billing report --for "this month" -r h --show-resources --json > report.json 2>&1 || true
-          for n in summary report; do modal volume put -f lachbarn-models $n.json /$n.json > /dev/null; done
+          modal billing report --for today -r h --show-resources --json > report.json 2>&1 || true
+          modal billing rates --json > rates.json 2>&1 || true
+          for n in summary report rates; do modal volume put -f lachbarn-models $n.json /$n.json > /dev/null; done

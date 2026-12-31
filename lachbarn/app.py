@@ -1,12 +1,16 @@
-"""Picture + voice -> talking video with LTX-2.5 on Modal.
+"""Lachbarn on Modal: pictures with FLUX.2 klein, talking clips (picture + voice) with LTX-2.5.
 
-POST https://WORKSPACE--lachbarn-video.modal.run  (header "Authorization: Bearer ID.SECRET", a Modal proxy auth token)
-JSON {"image": base64 jpg/png, "audio": base64 wav/mp3 (1 to 15 s), "prompt": str, "seed": int} -> mp4, 768x1344, 24 fps.
-Costs nothing while idle: the one GPU container stops 45 s after the last clip.
+One address for both: POST https://WORKSPACE--lachbarn-video.modal.run  (header "Authorization: Bearer ID.SECRET", a Modal proxy auth token)
+  {"image": base64, "audio": base64 (1 to 15 s), "prompt": str, "seed": int}   order a clip, 768x1344, 24 fps  -> {"id": ..}
+  {"refs": [base64, ..], "prompt": str, "seed": int, "size": [576, 1024]}      order a picture                 -> {"id": ..}
+  {"get": id}   -> 202 while it works, then the mp4 or png, or 500 with the reason
+Costs nothing while idle: the GPU machines stop by themselves shortly after the last order.
 """
 import modal
+import modal.exception
 
 REPO, MODELS = "Lightricks/LTX-2.5", "/models/ltx-2.5"
+KLEIN, KLEIN_DIR = "black-forest-labs/FLUX.2-klein-4B", "/models/klein"
 FILES = {
     "transformer": "diffusion_models/ltx-2.5-22b-distilled-transformer-bf16.safetensors",
     "text_encoder": "text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors",
@@ -23,19 +27,22 @@ loader_image = modal.Image.debian_slim(python_version="3.12").pip_install("huggi
 gpu_image = (
     modal.Image.debian_slim(python_version="3.12")
     .apt_install("git", "ffmpeg", "libgl1", "libglib2.0-0")
-    .pip_install(f"ltx-core @ {LTX}ltx-core", f"ltx-pipelines @ {LTX}ltx-pipelines", "fastapi[standard]")
+    .pip_install(f"ltx-core @ {LTX}ltx-core", f"ltx-pipelines @ {LTX}ltx-pipelines", "huggingface_hub")
     .env({"PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
 )
+picture_image = modal.Image.debian_slim(python_version="3.12").pip_install("diffusers==0.41.0", "transformers<5.15", "accelerate", "safetensors", "torch", "torchvision", "pillow")
+web_image = modal.Image.debian_slim(python_version="3.12").pip_install("fastapi[standard]")
 
 
 @app.function(image=loader_image, volumes={"/models": volume}, timeout=3600, secrets=[modal.Secret.from_local_environ(["HF_TOKEN"])])
 def download():
-    """Once: put the model files (about 71 GB) on the volume. No GPU."""
+    """Once: put the model files (about 71 + 16 GB) on the volume. No GPU."""
     import os
 
     from huggingface_hub import snapshot_download
 
     snapshot_download(REPO, allow_patterns=list(FILES.values()), local_dir=MODELS, token=os.environ["HF_TOKEN"])
+    snapshot_download(KLEIN, ignore_patterns=["flux-2-klein-4b.safetensors", "*.jpg"], local_dir=KLEIN_DIR)
     volume.commit()
     print({k: round(os.path.getsize(f"{MODELS}/{f}") / 1e9, 2) for k, f in FILES.items()})
 
@@ -62,7 +69,8 @@ class Video:
             alloc_trim_strategy=AllocatorTrimStrategy.DEFER,
         )
 
-    def _make(self, image: bytes, audio: bytes, prompt: str, seed: int) -> bytes:
+    @modal.method()
+    def make(self, image: bytes, audio: bytes, prompt: str, seed: int) -> bytes:
         import math
         import pathlib
         import subprocess
@@ -101,16 +109,53 @@ class Video:
             print(f"clip {seconds:.2f} s, {frames} frames, {time.time() - t0:.1f} s GPU, peak {torch.cuda.max_memory_allocated() / 1e9:.1f} GB")
             return (d / "o.mp4").read_bytes()
 
-    @modal.fastapi_endpoint(method="POST", label="lachbarn-video", requires_proxy_auth=True)
-    def video(self, item: dict):
-        import base64
-        import time
 
-        from fastapi import Response
+@app.cls(image=picture_image, gpu="A10G", volumes={"/models": volume}, max_containers=1, scaledown_window=30, timeout=300, startup_timeout=600)
+class Picture:
+    @modal.enter()
+    def load(self):
+        import torch
+        from diffusers import Flux2KleinPipeline
 
+        self.pipe = Flux2KleinPipeline.from_pretrained(KLEIN_DIR, torch_dtype=torch.bfloat16)
+        self.pipe.enable_model_cpu_offload()
+
+    @modal.method()
+    def make(self, refs: list[bytes], prompt: str, seed: int, size: list[int]) -> bytes:
+        import io
+
+        import torch
+        from PIL import Image
+
+        images = [Image.open(io.BytesIO(r)).convert("RGB") for r in refs]
+        out = self.pipe(prompt=prompt, image=images or None, width=size[0], height=size[1], num_inference_steps=4, guidance_scale=1.0,
+                        generator=torch.Generator("cuda").manual_seed(seed)).images[0]
+        b = io.BytesIO()
+        out.save(b, "PNG")
+        return b.getvalue()
+
+
+@app.function(image=web_image, max_containers=2)
+@modal.fastapi_endpoint(method="POST", label="lachbarn-video", requires_proxy_auth=True)
+def video(item: dict):
+    import base64
+
+    from fastapi import Response
+    from fastapi.responses import JSONResponse
+
+    if "get" in item:
         try:
-            t0 = time.time()
-            out = self._make(base64.b64decode(item["image"]), base64.b64decode(item["audio"]), str(item.get("prompt", "")), int(item.get("seed", 11)))
-            return Response(out, media_type="video/mp4", headers={"X-GPU-Seconds": f"{time.time() - t0:.1f}"})
-        except (KeyError, ValueError) as e:
-            return Response(str(e), status_code=400)
+            out = modal.FunctionCall.from_id(str(item["get"])).get(timeout=20)
+        except modal.exception.FunctionTimeoutError as e:
+            return JSONResponse({"error": f"took too long: {e}"}, status_code=500)
+        except (TimeoutError, modal.exception.TimeoutError):
+            return JSONResponse({"status": "working"}, status_code=202)
+        except Exception as e:
+            return JSONResponse({"error": f"{type(e).__name__}: {e}"[:1500]}, status_code=500)
+        return Response(out, media_type="image/png" if out[:4] == b"\x89PNG" else "video/mp4")
+    prompt, seed = str(item.get("prompt", "")), int(item.get("seed", 11))
+    if "audio" in item:
+        call = Video().make.spawn(base64.b64decode(item["image"]), base64.b64decode(item["audio"]), prompt, seed)
+    else:
+        call = Picture().make.spawn([base64.b64decode(r) for r in item.get("refs", [])][:4], prompt, seed, list(item.get("size", [576, 1024])))
+    return {"id": call.object_id}

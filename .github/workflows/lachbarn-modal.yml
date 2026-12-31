@@ -20,6 +20,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install modal==1.7.1
+      - name: Check the form of the keys (prints no key)
+        run: |
+          python - <<'EOF'
+          import os, re
+          for name, form in (("MODAL_TOKEN_ID", r"ak-[A-Za-z0-9]+"), ("MODAL_TOKEN_SECRET", r"as-[A-Za-z0-9]+"), ("HF_TOKEN", r"hf_[A-Za-z0-9]+")):
+              v = os.environ[name]; m = re.search(form, v)
+              print(name, "| empty" if not v else "| exact" if m and m[0] == v else "| extra characters around the key" if m else "| wrong kind of key", "| length", len(v),
+                    "| begins like", next((k for k in ("ak-", "as-", "hf_", "wk-", "ws-") if v.strip().startswith(k)), "something else"))
+          EOF
       - name: Copy the model files once
         run: modal run lachbarn/app.py::download
       - name: Install

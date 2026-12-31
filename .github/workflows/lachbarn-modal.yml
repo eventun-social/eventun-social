@@ -12,22 +12,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
-      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install modal==1.7.1
-      - name: Check the form of the keys (prints no key)
+      - name: Read the Modal key from the copied command (prints no key)
+        env:
+          MODAL_KEY: ${{ secrets.MODAL_KEY }}
         run: |
           python - <<'EOF'
           import os, re
-          for name, form in (("MODAL_TOKEN_ID", r"ak-[A-Za-z0-9]+"), ("MODAL_TOKEN_SECRET", r"as-[A-Za-z0-9]+"), ("HF_TOKEN", r"hf_[A-Za-z0-9]+")):
-              v = os.environ[name]; m = re.search(form, v)
-              print(name, "| empty" if not v else "| exact" if m and m[0] == v else "| extra characters around the key" if m else "| wrong kind of key", "| length", len(v),
-                    "| begins like", next((k for k in ("ak-", "as-", "hf_", "wk-", "ws-") if v.strip().startswith(k)), "something else"))
+          text = os.environ.get("MODAL_KEY", "")
+          found = {n: re.findall(p + r"-[A-Za-z0-9]+", text) for n, p in (("MODAL_TOKEN_ID", r"\bak"), ("MODAL_TOKEN_SECRET", r"\bas"))}
+          print("MODAL_KEY:", {n: [len(x) for x in v] for n, v in found.items()})
+          if all(len(v) == 1 for v in found.values()):
+              with open(os.environ["GITHUB_ENV"], "a") as f:
+                  for n, v in found.items():
+                      print(f"::add-mask::{v[0]}")
+                      f.write(f"{n}={v[0]}\n")
           EOF
       - name: Copy the model files once
         run: modal run lachbarn/app.py::download

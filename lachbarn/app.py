@@ -135,27 +135,23 @@ class Picture:
         return b.getvalue()
 
 
-@app.function(image=web_image, max_containers=2)
-@modal.fastapi_endpoint(method="POST", label="lachbarn-video", requires_proxy_auth=True)
-def video(item: dict):
-    import base64
+@app.function(image=web_image, max_containers=1)
+@modal.asgi_app(label="lachbarn-video")
+def video():
+    # TEMPORARY: starts no work, tells only the shape of the access key (known prefixes and lengths, never the key)
+    import re
 
-    from fastapi import Response
-    from fastapi.responses import JSONResponse
+    from fastapi import FastAPI, Request
 
-    if "get" in item:
-        try:
-            out = modal.FunctionCall.from_id(str(item["get"])).get(timeout=20)
-        except modal.exception.FunctionTimeoutError as e:
-            return JSONResponse({"error": f"took too long: {e}"}, status_code=500)
-        except (TimeoutError, modal.exception.TimeoutError):
-            return JSONResponse({"status": "working"}, status_code=202)
-        except Exception as e:
-            return JSONResponse({"error": f"{type(e).__name__}: {e}"[:1500]}, status_code=500)
-        return Response(out, media_type="image/png" if out[:4] == b"\x89PNG" else "video/mp4")
-    prompt, seed = str(item.get("prompt", "")), int(item.get("seed", 11))
-    if "audio" in item:
-        call = Video().make.spawn(base64.b64decode(item["image"]), base64.b64decode(item["audio"]), prompt, seed)
-    else:
-        call = Picture().make.spawn([base64.b64decode(r) for r in item.get("refs", [])][:4], prompt, seed, list(item.get("size", [576, 1024])))
-    return {"id": call.object_id}
+    web = FastAPI()
+
+    @web.post("/")
+    async def shape(request: Request):
+        return look(request.headers.get("authorization", ""))
+
+    def look(v):
+        parts = re.split(r"(\s+|\.)", v)
+        known = ("Bearer", "bearer", "wk-", "ws-", "ak-", "as-", "Modal-Key", "Modal-Secret", "Authorization")
+        return [next((k for k in known if p.startswith(k)), "separator " + repr(p) if re.fullmatch(r"\s+|\.", p) else "other") + f" ({len(p)})" for p in parts]
+
+    return web

@@ -135,7 +135,7 @@ class Picture:
         return b.getvalue()
 
 
-@app.function(image=web_image, max_containers=2)
+@app.function(image=web_image, max_containers=2, volumes={"/models": volume})
 @modal.fastapi_endpoint(method="POST", label="lachbarn-video", requires_proxy_auth=True)
 def video(item: dict):
     import base64
@@ -143,6 +143,12 @@ def video(item: dict):
     from fastapi import Response
     from fastapi.responses import JSONResponse
 
+    if "usage" in item:  # what the account used, written by the workflow; answered only with the access key
+        volume.reload()
+        try:
+            return {n: open(f"/models/{n}.json").read() for n in ("summary", "report")}
+        except OSError as e:
+            return JSONResponse({"error": str(e)}, status_code=500)
     if "get" in item:
         try:
             out = modal.FunctionCall.from_id(str(item["get"])).get(timeout=20)

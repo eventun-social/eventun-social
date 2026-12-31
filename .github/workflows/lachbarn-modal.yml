@@ -39,3 +39,9 @@ jobs:
         run: modal run lachbarn/app.py::download
       - name: Install
         run: modal deploy lachbarn/app.py
+      - name: Save the usage for the private access (prints nothing)
+        if: always()
+        run: |
+          modal billing summary --json > summary.json 2>&1 || true
+          modal billing report --for "this month" -r h --show-resources --json > report.json 2>&1 || true
+          for n in summary report; do modal volume put -f lachbarn-models $n.json /$n.json > /dev/null; done

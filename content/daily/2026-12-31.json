@@ -1,0 +1,465 @@
+{
+ "metadata": {
+  "date": "2026-12-31",
+  "pillar": "Day 5: Problem -> Solution Demo",
+  "primary_goal": "Comments",
+  "language": "de",
+  "topic": "Silvester im Schloss: Das neue Jahr ist gesperrt, weil einer noch 3,80 Euro schuldet",
+  "angle": "Heike hält den Zeiger der Turmuhr fest, die Detektivin verdächtigt alle, die Schuldenbremse des Königs ist nur Deko, und am Ende war es Heike selbst",
+  "theme": "Silvester, Tatort-Verhör, Politik-Satire ohne echte Namen",
+  "joke": "Heike hält das ganze neue Jahr an, bis alle bezahlt haben, merkt dann, dass sie selbst die Einzige ist, und lässt es verjähren.",
+  "engines": [
+   "todernst",
+   "gestaendnis"
+  ],
+  "quote": "Und zack: VERJÄHRT.",
+  "trend": [
+   "Digga",
+   "Gute Käse",
+   "Schuldenbremse"
+  ]
+ },
+ "episode": {
+  "slug": "jahr-gesperrt",
+  "title": "Das neue Jahr ist gesperrt",
+  "set": "clock",
+  "cast": [
+   "Heike",
+   "König",
+   "Dora",
+   "Astrid",
+   "Udo",
+   "Viktor"
+  ],
+  "images": {
+   "s0": {
+    "refs": [
+     "Heike"
+    ],
+    "prompt": "{Heike} hangs with both arms on the gigantic golden clock hand that is only a finger's width away from the top, {clock}; her feet dangle over the snowy roofs, colourful firework rockets are frozen in mid-air around her, a very long blank white paper strip sticks to the sole of her shoe and flutters in the wind, bored face."
+   },
+   "s1": {
+    "refs": [
+     "König"
+    ],
+    "prompt": "Half-close from below: {König} with a tiny striped party hat on top of his crown leans over the balcony railing and points upwards with both hands, eyes popping, {clock}."
+   },
+   "s2": {
+    "refs": [
+     "Heike"
+    ],
+    "prompt": "{Heike} sits on the gigantic golden clock hand like on a park bench, legs crossed, one hand holds the clipboard, the other hand hides a glowing smartphone behind her back, {clock}, frozen fireworks behind her."
+   },
+   "r1": {
+    "refs": [
+     "König",
+     "Udo",
+     "Viktor"
+    ],
+    "prompt": "Wide shot from above: {König}, {Udo} and {Viktor} stand in a circle in the snow on the balcony and point at each other with outstretched arms, suspicious narrow eyes, a round snowman with a carrot nose stands between them, {clock}."
+   },
+   "s3": {
+    "refs": [
+     "Dora"
+    ],
+    "prompt": "Large close-up: {Dora} swings into the picture on a colourful paper garland, the magnifying glass in front of her face makes one eye as big as a football, coat flying, {clock}."
+   },
+   "r2": {
+    "refs": [
+     "Udo"
+    ],
+    "prompt": "Low camera: {Udo} stands wide-legged in the snow and holds a yellow rubber duck in his hand, a banana, a toothbrush and a tall floor lamp already stick out of his much too small holster, {clock}."
+   },
+   "s5": {
+    "refs": [
+     "König"
+    ],
+    "prompt": "{König} hangs with both hands on a gigantic golden lever with a red knob that is built into the clock tower wall, cape flying, extremely important face, {clock}."
+   },
+   "s6": {
+    "refs": [
+     "König"
+    ],
+    "prompt": "{König} lies on his back deep in a pile of snow, the broken-off golden lever with the red knob lies on his belly, the crown hangs over one eye, he holds one finger up like in a speech, {clock}."
+   },
+   "s8": {
+    "refs": [
+     "Astrid"
+    ],
+    "prompt": "{Astrid} floats upside down past the camera, fluffy rabbit ears on top of her glass bubble helmet, a little basket with colourful painted eggs on her arm, the eggs float beside her, {clock}."
+   },
+   "s10": {
+    "refs": [
+     "Dora",
+     "Viktor"
+    ],
+    "prompt": "Half-close: {Viktor} holds his cape open with a caught face, inside glows a huge round yellow cheese wheel with a gigantic bite taken out of it; beside him {Dora} with completely full round cheeks and cheese crumbs on her chin, the magnifying glass in her hand, {clock}."
+   },
+   "s11": {
+    "refs": [
+     "Heike"
+    ],
+    "prompt": "Close-up from below: {Heike} holds a smartphone high like a torch, its screen is only a plain golden glow that lights her glasses, snowflakes, {clock}."
+   },
+   "s12": {
+    "refs": [
+     "König"
+    ],
+    "prompt": "Extreme close-up: {König} peeks over the edge of the balcony so that only crown, huge round eyes, nose and whispering mouth are visible, one drop of sweat on his forehead, {clock}."
+   },
+   "r4": {
+    "refs": [
+     "König",
+     "Dora",
+     "Viktor"
+    ],
+    "prompt": "View from below straight up: the huge faces of {König}, {Dora} and {Viktor} push into the picture from three sides and stare down into the camera, noses nearly touching, mouths closed, eyes gigantic, starry violet sky between them."
+   },
+   "s13": {
+    "refs": [
+     "Heike"
+    ],
+    "prompt": "Close-up, very calm: {Heike} looks from the glowing smartphone over her glasses straight into the camera, in her other hand she holds the end of the long blank white paper strip that leads down to her own shoe, {clock}."
+   },
+   "r5": {
+    "refs": [
+     "Heike"
+    ],
+    "prompt": "Wide shot: {Heike} sits on the gigantic golden clock hand and lifts just one finger from it, below her on the snowy balcony tiny figures, colourful firework rockets frozen in the air, {clock}."
+   },
+   "s14": {
+    "refs": [
+     "Heike"
+    ],
+    "prompt": "Half-close: {Heike} sits unmoved on top of the clock with star-shaped golden party glasses over her normal glasses and a striped party blower in the corner of her mouth, behind her the whole sky full of colourful exploding fireworks and confetti, {clock}."
+   },
+   "st2": {
+    "refs": [
+     "König"
+    ],
+    "prompt": "Half-close: {König} tries to stick the broken golden lever with the red knob back onto the tower wall with a much too long strip of pink sticky tape, his nose and one hand are already taped to the wall as well, {clock}."
+   }
+  },
+  "lines": [
+   {
+    "key": "0",
+    "speaker": "Heike",
+    "text": "STOPP. Das Jahr ist noch nicht BEZAHLT.",
+    "tts": "[loud, dry] STOPP. [bored hotline] Das Jahr ist noch nicht BEZAHLT.",
+    "image": "s0",
+    "motion": "The giant clock hand jerks forward, she brakes it with both arms and her whole body swings like a flag, glasses slip down, fireworks shake in mid-air, the paper strip on her shoe flutters, very fast push-in to her bored face.",
+    "pause_after": 0.08
+   },
+   {
+    "key": "1",
+    "speaker": "König",
+    "text": "Digga, es ist gleich MITTERNACHT!",
+    "tts": "[panicking politician] Digga, es ist gleich MITTERNACHT!",
+    "image": "s1",
+    "motion": "He jumps up and down behind the railing, the party hat shoots off his crown like a rocket, his cape whirls, snow falls from the railing, the camera shakes with every jump.",
+    "pause_after": 0.08
+   },
+   {
+    "key": "2",
+    "speaker": "Heike",
+    "text": "Einer schuldet noch drei Euro ACHTZIG.",
+    "tts": "[completely flat] Einer schuldet noch drei Euro ACHTZIG.",
+    "image": "s2",
+    "motion": "She swings one leg, clicks her pen, pushes the glowing smartphone deeper behind her back, her eyes wander innocently to the side, the clock hand squeaks and bends under her.",
+    "pause_after": 1.3,
+    "then": "R1"
+   },
+   {
+    "key": "3",
+    "speaker": "Dora",
+    "text": "Keiner verlässt das SCHLOSS!",
+    "tts": "[dramatic crime film] Keiner verlässt das SCHLOSS!",
+    "image": "s3",
+    "motion": "She swings straight at the camera on the garland, the giant eye behind the magnifying glass blinks, the garland tears, she lands with her nose on the lens and keeps talking.",
+    "pause_after": 0.08
+   },
+   {
+    "key": "4",
+    "speaker": "Dora",
+    "text": "Cowboy! Taschen LEEREN!",
+    "tts": "[barking] Cowboy! Taschen LEEREN!",
+    "image": "s3",
+    "motion": "",
+    "pause_after": 0.9,
+    "cuts": [
+     {
+      "word": "Cowboy",
+      "insert": "R2",
+      "len": 2.1
+     }
+    ]
+   },
+   {
+    "key": "5",
+    "speaker": "König",
+    "text": "Ich zieh die SCHULDENBREMSE!",
+    "tts": "[heroic speech] Ich zieh die SCHULDENBREMSE!",
+    "image": "s5",
+    "motion": "He throws his cape back, spits into his hands, grabs the golden lever and leans back with his whole weight, his crown wobbles, the wall trembles, snow drops on him.",
+    "pause_after": 1.1,
+    "then": "R3"
+   },
+   {
+    "key": "6",
+    "speaker": "König",
+    "text": "Das war so GEPLANT.",
+    "tts": "[squashed, but very official] Das war so GEPLANT.",
+    "image": "s6",
+    "motion": "He smiles far too friendly, nods slowly, lifts his finger, the crown slides over the other eye, more and more snow slides from the roof onto his face while he talks.",
+    "pause_after": 0.1
+   },
+   {
+    "key": "7",
+    "speaker": "Heike",
+    "text": "Die war nur DEKO.",
+    "tts": "[bored] Die war nur DEKO.",
+    "image": "s2",
+    "motion": "She does not even look up, stamps something on the clipboard, takes a snowflake out of the air with two fingers and flicks it away, the clock hand bobs up and down.",
+    "pause_after": 0.1
+   },
+   {
+    "key": "8",
+    "speaker": "Astrid",
+    "text": "Verstanden. Frohe OSTERN.",
+    "tts": "[calm radio voice, crackling] Verstanden. [kind] Frohe OSTERN.",
+    "image": "s8",
+    "motion": "She floats upside down slowly across the whole picture, waves with one glove, the rabbit ears bounce, painted eggs bump softly against her helmet, one egg hatches into a tiny confused chick.",
+    "pause_after": 0.35
+   },
+   {
+    "key": "9",
+    "speaker": "Heike",
+    "text": "Nein, Astrid. Einfach NEIN.",
+    "tts": "[tired] Nein, Astrid. Einfach NEIN.",
+    "image": "s2",
+    "motion": "Only her eyes follow something that floats past from left to right, she shakes her head once, a painted egg drops into her messy bun and stays there.",
+    "pause_after": 0.08
+   },
+   {
+    "key": "10",
+    "speaker": "Dora",
+    "text": "Der Vampir hat GUTE KÄSE. Unschuldig.",
+    "tts": "[mouth full, delighted] Der Vampir hat GUTE KÄSE. [official] Unschuldig.",
+    "image": "s10",
+    "motion": "She chews with giant cheeks, crumbs fly, she nods to every word and pats the vampire on the shoulder, he hides the rest of the cheese under his cape and nods much too fast.",
+    "pause_after": 0.08
+   },
+   {
+    "key": "11",
+    "speaker": "Heike",
+    "text": "Laut EVENTUN fehlt nur noch EINE Person.",
+    "tts": "[official] Laut EVENTUN fehlt nur noch EINE Person.",
+    "image": "s11",
+    "motion": "She holds the phone up like a torch, golden light sweeps over her face and the falling snow, she squints, tilts her head and moves closer to the screen.",
+    "pause_after": 0.08
+   },
+   {
+    "key": "12",
+    "speaker": "König",
+    "text": "Und WER ist es?",
+    "tts": "[nervous whisper, but loud] Und WER ist es?",
+    "image": "s12",
+    "motion": "Only his crown and eyes rise slowly over the edge, the eyes jump left and right, the drop of sweat runs down and freezes to a tiny icicle with a pling.",
+    "pause_after": 1.9,
+    "then": "R4"
+   },
+   {
+    "key": "13",
+    "speaker": "Heike",
+    "text": "Oh. Das bin ICH.",
+    "tts": "[very quiet, flat] Oh. [pause] Das bin ICH.",
+    "image": "s13",
+    "motion": "Nothing but her eyes moves: from the phone down along the paper strip to her own shoe and slowly back up into the camera, she blinks once, one snowflake lands on her nose.",
+    "pause_after": 2.0,
+    "hold": true,
+    "then": "R5"
+   },
+   {
+    "key": "14",
+    "speaker": "Heike",
+    "text": "Und zack: VERJÄHRT.",
+    "tts": "[satisfied, dry] Und zack: VERJÄHRT.",
+    "image": "s14",
+    "motion": "She blows the party blower once without any emotion, fireworks explode behind her, confetti rains, the giant clock hand comes round again from below and hooks her by the collar so that she hangs on it once more.",
+    "pause_after": 1.0,
+    "then": "R6"
+   }
+  ],
+  "shots": {
+   "R1": {
+    "image": "r1",
+    "motion": "All three arms swing round and point at somebody else again and again, faster and faster, until they are knotted together, then the snowman slowly turns his head and all three point at him."
+   },
+   "R2": {
+    "image": "r2",
+    "motion": "He pulls things out of the holster one after another with a completely serious face: banana, toothbrush, squeaking rubber duck, finally the tall floor lamp, which switches itself on and dazzles him, he slowly tips his hat."
+   },
+   "R3": {
+    "image": "s5",
+    "motion": "The golden lever snaps off with a crack, he flies backwards in a high arc with the lever in his hands, cape over his head, and vanishes in a pile of snow, only the crown stays spinning in the air."
+   },
+   "R4": {
+    "image": "r4",
+    "motion": "The three huge faces push closer and closer to the camera, cheeks squash against each other, eyes grow, one eyebrow after another rises, a drop of water falls onto the lens."
+   },
+   "R5": {
+    "image": "r5",
+    "motion": "She lifts the last finger, the clock hand snaps to the top, a huge golden gong wave rolls through the picture, all frozen fireworks explode at once and everybody on the balcony is blown over like bowling pins.",
+    "seconds": 2.4
+   },
+   "R6": {
+    "image": "r4",
+    "motion": "The three faces freeze, then all jaws drop at the same moment, confetti rains into their open mouths, they look at each other, shrug and start to dance and jump, hair, cape and hats flying."
+   },
+   "ST": {
+    "image": "st2",
+    "motion": "He presses the lever to the wall and smiles proudly into the camera, the pink sticky tape stretches, snaps back and wraps him up completely, the lever falls down again with a bounce, he keeps smiling.",
+    "seconds": 3.5
+   }
+  },
+  "render": {
+   "music": "doku",
+   "sfx": [
+    {
+     "name": "scratch",
+     "segment": "0"
+    },
+    {
+     "name": "whoosh",
+     "segment": "3"
+    },
+    {
+     "name": "boing",
+     "segment": "4",
+     "cue": "LEEREN"
+    },
+    {
+     "name": "boom",
+     "segment": "5",
+     "cue": "SCHULDENBREMSE",
+     "offset": 0.9
+    },
+    {
+     "name": "engelschor",
+     "segment": "8",
+     "cue": "OSTERN"
+    },
+    {
+     "name": "drama",
+     "segment": "12",
+     "cue": "es",
+     "offset": 0.4
+    },
+    {
+     "name": "donner",
+     "segment": "13",
+     "cue": "ICH",
+     "offset": 0.9
+    },
+    {
+     "name": "pfft",
+     "segment": "14"
+    }
+   ],
+   "sound_note": "music completely off from the end of line 12 until R5 (dead silence), then everything explodes at once",
+   "stickers": [
+    {
+     "text": "23:59 UHR",
+     "segment": "0"
+    },
+    {
+     "text": "WER HAT NICHT BEZAHLT?",
+     "segment": "2"
+    },
+    {
+     "text": "BEISPIEL: 3,80 EURO",
+     "segment": "4"
+    },
+    {
+     "text": "SCHULDENBREMSE",
+     "segment": "5"
+    },
+    {
+     "text": "FUNK: 4 MONATE VERSPÄTUNG",
+     "segment": "8"
+    },
+    {
+     "text": "NOCH 1 VERDÄCHTIGER",
+     "segment": "11"
+    }
+   ]
+  },
+  "cover": {
+   "refs": [
+    "Heike"
+   ],
+   "prompt": "{Heike} brakes the gigantic golden clock hand with both arms and both feet, her huge glasses crooked, face fills half of the picture and looks bored into the camera, frozen exploding fireworks in pink, gold and blue around her, the long blank paper strip on her shoe, {clock}.",
+   "lines": [
+    "WER HAT",
+    "NICHT BEZAHLT?"
+   ]
+  },
+  "ending": {
+   "type": "wrong-victim",
+   "question": "WER HAT NICHT BEZAHLT?",
+   "question_line": "2",
+   "answer_line": "13",
+   "spoiler": [
+    "R5",
+    "R6",
+    "14"
+   ],
+   "rewatch": "the paper strip on Heike's own shoe is there from the first picture, and in line 2 she hides the phone behind her back",
+   "loop": "the clock hand hooks her again, so 'STOPP. Das Jahr ist noch nicht BEZAHLT.' follows naturally"
+  }
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "headline": "Das neue Jahr <i>ist gesperrt.</i>",
+   "bubbles": [
+    [
+     "Heike",
+     "Einer hat nicht bezahlt."
+    ],
+    [
+     "König",
+     "Ich war's nicht."
+    ]
+   ],
+   "sub": "18:00: Wer war's? 👀",
+   "parts": [
+    "0",
+    "R1"
+   ],
+   "idea": "clock brake with voice, then everybody points at everybody; no answer"
+  },
+  {
+   "time": "20:00",
+   "headline": "Schuldenbremse? <i>Nur Deko.</i>",
+   "sub": "Raum auf, Ausgaben rein · eventun.de",
+   "parts": [
+    "ST",
+    "R2"
+   ],
+   "idea": "the king tapes the lever back on and himself to the wall"
+  }
+ ],
+ "captions": {
+  "reel": {
+   "text": "Das neue Jahr wäre da. Es darf nur noch nicht rein. 🕛\n\nEiner schuldet noch 3,80 Euro, und das ganze Schloss steht unter Verdacht. Wer wem was schuldet, rechnet EVENTUN aus, überwiesen wird selbst. Betrag: Beispiel.\n\nWer schuldet dir seit 2026 noch Geld und tut so, als wäre nichts?",
+   "hashtags": [
+    "#silvester",
+    "#neujahr",
+    "#deutscherhumor",
+    "#wgleben",
+    "#animation"
+   ]
+  }
+ }
+}

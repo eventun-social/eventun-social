@@ -1,0 +1,26 @@
+# Installs the video maker on Modal. Runs only for changes in lachbarn/ on this branch.
+name: Lachbarn video maker
+on:
+  push:
+    branches: [claude/project-thread-nxnv74]
+    paths: ['lachbarn/**', '.github/workflows/lachbarn-modal.yml']
+permissions:
+  contents: read
+concurrency: lachbarn-modal
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install modal==1.7.1
+      - name: Copy the model files once
+        run: modal run lachbarn/app.py::download
+      - name: Install
+        run: modal deploy lachbarn/app.py

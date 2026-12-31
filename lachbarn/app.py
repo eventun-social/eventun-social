@@ -70,7 +70,8 @@ class Video:
         )
 
     @modal.method()
-    def make(self, image: bytes, audio: bytes, prompt: str, seed: int) -> bytes:
+    def make(self, image: bytes, audio: bytes, prompt: str, seed: int, size=None) -> bytes:
+        W, H = size or (globals()["W"], globals()["H"])  # multiples of 64
         import math
         import pathlib
         import subprocess
@@ -161,7 +162,7 @@ def video(item: dict):
         return Response(out, media_type="image/png" if out[:4] == b"\x89PNG" else "video/mp4")
     prompt, seed = str(item.get("prompt", "")), int(item.get("seed", 11))
     if "audio" in item:
-        call = Video().make.spawn(base64.b64decode(item["image"]), base64.b64decode(item["audio"]), prompt, seed)
+        call = Video().make.spawn(base64.b64decode(item["image"]), base64.b64decode(item["audio"]), prompt, seed, item.get("size"))
     else:
         call = Picture().make.spawn([base64.b64decode(r) for r in item.get("refs", [])][:4], prompt, seed, list(item.get("size", [576, 1024])))
     return {"id": call.object_id}

@@ -19,7 +19,7 @@ All avatars of eventun.de live together in one lilac castle. They party, plan, f
 8. Pure nonsense is welcome, but it has its own strict logic.
 
 ## Everything moves (owner: "completely animated")
-Every clip has four movements at once, write them all into `motion`: **body** (jumps, swings, slides, hangs), **face** (eyes, cheeks, eyebrows), **clothes or things** (cape, crown, crumbs, confetti), **place or camera** (snow, lanterns, push-in, whip). Cartoon physics: squash, stretch, hang in the air for a moment, be blown over, come back. A character who only stands and talks is not allowed. The one exception is the calm line right before the punchline (`"hold": true`): there the stillness is the joke.
+Every clip has four movements at once, write them all into `motion`: **body** (jumps, swings, slides, hangs), **face** (eyes, cheeks, eyebrows), **clothes or things** (cape, crown, crumbs, confetti), **place or camera** (snow, lanterns, push-in, whip). Cartoon physics: squash, stretch, hang in the air for a moment, be blown over, come back. A character who only stands and talks is not allowed. The one exception is the calm line right before the punchline (`"hold": true`): there the stillness is the joke. In talking clips nothing falls or drips over the face, no crumbs, snow or cloth in front of the mouth: that spoils the lips. Put such things into the silent shots.
 
 ## Thirsty until the last second (researched 2026-12-30)
 What Instagram rewards is watch time, likes and sends to friends; the first three seconds decide, and people leave in the middle when no question is open.
@@ -34,7 +34,7 @@ Kinds of ending (`ending.type`, change them): `answer` (the culprit was there al
 
 ## Words and trends of the German-speaking countries (checked 2026-12-30, search again every week, they age fast)
 1 to 3 youth words per reel, each once, best where it does not fit. More than that sounds like an ad pretending to be young.
-- **Germany, youth words 2026:** Ragebait (winner), Peak, Crashout, Digga, "Gute Käse" (= really good), Schere (= mein Fehler), Macker, Süper.
+- **Germany, youth words 2026:** Ragebait (winner), Peak, Crashout, Digga, "Gute Käse" (= really good; only as an exclamation of its own, inside a sentence it sounds like a mistake), Schere (= mein Fehler), Macker, Süper.
 - **Austria 2026:** "Bist du deppat!", Schlapfenradius (= as far as you get in slippers). Hetti is Viennese and may say such things.
 - **Switzerland 2026:** "Würd mi" (= das würde mich nerven), "Nöd so deep".
 - **Formats that run now, borrow the mechanism, never the clip, song or person:** ragebait opinion about something harmless, "POV", nature documentary, crime questioning, apology video, unboxing, yearly review, one sentence in four tones, heist trailer about nothing, press conference about a crumb.

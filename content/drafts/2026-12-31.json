@@ -243,8 +243,8 @@
    {
     "key": "10",
     "speaker": "Dora",
-    "text": "Der Vampir hat GUTE KÄSE. Unschuldig.",
-    "tts": "[mouth full, delighted] Der Vampir hat GUTE KÄSE. [official] Unschuldig.",
+    "text": "Der Vampir hat GUTEN KÄSE. Unschuldig.",
+    "tts": "[mouth full, delighted] Der Vampir hat GUTEN KÄSE. [official] Unschuldig.",
     "image": "s10",
     "motion": "She chews with giant cheeks, crumbs fly, she nods to every word and pats the vampire on the shoulder, he hides the rest of the cheese under his cape and nods much too fast.",
     "pause_after": 0.08

@@ -502,5 +502,42 @@
    "Schere",
    "Sondervermögen"
   ]
+ },
+ {
+  "date": "2026-12-31",
+  "status": "draft",
+  "topic": "Silvester im Schloss: Das neue Jahr ist gesperrt, weil einer noch 3,80 Euro schuldet",
+  "angle": "Heike hält den Zeiger der Turmuhr fest, die Detektivin verdächtigt alle, die Schuldenbremse des Königs ist nur Deko, und am Ende war es Heike selbst",
+  "pillar": "Day 5: Problem -> Solution Demo",
+  "goal": "Comments",
+  "format": "avatar cartoon: reel+2 stories",
+  "hooks": [
+   "STOPP. Das Jahr ist noch nicht BEZAHLT.",
+   "WER HAT NICHT BEZAHLT?",
+   "Das neue Jahr <i>ist gesperrt.</i>",
+   "Schuldenbremse? <i>Nur Deko.</i>",
+   "Das neue Jahr wäre da. Es darf nur noch nicht rein. 🕛"
+  ],
+  "engines": [
+   "todernst",
+   "gestaendnis"
+  ],
+  "cast": [
+   "Heike",
+   "König",
+   "Dora",
+   "Astrid",
+   "Udo",
+   "Viktor"
+  ],
+  "lead": "Heike",
+  "set": "clock",
+  "ending": "wrong-victim",
+  "music": "doku",
+  "trend": [
+   "Digga",
+   "Gute Käse",
+   "Schuldenbremse"
+  ]
  }
 ]

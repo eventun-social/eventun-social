@@ -71,7 +71,7 @@ class Video:
 
     @modal.method()
     def make(self, image: bytes, audio: bytes, prompt: str, seed: int, size=None) -> bytes:
-        W, H = size or (globals()["W"], globals()["H"])  # multiples of 64
+        W, H = size or (globals()["W"], globals()["H"])  # multiples of 64; 1088x1920 = Full HD, about twice the time of 768x1344
         import math
         import pathlib
         import subprocess

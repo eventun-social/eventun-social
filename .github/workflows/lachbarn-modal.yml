@@ -21,10 +21,12 @@ jobs:
       - name: Read the Modal key from the copied command (prints no key)
         env:
           MODAL_KEY: ${{ secrets.MODAL_KEY }}
+          PAIR: ${{ secrets.MODAL_TOKEN_ID }} ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           python - <<'EOF'
           import os, re
-          text = os.environ.get("MODAL_KEY", "")
+          text = os.environ["MODAL_KEY"].strip() or os.environ["PAIR"]
+          print("key from", "MODAL_KEY" if os.environ["MODAL_KEY"].strip() else "the two single secrets")
           found = {n: re.findall(p + r"-[A-Za-z0-9]+", text) for n, p in (("MODAL_TOKEN_ID", r"\bak"), ("MODAL_TOKEN_SECRET", r"\bas"))}
           print("MODAL_KEY:", {n: [len(x) for x in v] for n, v in found.items()})
           if all(len(v) == 1 for v in found.values()):

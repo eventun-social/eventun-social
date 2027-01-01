@@ -24,6 +24,7 @@
  "cases": [
   {
    "name": "Der Käse-Fall",
+   "budget": {"3": 720, "4": 500},
    "parts": "3 to 5",
    "so_far": [
     "Teil 1 (2026-12-31): Silvester, raclette, 8 people, cheese for 80 euros. Mia asks who paid. Jonas leaves the group. Can claims he only had potatoes, a photo shows him with three pans. Jonas by voice message: he has paid every year for four years. Lena splits it with EVENTUN, 10 euros each, 70 back to Jonas. Then Jonas' ex stands at the door with the receipt: SHE paid.",

@@ -9,7 +9,7 @@ A chic mini series about one group chat, told like true crime about something ri
 - **Every part must work for somebody who sees only this one.** The first two lines say who and what without "letztes Mal" or "im letzten Teil".
 - Humour stays: dry, concrete, everyday. No clowning, no shouting, no cartoon, no avatars, no castle.
 
-## Build of a part (42 to 62 spoken words, about 25 to 40 s)
+## Build of a part (30 to 62 spoken words, about 25 to 40 s)
 1. **Line 1 is already the scandal**, at most 10 words, with a person and an object: "Jonas' Ex steht vor der Tür. Mit KASSENBON." No greeting, no scene setting.
 2. **By the third line one question is open** that everybody wants answered (`episode.question`).
 3. **Every 3 to 5 seconds something new**: message, photo, number, new suspect. Never two pictures with the same information.
@@ -22,7 +22,7 @@ The promise is kept: the next part really comes the next day and really answers 
 ## Voice and language
 - The narrator tells it to one friend, at 1 a.m., in the kitchen. Short main clauses, spoken German, present tense. Read it aloud: anything nobody would say goes out.
 - At most one other voice, as a voice message of at most 20 words. Everybody else writes in the chat or is quoted.
-- **The voice is expensive since 1 January 2027** (`credits` in series.json, tags count too), a day has about 720 credits for it. So the narrator says only what carries the story, and the chat tells the rest: a beat with speaker `Chat`, empty text, `items` and `seconds` (1 to 3) costs nothing and is often funnier. Use 2 to 4 of them, never two in a row. Jonas costs less than half of the narrator.
+- **The voice is expensive since 1 January 2027** (`credits` in series.json, tags count too), a day has 360 credits for it (`budget` of a case in series.json allows more for single parts). With a voice of 1.0 that is about 55 words, with one of 2.25 only about 25, so then the second voice and the chat carry more. So the narrator says only what carries the story, and the chat tells the rest: a beat with speaker `Chat`, empty text, `items` and `seconds` (1 to 3) costs nothing and is often funnier. Use 2 to 5 of them, never two in a row. Jonas costs less than half of the narrator.
 - `tts` = the same words, with an English direction tag of ONE word like `[dry]` or `[whispers]` only where the joke needs it, at most three in a part. Numbers as words, times and digits only on the screen.
 - At most one youth word per part, only in a chat bubble or from the person who would really say it. Better none than one that sounds like an ad.
 - Current topics (season, weather, holidays, prices) are welcome as the setting: search once per script. No tragedies, no war.

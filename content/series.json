@@ -7,11 +7,19 @@
   "Lena": "organises everything, dry, three words are enough for her, uses EVENTUN",
   "Jonas": "suffers in silence for years, then a voice message at midnight. Half of his story is true",
   "Nele": "Jonas' ex. Calm, elegant, comes with proof. Appears since part 1, name since part 2",
-  "Tim": "only ever 'schreibt …' in the chat and never sends anything"
+  "Tim": "only ever 'schreibt …' in the chat and never sends anything, until part 3"
  },
  "voices": {
-  "Erzählerin": {"voice_id": "RMDEjuHXo5bcQLkbu6MB", "how": "young, close, like telling it to a friend, dry"},
-  "Jonas": {"voice_id": "K5ZVtkkBnuPY6YqXs70E", "how": "voice message, hurt, tired, outside in the cold"}
+  "Erzählerin": {
+   "voice_id": "RMDEjuHXo5bcQLkbu6MB",
+   "how": "young, close, like telling it to a friend, dry",
+   "credits": 2.25
+  },
+  "Jonas": {
+   "voice_id": "K5ZVtkkBnuPY6YqXs70E",
+   "how": "voice message, hurt, tired, outside in the cold",
+   "credits": 1.0
+  }
  },
  "cases": [
   {
@@ -19,10 +27,11 @@
    "parts": "3 to 5",
    "so_far": [
     "Teil 1 (2026-12-31): Silvester, raclette, 8 people, cheese for 80 euros. Mia asks who paid. Jonas leaves the group. Can claims he only had potatoes, a photo shows him with three pans. Jonas by voice message: he has paid every year for four years. Lena splits it with EVENTUN, 10 euros each, 70 back to Jonas. Then Jonas' ex stands at the door with the receipt: SHE paid.",
-    "Teil 2 (2027-01-01): Jonas had only paid with the card of his ex Nele ('unsere gemeinsame Karte', only the PIN was shared). Nele gets 80 back because she ate nothing, Jonas has to pay his 10 like everybody else. Then Nele turns the receipt over: a mobile number on the back. Can stops chewing."
+    "Teil 2 (2027-01-01): Jonas had only paid with the card of his ex Nele ('unsere gemeinsame Karte', only the PIN was shared). Nele gets 80 back because she ate nothing, Jonas has to pay his 10 like everybody else. Then Nele turns the receipt over: a mobile number on the back. Can stops chewing.",
+    "Teil 3 (2027-01-02): the number is Can's. For four years he secretly sent Nele his cheese wishes every December, so the man with the potatoes ordered everything. Vote in EVENTUN who buys the cheese next year: 7 for Can, 1 against. Then Tim sends the first message of his life: 'Leute, der Käse liegt noch bei MIR.'"
    ],
-   "open": "Whose number is on the receipt, and why does Can stop chewing?",
-   "next": "Teil 3: it is Can's number, and everybody thinks he and Nele have a thing. Truth: for four years he secretly sent her his cheese orders ('mehr Trüffel'). So the man with the potatoes ordered all the cheese. Keep it harmless and funny. The part ends with the next open question."
+   "open": "If Tim still has the cheese: what did they eat, and where is Tim?",
+   "next": "Teil 4, the end of the case: Tim bought cheese too and waited the whole evening with it at the flat of LAST year. Nobody noticed that the empty chair was his. So only seven people ate and the bill was wrong from the start: Lena corrects one number (check the sum: 7 eaters; take an amount that divides cleanly or show the rounded example). Warm, funny end, everybody rings at Tim's door with potatoes. The last line opens a new case from ideas_for_new_cases."
   }
  ],
  "ideas_for_new_cases": [
@@ -41,6 +50,10 @@
   "film:handy": "film 3 s: a phone on the table lights up, fork above it",
   "film:pfaennchen": "film 3 s: three pans at once",
   "film:stuhl": "film 3 s: empty chair, the party hat falls over",
-  "film:tisch": "film 3 s: whole table from the side, everybody lit by the phone, nobody speaks"
- }
+  "film:tisch": "film 3 s: whole table from the side, everybody lit by the phone, nobody speaks",
+  "jonas-vor-dem-fenster": "Jonas from behind in the snow at night in front of a lit window, friends inside at the table",
+  "karte-pin-supermarkt": "close-up: hand types the PIN at a supermarket checkout, other hand holds a card, pile of cheese on the belt",
+  "bon-rueckseite": "close-up: Nele's hands with dark red nails turn over a long blank receipt, warm lamp"
+ },
+ "voices_note": "credits = ElevenLabs credits per character since 2027-01-01, direction tags count too. Jonas is cheaper than the narrator: give him a line when it fits."
 }

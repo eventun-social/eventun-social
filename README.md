@@ -13,7 +13,7 @@ Eventun (eventun.de): group event planning and expense splitting. Audience 18-35
 
 ## Who does what
 1. **02:00 routine:** writes the script (content/daily/DATE.json), updates content/series.json, runs `check`, renders a 6 s placeholder and creates the three Buffer posts **as drafts** with final captions and times. It makes no voices and no pictures.
-2. **03:30 step (another session):** reads the day file, makes voices (ElevenLabs), at most 3 new pictures, film and sound, puts the finished videos into the three drafts and schedules them at 12:15, 17:50 and 20:00. New pictures are kept under the name they have in `new_pictures` and can be used again on later days. It never changes captions.
+2. **03:30 step (another session):** reads the day file, makes voices (ElevenLabs), new pictures only if the day file has some, film and sound, puts the finished videos into the three drafts and schedules them at 12:15, 17:50 and 20:00. New pictures are kept under the name they have in `new_pictures` and can be used again on later days. It never changes captions.
 3. **No good video, no post:** the post stays a draft. The placeholder, an old video or a cartoon is never published. If a part was not published, the next run does not write the following part but keeps this one for the new day.
 Nothing is ever bought.
 
@@ -21,7 +21,7 @@ Nothing is ever bought.
 Every run checks ElevenLabs (`account_get_usage`) and, when it fails, Hugging Face/Buffer. Send a push (in very simple Persian, first sentence = what is needed) when ElevenLabs remaining credits < days until reset × 1,200, when the tier is no longer paid, or when Buffer refuses the channel. Say: what is running out, how many days it still lasts for both accounts, which next plan or top-up would cover the month (look it up on https://elevenlabs.io/pricing at that moment, never from memory) and where to buy (subscription_url from `account_get_usage`, https://elevenlabs.io/app/subscription; Hugging Face https://huggingface.co/settings/billing; Buffer https://publish.buffer.com/settings/channels). Never buy anything yourself. The motzzeug 07:00 check already warns below 3,000 credits; do not send the same warning twice on one day.
 
 ## Voices
-Narrator and Jonas with the ids in series.json (eleven_v4), one take, at most about 500 credits a day including new pictures. If remaining credits < days until reset × 1,200: no new pictures, at most 70 words, and a push (see above). Never imitate a real person. A new voice for a new person: only one that the 03:30 step has listened to; until then the narrator quotes them.
+Narrator and Jonas with the ids in series.json (eleven_v4), one take. Since 1 January 2027 the model costs double: about 900 credits a day are left for both channels together until about 24 January, so the voices of a part cost at most 720 (`check` calculates it) and pictures come from the library. Never imitate a real person. A new voice for a new person: only one that the 03:30 step has listened to; until then the narrator quotes them.
 
 ## Daily volume and schedule (Europe/Berlin)
 The routine runs at 02:00 and prepares the posts of that same calendar day. **1 reel + 2 stories. No photo post, no carousel, no third story (owner, 2026-12-29).**
@@ -67,10 +67,10 @@ content/daily/DATE.json = whole package. content/content_history.json = what was
 Public media URL: https://raw.githubusercontent.com/eventun-social/eventun-social/<commit>/<path>
 
 ## Day file
-Complete example: [content/drafts/2027-01-01.json](content/drafts/2027-01-01.json).
+Complete example: [content/drafts/2027-01-02.json](content/drafts/2027-01-02.json) (the file of 1 January is longer and too expensive now).
 - `metadata`: date, language, primary_goal, topic, angle, joke (the whole part in one sentence), quote.
-- `episode`: `series`, `part`, `title`, `question` + `question_line`, `answer_line`, `quote_line`, `cliff` + `cliff_line`, `next` (what the next part does), `music`, `sound_note`, `cover` (`title`, `picture`), `new_pictures` (name -> English prompt, at most 3).
-- `episode.lines`: `id`, `speaker` (Erzählerin or one person with a voice), `text`, `tts`, `picture`, `crop` (whole, face, hands, object), `cap` (big type, one *gold* part), `items`, `pause_after` (seconds).
+- `episode`: `series`, `part`, `title`, `question` + `question_line`, `answer_line`, `quote_line`, `cliff` + `cliff_line`, `next` (what the next part does), `music`, `sound_note`, `cover` (`title`, `picture`), `new_pictures` (name -> English prompt, at most 2 in part 1 of a case, otherwise none).
+- `episode.lines`: `id`, `speaker` (Erzählerin, one person with a voice, or `Chat` = beat without voice: text "", `items`, `seconds`), `text`, `tts`, `picture`, `crop` (whole, face, hands, object), `cap` (big type, one *gold* part), `items`, `pause_after` (seconds).
 - `items`: `bubble` (name, text, time) · `typing` (name) · `pill` (text, chat notice) · `photo` (name, picture) · `voice` (name) · `count` (num, text, unit) · `big` (text) · `card` (title, rows: `l`, `num`, `pre`, `post`, `c` gold/green/coral).
 - `stories`: `time`, `question`, `lines` (ids of the reel, its voice is reused), `end`, `idea`.
 - `captions.reel`: `text`, `hashtags`. `buffer`: ids of the three drafts (`story1`, `reel`, `story2`), added after creating them.

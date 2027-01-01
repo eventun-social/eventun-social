@@ -1,45 +1,321 @@
 {
  "metadata": {
-  "date": "2027-01-01", "language": "de", "primary_goal": "Follows",
+  "date": "2027-01-01",
+  "language": "de",
+  "primary_goal": "Follows",
   "topic": "Der Käse-Fall, Teil 2: Jonas hat vier Jahre lang mit der Karte seiner Ex bezahlt",
   "angle": "Die Ex kommt mit Kassenbon, die gemeinsame Karte war gar nicht gemeinsam, und am Ende wird ausgerechnet Can verdächtig",
   "joke": "Jonas lässt sich vier Jahre für den Käse feiern, den seine Ex bezahlt hat: Gemeinsam war an der Karte nur die PIN.",
   "quote": "Gemeinsam war da nur die PIN."
  },
  "episode": {
-  "series": "Der Käse-Fall", "part": 2, "title": "Die gemeinsame Karte",
-  "question": "Und was hat Jonas dann bezahlt?", "question_line": "sie", "answer_line": "pin", "quote_line": "pin",
-  "cliff": "Auf der Rückseite des Kassenbons steht eine Handynummer, und Can hört auf zu kauen.", "cliff_line": "dreht",
+  "series": "Der Käse-Fall",
+  "part": 2,
+  "title": "Die gemeinsame Karte",
+  "question": "Und was hat Jonas dann bezahlt?",
+  "question_line": "sie",
+  "answer_line": "pin",
+  "quote_line": "pin",
+  "cliff": "Auf der Rückseite des Kassenbons steht eine Handynummer, und Can hört auf zu kauen.",
+  "cliff_line": "dreht",
   "next": "Teil 3: Es ist Cans Nummer. Alle denken an eine Affäre, dabei hat er Nele vier Jahre lang heimlich Käsewünsche geschickt.",
   "music": "trend",
   "sound_note": "Music stops after 'Fall gelöst.' and stays off until the end card. In the last line only a chewing sound that stops, then nothing.",
-  "cover": {"title": "Die Ex. Mit *Kassenbon.*", "picture": "ex-kassenbon-tuer"},
+  "cover": {
+   "title": "Die Ex. Mit *Kassenbon.*",
+   "picture": "ex-kassenbon-tuer"
+  },
   "new_pictures": {
    "jonas-vor-dem-fenster": "Young man seen only from behind, beige wool coat and red scarf, stands alone in the snow at night in front of a lit ground floor window, inside blurred friends at a table with candles, his breath in the cold air, his phone glows in his hand, warm window light against blue night, medium wide shot",
    "karte-pin-supermarkt": "Close-up of a man's hand in a beige coat sleeve typing on a payment terminal at a supermarket checkout, his other hand holds a plain dark bank card, on the belt a big pile of raclette cheese packs without labels, cool neon light, shallow depth of field",
    "bon-rueckseite": "Close-up of a woman's hands with dark red nails and black coat sleeves with melting snowflakes slowly turning over a very long blank paper receipt under a warm lamp, the back of the paper is empty and out of focus, dark hallway behind"
   },
   "lines": [
-   {"id": "hook", "speaker": "Erzählerin", "text": "Jonas’ Ex steht vor der Tür. Mit KASSENBON.", "tts": "[low, close] Jonas’ Ex steht vor der Tür. [short pause] Mit KASSENBON.", "picture": "ex-kassenbon-tuer", "crop": "whole", "cap": ["Jonas’ Ex steht vor der Tür.", "Mit *KASSENBON.*"], "items": [{"type": "big", "text": "00:03"}], "pause_after": 0.15},
-   {"id": "sie", "speaker": "Erzählerin", "text": "Den Raclettekäse hat SIE bezahlt. Vier Jahre lang.", "tts": "Den Raclettekäse hat SIE bezahlt. [dry] Vier Jahre lang.", "picture": "ex-kassenbon-tuer", "crop": "object", "cap": ["Den Raclettekäse hat *SIE* bezahlt.", "Vier Jahre lang."], "items": [{"type": "bubble", "name": "Mia", "text": "Und was hast *DU* dann bezahlt, Jonas?", "time": "00:04"}], "pause_after": 0.35},
-   {"id": "raus", "speaker": "Erzählerin", "text": "Jonas will das erklären. Aber er hat ja die Gruppe verlassen.", "tts": "Jonas will das erklären. [amused] Aber er hat ja die Gruppe verlassen.", "picture": "jonas-vor-dem-fenster", "crop": "whole", "cap": ["Jonas will das erklären.", "Aber er hat ja die *Gruppe verlassen.*"], "items": [{"type": "pill", "text": "Lena hat Jonas wieder hinzugefügt"}], "pause_after": 0.7},
-   {"id": "karte", "speaker": "Jonas", "text": "Leute, das war unsere GEMEINSAME Karte.", "tts": "[defensive, cold outside] Leute, das war unsere GEMEINSAME Karte.", "picture": "jonas-sprachnachricht-schnee", "crop": "face", "cap": ["Leute, das war unsere", "*GEMEINSAME* Karte."], "items": [{"type": "voice", "name": "Jonas"}], "pause_after": 0.35},
-   {"id": "pin", "speaker": "Erzählerin", "text": "Gemeinsam war da nur die PIN.", "tts": "[very dry] Gemeinsam war da nur die PIN.", "picture": "karte-pin-supermarkt", "crop": "whole", "cap": ["Gemeinsam war da nur", "die *PIN.*"], "pause_after": 0.4},
-   {"id": "can", "speaker": "Erzählerin", "text": "Und Can? Isst weiter.", "tts": "Und Can? [short pause] Isst weiter.", "picture": "can-drei-pfaennchen", "crop": "whole", "cap": ["Und Can?", "Isst *weiter.*"], "items": [{"type": "bubble", "name": "Can", "text": "Bin neutral. 🥔", "time": "00:07"}], "pause_after": 0.2},
-   {"id": "lena", "speaker": "Erzählerin", "text": "Lena ändert in EVENTUN EINEN Namen.", "picture": "raclette-kaese-kartoffel", "crop": "object", "cap": ["Lena ändert in EVENTUN", "*EINEN* Namen."], "items": [{"type": "card", "title": "Silvester-Raclette", "rows": [{"l": "Käse, bezahlt von Nele", "num": 80, "post": " €"}, {"l": "8 Leute, jeder", "num": 10, "post": " €"}]}], "pause_after": 0.1},
-   {"id": "achtzig", "speaker": "Erzählerin", "text": "Nele kriegt nicht siebzig zurück. Sondern ACHTZIG.", "tts": "Nele kriegt nicht siebzig zurück. [short pause] Sondern ACHTZIG.", "picture": "ex-kassenbon-tuer", "crop": "face", "cap": ["Nele kriegt nicht siebzig zurück.", "Sondern *ACHTZIG.*"], "items": [{"type": "card", "title": "Silvester-Raclette", "rows": [{"l": "Zurück an Nele", "num": 80, "pre": "+", "post": " €", "c": "green"}, {"l": "Jonas zahlt jetzt auch", "num": 10, "post": " €", "c": "coral"}]}], "pause_after": 0.15},
-   {"id": "satt", "speaker": "Erzählerin", "text": "Sie hat ja nichts gegessen.", "tts": "[matter of fact] Sie hat ja nichts gegessen.", "picture": "film:tisch", "crop": "whole", "cap": ["Sie hat ja *nichts gegessen.*"], "pause_after": 0.2},
-   {"id": "fall", "speaker": "Erzählerin", "text": "Fall gelöst.", "tts": "[satisfied] Fall gelöst.", "picture": "film:kaese", "crop": "whole", "cap": ["Fall *gelöst.*"], "pause_after": 0.7},
-   {"id": "dreht", "speaker": "Erzählerin", "text": "Dann dreht Nele den Bon um.", "tts": "[quiet] Dann dreht Nele den Bon um.", "picture": "bon-rueckseite", "crop": "whole", "cap": ["Dann dreht Nele", "den *Bon* um."], "pause_after": 0.25},
-   {"id": "nummer", "speaker": "Erzählerin", "text": "Hinten steht eine HANDYNUMMER.", "tts": "[whispers] Hinten steht eine HANDYNUMMER.", "picture": "bon-rueckseite", "crop": "object", "cap": ["Hinten steht eine", "*HANDYNUMMER.*"], "items": [{"type": "big", "text": "01•• •••• •47"}], "pause_after": 0.5},
-   {"id": "kauen", "speaker": "Erzählerin", "text": "Und Can hört auf zu kauen.", "tts": "[slow, quiet] Und Can hört auf zu kauen.", "picture": "can-drei-pfaennchen", "crop": "face", "cap": ["Und Can hört auf", "zu *kauen.*"], "pause_after": 0.6}
+   {
+    "id": "hook",
+    "speaker": "Erzählerin",
+    "text": "Jonas’ Ex steht vor der Tür. Mit KASSENBON.",
+    "tts": "[low, close] Jonas’ Ex steht vor der Tür. [short pause] Mit KASSENBON.",
+    "picture": "ex-kassenbon-tuer",
+    "crop": "whole",
+    "cap": [
+     "Jonas’ Ex steht vor der Tür.",
+     "Mit *KASSENBON.*"
+    ],
+    "items": [
+     {
+      "type": "big",
+      "text": "00:03"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "sie",
+    "speaker": "Erzählerin",
+    "text": "Den Raclettekäse hat SIE bezahlt. Vier Jahre lang.",
+    "tts": "Den Raclettekäse hat SIE bezahlt. [dry] Vier Jahre lang.",
+    "picture": "ex-kassenbon-tuer",
+    "crop": "object",
+    "cap": [
+     "Den Raclettekäse hat *SIE* bezahlt.",
+     "Vier Jahre lang."
+    ],
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Und was hast *DU* dann bezahlt, Jonas?",
+      "time": "00:04"
+     }
+    ],
+    "pause_after": 0.35
+   },
+   {
+    "id": "raus",
+    "speaker": "Erzählerin",
+    "text": "Jonas will das erklären. Aber er hat ja die Gruppe verlassen.",
+    "tts": "Jonas will das erklären. [amused] Aber er hat ja die Gruppe verlassen.",
+    "picture": "jonas-vor-dem-fenster",
+    "crop": "whole",
+    "cap": [
+     "Jonas will das erklären.",
+     "Aber er hat ja die *Gruppe verlassen.*"
+    ],
+    "items": [
+     {
+      "type": "pill",
+      "text": "Lena hat Jonas wieder hinzugefügt"
+     }
+    ],
+    "pause_after": 0.7
+   },
+   {
+    "id": "karte",
+    "speaker": "Jonas",
+    "text": "Leute, das war unsere GEMEINSAME Karte.",
+    "tts": "[defensive, cold outside] Leute, das war unsere GEMEINSAME Karte.",
+    "picture": "jonas-sprachnachricht-schnee",
+    "crop": "face",
+    "cap": [
+     "Leute, das war unsere",
+     "*GEMEINSAME* Karte."
+    ],
+    "items": [
+     {
+      "type": "voice",
+      "name": "Jonas"
+     }
+    ],
+    "pause_after": 0.35
+   },
+   {
+    "id": "pin",
+    "speaker": "Erzählerin",
+    "text": "Gemeinsam war da nur die PIN.",
+    "tts": "[very dry] Gemeinsam war da nur die PIN.",
+    "picture": "karte-pin-supermarkt",
+    "crop": "whole",
+    "cap": [
+     "Gemeinsam war da nur",
+     "die *PIN.*"
+    ],
+    "pause_after": 0.4
+   },
+   {
+    "id": "can",
+    "speaker": "Erzählerin",
+    "text": "Und Can? Isst weiter.",
+    "tts": "Und Can? [short pause] Isst weiter.",
+    "picture": "can-drei-pfaennchen",
+    "crop": "whole",
+    "cap": [
+     "Und Can?",
+     "Isst *weiter.*"
+    ],
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Can",
+      "text": "Bin neutral. 🥔",
+      "time": "00:07"
+     }
+    ],
+    "pause_after": 0.2
+   },
+   {
+    "id": "lena",
+    "speaker": "Erzählerin",
+    "text": "Lena ändert in EVENTUN EINEN Namen.",
+    "picture": "raclette-kaese-kartoffel",
+    "crop": "object",
+    "cap": [
+     "Lena ändert in EVENTUN",
+     "*EINEN* Namen."
+    ],
+    "items": [
+     {
+      "type": "card",
+      "title": "Silvester-Raclette",
+      "rows": [
+       {
+        "l": "Käse, bezahlt von Nele",
+        "num": 80,
+        "post": " €"
+       },
+       {
+        "l": "8 Leute, jeder",
+        "num": 10,
+        "post": " €"
+       }
+      ]
+     }
+    ],
+    "pause_after": 0.1
+   },
+   {
+    "id": "achtzig",
+    "speaker": "Erzählerin",
+    "text": "Nele kriegt nicht siebzig zurück. Sondern ACHTZIG.",
+    "tts": "Nele kriegt nicht siebzig zurück. [short pause] Sondern ACHTZIG.",
+    "picture": "ex-kassenbon-tuer",
+    "crop": "face",
+    "cap": [
+     "Nele kriegt nicht siebzig zurück.",
+     "Sondern *ACHTZIG.*"
+    ],
+    "items": [
+     {
+      "type": "card",
+      "title": "Silvester-Raclette",
+      "rows": [
+       {
+        "l": "Zurück an Nele",
+        "num": 80,
+        "pre": "+",
+        "post": " €",
+        "c": "green"
+       },
+       {
+        "l": "Jonas zahlt jetzt auch",
+        "num": 10,
+        "post": " €",
+        "c": "coral"
+       }
+      ]
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "satt",
+    "speaker": "Erzählerin",
+    "text": "Sie hat ja nichts gegessen.",
+    "tts": "[matter of fact] Sie hat ja nichts gegessen.",
+    "picture": "film:tisch",
+    "crop": "whole",
+    "cap": [
+     "Sie hat ja *nichts gegessen.*"
+    ],
+    "pause_after": 0.2
+   },
+   {
+    "id": "fall",
+    "speaker": "Erzählerin",
+    "text": "Fall gelöst.",
+    "tts": "[satisfied] Fall gelöst.",
+    "picture": "film:kaese",
+    "crop": "whole",
+    "cap": [
+     "Fall *gelöst.*"
+    ],
+    "pause_after": 0.7
+   },
+   {
+    "id": "dreht",
+    "speaker": "Erzählerin",
+    "text": "Dann dreht Nele den Bon um.",
+    "tts": "[quiet] Dann dreht Nele den Bon um.",
+    "picture": "bon-rueckseite",
+    "crop": "whole",
+    "cap": [
+     "Dann dreht Nele",
+     "den *Bon* um."
+    ],
+    "pause_after": 0.25
+   },
+   {
+    "id": "nummer",
+    "speaker": "Erzählerin",
+    "text": "Hinten steht eine HANDYNUMMER.",
+    "tts": "[whispers] Hinten steht eine HANDYNUMMER.",
+    "picture": "bon-rueckseite",
+    "crop": "object",
+    "cap": [
+     "Hinten steht eine",
+     "*HANDYNUMMER.*"
+    ],
+    "items": [
+     {
+      "type": "big",
+      "text": "01•• •••• •47"
+     }
+    ],
+    "pause_after": 0.5
+   },
+   {
+    "id": "kauen",
+    "speaker": "Erzählerin",
+    "text": "Und Can hört auf zu kauen.",
+    "tts": "[slow, quiet] Und Can hört auf zu kauen.",
+    "picture": "can-drei-pfaennchen",
+    "crop": "face",
+    "cap": [
+     "Und Can hört auf",
+     "zu *kauen.*"
+    ],
+    "pause_after": 0.6
+   }
   ]
  },
  "stories": [
-  {"time": "12:15", "question": "Team *Jonas* oder Team *Ex?*", "lines": ["hook", "sie"], "end": "Teil 2 heute um 18:00", "idea": "Only the receipt at the door and Mia's question. People answer by message. No card, no PIN."},
-  {"time": "20:00", "question": "Wer kennt *deine* PIN?", "lines": ["karte", "pin", "can"], "end": "Fair teilen: eventun.de", "idea": "The best joke of the reel on its own, nothing about the number on the receipt."}
+  {
+   "time": "12:15",
+   "question": "Team *Jonas* oder Team *Ex?*",
+   "lines": [
+    "hook",
+    "sie"
+   ],
+   "end": "Teil 2 heute um 18:00",
+   "idea": "Only the receipt at the door and Mia's question. People answer by message. No card, no PIN."
+  },
+  {
+   "time": "20:00",
+   "question": "Wer kennt *deine* PIN?",
+   "lines": [
+    "karte",
+    "pin",
+    "can"
+   ],
+   "end": "Fair teilen: eventun.de",
+   "idea": "The best joke of the reel on its own, nothing about the number on the receipt."
+  }
  ],
- "captions": {"reel": {
-  "text": "00:03 Uhr. Die Ex. Mit Kassenbon. 🧾\n\nJonas sagt: unsere gemeinsame Karte. Nele sagt nichts. Nele hat den Bon.\n\nDer Käse-Fall, Teil 2. Teil 3 kommt morgen um 18:00 Uhr. Folg uns, Can wird nämlich gerade sehr still.\n\nWer wem was schuldet, rechnet EVENTUN aus, überwiesen wird selbst. Geschichte erfunden, Beträge: Beispiel.\n\nWie lange nach der Trennung darf man die PIN noch kennen? 👀",
-  "hashtags": ["#neujahr", "#raclette", "#gruppenchat", "#freundeskreis", "#exfreundin"]}}
+ "captions": {
+  "reel": {
+   "text": "00:03 Uhr. Die Ex. Mit Kassenbon. 🧾\n\nJonas sagt: unsere gemeinsame Karte. Nele sagt nichts. Nele hat den Bon.\n\nDer Käse-Fall, Teil 2. Teil 3 kommt morgen um 18:00 Uhr. Folg uns, Can wird nämlich gerade sehr still.\n\nWer wem was schuldet, rechnet EVENTUN aus, überwiesen wird selbst. Geschichte erfunden, Beträge: Beispiel.\n\nWie lange nach der Trennung darf man die PIN noch kennen? 👀",
+   "hashtags": [
+    "#neujahr",
+    "#raclette",
+    "#gruppenchat",
+    "#freundeskreis",
+    "#exfreundin"
+   ]
+  }
+ },
+ "buffer": {
+  "story1": "6b36fb77d72e614d39f13474",
+  "reel": "6b36fb77bb0f54f22d2c1e0b",
+  "story2": "6b36fb7757624d7ef77cd584"
+ }
 }

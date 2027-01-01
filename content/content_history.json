@@ -521,5 +521,26 @@
   "part": 1,
   "cliff": "Jonas' Ex steht mit dem Kassenbon vor der Tür",
   "cover_picture": "can-drei-pfaennchen"
+ },
+ {
+  "date": "2027-01-01",
+  "status": "draft",
+  "topic": "Der Käse-Fall, Teil 2: Jonas hat vier Jahre lang mit der Karte seiner Ex bezahlt",
+  "angle": "Die Ex kommt mit Kassenbon, die gemeinsame Karte war gar nicht gemeinsam, und am Ende wird ausgerechnet Can verdächtig",
+  "goal": "Follows",
+  "format": "mini series: reel+2 stories",
+  "series": "Der Käse-Fall",
+  "part": 2,
+  "hooks": [
+   "Jonas’ Ex steht vor der Tür. Mit KASSENBON.",
+   "Die Ex. Mit *Kassenbon.*",
+   "Team *Jonas* oder Team *Ex?*",
+   "Wer kennt *deine* PIN?",
+   "00:03 Uhr. Die Ex. Mit Kassenbon. 🧾"
+  ],
+  "quote": "Gemeinsam war da nur die PIN.",
+  "cliff": "Auf der Rückseite des Kassenbons steht eine Handynummer, und Can hört auf zu kauen.",
+  "cover_picture": "ex-kassenbon-tuer",
+  "music": "trend"
  }
 ]

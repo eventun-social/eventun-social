@@ -92,8 +92,8 @@ def check_story(d, date):
 
 def check_pictures(d, date):
     e = d["episode"]; err = []; new = e.get("new_pictures", {}); have = known_pictures(date) | set(new)
-    most = 2 if e.get("part") == 1 else 0
-    if len(new) > most: err.append(f"{len(new)} new pictures: {most} allowed (each costs 182 credits; 2 in the first part of a case, otherwise only the library)")
+    most = 1 if e.get("part") == 1 else 0
+    if len(new) > most: err.append(f"{len(new)} new pictures: {most} allowed (each costs 182 credits; 1 in the first part of a case, otherwise only the library)")
     for k in set(new) & known_pictures(date): err.append(f"new picture {k}: this name already exists")
     for k, p in new.items():
         if not re.fullmatch(r"[a-z0-9-]+", k): err.append(f"new picture {k}: small letters, digits and - only (it becomes a file name)")

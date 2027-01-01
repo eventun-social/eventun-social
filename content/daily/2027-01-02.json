@@ -1,0 +1,40 @@
+{
+ "metadata": {
+  "date": "2027-01-02", "language": "de", "primary_goal": "Follows",
+  "topic": "Der Käse-Fall, Teil 3: Warum Cans Handynummer auf dem Kassenbon der Ex steht",
+  "angle": "Alle denken an eine heimliche Affäre, dabei hat Can vier Jahre lang heimlich Käse bestellt, und dann schreibt zum ersten Mal Tim",
+  "joke": "Can und die Ex schreiben sich seit vier Jahren heimlich, aber es geht immer nur um Käse.",
+  "quote": "Der Mann mit den Kartoffeln hat ALLES bestellt."
+ },
+ "episode": {
+  "series": "Der Käse-Fall", "part": 3, "title": "Cans Nummer",
+  "question": "Warum hat Nele deine Nummer, Can?", "question_line": "mia", "answer_line": "kaese", "quote_line": "alles",
+  "cliff": "Tim schickt zum ersten Mal eine Nachricht: Der Käse liegt noch bei ihm.", "cliff_line": "tim",
+  "next": "Teil 4: Was haben sie dann gegessen, und wo ist Tim? Er saß den ganzen Abend mit Käse in der Wohnung vom letzten Jahr.",
+  "music": "doku",
+  "sound_note": "Music off after 'Sieben zu eins gegen Can.' and off until the end card. Typing sound under 'typing', one soft pop for Tim's message, then silence.",
+  "cover": {"title": "Warum hat die Ex *Cans* Nummer?", "picture": "bon-rueckseite"},
+  "new_pictures": {},
+  "lines": [
+   {"id": "hook", "speaker": "Erzählerin", "text": "Auf dem Kassenbon der Ex steht CANS Nummer.", "picture": "bon-rueckseite", "crop": "object", "cap": ["Auf dem Kassenbon der Ex", "steht *CANS* Nummer."], "pause_after": 0.15},
+   {"id": "mia", "speaker": "Chat", "text": "", "seconds": 2.4, "picture": "freunde-am-handy-leerer-stuhl", "crop": "whole", "items": [{"type": "bubble", "name": "Mia", "text": "Warum hat Nele *deine* Nummer, Can?", "time": "00:09"}, {"type": "typing", "name": "Can"}], "pause_after": 0},
+   {"id": "jonas", "speaker": "Jonas", "text": "Can. Seit wann schreibst du mit meiner EX?", "tts": "[hurt] Can. Seit wann schreibst du mit meiner EX?", "picture": "jonas-sprachnachricht-schnee", "crop": "face", "cap": ["Seit wann schreibst du", "mit meiner *EX?*"], "items": [{"type": "voice", "name": "Jonas"}], "pause_after": 0.3},
+   {"id": "gesteht", "speaker": "Chat", "text": "", "seconds": 2.6, "picture": "film:handy", "crop": "whole", "items": [{"type": "bubble", "name": "Can", "text": "Seit vier Jahren. Immer im Dezember. 🥔", "time": "00:10"}], "pause_after": 0.2},
+   {"id": "liest", "speaker": "Erzählerin", "text": "Nele liest seine Nachrichten vor.", "picture": "ex-kassenbon-tuer", "crop": "face", "cap": ["Nele liest seine", "*Nachrichten* vor."], "pause_after": 0.1},
+   {"id": "wunsch", "speaker": "Chat", "text": "", "seconds": 3, "picture": "ex-kassenbon-tuer", "crop": "object", "items": [{"type": "bubble", "name": "Can", "text": "Hey du 😊 ich denk schon wieder dran …", "time": "3. Dez."}, {"type": "bubble", "name": "Can", "text": "Diesmal bitte den mit *Trüffel.*", "time": "3. Dez."}], "pause_after": 0.2},
+   {"id": "kaese", "speaker": "Erzählerin", "text": "Es ging nie um Nele. Nur um KÄSE.", "tts": "[dry] Es ging nie um Nele. Nur um KÄSE.", "picture": "raclette-kaese-kartoffel", "crop": "whole", "cap": ["Es ging nie um Nele.", "Nur um *KÄSE.*"], "pause_after": 0.25},
+   {"id": "alles", "speaker": "Erzählerin", "text": "Der Mann mit den Kartoffeln hat ALLES bestellt.", "picture": "can-drei-pfaennchen", "crop": "whole", "cap": ["Der Mann mit den Kartoffeln", "hat *ALLES* bestellt."], "pause_after": 0.3},
+   {"id": "wahl", "speaker": "Erzählerin", "text": "Lena startet in EVENTUN eine Abstimmung.", "picture": "film:tisch", "crop": "whole", "cap": ["Lena startet in EVENTUN", "eine *Abstimmung.*"], "items": [{"type": "card", "title": "Wer kauft nächstes Jahr den Käse?", "rows": [{"l": "Can", "num": 7, "c": "gold"}, {"l": "Nicht Can", "num": 1, "c": "coral"}]}], "pause_after": 0.1},
+   {"id": "sieben", "speaker": "Erzählerin", "text": "Sieben zu eins gegen Can.", "picture": "can-drei-pfaennchen", "crop": "face", "cap": ["*Sieben zu eins*", "gegen Can."], "pause_after": 0.7},
+   {"id": "tim", "speaker": "Erzählerin", "text": "Da schickt Tim zum ersten Mal eine Nachricht.", "tts": "[quiet] Da schickt Tim zum ersten Mal eine Nachricht.", "picture": "freunde-am-handy-leerer-stuhl", "crop": "object", "cap": ["Da schickt *Tim* zum ersten Mal", "eine Nachricht."], "items": [{"type": "typing", "name": "Tim"}], "pause_after": 0.3},
+   {"id": "beimir", "speaker": "Chat", "text": "", "seconds": 3, "picture": "film:stuhl", "crop": "whole", "items": [{"type": "bubble", "name": "Tim", "text": "Leute … der Käse liegt noch bei *MIR.*", "time": "00:14"}], "pause_after": 0.3}
+  ]
+ },
+ "stories": [
+  {"time": "12:15", "question": "Was läuft da mit *Can?*", "lines": ["hook", "mia"], "end": "Teil 3 heute um 18:00", "idea": "Only the number and Mia's question, then Can keeps typing. No cheese wish, no Tim."},
+  {"time": "20:00", "question": "Wer ist *euer* Can?", "lines": ["kaese", "alles"], "end": "Fair teilen: eventun.de", "idea": "The quote of the day on its own, nothing about Tim."}
+ ],
+ "captions": {"reel": {
+  "text": "Auf dem Bon steht eine Nummer. Es ist nicht der Kundenservice. 🧾\n\nCan sagt, er kann das erklären. Das sagen alle.\n\nDer Käse-Fall, Teil 3. Teil 4 kommt morgen um 18:00 Uhr. Folg uns, denn jetzt schreibt Tim. Tim schreibt sonst nie.\n\nWer wem was schuldet, rechnet EVENTUN aus, überwiesen wird selbst. Geschichte erfunden, Beträge: Beispiel.\n\nWer in eurer Gruppe bestellt nie was und isst dann am meisten? 👀",
+  "hashtags": ["#raclette", "#gruppenchat", "#freundeskreis", "#wgleben", "#käse"]}}
+}

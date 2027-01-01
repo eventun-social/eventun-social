@@ -524,7 +524,7 @@
  },
  {
   "date": "2027-01-01",
-  "status": "draft",
+  "status": "published",
   "topic": "Der Käse-Fall, Teil 2: Jonas hat vier Jahre lang mit der Karte seiner Ex bezahlt",
   "angle": "Die Ex kommt mit Kassenbon, die gemeinsame Karte war gar nicht gemeinsam, und am Ende wird ausgerechnet Can verdächtig",
   "goal": "Follows",
@@ -542,5 +542,26 @@
   "cliff": "Auf der Rückseite des Kassenbons steht eine Handynummer, und Can hört auf zu kauen.",
   "cover_picture": "ex-kassenbon-tuer",
   "music": "trend"
+ },
+ {
+  "date": "2027-01-02",
+  "status": "draft",
+  "topic": "Der Käse-Fall, Teil 3: Warum Cans Handynummer auf dem Kassenbon der Ex steht",
+  "angle": "Alle denken an eine heimliche Affäre, dabei hat Can vier Jahre lang heimlich Käse bestellt, und dann schreibt zum ersten Mal Tim",
+  "goal": "Follows",
+  "format": "mini series: reel+2 stories",
+  "series": "Der Käse-Fall",
+  "part": 3,
+  "hooks": [
+   "Auf dem Kassenbon der Ex steht CANS Nummer.",
+   "Warum hat die Ex *Cans* Nummer?",
+   "Was läuft da mit *Can?*",
+   "Wer ist *euer* Can?",
+   "Auf dem Bon steht eine Nummer. Es ist nicht der Kundenservice. 🧾"
+  ],
+  "quote": "Der Mann mit den Kartoffeln hat ALLES bestellt.",
+  "cliff": "Tim schickt zum ersten Mal eine Nachricht: Der Käse liegt noch bei ihm.",
+  "cover_picture": "bon-rueckseite",
+  "music": "doku"
  }
 ]

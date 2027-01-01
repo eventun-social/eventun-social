@@ -34,6 +34,9 @@ Free plan: at most 10 scheduled posts per channel (eventun.de has its own 10, mo
 ## Covers must never look alike
 The covers sit side by side in the profile grid. Every day another picture and another title: one line of at most 34 letters that is already a scandal, one word in gold.
 
+## On the screen
+**No extra writing on the videos (owner, 2027-01-01):** no series name, no part number in the corner, no "Fiktive Story · Beträge: Beispiel". Only the logo, very small, in one corner, and very tiny below it "Eventun.de". On the screen stands only what tells the story: captions of the voice, chat, card, cover title and the end card.
+
 ## Music
 Only the own tracks of the 03:30 step (`episode.music`), quiet under the voice, off before the cliffhanger. `trend` and `doku` fit the series best. Never bake commercial songs into a video file. Try search_instagram_audio on each run (needs Facebook Login in Buffer) and use it for the reel once it works.
 
@@ -55,7 +58,7 @@ NO dark, olive, forest or muddy green, also not as a blend (no gold glow on navy
 Buffer cannot add tappable polls or sliders in automatic publishing: ask viewers to reply; never draw fake buttons.
 
 ## Compliance
-Only true facts (rooms, expenses, fixed costs, who-owes-whom, chat, polls, PDF, CSV, 16 currencies/ECB, 2FA, invite link/QR, username-only sign-up, free, no ads/tracking, hosted in Germany). Never "1 tap". EVENTUN calculates the splits; users transfer the money themselves. Example names and amounts are labelled "Beispiel", arithmetic checked. No fake app screens (only the neutral card): phones and papers in the pictures have no readable text. Never a phone number that could be real. No invented statistics or community results. The people are invented and shown as fiction ("Fiktive Story" stands in the video), never as real users. isAiGenerated: true on everything.
+Only true facts (rooms, expenses, fixed costs, who-owes-whom, chat, polls, PDF, CSV, 16 currencies/ECB, 2FA, invite link/QR, username-only sign-up, free, no ads/tracking, hosted in Germany). Never "1 tap". EVENTUN calculates the splits; users transfer the money themselves. Example names and amounts are labelled "Beispiel", arithmetic checked. No fake app screens (only the neutral card): phones and papers in the pictures have no readable text. Never a phone number that could be real. No invented statistics or community results. The people are invented, never presented as real users: the caption says so, not the video. isAiGenerated: true on everything.
 
 ## Files and steps
 content/daily/DATE.json = whole package. content/content_history.json = what was used on earlier days: read first, never repeat topic, angle or hook. If content/drafts/DATE.json exists, it is the script for that day: copy it to content/daily/DATE.json and change a line only if the new one is better (series.json already knows it).

@@ -111,6 +111,9 @@ def check_pictures(d, date):
             if miss: err.append(f"line {l['id']}: item {i.get('type')} needs {', '.join(miss)} (types: {', '.join(NEEDS)})")
             if i.get("type") == "photo" and i.get("picture") not in have: err.append(f"line {l['id']}: photo {i.get('picture')} does not exist")
             if i.get("type") == "bubble" and len(i.get("text", "")) > 60: err.append(f"line {l['id']}: bubble with at most 60 letters")
+    shown = json.dumps([[l.get("cap"), l.get("items")] for l in e["lines"]] + [e["cover"]["title"]], ensure_ascii=False).lower()
+    for w in ("fiktiv", "erfunden", "beispiel", "teil " + str(e.get("part")), e.get("series", "-").lower()):
+        if w in shown: err.append(f"\"{w}\" on the screen: no extra writing on the video, such notes stand only in the caption")
     for k in set(new) - {l["picture"] for l in e["lines"]}: err.append(f"new picture {k} is not used in the reel")
     if len({l["picture"] for l in e["lines"]}) < 5: err.append("at least 5 different pictures")
     if e["cover"]["picture"] not in have: err.append(f"cover picture {e['cover']['picture']} does not exist")

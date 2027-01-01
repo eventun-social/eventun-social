@@ -31,6 +31,7 @@ The promise is kept: the next part really comes the next day and really answers 
 - Every line has one `picture`: a name from `library` in series.json, a name of a new picture of this day, or one that an earlier day file made. **Only pictures that exist; a new case may get 2 new ones in its first part** (each costs 182 credits). The same picture comes back with another `crop` (whole, face, hands, object). Write the story so that the library fits, for example the empty chair.
 - New pictures: one English prompt, "Photorealistic cinematic photo, 35mm film look" is added automatically. Night, warm lamps, candles, city, snow, real flats in Germany. People we know only from behind, as hands or as things, because the face would change. **Nobody speaks in the picture**, nobody under 25, no readable text, no brands.
 - `cap` is the big type: parts of the spoken line, one word in *stars* becomes gold. `items` are things on the screen: `bubble`, `typing`, `pill`, `photo`, `voice`, `count`, `big`, `card`. They tell what the narrator does not say. A line whose bubble says it all needs no `cap`.
+- **No extra writing on the videos (owner, 2027-01-01):** no series name, no part number in the corner, no "Fiktive Story · Beträge: Beispiel". Only the logo, very small, in one corner, and very tiny below it "Eventun.de". On the screen stands only what tells the story: captions of the voice, chat, card, cover title and the end card.
 - Never a fake EVENTUN screen: only the neutral `card`.
 
 ## EVENTUN
@@ -47,4 +48,4 @@ Watch time, likes and sends to friends decide the reach; the first three seconds
 5. Story 1 (12:15) asks one teaser question and gives nothing away. Story 2 (20:00) is a small joke of its own, cut from lines of the reel.
 6. Update series.json (`so_far`, `open`, `next`).
 
-Limits: fiction is always marked ("Fiktive Story · Beträge: Beispiel"), never sold as a real customer story. No real persons, brands or parties, no insults, no jokes about origin, looks, gender or religion, nothing sexual, no pressure to drink, nothing dangerous to copy.
+Limits: the caption under the reel always says that the story is invented and the amounts are examples; never sold as a real customer story. No real persons, brands or parties, no insults, no jokes about origin, looks, gender or religion, nothing sexual, no pressure to drink, nothing dangerous to copy.

@@ -12,6 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIST = os.path.join(ROOT, "content", "content_history.json")
 SERIES = json.load(open(os.path.join(ROOT, "content", "series.json")))
 NARRATOR = "Erzählerin"
+CHAT = "Chat"   # a beat without voice: text "", only items on the screen, costs nothing
+BUDGET = 720    # ElevenLabs credits for the voices of one day, see "credits" of each voice in series.json
 REEL_TIME, STORY_TIMES = "18:00", ["12:15", "20:00"]   # Europe/Berlin; the reel is scheduled at 17:50 in Buffer, which publishes some minutes late
 NEEDS = {"bubble": ("name", "text", "time"), "typing": ("name",), "pill": ("text",), "photo": ("name", "picture"), "voice": ("name",), "count": ("num", "text"), "big": ("text",), "card": ("title", "rows")}
 CROPS = ("whole", "face", "hands", "object")
@@ -24,7 +26,8 @@ def day_file(date): return os.path.join(ROOT, "content", "daily", date + ".json"
 def load(date): return json.load(open(day_file(date)))
 def history(): return json.load(open(HIST)) if os.path.exists(HIST) else []
 def words(s): return re.findall(r"[a-zäöüß0-9]+", re.sub(r"<[^>]+>|\*|\[[^\]]*\]", " ", (s or "").lower()))
-def seconds(e): return .4 * sum(len(words(l["text"])) for l in e["lines"]) + sum(l.get("pause_after", .1) for l in e["lines"]) + 1.5   # end card
+def seconds(e): return .42 * sum(len(words(l["text"])) for l in e["lines"]) + sum(l.get("pause_after", .1) + l.get("seconds", 0) for l in e["lines"]) + 1.5   # end card
+def cost(e): return round(sum(len(l.get("tts", l["text"])) * SERIES["voices"].get(l["speaker"], {}).get("credits", 0) for l in e["lines"]))
 def hooks(d): return [d["episode"]["lines"][0]["text"], d["episode"]["cover"]["title"]] + [s["question"] for s in d["stories"]] + [d["captions"]["reel"]["text"].split("\n")[0]]
 def items(d): return [i for l in d["episode"]["lines"] for i in l.get("items", [])]
 
@@ -37,11 +40,17 @@ def known_pictures(date):
 
 def check_words(d):
     e = d["episode"]; L = e["lines"]; err = []; n = [len(words(l["text"])) for l in L]; sec = seconds(e)
-    if not 60 <= sum(n) <= 85: err.append(f"{sum(n)} spoken words: 60 to 85")
-    if not 28 <= sec <= 42: err.append(f"about {sec:.0f} s: 28 to 42")
-    if sum(len(l.get("tts", l["text"])) for l in L) > 620: err.append("more than 620 letters for the voices (tags count too)")
+    if not 42 <= sum(n) <= 62: err.append(f"{sum(n)} spoken words: 42 to 62")
+    if not 25 <= sec <= 40: err.append(f"about {sec:.0f} s: 25 to 40")
+    if cost(e) > BUDGET: err.append(f"the voices cost about {cost(e)} credits: at most {BUDGET} (shorter lines, fewer tags, more Chat beats)")
     if n[0] > 10: err.append("line 1: at most 10 words")
     for l, k in zip(L, n):
+        if l["speaker"] == CHAT:
+            if l["text"] or l.get("cap") or not l.get("items") or not 1 <= l.get("seconds", 0) <= 3: err.append(f"line {l['id']}: a Chat beat has text \"\", no cap, items and seconds from 1 to 3")
+            continue
+        if not k: err.append(f"line {l['id']}: no text")
+        for t in re.findall(r"\[([^\]]*)\]", l.get("tts", "")):
+            if len(t.split()) > 1: err.append(f"line {l['id']}: tag [{t}] with one word only, tags cost credits")
         if k > 12: err.append(f"line {l['id']}: {k} words, at most 12")
         if re.search(r"\d|[()\[\]*]|[\U0001F300-\U0001FAFF]", l["text"]): err.append(f"line {l['id']}: no digits, brackets, stars or emojis in the spoken text")
         if words(l.get("tts", l["text"])) != words(l["text"]): err.append(f"line {l['id']}: tts must have the same words as text, plus [tags]")
@@ -49,7 +58,7 @@ def check_words(d):
         if sum(c.count("*") for c in l.get("cap", [])) not in (0, 2): err.append(f"line {l['id']}: one *gold* part per line")
         if not l.get("cap") and not l.get("items"): err.append(f"line {l['id']}: cap or items, most people watch without sound")
     if len({l["id"] for l in L}) < len(L): err.append("line ids must be different")
-    voices = {l["speaker"] for l in L}
+    voices = {l["speaker"] for l in L} - {CHAT}
     if L[0]["speaker"] != NARRATOR or len(voices) > 2 or voices - set(SERIES["voices"]): err.append(f"voices {sorted(voices)}: the narrator starts, at most one more, both from series.json")
     if sum(k for l, k in zip(L, n) if l["speaker"] != NARRATOR) > 20: err.append("the voice message has at most 20 words")
     app = [i for i, l in enumerate(L) for w in words(l["text"]) if w == "eventun"]
@@ -82,7 +91,8 @@ def check_story(d, date):
 
 def check_pictures(d, date):
     e = d["episode"]; err = []; new = e.get("new_pictures", {}); have = known_pictures(date) | set(new)
-    if len(new) > 3: err.append(f"{len(new)} new pictures: at most 3 a day")
+    most = 2 if e.get("part") == 1 else 0
+    if len(new) > most: err.append(f"{len(new)} new pictures: {most} allowed (each costs 182 credits; 2 in the first part of a case, otherwise only the library)")
     for k in set(new) & known_pictures(date): err.append(f"new picture {k}: this name already exists")
     for k, p in new.items():
         if not re.fullmatch(r"[a-z0-9-]+", k): err.append(f"new picture {k}: small letters, digits and - only (it becomes a file name)")
@@ -111,7 +121,7 @@ def check_rest(d, date):
     if m.get("date") != date: err.append("metadata.date is not the date of the file")
     if [s.get("time") for s in st] != STORY_TIMES: err.append(f"exactly 2 stories, in this order: {STORY_TIMES}")
     for i, s in enumerate(st, 1):
-        if not s.get("lines") or set(s["lines"]) - set(ids): err.append(f"story {i}: lines are ids of the reel (its voice is reused)")
+        if not s.get("lines") or set(s["lines"]) - set(ids) or all(l["speaker"] == CHAT for l in e["lines"] if l["id"] in s["lines"]): err.append(f"story {i}: lines are ids of the reel (its voice is reused)")
         if not s.get("end") or not s.get("question") or len(words(s.get("question"))) > 9: err.append(f"story {i}: question (at most 9 words) and end are needed")
     hide = set(ids[ids.index(e["answer_line"]):]) if e.get("answer_line") in ids else set()
     if hide & set(st[0].get("lines", [])): err.append(f"story 1 gives the answer away: {sorted(hide & set(st[0]['lines']))}")
@@ -149,7 +159,7 @@ def check(date):
     d = load(date)
     if "part" not in d.get("episode", {}): raise SystemExit("this day file has an old form (before 2027-01-01): see README, \"Day file\"")
     err = check_story(d, date) + check_words(d) + check_pictures(d, date) + check_rest(d, date) + check_history(d, date)
-    e = d["episode"]; print(f"{sum(len(words(l['text'])) for l in e['lines'])} words, about {seconds(e):.0f} s, {len(e['lines'])} lines, {len(e.get('new_pictures', {}))} new pictures")
+    e = d["episode"]; print(f"{sum(len(words(l['text'])) for l in e['lines'])} words, about {seconds(e):.0f} s, {len(e['lines'])} lines, {len(e.get('new_pictures', {}))} new pictures, about {cost(e)} credits for the voices")
     print("\n".join(err) or "OK"); sys.exit(1 if err else 0)
 
 def placeholder(date):
@@ -167,7 +177,7 @@ def md(date):
     out = [f"# EVENTUN {date}: {e['series']}, Teil {e['part']}: {e['title']}", d["metadata"]["joke"], f"**Offene Frage:** {e['question']} · **Cliffhanger:** {e['cliff']}", "## Reel (18:00, in Buffer 17:50)"]
     for l in e["lines"]:
         show = "; ".join(f"{i['type']}: {i.get('text') or i.get('title') or i.get('picture') or i.get('name')}" for i in l.get("items", []))
-        out.append(f"**{l['speaker']}:** {l['text']}\n> *{l['picture']} ({l.get('crop', 'whole')}){' · ' + show if show else ''}*")
+        out.append(f"**{l['speaker']}:** {l['text'] or '(ohne Stimme)'}\n> *{l['picture']} ({l.get('crop', 'whole')}){' · ' + show if show else ''}*")
     if e.get("new_pictures"): out.append("## Neue Bilder"); out += [f"**{k}:** {p}" for k, p in e["new_pictures"].items()]
     out.append("## Stories"); out += [f"**{s['time']}:** {s['question']} · {s['end']} ({', '.join(s['lines'])})" for s in d["stories"]]
     c = d["captions"]["reel"]; out += ["## Caption", c["text"], " ".join(c["hashtags"])]

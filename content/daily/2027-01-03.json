@@ -161,19 +161,17 @@
        {
         "l": "Käse",
         "num": 80,
+        "pre": "",
         "post": " €"
        },
        {
         "l": "Tim",
-        "num": 0,
-        "post": " €",
+        "v": "0 €",
         "c": "gold"
        },
        {
         "l": "Die anderen 7, je",
-        "num": 11.43,
-        "pre": "ca. ",
-        "post": " €",
+        "v": "ca. 11,43 €",
         "c": "coral"
        }
       ]
@@ -262,5 +260,10 @@
     "#typischdeutsch"
    ]
   }
+ },
+ "buffer": {
+  "story1": "6b393a5785d68a419cebec6a",
+  "reel": "6b393a588cfcedbdef447755",
+  "story2": "6b393a586f411e80c7323c5e"
  }
 }

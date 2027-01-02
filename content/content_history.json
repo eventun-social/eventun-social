@@ -563,5 +563,26 @@
   "cliff": "Tim schickt zum ersten Mal eine Nachricht: Der Käse liegt noch bei ihm.",
   "cover_picture": "bon-rueckseite",
   "music": "doku"
+ },
+ {
+  "date": "2027-01-03",
+  "status": "draft",
+  "topic": "Der Käse-Fall, Teil 4: Wo Tim den ganzen Silvesterabend war",
+  "angle": "Alle streiten über Käse, und keiner merkt, dass einer von ihnen seit fünf Stunden fehlt: Tim sitzt in der Wohnung vom letzten Jahr",
+  "goal": "Follows",
+  "format": "mini series: reel+2 stories",
+  "series": "Der Käse-Fall",
+  "part": 4,
+  "hooks": [
+   "Tim fehlt seit fünf Stunden. KEINER hat's gemerkt.",
+   "Wo ist eigentlich *Tim?*",
+   "Wer fehlt, und *keiner* merkt's?",
+   "Schon mal fürs *Warten* bezahlt?",
+   "Acht Leute in der Gruppe. Sieben am Tisch. Fünf Stunden lang. 🪑"
+  ],
+  "quote": "Tim hat sogar zehn Euro bezahlt. Fürs Warten.",
+  "cliff": "Der Pizzabote klingelt: neun Pizzen, schon bezahlt, und keiner weiß, von wem.",
+  "cover_picture": "freunde-am-handy-leerer-stuhl",
+  "music": "doku"
  }
 ]

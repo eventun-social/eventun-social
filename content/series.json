@@ -11,9 +11,9 @@
  },
  "voices": {
   "Erzählerin": {
-   "voice_id": "RMDEjuHXo5bcQLkbu6MB",
+   "voice_id": "dCnu06FiOZma2KVNUoPZ",
    "how": "young, close, like telling it to a friend, dry",
-   "credits": 2.25
+   "credits": 1.0
   },
   "Jonas": {
    "voice_id": "K5ZVtkkBnuPY6YqXs70E",
@@ -25,6 +25,7 @@
   {
    "name": "Der Käse-Fall",
    "budget": {"3": 720, "4": 500},
+   "voices": {"Erzählerin": {"voice_id": "RMDEjuHXo5bcQLkbu6MB", "how": "young, close, like telling it to a friend, dry", "credits": 2.25}},
    "parts": "3 to 5",
    "so_far": [
     "Teil 1 (2026-12-31): Silvester, raclette, 8 people, cheese for 80 euros. Mia asks who paid. Jonas leaves the group. Can claims he only had potatoes, a photo shows him with three pans. Jonas by voice message: he has paid every year for four years. Lena splits it with EVENTUN, 10 euros each, 70 back to Jonas. Then Jonas' ex stands at the door with the receipt: SHE paid.",
@@ -56,5 +57,5 @@
   "karte-pin-supermarkt": "close-up: hand types the PIN at a supermarket checkout, other hand holds a card, pile of cheese on the belt",
   "bon-rueckseite": "close-up: Nele's hands with dark red nails turn over a long blank receipt, warm lamp"
  },
- "voices_note": "credits = ElevenLabs credits per character since 2027-01-01, direction tags count too. Jonas is cheaper than the narrator: give him a line when it fits."
+ "voices_note": "The narrator is Mila from the case after the Käse-Fall on (owner, 2027-01-02); the Käse-Fall keeps Janine until its end (voices of the case win). credits = ElevenLabs credits per character since 2027-01-01, direction tags count too. A second voice makes a part livelier: give Jonas a line when it fits."
 }

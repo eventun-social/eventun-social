@@ -584,5 +584,26 @@
   "cliff": "Der Pizzabote klingelt: neun Pizzen, schon bezahlt, und keiner weiß, von wem.",
   "cover_picture": "freunde-am-handy-leerer-stuhl",
   "music": "doku"
+ },
+ {
+  "date": "2027-01-04",
+  "status": "draft",
+  "topic": "Der Pizza-Fall, Teil 1: Neun bezahlte Pizzen, und keiner will es gewesen sein",
+  "angle": "Keiner hat bezahlt, bis es Wechselgeld gibt: Dann waren es alle, bis Lena die Kartons aufmacht und überall Ananas drauf ist",
+  "goal": "Follows",
+  "format": "mini series: reel+2 stories",
+  "series": "Der Pizza-Fall",
+  "part": 1,
+  "hooks": [
+   "Neun Pizzen. Schon bezahlt. Von NIEMANDEM.",
+   "Neunmal Pizza. *Keiner* war's.",
+   "Gratis-Pizza: Würdet *ihr* fragen?",
+   "Hawaii: *ja* oder *nein?*",
+   "00:21 Uhr. Neun Pizzen. Acht Leute gucken auf den Boden. 🍕"
+  ],
+  "quote": "Bezahlt hat keiner. Gegessen haben alle.",
+  "cliff": "Auf dem letzten Karton steht der Name von Jonas' Ex, und keiner wusste angeblich, dass sie kommt.",
+  "cover_picture": "pizza-stapel-tuer",
+  "music": "goofy"
  }
 ]

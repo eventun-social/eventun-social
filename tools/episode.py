@@ -92,22 +92,19 @@ def check_story(d, date):
     return err
 
 def check_pictures(d, date):
-    e = d["episode"]; err = []; new = e.get("new_pictures", {}); have = known_pictures(date) | set(new)
-    most = 1 if e.get("part") == 1 else 0
-    if len(new) > most: err.append(f"{len(new)} new pictures: {most} allowed (each costs 182 credits; 1 in the first part of a case, otherwise only the library)")
+    e = d["episode"]; err = []; new = e.get("new_pictures", {}); have = set(new)   # owner, 2027-01-02: no scene ever comes back
     for k in set(new) & known_pictures(date): err.append(f"new picture {k}: this name already exists")
     for k, p in new.items():
         if not re.fullmatch(r"[a-z0-9-]+", k): err.append(f"new picture {k}: small letters, digits and - only (it becomes a file name)")
         if len(p.split()) < 18: err.append(f"new picture {k}: at least 18 words (who from where, thing, place, light, camera)")
         for w in re.findall(r"\b(cartoon|anime|illustration|3d render|avatar|child\w*|kids?|teen\w*|bab(?:y|ies)|talking|speaking|shouting|logo|dark green|olive|gun|blood|cigarette)\b", p.lower()): err.append(f"new picture {k}: \"{w}\" does not belong here")
         if re.search(r"(sign|banner|screen|paper|label|receipt|note)s?[^.,;]{0,25}(saying|reads|with the words?|with text)", p.lower()): err.append(f"new picture {k}: no readable text, use an item")
-    last = None
+    used = set()
     for l in e["lines"]:
-        if l.get("picture") not in have: err.append(f"line {l['id']}: picture {l.get('picture')} does not exist")
+        if l.get("picture") not in have: err.append(f"line {l['id']}: picture {l.get('picture')} is not in new_pictures of this day (every scene is new, nothing from earlier days)")
         if l.get("crop", "whole") not in CROPS: err.append(f"line {l['id']}: crop is one of {', '.join(CROPS)}")
-        now = (l.get("picture"), l.get("crop", "whole"))
-        if now == last: err.append(f"line {l['id']}: same picture and crop as the line before")
-        last = now
+        if l.get("picture") in used: err.append(f"line {l['id']}: picture {l['picture']} is already used in this part, every line gets its own")
+        used.add(l.get("picture"))
         for i in l.get("items", []):
             miss = [k for k in NEEDS.get(i.get("type"), ("type",)) if i.get(k) in (None, "", [])]
             if miss: err.append(f"line {l['id']}: item {i.get('type')} needs {', '.join(miss)} (types: {', '.join(NEEDS)})")
@@ -117,7 +114,6 @@ def check_pictures(d, date):
     for w in ("fiktiv", "erfunden", "beispiel", "teil " + str(e.get("part")), e.get("series", "-").lower()):
         if w in shown: err.append(f"\"{w}\" on the screen: no extra writing on the video, such notes stand only in the caption")
     for k in set(new) - {l["picture"] for l in e["lines"]}: err.append(f"new picture {k} is not used in the reel")
-    if len({l["picture"] for l in e["lines"]}) < 5: err.append("at least 5 different pictures")
     if e["cover"]["picture"] not in have: err.append(f"cover picture {e['cover']['picture']} does not exist")
     return err
 

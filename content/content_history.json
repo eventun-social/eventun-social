@@ -605,5 +605,47 @@
   "cliff": "Auf dem letzten Karton steht der Name von Jonas' Ex, und keiner wusste angeblich, dass sie kommt.",
   "cover_picture": "pizza-stapel-tuer",
   "music": "goofy"
+ },
+ {
+  "date": "2027-01-05",
+  "status": "draft",
+  "topic": "Der Pizza-Fall, Teil 2: Das Alibi im Bett",
+  "angle": "Jonas' Alibi klingt nach einer Affäre mit der Ex und ist eine Wärmflasche, die heißt wie sie",
+  "goal": "Follows",
+  "format": "mini series: reel+2 stories",
+  "series": "Der Pizza-Fall",
+  "part": 2,
+  "hooks": [
+   "Jonas hat ein Alibi. Er lag im Bett. Mit NELE.",
+   "Im Bett mit der *Ex?*",
+   "Wer lag bei *Jonas* im Bett?",
+   "Und wie heißt *eure* Wärmflasche?",
+   "Jonas sagt, er lag mit Nele im Bett. Nele weiß davon nichts. 🛏️"
+  ],
+  "quote": "Ich schlafe jetzt mit einer Wärmflasche. Sie heißt Nele.",
+  "cliff": "Der Pizzabote erinnert sich: Bestellt hat eine Frau, die ganz viel gefragt hat. Und Mia fragt sofort, wie sie aussah.",
+  "cover_picture": "bett-zwei-huegel",
+  "music": "telenovela"
+ },
+ {
+  "date": "2027-01-06",
+  "status": "draft",
+  "topic": "Der Pizza-Fall, Teil 3 und Schluss: Warum es neunmal Hawaii war",
+  "angle": "Die Frau mit den Fragen hat selbst bezahlt, und die Ananas war die Strafe für sieben ungelesene Antworten",
+  "goal": "Follows",
+  "format": "mini series: reel+2 stories",
+  "series": "Der Pizza-Fall",
+  "part": 3,
+  "hooks": [
+   "Die Täterin hat die ganze Zeit die FRAGEN gestellt.",
+   "Die Täterin stellt die *Fragen.*",
+   "Warum bestellt jemand *neunmal* Hawaii?",
+   "Fragst *du* noch oder bestellst du schon?",
+   "17:02 Uhr: Was wollt ihr essen? 17:15 Uhr: Hallo? 17:29 Uhr: LEUTE?? 🍍"
+  ],
+  "quote": "Das war keine Bestellung. Das war Rache.",
+  "cliff": "Am Morgen liegt die Wärmflasche allein im Flur, das Gästebett ist durchgebrochen, und keiner war drin.",
+  "cover_picture": "ananas-scheinwerfer",
+  "music": "doku"
  }
 ]

@@ -1,6 +1,6 @@
 {
- "about": "The running mini series of eventun.de. Read before every script. The 02:00 run updates `so_far`, `open` and `next` of the running case after writing a new part. Nothing here may contradict an earlier part.",
- "running": "Der Pizza-Fall",
+ "about": "The running mini series of eventun.de. Read before every script. The 02:00 run updates `so_far`, `open` and `next` of the running case after writing a new part. Nothing here may contradict an earlier part. `library` lists pictures that were already used: NEVER use them again, every line gets a new picture (owner, 2027-01-02).",
+ "running": "Der Bett-Fall",
  "people": {
   "Mia": "asks the one question nobody wants to hear, always friendly, always at the worst moment",
   "Can": "eats. Denies everything while chewing. Is suspicious without doing anything",
@@ -49,10 +49,19 @@
    "name": "Der Pizza-Fall",
    "parts": "3 to 5",
    "so_far": [
-    "Teil 1 (2027-01-04): 00:21, nine pizzas at the door, paid by nobody. Can: 'Ich war's nicht.' The pizza man has 30 euros change: suddenly Can, Tim and Jonas ('MEINE Karte') all paid. Mia: 'Das war BAR, Jonas. Um halb sechs.' Lena opens the boxes: nine times Hawaii, and again it was nobody (Tim: 'Wer ist Tim?'). Sum 120 euros (150 cash minus 30 change), in EVENTUN the payer is missing. The last box carries the name of Jonas' ex. Mia: 'Wer wusste, dass Nele kommt?'"
+    "Teil 1 (2027-01-04): 00:21, nine pizzas at the door, paid by nobody. Can: 'Ich war's nicht.' The pizza man has 30 euros change: suddenly Can, Tim and Jonas ('MEINE Karte') all paid. Mia: 'Das war BAR, Jonas. Um halb sechs.' Lena opens the boxes: nine times Hawaii, and again it was nobody (Tim: 'Wer ist Tim?'). Sum 120 euros (150 cash minus 30 change), in EVENTUN the payer is missing. The last box carries the name of Jonas' ex. Mia: 'Wer wusste, dass Nele kommt?'",
+    "Teil 2 (2027-01-05): Jonas' alibi for half past five: he was in bed 'with Nele'. The real Nele says: not with me. Nele is his hot-water bottle (red knitted cover). He whispered that in a voice message for Tim and sent it to the real Nele by mistake at 17:12. She: 'Klang nach Notfall. Ich komm.' and 'Wird sie schneller warm als ich?' So Jonas did not pay. The pizza man: a woman ordered, she asked a lot. Mia: 'Wie sah sie aus?'",
+    "Teil 3 (2027-01-06), the END: Mia paid. She asked the group three times from 17:02 on what they want to eat, seven people read it, nobody answered: nine times Hawaii as revenge ('Wer schweigt, kriegt Ananas.'). 120 euros for nine people, 13.33 each, 106.67 back to Mia, who also has the 30 change. Mia also knew that Nele would come, at 17:21 she wrote her: 'Bring den Kassenbon mit.' Next morning, 09:12: the hot-water bottle lies alone in the hallway, two pairs of shoes in front of a closed door, the guest bed is broken. Lena: '240 euros. Wer war da drin?' Can: 'Ich war's nicht.'"
    ],
-   "open": "Who knew that Nele would come, and who paid?",
-   "next": "HIDDEN CLUE, never say it before the last part: only Mia, who always asks, knows that it was cash and at half past five, nobody had said so. SHE paid. Teil 2: the suspicion falls on Jonas, he sent his voice message about the missing Nele by mistake to Nele herself, so he brought her there without knowing; he did not pay. Cliff: the pizza man remembers 'Die hat ganz viel gefragt.' Teil 3, the end: Mia. She ordered nine times Hawaii because she asked in the group what everybody wants and NOBODY answered. Lena enters her in EVENTUN: 120 euros for nine people, 13.33 each (rounded), the 30 change go back to Mia. Warm, funny end, then a new case."
+   "open": "closed",
+   "next": "closed on 2027-01-06, goes on in Der Bett-Fall"
+  },
+  {
+   "name": "Der Bett-Fall",
+   "parts": "3",
+   "so_far": [],
+   "open": "Who was in the guest bed when it broke?",
+   "next": "Starts on 2027-01-07. Morning after the party, guest bed broken in the middle, 240 euros, everybody was 'gar nicht im Zimmer'. Light innuendo, harmless solution. Teil 1: all suspect Jonas and Nele (closed door, two pairs of shoes, loud noise at 03:12). Jonas: 'Wir haben nur geredet.' Cliff: under the duvet lies a raclette pan, still warm. Teil 2: the pan is Can's, he had raclette in bed at three in the morning, but he was not alone. Teil 3, the end: one after the other ALL of them had crawled in, because of the cold and the cheese; at person number nine the bed gave in. So nobody was innocent, EVENTUN splits 240 by nine, 26.67 each (rounded). Jonas and Nele really only talked, on the kitchen floor, and nobody believes them. Nobody under pressure, nothing explicit."
   }
  ],
  "ideas_for_new_cases": [
@@ -73,7 +82,8 @@
   "film:tisch": "film 3 s: whole table from the side, everybody lit by the phone, nobody speaks",
   "jonas-vor-dem-fenster": "Jonas from behind in the snow at night in front of a lit window, friends inside at the table",
   "karte-pin-supermarkt": "close-up: hand types the PIN at a supermarket checkout, other hand holds a card, pile of cheese on the belt",
-  "bon-rueckseite": "close-up: Nele's hands with dark red nails turn over a long blank receipt, warm lamp"
+  "bon-rueckseite": "close-up: Nele's hands with dark red nails turn over a long blank receipt, warm lamp",
+  "pizza-stapel-tuer": "hands in gloves hold a stack of pizza boxes in an open door (4 January)"
  },
  "voices_note": "The narrator is Mila from the case after the Käse-Fall on (owner, 2027-01-02); the Käse-Fall keeps Janine until its end (voices of the case win). credits = ElevenLabs credits per character since 2027-01-01, direction tags count too. A second voice makes a part livelier: give Jonas a line when it fits."
 }

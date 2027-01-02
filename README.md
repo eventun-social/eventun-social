@@ -74,6 +74,6 @@ Complete example: [content/drafts/2027-01-02.json](content/drafts/2027-01-02.jso
 - `metadata`: date, language, primary_goal, topic, angle, joke (the whole part in one sentence), quote.
 - `episode`: `series`, `part`, `title`, `question` + `question_line`, `answer_line`, `quote_line`, `cliff` + `cliff_line`, `next` (what the next part does), `music`, `sound_note`, `cover` (`title`, `picture`), `new_pictures` (name -> English prompt, at most 2 in part 1 of a case, otherwise none).
 - `episode.lines`: `id`, `speaker` (Erzählerin, one person with a voice, or `Chat` = beat without voice: text "", `items`, `seconds`), `text`, `tts`, `picture`, `crop` (whole, face, hands, object), `cap` (big type, one *gold* part), `items`, `pause_after` (seconds).
-- `items`: `bubble` (name, text, time) · `typing` (name) · `pill` (text, chat notice) · `photo` (name, picture) · `voice` (name) · `count` (num, text, unit) · `big` (text) · `card` (title, rows: `l`, `num`, `pre`, `post`, `c` gold/green/coral).
+- `items`: `bubble` (name, text, time) · `typing` (name) · `pill` (text, chat notice) · `photo` (name, picture) · `voice` (name) · `count` (num, text, unit) · `big` (text) · `card` (title, rows: `l`, `num`, `pre`, `post`, or `v` as ready text for zero and cents, `c` gold/green/coral).
 - `stories`: `time`, `question`, `lines` (ids of the reel, its voice is reused), `end`, `idea`.
 - `captions.reel`: `text`, `hashtags`. `buffer`: ids of the three drafts (`story1`, `reel`, `story2`), added after creating them.

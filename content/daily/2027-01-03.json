@@ -1,0 +1,269 @@
+{
+ "metadata": {
+  "date": "2027-01-03",
+  "language": "de",
+  "primary_goal": "Follows",
+  "topic": "Der Käse-Fall, Teil 4: Wo Tim den ganzen Silvesterabend war",
+  "angle": "Alle streiten über Käse, und keiner merkt, dass einer von ihnen seit fünf Stunden fehlt: Tim sitzt in der Wohnung vom letzten Jahr",
+  "joke": "Tim wartet fünf Stunden allein in der falschen Wohnung und zahlt dafür auch noch zehn Euro.",
+  "quote": "Tim hat sogar zehn Euro bezahlt. Fürs Warten."
+ },
+ "episode": {
+  "series": "Der Käse-Fall",
+  "part": 4,
+  "title": "Wo ist Tim?",
+  "question": "Tim, wo bist du?",
+  "question_line": "wo",
+  "answer_line": "falsch",
+  "quote_line": "warten",
+  "cliff": "Der Pizzabote klingelt: neun Pizzen, schon bezahlt, und keiner weiß, von wem.",
+  "cliff_line": "bote",
+  "next": "Neuer Fall, Der Pizza-Fall: Wer hat neun Pizzen bezahlt, und woher wusste er, dass Nele kommt? End card: 'Der nächste Fall kommt morgen.'",
+  "music": "doku",
+  "sound_note": "Music off after 'Fall gelöst.'. A breath of silence, then one real doorbell, then the line. Silence under the last chat beat until the end card.",
+  "cover": {
+   "title": "Wo ist eigentlich *Tim?*",
+   "picture": "freunde-am-handy-leerer-stuhl"
+  },
+  "new_pictures": {},
+  "lines": [
+   {
+    "id": "hook",
+    "speaker": "Erzählerin",
+    "text": "Tim fehlt seit fünf Stunden. KEINER hat's gemerkt.",
+    "picture": "freunde-am-handy-leerer-stuhl",
+    "crop": "object",
+    "cap": [
+     "Tim fehlt seit fünf Stunden.",
+     "*KEINER* hat's gemerkt."
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "wo",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.3,
+    "picture": "film:tisch",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Tim, wo *bist* du?",
+      "time": "00:15"
+     },
+     {
+      "type": "typing",
+      "name": "Tim"
+     }
+    ],
+    "pause_after": 0
+   },
+   {
+    "id": "klo",
+    "speaker": "Jonas",
+    "text": "Leute, ich dachte, der ist auf dem KLO.",
+    "tts": "[tired] Leute, ich dachte, der ist auf dem KLO.",
+    "picture": "jonas-sprachnachricht-schnee",
+    "crop": "face",
+    "cap": [
+     "Ich dachte, der ist",
+     "auf dem *KLO.*"
+    ],
+    "items": [
+     {
+      "type": "voice",
+      "name": "Jonas"
+     }
+    ],
+    "pause_after": 0.3
+   },
+   {
+    "id": "allein",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 3,
+    "picture": "film:handy",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Tim",
+      "text": "Ich sitz hier. Mit dem Käse. Wo seid *ihr?*",
+      "time": "00:16"
+     },
+     {
+      "type": "bubble",
+      "name": "Lena",
+      "text": "Tim. Wo ist *hier?*",
+      "time": "00:16"
+     }
+    ],
+    "pause_after": 0.2
+   },
+   {
+    "id": "falsch",
+    "speaker": "Erzählerin",
+    "text": "In der Wohnung vom LETZTEN Jahr.",
+    "picture": "raclette-kaese-kartoffel",
+    "crop": "whole",
+    "cap": [
+     "In der Wohnung",
+     "vom *LETZTEN* Jahr."
+    ],
+    "pause_after": 0.3
+   },
+   {
+    "id": "neuen",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 3,
+    "picture": "film:pfaennchen",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Tim",
+      "text": "Die Neuen hier sind nett. Sie fragen, wann ich *gehe.*",
+      "time": "00:17"
+     }
+    ],
+    "pause_after": 0.2
+   },
+   {
+    "id": "warten",
+    "speaker": "Erzählerin",
+    "text": "Tim hat sogar zehn Euro bezahlt. Fürs WARTEN.",
+    "picture": "film:stuhl",
+    "crop": "whole",
+    "cap": [
+     "Tim hat sogar zehn Euro bezahlt.",
+     "Fürs *WARTEN.*"
+    ],
+    "pause_after": 0.3
+   },
+   {
+    "id": "streicht",
+    "speaker": "Erzählerin",
+    "text": "Lena streicht ihn in EVENTUN.",
+    "picture": "raclette-kaese-kartoffel",
+    "crop": "object",
+    "cap": [
+     "Lena *streicht* ihn",
+     "in EVENTUN."
+    ],
+    "items": [
+     {
+      "type": "card",
+      "title": "Silvester-Raclette",
+      "rows": [
+       {
+        "l": "Käse",
+        "num": 80,
+        "pre": "",
+        "post": " €"
+       },
+       {
+        "l": "Tim",
+        "v": "0 €",
+        "c": "gold"
+       },
+       {
+        "l": "Die anderen 7, je",
+        "v": "ca. 11,43 €",
+        "c": "coral"
+       }
+      ]
+     }
+    ],
+    "pause_after": 0.5
+   },
+   {
+    "id": "geloest",
+    "speaker": "Erzählerin",
+    "text": "Fall gelöst.",
+    "picture": "film:kaese",
+    "crop": "whole",
+    "cap": [
+     "Fall *gelöst.*"
+    ],
+    "pause_after": 0.8
+   },
+   {
+    "id": "bote",
+    "speaker": "Erzählerin",
+    "text": "Dann klingelt der PIZZABOTE.",
+    "picture": "can-drei-pfaennchen",
+    "crop": "face",
+    "cap": [
+     "Dann klingelt",
+     "der *PIZZABOTE.*"
+    ],
+    "pause_after": 0.3
+   },
+   {
+    "id": "neun",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 3,
+    "picture": "freunde-am-handy-leerer-stuhl",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Neun Pizzen. Schon *bezahlt.* Von wem?",
+      "time": "00:21"
+     },
+     {
+      "type": "bubble",
+      "name": "Can",
+      "text": "Ich war's nicht. 🥔",
+      "time": "00:21"
+     }
+    ],
+    "pause_after": 0.3
+   }
+  ]
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "question": "Wer fehlt, und *keiner* merkt's?",
+   "lines": [
+    "hook",
+    "wo"
+   ],
+   "end": "Teil 4 heute um 18:00",
+   "idea": "The empty chair and Mia's question, then Tim keeps typing. Nothing about the flat."
+  },
+  {
+   "time": "20:00",
+   "question": "Schon mal fürs *Warten* bezahlt?",
+   "lines": [
+    "klo",
+    "warten"
+   ],
+   "end": "Fair teilen: eventun.de",
+   "idea": "The two best lines on their own, nothing about the pizza."
+  }
+ ],
+ "captions": {
+  "reel": {
+   "text": "Acht Leute in der Gruppe. Sieben am Tisch. Fünf Stunden lang. 🪑\n\nEs wurde sehr viel über Käse geredet. Über Tim leider nicht.\n\nDer Käse-Fall, Teil 4 und Schluss. Aber: Es hat gerade geklingelt. Neuer Fall morgen um 18:00 Uhr, folg uns.\n\nWer wem was schuldet, rechnet EVENTUN aus, überwiesen wird selbst. Geschichte erfunden, Beträge: Beispiel.\n\nWie lange würde es bei euch dauern, bis jemand merkt, dass du fehlst? 👀",
+   "hashtags": [
+    "#raclette",
+    "#gruppenchat",
+    "#freundeskreis",
+    "#silvester",
+    "#typischdeutsch"
+   ]
+  }
+ },
+ "buffer": {
+  "story1": "6b393a5785d68a419cebec6a",
+  "reel": "6b393a588cfcedbdef447755",
+  "story2": "6b393a586f411e80c7323c5e"
+ }
+}

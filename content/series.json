@@ -1,6 +1,6 @@
 {
  "about": "The running mini series of eventun.de. Read before every script. The 02:00 run updates `so_far`, `open` and `next` of the running case after writing a new part. Nothing here may contradict an earlier part.",
- "running": "Der Käse-Fall",
+ "running": "Der Pizza-Fall",
  "people": {
   "Mia": "asks the one question nobody wants to hear, always friendly, always at the worst moment",
   "Can": "eats. Denies everything while chewing. Is suspicious without doing anything",
@@ -24,23 +24,39 @@
  "cases": [
   {
    "name": "Der Käse-Fall",
-   "budget": {"3": 720, "4": 500},
-   "voices": {"Erzählerin": {"voice_id": "RMDEjuHXo5bcQLkbu6MB", "how": "young, close, like telling it to a friend, dry", "credits": 2.25}},
+   "budget": {
+    "3": 720,
+    "4": 500
+   },
+   "voices": {
+    "Erzählerin": {
+     "voice_id": "RMDEjuHXo5bcQLkbu6MB",
+     "how": "young, close, like telling it to a friend, dry",
+     "credits": 2.25
+    }
+   },
    "parts": "3 to 5",
    "so_far": [
     "Teil 1 (2026-12-31): Silvester, raclette, 8 people, cheese for 80 euros. Mia asks who paid. Jonas leaves the group. Can claims he only had potatoes, a photo shows him with three pans. Jonas by voice message: he has paid every year for four years. Lena splits it with EVENTUN, 10 euros each, 70 back to Jonas. Then Jonas' ex stands at the door with the receipt: SHE paid.",
     "Teil 2 (2027-01-01): Jonas had only paid with the card of his ex Nele ('unsere gemeinsame Karte', only the PIN was shared). Nele gets 80 back because she ate nothing, Jonas has to pay his 10 like everybody else. Then Nele turns the receipt over: a mobile number on the back. Can stops chewing.",
-    "Teil 3 (2027-01-02): the number is Can's. For four years he secretly sent Nele his cheese wishes every December, so the man with the potatoes ordered everything. Vote in EVENTUN who buys the cheese next year: 7 for Can, 1 against. Then Tim sends the first message of his life: 'Leute, der Käse liegt noch bei MIR.'"
+    "Teil 3 (2027-01-02): the number is Can's. For four years he secretly sent Nele his cheese wishes every December, so the man with the potatoes ordered everything. Vote in EVENTUN who buys the cheese next year: 7 for Can, 1 against. Then Tim sends the first message of his life: 'Leute, der Käse liegt noch bei MIR.'",
+    "Teil 4 (2027-01-03), the END: nobody noticed for five hours that Tim was missing (Jonas thought he was on the loo). Tim sat with the cheese in the flat of LAST year, the new tenants were nice and asked when he would leave. He had even paid 10 euros, 'fürs Warten'. Lena takes him out: 80 euros for 7 people, about 11.43 each. Fall gelöst. Then the pizza man rings at 00:21: nine pizzas, already paid. Can: 'Ich war's nicht.'"
    ],
-   "open": "If Tim still has the cheese: what did they eat, and where is Tim?",
-   "next": "Teil 4, the end of the case: Tim bought cheese too and waited the whole evening with it at the flat of LAST year. Nobody noticed that the empty chair was his. So only seven people ate and the bill was wrong from the start: Lena corrects one number (check the sum: 7 eaters; take an amount that divides cleanly or show the rounded example). Warm, funny end, everybody rings at Tim's door with potatoes. The last line opens a new case from ideas_for_new_cases."
+   "open": "closed",
+   "next": "closed on 2027-01-03, goes on in Der Pizza-Fall"
+  },
+  {
+   "name": "Der Pizza-Fall",
+   "parts": "3 to 5",
+   "so_far": [],
+   "open": "Who paid for nine pizzas at 00:21? There are eight in the group, and Tim is not even there. Nine fits only if somebody KNEW that Nele would come.",
+   "next": "Teil 1 (4 January, narrator Mila): same night, nine pizzas at the door, already paid, nobody admits it, Can says he was not it before anybody asks. Works without the cheese story. The turn: nine is exactly the group plus Nele, so somebody knew that she would come. Answer a first question, for example that it was not Can for once (he complains that his favourite is missing). End: one pizza carries a name that is not in the group. Keep the sums easy."
   }
  ],
  "ideas_for_new_cases": [
   "Der Kautions-Fall: the holiday flat, 200 euros deposit, one broken lamp, six people who were 'gar nicht im Zimmer'",
   "Der Geschenk-Fall: twelve people sign the birthday card, four have paid, the present is a voucher over 11 euros",
-  "Der Bus-Fall: somebody booked the trip for eight, nine stand at the stop",
-  "Der Pizza-Fall: one pizza too many, nobody ordered it, everybody ate it"
+  "Der Bus-Fall: somebody booked the trip for eight, nine stand at the stop"
  ],
  "library": {
   "raclette-kaese-kartoffel": "close-up: melted raclette cheese flows from a pan over a potato, candles, warm bokeh",

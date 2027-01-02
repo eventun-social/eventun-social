@@ -1,0 +1,321 @@
+{
+ "metadata": {
+  "date": "2027-01-06",
+  "language": "de",
+  "primary_goal": "Follows",
+  "topic": "Der Pizza-Fall, Teil 3 und Schluss: Warum es neunmal Hawaii war",
+  "angle": "Die Frau mit den Fragen hat selbst bezahlt, und die Ananas war die Strafe für sieben ungelesene Antworten",
+  "joke": "Mia fragt, was alle essen wollen, keiner antwortet, also kriegen alle Ananas.",
+  "quote": "Das war keine Bestellung. Das war Rache."
+ },
+ "episode": {
+  "series": "Der Pizza-Fall",
+  "part": 3,
+  "title": "Die Auflösung",
+  "question": "Warum neunmal Hawaii?",
+  "question_line": "mia",
+  "answer_line": "rache",
+  "quote_line": "rache",
+  "cliff": "Am Morgen liegt die Wärmflasche allein im Flur, das Gästebett ist durchgebrochen, und keiner war drin.",
+  "cliff_line": "bett",
+  "next": "Neuer Fall: Der Bett-Fall. 240 Euro, ein kaputtes Gästebett, und keiner war drin.",
+  "music": "doku",
+  "sound_note": "Dry documentary music. Stops before 'Das war RACHE.' and stays silent for 0.6 s. Comes back softly with Mia's answer. After the EVENTUN line calm morning: no music, one bird. A loud wood crack exactly on 'DURCHGEBROCHEN'.",
+  "cover": {
+   "title": "Die Täterin stellt die *Fragen.*",
+   "picture": "ananas-scheinwerfer"
+  },
+  "new_pictures": {
+   "ananas-scheinwerfer": "A single ripe pineapple on a small round table on a dark theatre stage, one hard white spotlight from above, drifting haze, heavy red velvet curtain behind, long dramatic shadow, the pineapple looks like a suspect on trial, centred composition, lots of dark space above it",
+   "geld-auf-tresen": "Close-up of a woman's hands with silver rings laying folded banknotes on the steel counter of a small pizzeria, flour dust in the air, glowing stone oven in the background, blue winter dusk in the window, face not visible, secretive like an exchange in a spy film",
+   "handy-im-chipsberg": "A glowing smartphone with a plain white blank screen half buried in a big bowl of potato chips on a sofa, someone's lazy hand reaches past it for a chip, television light flickers on the cushions, cosy chaos with blankets, view from above",
+   "handy-spinnweben": "Macro shot of a smartphone with a faintly glowing blank screen lying on an old windowsill, completely covered with thick dust and cobwebs as if ignored for a hundred years, a small spider on the edge, cold blue moonlight, snow outside the window, mysterious fairy tale mood",
+   "ananas-messer": "A big chef's knife cuts through a pineapple in one blow on a wooden board, juice splashes frozen in the air, golden rings fall apart, black background, hard side light, high speed food photography like a movie trailer, only one determined hand in the frame",
+   "sessel-patin": "A high leather armchair seen from behind in a dark wood-panelled living room, only a woman's hand with silver rings is visible on the armrest holding a slice of pizza with pineapple, a grey cat sits on the other armrest, fireplace glow, elegant mafia film mood",
+   "haende-von-oben": "Perfect top-down view of a large round wooden table, one giant pizza with ham and pineapple in the centre, many different hands reach in from all sides at the same moment and pull slices apart, long cheese strings like a star, warm lamp, crumbs and candles, no faces",
+   "handschlag-unterm-tisch": "Secret handshake of two women under a party table, one hand with dark red nails, the other with silver rings, a tightly rolled long blank paper strip passes between them, tablecloth hanging above, many socks around them in the shadow, a warm slit of light, conspiracy thriller",
+   "waermflasche-im-flur": "A hot-water bottle with a red knitted cover lies alone on the cold floorboards of a long hallway in pale morning light, in front of a closed white bedroom door, a tiny blanket half slipped off it, lonely heartbreak film mood, low camera far away, lots of empty space",
+   "schuhe-vor-tuer": "Close-up at floor level of elegant black leather boots and worn white sneakers tumbled over each other in front of a closed white bedroom door, one sock on the door handle, soft morning sunlight through the keyhole makes a bright line on the wooden floor, quiet and funny",
+   "bett-durchgebrochen": "A wooden guest bed broken exactly in the middle and folded into a V shape, slats sticking out, white duvet and pillows slid into the gap, dust dancing in bright morning sunbeams, a pizza slice with pineapple on one pillow, nobody there, wide symmetrical shot like a crime scene",
+   "bademaentel-im-tuerrahmen": "A group of adult friends in bathrobes and wool socks crowd in a doorway seen from behind, messy hair, holding coffee mugs, silently looking into a sunlit bedroom, one of them secretly hides a pizza slice behind the back, morning light around their silhouettes, no faces visible"
+  },
+  "lines": [
+   {
+    "id": "hook",
+    "speaker": "Erzählerin",
+    "text": "Die Täterin hat die ganze Zeit die FRAGEN gestellt.",
+    "picture": "ananas-scheinwerfer",
+    "crop": "whole",
+    "cap": [
+     "Die Täterin hat die ganze Zeit",
+     "die *FRAGEN* gestellt."
+    ],
+    "pause_after": 0.2
+   },
+   {
+    "id": "mia",
+    "speaker": "Erzählerin",
+    "text": "MIA hat neun Pizzen bezahlt. Neunmal HAWAII. Warum?",
+    "picture": "geld-auf-tresen",
+    "crop": "whole",
+    "cap": [
+     "MIA hat neun Pizzen bezahlt.",
+     "Neunmal *HAWAII.* Warum?"
+    ],
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Wieso denn *ich?*",
+      "time": "00:29"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "essen",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.8,
+    "picture": "handy-im-chipsberg",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Was wollt ihr *essen?*",
+      "time": "17:02"
+     },
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Hallo?",
+      "time": "17:15"
+     },
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "*LEUTE??*",
+      "time": "17:29"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "gelesen",
+    "speaker": "Erzählerin",
+    "text": "Sieben haben's gelesen. Geantwortet hat KEINER.",
+    "picture": "handy-spinnweben",
+    "crop": "whole",
+    "cap": [
+     "Sieben haben's gelesen.",
+     "Geantwortet hat *KEINER.*"
+    ],
+    "pause_after": 0.2
+   },
+   {
+    "id": "rache",
+    "speaker": "Erzählerin",
+    "text": "Das war keine Bestellung. Das war RACHE.",
+    "tts": "[dry] Das war keine Bestellung. Das war RACHE.",
+    "picture": "ananas-messer",
+    "crop": "whole",
+    "cap": [
+     "Das war keine Bestellung.",
+     "Das war *RACHE.*"
+    ],
+    "pause_after": 0.6
+   },
+   {
+    "id": "ananas",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.5,
+    "picture": "sessel-patin",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Wer schweigt, kriegt *Ananas.*",
+      "time": "00:31"
+     },
+     {
+      "type": "typing",
+      "name": "Tim"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "teilen",
+    "speaker": "Erzählerin",
+    "text": "EVENTUN teilt durch neun. Auch durch NELE.",
+    "picture": "haende-von-oben",
+    "crop": "whole",
+    "cap": [
+     "EVENTUN teilt durch neun.",
+     "Auch durch *NELE.*"
+    ],
+    "items": [
+     {
+      "type": "card",
+      "title": "Neun Pizzen",
+      "rows": [
+       {
+        "l": "Summe",
+        "num": 120,
+        "pre": "",
+        "post": " €"
+       },
+       {
+        "l": "9 Leute, je",
+        "v": "13,33 €"
+       },
+       {
+        "l": "Zurück an Mia",
+        "v": "106,67 €",
+        "c": "gold"
+       }
+      ]
+     }
+    ],
+    "pause_after": 0.2
+   },
+   {
+    "id": "bon",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.5,
+    "picture": "handschlag-unterm-tisch",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Nele",
+      "text": "Soll ich echt *kommen?*",
+      "time": "17:20"
+     },
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Ja. Bring den *Kassenbon* mit.",
+      "time": "17:21"
+     }
+    ],
+    "pause_after": 0.5
+   },
+   {
+    "id": "flur",
+    "speaker": "Erzählerin",
+    "text": "Am Morgen liegt Jonas' Wärmflasche ALLEIN im Flur.",
+    "tts": "[quiet] Am Morgen liegt Jonas' Wärmflasche ALLEIN im Flur.",
+    "picture": "waermflasche-im-flur",
+    "crop": "whole",
+    "cap": [
+     "Am Morgen liegt Jonas' Wärmflasche",
+     "*ALLEIN* im Flur."
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "welche",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.3,
+    "picture": "schuhe-vor-tuer",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Can",
+      "text": "Warum liegt *Nele* im Flur?",
+      "time": "09:12"
+     },
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "*Welche?*",
+      "time": "09:12"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "bett",
+    "speaker": "Erzählerin",
+    "text": "Und das Gästebett ist DURCHGEBROCHEN.",
+    "picture": "bett-durchgebrochen",
+    "crop": "whole",
+    "cap": [
+     "Und das Gästebett ist",
+     "*DURCHGEBROCHEN.*"
+    ],
+    "pause_after": 0.25
+   },
+   {
+    "id": "drin",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.5,
+    "picture": "bademaentel-im-tuerrahmen",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Lena",
+      "text": "240 €. *Wer* war da drin?",
+      "time": "09:14"
+     },
+     {
+      "type": "bubble",
+      "name": "Can",
+      "text": "Ich war's nicht. 🥔",
+      "time": "09:14"
+     }
+    ],
+    "pause_after": 0.3
+   }
+  ]
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "question": "Warum bestellt jemand *neunmal* Hawaii?",
+   "lines": [
+    "hook",
+    "mia"
+   ],
+   "end": "Auflösung heute um 18:00",
+   "idea": "Who it was is open now, the reason is not given away."
+  },
+  {
+   "time": "20:00",
+   "question": "Fragst *du* noch oder bestellst du schon?",
+   "lines": [
+    "gelesen",
+    "rache",
+    "ananas"
+   ],
+   "end": "Fair teilen: eventun.de",
+   "idea": "Everybody who ever asked the group what they want to eat knows this revenge."
+  }
+ ],
+ "captions": {
+  "reel": {
+   "text": "17:02 Uhr: Was wollt ihr essen? 17:15 Uhr: Hallo? 17:29 Uhr: LEUTE?? 🍍\n\nWas danach passiert ist, hat neun Kartons gefüllt.\n\nDer Pizza-Fall, Teil 3 und Schluss. Aber am Morgen ist im Gästezimmer etwas kaputt, und keiner war drin. Neuer Fall morgen um 18:00 Uhr, folg uns.\n\nWer wem was schuldet, rechnet EVENTUN aus, überwiesen wird selbst. Geschichte erfunden, Beträge: Beispiel.\n\nWie viele Minuten wartest du auf eine Antwort, bevor es Ananas gibt? ⏱️",
+   "hashtags": [
+    "#pizzahawaii",
+    "#gruppenchat",
+    "#ananas",
+    "#freundeskreis",
+    "#typischdeutsch"
+   ]
+  }
+ },
+ "buffer": {
+  "story1": "6b3950ae85d68a419cf7339e",
+  "reel": "6b3950af392b2fb2d376a981",
+  "story2": "6b3950af7dc5efb273fe07c7"
+ }
+}

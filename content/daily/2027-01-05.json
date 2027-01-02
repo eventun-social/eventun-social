@@ -1,0 +1,294 @@
+{
+ "metadata": {
+  "date": "2027-01-05",
+  "language": "de",
+  "primary_goal": "Follows",
+  "topic": "Der Pizza-Fall, Teil 2: Das Alibi im Bett",
+  "angle": "Jonas' Alibi klingt nach einer Affäre mit der Ex und ist eine Wärmflasche, die heißt wie sie",
+  "joke": "Jonas lag mit Nele im Bett. Nele ist seine Wärmflasche, und das Geständnis hat er aus Versehen der echten Nele geschickt.",
+  "quote": "Ich schlafe jetzt mit einer Wärmflasche. Sie heißt Nele."
+ },
+ "episode": {
+  "series": "Der Pizza-Fall",
+  "part": 2,
+  "title": "Das Alibi",
+  "question": "Welche Nele lag bei Jonas im Bett?",
+  "question_line": "welche",
+  "answer_line": "flasche",
+  "quote_line": "flasche",
+  "cliff": "Der Pizzabote erinnert sich: Bestellt hat eine Frau, die ganz viel gefragt hat. Und Mia fragt sofort, wie sie aussah.",
+  "cliff_line": "frau",
+  "next": "Teil 3: Mia war es. Warum neunmal Hawaii?",
+  "music": "telenovela",
+  "sound_note": "Full telenovela drama until the voice message, then the music stops dead. After 'Sie heißt NELE.' 0.6 s of complete silence, then the first bubble pops. Music off after the EVENTUN line. Nothing under Mia's last bubble, one pop.",
+  "cover": {
+   "title": "Im Bett mit der *Ex?*",
+   "picture": "bett-zwei-huegel"
+  },
+  "new_pictures": {
+   "bett-zwei-huegel": "Wide shot of a cosy bedroom at dusk, a double bed with a thick white duvet and two suspicious bumps side by side under it, nobody visible, two pillows, a red wool sock hanging over the edge, warm bedside lamp against blue winter window light, moody crime film atmosphere, low camera at the foot of the bed",
+   "stiefel-gegen-socken": "Floor-level shot in a narrow hallway of an old flat, elegant black leather boots with melting snow stand alone in the foreground seen from behind, facing a row of feet in colourful mismatched wool socks on the other side, only legs up to the knees visible, tense like a western duel, warm light, wooden floor",
+   "stuhl-verhoerlampe": "A single empty wooden kitchen chair in a dark kitchen, a low hanging lamp pulled down right above it like in a police interrogation, steam from a raclette grill drifting through the light cone, a half eaten potato on a plate beside it, deep shadows, symmetrical film noir composition",
+   "handy-im-glas": "Close-up of a smartphone with a black blank screen standing upright in an empty beer glass to make it louder, in the middle of a messy party table with candles, several people lean in around it, only their hands and sweaters visible, golden light, everything else out of focus",
+   "waermflasche-zugedeckt": "A hot-water bottle with a red knitted cover lies in bed like a person, its head on a white pillow, lovingly tucked in with the duvet up to the neck, a tiny sleep mask on it, bedside lamp, glass of water and a single rose on the night table, tender romantic film lighting, view from the side",
+   "wasserkessel-dampf": "Extreme close-up of boiling water pouring from a steel kettle into the opening of a hot-water bottle with a red knitted cover, two hands hold it carefully, huge clouds of steam glow orange in the kitchen lamp, drops on the metal, slow motion feeling, dark background",
+   "daumen-unter-decke": "View under a dark blue duvet cave, the back of a smartphone lights up a man's thumb hovering uncertainly above it, the corner of a red knitted hot-water bottle next to the hand, blue glow on the bed sheet, face not visible, intimate and guilty atmosphere, macro lens",
+   "kassenbon-im-wind": "A woman in a long black coat seen from behind hurries through a snowy old town street at dusk, a very long blank paper strip flutters behind her like a scarf, street lamps just switched on, footprints in fresh snow, dynamic low angle, motion blur of snowflakes",
+   "waermflasche-zeugin": "A hot-water bottle with a red knitted cover sits upright on a chair at a wooden kitchen table like a witness in court, a glass of water and a small microphone in front of it, one lamp from above, dark room, large empty space in the upper half, serious courtroom drama lighting",
+   "bote-treppenhaus": "A delivery rider in a dark winter jacket with a big square thermal backpack stops halfway down an old spiral staircase, seen from above and behind, one gloved hand on the curved wooden banister, face not visible, a single warm stairwell lamp, long shadow on the steps, suspense film",
+   "bote-tuerspion": "View through the round fisheye peephole of an apartment door, strongly distorted stairwell, a delivery rider with helmet and a scarf over mouth and nose leans very close to the lens and raises one gloved finger, black vignette around the circle, warm dim light, comic suspense",
+   "pizza-in-der-luft": "Side view of a dark party table, many hands hold pizza slices with pineapple frozen in mid-air above the open boxes, cheese strings hanging, nobody moves, faces outside the frame, at the far end one woman with a dark bob sits calmly seen from behind, hard light from a hanging lamp"
+  },
+  "lines": [
+   {
+    "id": "hook",
+    "speaker": "Erzählerin",
+    "text": "Jonas hat ein Alibi. Er lag im Bett. Mit NELE.",
+    "picture": "bett-zwei-huegel",
+    "crop": "whole",
+    "cap": [
+     "Er lag im Bett.",
+     "Mit *NELE.*"
+    ],
+    "pause_after": 0.25
+   },
+   {
+    "id": "ex",
+    "speaker": "Erzählerin",
+    "text": "Seine Ex Nele sagt: Mit MIR nicht.",
+    "picture": "stiefel-gegen-socken",
+    "crop": "whole",
+    "cap": [
+     "Seine Ex Nele sagt:",
+     "Mit *MIR* nicht."
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "welche",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.3,
+    "picture": "stuhl-verhoerlampe",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Jonas. *Welche* Nele?",
+      "time": "00:25"
+     },
+     {
+      "type": "typing",
+      "name": "Jonas"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "abspielen",
+    "speaker": "Erzählerin",
+    "text": "Dann spielt sie seine Sprachnachricht ab.",
+    "picture": "handy-im-glas",
+    "crop": "whole",
+    "cap": [
+     "Dann spielt sie",
+     "seine *Sprachnachricht* ab."
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "flasche",
+    "speaker": "Jonas",
+    "text": "Tim, ich schlafe jetzt mit einer Wärmflasche. Sie heißt NELE.",
+    "tts": "[whispers] Tim, ich schlafe jetzt mit einer Wärmflasche. Sie heißt NELE.",
+    "picture": "waermflasche-zugedeckt",
+    "crop": "whole",
+    "cap": [
+     "Ich schlafe jetzt mit einer Wärmflasche.",
+     "Sie heißt *NELE.*"
+    ],
+    "items": [
+     {
+      "type": "voice",
+      "name": "Jonas"
+     }
+    ],
+    "pause_after": 0.6
+   },
+   {
+    "id": "warm",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.5,
+    "picture": "wasserkessel-dampf",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Nele",
+      "text": "Wird sie schneller *warm* als ich?",
+      "time": "00:26"
+     },
+     {
+      "type": "bubble",
+      "name": "Can",
+      "text": "Ich hol Popcorn. 🍿",
+      "time": "00:26"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "falsch",
+    "speaker": "Erzählerin",
+    "text": "Gemeint war Tim. Bekommen hat sie NELE.",
+    "picture": "daumen-unter-decke",
+    "crop": "whole",
+    "cap": [
+     "Gemeint war Tim.",
+     "Bekommen hat sie *NELE.*"
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "notfall",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.3,
+    "picture": "kassenbon-im-wind",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Nele",
+      "text": "Klang nach *Notfall.* Ich komm.",
+      "time": "17:12"
+     },
+     {
+      "type": "bubble",
+      "name": "Tim",
+      "text": "Ich hab *nix* bekommen.",
+      "time": "00:26"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "raus",
+    "speaker": "Erzählerin",
+    "text": "In EVENTUN ist Jonas damit RAUS.",
+    "picture": "waermflasche-zeugin",
+    "crop": "whole",
+    "cap": [
+     "In EVENTUN ist Jonas",
+     "damit *RAUS.*"
+    ],
+    "items": [
+     {
+      "type": "card",
+      "title": "Neun Pizzen",
+      "rows": [
+       {
+        "l": "Summe",
+        "num": 120,
+        "pre": "",
+        "post": " €"
+       },
+       {
+        "l": "Jonas",
+        "v": "hat Alibi"
+       },
+       {
+        "l": "Bezahlt von",
+        "v": "???",
+        "c": "gold"
+       }
+      ]
+     }
+    ],
+    "pause_after": 0.5
+   },
+   {
+    "id": "bote",
+    "speaker": "Erzählerin",
+    "text": "Da dreht der Pizzabote sich um.",
+    "picture": "bote-treppenhaus",
+    "crop": "whole",
+    "cap": [
+     "Da dreht der *Pizzabote* sich um."
+    ],
+    "pause_after": 0.25
+   },
+   {
+    "id": "frau",
+    "speaker": "Erzählerin",
+    "text": "Bestellt hat eine Frau. Die hat viel GEFRAGT.",
+    "tts": "[quiet] Bestellt hat eine Frau. Die hat viel GEFRAGT.",
+    "picture": "bote-tuerspion",
+    "crop": "whole",
+    "cap": [
+     "Bestellt hat eine Frau.",
+     "Die hat viel *GEFRAGT.*"
+    ],
+    "pause_after": 0.3
+   },
+   {
+    "id": "aus",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.2,
+    "picture": "pizza-in-der-luft",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Wie sah sie *aus?*",
+      "time": "00:27"
+     }
+    ],
+    "pause_after": 0.3
+   }
+  ]
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "question": "Wer lag bei *Jonas* im Bett?",
+   "lines": [
+    "hook",
+    "ex"
+   ],
+   "end": "Teil 2 heute um 18:00",
+   "idea": "The bed and the ex who says no. The hot-water bottle stays secret."
+  },
+  {
+   "time": "20:00",
+   "question": "Und wie heißt *eure* Wärmflasche?",
+   "lines": [
+    "flasche",
+    "warm"
+   ],
+   "end": "Fair teilen: eventun.de",
+   "idea": "The voice message and Nele's answer, a joke of its own."
+  }
+ ],
+ "captions": {
+  "reel": {
+   "text": "Jonas sagt, er lag mit Nele im Bett. Nele weiß davon nichts. 🛏️\n\nUnd dann spielt sie eine Sprachnachricht ab, die nie für sie gedacht war.\n\nDer Pizza-Fall, Teil 2. Teil 3 kommt morgen um 18:00 Uhr, mit Auflösung. Wer bei der letzten Nachricht genau hinschaut, weiß es schon heute. Folg uns.\n\nWer wem was schuldet, rechnet EVENTUN aus, überwiesen wird selbst. Geschichte erfunden, Beträge: Beispiel.\n\nWas war deine schlimmste Nachricht an die falsche Person? 🫣",
+   "hashtags": [
+    "#sprachnachricht",
+    "#exfreundin",
+    "#gruppenchat",
+    "#wärmflasche",
+    "#freundeskreis"
+   ]
+  }
+ },
+ "buffer": {
+  "story1": "6b3950ad6f411e80c73dba52",
+  "reel": "6b3950ad5491fab350e90e60",
+  "story2": "6b3950ae5871fb99d52dcddd"
+ }
+}

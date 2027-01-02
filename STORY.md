@@ -7,7 +7,8 @@ A chic mini series about one group chat, told like true crime about something ri
 - People, what happened so far, open question and plan: [content/series.json](content/series.json). Never contradict an earlier part.
 - One case has 3 to 5 parts, one part a day. Then a new case with the same friends. Never stretch: if a part has no new turn, the case is over and the next one begins.
 - **Every part must work for somebody who sees only this one.** The first two lines say who and what without "letztes Mal" or "im letzten Teil".
-- Humour stays: dry, concrete, everyday. No clowning, no shouting, no cartoon, no avatars, no castle.
+- Humour: dry, concrete, everyday, **and it has to be really funny (owner, 2027-01-02: "much funnier still")**. Every part needs at least three laughs: one in the first two lines, one misunderstanding that flips, one reply in the chat that people screenshot. No clowning, no shouting, no cartoon, no avatars, no castle.
+- **Light innuendo is welcome** (owner, 2027-01-02), within Instagram's rules: a double meaning between adults that turns out to be harmless ("Er lag im Bett. Mit NELE." Nele is his hot-water bottle). Never explicit, no nudity, no bodies, no act described, nobody is put under pressure, nobody is laughed at for how they look or love.
 
 ## Build of a part (30 to 62 spoken words, about 25 to 40 s)
 1. **Line 1 is already the scandal**, at most 10 words, with a person and an object: "Jonas' Ex steht vor der Tür. Mit KASSENBON." No greeting, no scene setting.
@@ -28,7 +29,9 @@ The promise is kept: the next part really comes the next day and really answers 
 - Current topics (season, weather, holidays, prices) are welcome as the setting: search once per script. No tragedies, no war.
 
 ## Pictures
-- Every line has one `picture`: a name from `library` in series.json, a name of a new picture of this day, or one that an earlier day file made. **Only pictures that exist; a new case may get 1 new one in its first part** (182 credits). The same picture comes back with another `crop` (whole, face, hands, object). Write the story so that the library fits, for example the empty chair.
+- **Every line gets its own new picture, and no picture or film ever comes back, not in the same part and not on a later day** (owner, 2027-01-02). `check` refuses everything else. So a day has as many `new_pictures` as lines, 10 to 13. `library` in series.json is only the list of what was already used.
+- They must cost nothing or nearly nothing: the 03:30 step makes them with a free or very cheap picture model, never with ElevenLabs (182 credits each).
+- Each picture is a small joke or a surprise of its own, not an illustration of the sentence: the hot-water bottle tucked into bed, a pineapple in the spotlight, a phone with cobwebs because nobody answers. Vary place, distance, angle and light from line to line: wide, close-up, from above, through a peephole. Few objects, nothing that has to be counted.
 - New pictures: one English prompt, "Photorealistic cinematic photo, 35mm film look" is added automatically. Night, warm lamps, candles, city, snow, real flats in Germany. People we know only from behind, as hands or as things, because the face would change. **Nobody speaks in the picture**, nobody under 25, no readable text, no brands.
 - `cap` is the big type: parts of the spoken line, one word in *stars* becomes gold. `items` are things on the screen: `bubble`, `typing`, `pill`, `photo`, `voice`, `count`, `big`, `card`. They tell what the narrator does not say. A line whose bubble says it all needs no `cap`.
 - **No extra writing on the videos (owner, 2027-01-01):** no series name, no part number in the corner, no "Fiktive Story · Beträge: Beispiel". Only the logo, very small, in one corner, and very tiny below it "Eventun.de". On the screen stands only what tells the story: captions of the voice, chat, card, cover title and the end card.
@@ -48,4 +51,4 @@ Watch time, likes and sends to friends decide the reach; the first three seconds
 5. Story 1 (12:15) asks one teaser question and gives nothing away. Story 2 (20:00) is a small joke of its own, cut from lines of the reel.
 6. Update series.json (`so_far`, `open`, `next`).
 
-Limits: the caption under the reel always says that the story is invented and the amounts are examples; never sold as a real customer story. No real persons, brands or parties, no insults, no jokes about origin, looks, gender or religion, nothing sexual, no pressure to drink, nothing dangerous to copy.
+Limits: the caption under the reel always says that the story is invented and the amounts are examples; never sold as a real customer story. No real persons, brands or parties, no insults, no jokes about origin, looks, gender or religion, nothing explicit (light innuendo see above), no pressure to drink, nothing dangerous to copy.

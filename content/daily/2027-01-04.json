@@ -26,7 +26,18 @@
    "picture": "pizza-stapel-tuer"
   },
   "new_pictures": {
-   "pizza-stapel-tuer": "Close-up from a hallway at night, two hands in black winter gloves hold a tall stack of nine plain brown pizza boxes in an open apartment door, steam rises from the boxes, melting snowflakes on the dark jacket sleeves, face not visible above the stack, old Berlin stairwell behind, warm golden lamp light from inside the flat against blue night light, shallow depth of field"
+   "pizza-stapel-tuer": "Close-up from a hallway at night, two hands in black winter gloves hold a tall stack of nine plain brown pizza boxes in an open apartment door, steam rises from the boxes, melting snowflakes on the dark jacket sleeves, face not visible above the stack, old Berlin stairwell behind, warm golden lamp light from inside the flat against blue night light, shallow depth of field",
+   "blicke-zum-boden": "Floor-level view under a party table at night, many feet in mismatched wool socks shuffle nervously on a wooden floor, one dropped potato in the middle, warm candle light from above, hallway light falls in through an open door, nobody's face visible, guilty comic silence",
+   "wechselgeld-handschuh": "Close-up of an open black winter glove holding folded banknotes and a few coins in warm hallway light, melting snowflakes on the leather, blurred dark jacket behind it, several eager hands of party guests reach slowly into the frame from the side, suspense film look",
+   "haende-hoch-party": "View from behind a dark jacket shoulder into a warm flat, many party guests stretch their arms up at the same moment like in a classroom, only raised hands and sweater sleeves visible in candle light, confetti on the floor, blue night light from the stairwell",
+   "jonas-balkon-karte": "A man in a beige coat and red scarf seen from behind on a snowy balcony at night, proudly lifts a plain blank bank card up against the moon like a trophy, warm window light from the side, city roofs with snow, breath visible in the cold",
+   "fuenf-vor-halb-sechs": "An old wall clock without readable numbers hangs crooked above a kitchen door, its shadow falls long across the wallpaper, a woman's hand with silver rings holds a cup of tea in the lower corner, single warm lamp, quiet detective film mood",
+   "deckel-geht-auf": "A cardboard pizza box is opened slowly in a dark kitchen and golden light shines out of it like from a treasure chest, steam rises, a pizza with ham and pineapple inside, two hands at the lid, epic adventure film lighting, low camera",
+   "gaeste-hinter-vorhang": "Long heavy curtains in a dim living room with several pairs of feet in wool socks sticking out below, adults hiding badly behind the fabric, a pizza box lies abandoned in the middle of the floor, warm lamp light, wide funny still shot",
+   "leere-kartons-turm": "A crooked tower of empty pizza boxes on a kitchen table at night, only crusts and single pineapple pieces left around it, a greasy hand sneaks in from the edge and takes the last crust, moonlight and a warm lamp, still life like an old painting",
+   "leerer-stempel-tisch": "A dark wooden desk from above with a single desk lamp, an empty picture frame in the middle, a magnifying glass, pineapple pieces in small glass dishes like pieces of evidence, a hand with white cotton gloves places the last one, detective mood",
+   "letzter-karton-schnee": "The last closed pizza box lies alone on a doormat in a dark stairwell, a slit of warm light from the door falls exactly across it, a few snowflakes melt on the lid, old tiles, very low camera, ominous thriller mood",
+   "weinglas-spiegelung": "Macro shot of a glass of apple juice on a party table, in its reflection the tiny distorted shape of a woman in a black coat standing in the doorway, candles out of focus, red wool scarf sleeve at the edge, tense quiet night atmosphere"
   },
   "lines": [
    {
@@ -46,7 +57,7 @@
     "speaker": "Chat",
     "text": "",
     "seconds": 2.6,
-    "picture": "freunde-am-handy-leerer-stuhl",
+    "picture": "blicke-zum-boden",
     "crop": "whole",
     "items": [
      {
@@ -69,8 +80,8 @@
     "speaker": "Erzählerin",
     "text": "Der Bote hat noch dreißig Euro WECHSELGELD.",
     "tts": "Der Bote hat noch dreißig Euro WECHSELGELD.",
-    "picture": "pizza-stapel-tuer",
-    "crop": "hands",
+    "picture": "wechselgeld-handschuh",
+    "crop": "whole",
     "cap": [
      "Der Bote hat noch dreißig Euro",
      "*WECHSELGELD.*"
@@ -82,8 +93,8 @@
     "speaker": "Chat",
     "text": "",
     "seconds": 2.8,
-    "picture": "can-drei-pfaennchen",
-    "crop": "face",
+    "picture": "haende-hoch-party",
+    "crop": "whole",
     "items": [
      {
       "type": "bubble",
@@ -105,8 +116,8 @@
     "speaker": "Jonas",
     "text": "Leute, das lief über MEINE Karte.",
     "tts": "[proud] Leute, das lief über MEINE Karte.",
-    "picture": "jonas-sprachnachricht-schnee",
-    "crop": "face",
+    "picture": "jonas-balkon-karte",
+    "crop": "whole",
     "cap": [
      "Das lief über",
      "*MEINE* Karte."
@@ -124,7 +135,7 @@
     "speaker": "Chat",
     "text": "",
     "seconds": 2.2,
-    "picture": "film:handy",
+    "picture": "fuenf-vor-halb-sechs",
     "crop": "whole",
     "items": [
      {
@@ -140,8 +151,8 @@
     "id": "hawaii",
     "speaker": "Erzählerin",
     "text": "Dann macht Lena die Kartons auf. Neunmal HAWAII.",
-    "picture": "pizza-stapel-tuer",
-    "crop": "object",
+    "picture": "deckel-geht-auf",
+    "crop": "whole",
     "cap": [
      "Dann macht Lena die Kartons auf.",
      "Neunmal *HAWAII.*"
@@ -159,7 +170,7 @@
     "speaker": "Chat",
     "text": "",
     "seconds": 3,
-    "picture": "film:stuhl",
+    "picture": "gaeste-hinter-vorhang",
     "crop": "whole",
     "items": [
      {
@@ -182,7 +193,7 @@
     "speaker": "Erzählerin",
     "text": "Bezahlt hat KEINER. Gegessen haben ALLE.",
     "tts": "[dry] Bezahlt hat KEINER. Gegessen haben ALLE.",
-    "picture": "film:tisch",
+    "picture": "leere-kartons-turm",
     "crop": "whole",
     "cap": [
      "Bezahlt hat *KEINER.*",
@@ -194,7 +205,7 @@
     "id": "name",
     "speaker": "Erzählerin",
     "text": "In EVENTUN fehlt nur noch ein Name.",
-    "picture": "film:handy",
+    "picture": "leerer-stempel-tisch",
     "crop": "whole",
     "cap": [
      "In EVENTUN fehlt",
@@ -226,8 +237,8 @@
     "speaker": "Erzählerin",
     "text": "Auf dem letzten Karton steht einer. Der von Jonas' EX.",
     "tts": "[quiet] Auf dem letzten Karton steht einer. Der von Jonas' EX.",
-    "picture": "pizza-stapel-tuer",
-    "crop": "object",
+    "picture": "letzter-karton-schnee",
+    "crop": "whole",
     "cap": [
      "Auf dem letzten Karton steht einer.",
      "Der von Jonas' *EX.*"
@@ -239,8 +250,8 @@
     "speaker": "Chat",
     "text": "",
     "seconds": 2.8,
-    "picture": "ex-kassenbon-tuer",
-    "crop": "face",
+    "picture": "weinglas-spiegelung",
+    "crop": "whole",
     "items": [
      {
       "type": "bubble",

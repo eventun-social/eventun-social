@@ -1,0 +1,294 @@
+{
+ "metadata": {
+  "date": "2027-01-04",
+  "language": "de",
+  "primary_goal": "Follows",
+  "topic": "Der Pizza-Fall, Teil 1: Neun bezahlte Pizzen, und keiner will es gewesen sein",
+  "angle": "Keiner hat bezahlt, bis es Wechselgeld gibt: Dann waren es alle, bis Lena die Kartons aufmacht und überall Ananas drauf ist",
+  "joke": "Für dreißig Euro Wechselgeld haben alle bezahlt, für neunmal Hawaii war es wieder keiner.",
+  "quote": "Bezahlt hat keiner. Gegessen haben alle."
+ },
+ "episode": {
+  "series": "Der Pizza-Fall",
+  "part": 1,
+  "title": "Wer hat das bezahlt?",
+  "question": "Wer hat die bezahlt?",
+  "question_line": "wer",
+  "answer_line": "keiner",
+  "quote_line": "keiner",
+  "cliff": "Auf dem letzten Karton steht der Name von Jonas' Ex, und keiner wusste angeblich, dass sie kommt.",
+  "cliff_line": "karton",
+  "next": "Teil 2: Wer wusste, dass Nele kommt? Der Verdacht fällt auf Jonas.",
+  "music": "goofy",
+  "sound_note": "Start with a doorbell. Music stops dead after 'HAWAII.' for half a second, comes back with the chat. Off after the EVENTUN line, silence until the end card, one soft pop for Mia's last message.",
+  "cover": {
+   "title": "Neunmal Pizza. *Keiner* war's.",
+   "picture": "pizza-stapel-tuer"
+  },
+  "new_pictures": {
+   "pizza-stapel-tuer": "Close-up from a hallway at night, two hands in black winter gloves hold a tall stack of nine plain brown pizza boxes in an open apartment door, steam rises from the boxes, melting snowflakes on the dark jacket sleeves, face not visible above the stack, old Berlin stairwell behind, warm golden lamp light from inside the flat against blue night light, shallow depth of field"
+  },
+  "lines": [
+   {
+    "id": "hook",
+    "speaker": "Erzählerin",
+    "text": "Neun Pizzen. Schon bezahlt. Von NIEMANDEM.",
+    "picture": "pizza-stapel-tuer",
+    "crop": "whole",
+    "cap": [
+     "Neun Pizzen. Schon bezahlt.",
+     "Von *NIEMANDEM.*"
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "wer",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.6,
+    "picture": "freunde-am-handy-leerer-stuhl",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Wer hat die *bezahlt?*",
+      "time": "00:21"
+     },
+     {
+      "type": "bubble",
+      "name": "Can",
+      "text": "Ich war's nicht. 🥔",
+      "time": "00:21"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "geld",
+    "speaker": "Erzählerin",
+    "text": "Der Bote hat noch dreißig Euro WECHSELGELD.",
+    "tts": "Der Bote hat noch dreißig Euro WECHSELGELD.",
+    "picture": "pizza-stapel-tuer",
+    "crop": "hands",
+    "cap": [
+     "Der Bote hat noch dreißig Euro",
+     "*WECHSELGELD.*"
+    ],
+    "pause_after": 0.2
+   },
+   {
+    "id": "doch",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.8,
+    "picture": "can-drei-pfaennchen",
+    "crop": "face",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Can",
+      "text": "Ach *die* Pizzen. Doch, ich.",
+      "time": "00:22"
+     },
+     {
+      "type": "bubble",
+      "name": "Tim",
+      "text": "Ich auch. 🙋",
+      "time": "00:22"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "karte",
+    "speaker": "Jonas",
+    "text": "Leute, das lief über MEINE Karte.",
+    "tts": "[proud] Leute, das lief über MEINE Karte.",
+    "picture": "jonas-sprachnachricht-schnee",
+    "crop": "face",
+    "cap": [
+     "Das lief über",
+     "*MEINE* Karte."
+    ],
+    "items": [
+     {
+      "type": "voice",
+      "name": "Jonas"
+     }
+    ],
+    "pause_after": 0.2
+   },
+   {
+    "id": "bar",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.2,
+    "picture": "film:handy",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Das war *bar*, Jonas. Um halb sechs.",
+      "time": "00:22"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "hawaii",
+    "speaker": "Erzählerin",
+    "text": "Dann macht Lena die Kartons auf. Neunmal HAWAII.",
+    "picture": "pizza-stapel-tuer",
+    "crop": "object",
+    "cap": [
+     "Dann macht Lena die Kartons auf.",
+     "Neunmal *HAWAII.*"
+    ],
+    "items": [
+     {
+      "type": "big",
+      "text": "9 × 🍍"
+     }
+    ],
+    "pause_after": 0.5
+   },
+   {
+    "id": "nicht",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 3,
+    "picture": "film:stuhl",
+    "crop": "whole",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Can",
+      "text": "Ich war's *nicht.*",
+      "time": "00:23"
+     },
+     {
+      "type": "bubble",
+      "name": "Tim",
+      "text": "Wer ist Tim?",
+      "time": "00:23"
+     }
+    ],
+    "pause_after": 0.15
+   },
+   {
+    "id": "keiner",
+    "speaker": "Erzählerin",
+    "text": "Bezahlt hat KEINER. Gegessen haben ALLE.",
+    "tts": "[dry] Bezahlt hat KEINER. Gegessen haben ALLE.",
+    "picture": "film:tisch",
+    "crop": "whole",
+    "cap": [
+     "Bezahlt hat *KEINER.*",
+     "Gegessen haben ALLE."
+    ],
+    "pause_after": 0.3
+   },
+   {
+    "id": "name",
+    "speaker": "Erzählerin",
+    "text": "In EVENTUN fehlt nur noch ein Name.",
+    "picture": "film:handy",
+    "crop": "whole",
+    "cap": [
+     "In EVENTUN fehlt",
+     "nur noch ein *Name.*"
+    ],
+    "items": [
+     {
+      "type": "card",
+      "title": "Neun Pizzen",
+      "rows": [
+       {
+        "l": "Summe",
+        "num": 120,
+        "pre": "",
+        "post": " €"
+       },
+       {
+        "l": "Bezahlt von",
+        "v": "???",
+        "c": "gold"
+       }
+      ]
+     }
+    ],
+    "pause_after": 0.8
+   },
+   {
+    "id": "karton",
+    "speaker": "Erzählerin",
+    "text": "Auf dem letzten Karton steht einer. Der von Jonas' EX.",
+    "tts": "[quiet] Auf dem letzten Karton steht einer. Der von Jonas' EX.",
+    "picture": "pizza-stapel-tuer",
+    "crop": "object",
+    "cap": [
+     "Auf dem letzten Karton steht einer.",
+     "Der von Jonas' *EX.*"
+    ],
+    "pause_after": 0.3
+   },
+   {
+    "id": "wusste",
+    "speaker": "Chat",
+    "text": "",
+    "seconds": 2.8,
+    "picture": "ex-kassenbon-tuer",
+    "crop": "face",
+    "items": [
+     {
+      "type": "bubble",
+      "name": "Mia",
+      "text": "Wer *wusste*, dass Nele kommt?",
+      "time": "00:24"
+     },
+     {
+      "type": "typing",
+      "name": "Jonas"
+     }
+    ],
+    "pause_after": 0.3
+   }
+  ]
+ },
+ "stories": [
+  {
+   "time": "12:15",
+   "question": "Gratis-Pizza: Würdet *ihr* fragen?",
+   "lines": [
+    "hook",
+    "wer"
+   ],
+   "end": "Neuer Fall heute um 18:00",
+   "idea": "The stack at the door and the first denial. Nothing about change or pineapple."
+  },
+  {
+   "time": "20:00",
+   "question": "Hawaii: *ja* oder *nein?*",
+   "lines": [
+    "hawaii",
+    "keiner"
+   ],
+   "end": "Fair teilen: eventun.de",
+   "idea": "The pineapple joke on its own, nothing about the name on the box."
+  }
+ ],
+ "captions": {
+  "reel": {
+   "text": "00:21 Uhr. Neun Pizzen. Acht Leute gucken auf den Boden. 🍕\n\nBei dreißig Euro Wechselgeld gucken sie wieder hoch.\n\nDer Pizza-Fall, Teil 1. Teil 2 kommt morgen um 18:00 Uhr. Folg uns und hör genau hin: Eine Person weiß hier zu viel.\n\nWer wem was schuldet, rechnet EVENTUN aus, überwiesen wird selbst. Geschichte erfunden, Beträge: Beispiel.\n\nHawaii bestellt: Würdest du das zugeben? 🍍",
+   "hashtags": [
+    "#pizza",
+    "#pizzahawaii",
+    "#gruppenchat",
+    "#freundeskreis",
+    "#wgleben"
+   ]
+  }
+ }
+}

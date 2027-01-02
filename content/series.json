@@ -48,9 +48,11 @@
   {
    "name": "Der Pizza-Fall",
    "parts": "3 to 5",
-   "so_far": [],
-   "open": "Who paid for nine pizzas at 00:21? There are eight in the group, and Tim is not even there. Nine fits only if somebody KNEW that Nele would come.",
-   "next": "Teil 1 (4 January, narrator Mila): same night, nine pizzas at the door, already paid, nobody admits it, Can says he was not it before anybody asks. Works without the cheese story. The turn: nine is exactly the group plus Nele, so somebody knew that she would come. Answer a first question, for example that it was not Can for once (he complains that his favourite is missing). End: one pizza carries a name that is not in the group. Keep the sums easy."
+   "so_far": [
+    "Teil 1 (2027-01-04): 00:21, nine pizzas at the door, paid by nobody. Can: 'Ich war's nicht.' The pizza man has 30 euros change: suddenly Can, Tim and Jonas ('MEINE Karte') all paid. Mia: 'Das war BAR, Jonas. Um halb sechs.' Lena opens the boxes: nine times Hawaii, and again it was nobody (Tim: 'Wer ist Tim?'). Sum 120 euros (150 cash minus 30 change), in EVENTUN the payer is missing. The last box carries the name of Jonas' ex. Mia: 'Wer wusste, dass Nele kommt?'"
+   ],
+   "open": "Who knew that Nele would come, and who paid?",
+   "next": "HIDDEN CLUE, never say it before the last part: only Mia, who always asks, knows that it was cash and at half past five, nobody had said so. SHE paid. Teil 2: the suspicion falls on Jonas, he sent his voice message about the missing Nele by mistake to Nele herself, so he brought her there without knowing; he did not pay. Cliff: the pizza man remembers 'Die hat ganz viel gefragt.' Teil 3, the end: Mia. She ordered nine times Hawaii because she asked in the group what everybody wants and NOBODY answered. Lena enters her in EVENTUN: 120 euros for nine people, 13.33 each (rounded), the 30 change go back to Mia. Warm, funny end, then a new case."
   }
  ],
  "ideas_for_new_cases": [

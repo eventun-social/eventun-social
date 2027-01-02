@@ -3,7 +3,7 @@
 One address for both: POST https://WORKSPACE--lachbarn-video.modal.run  (header "Authorization: Bearer ID.SECRET", a Modal proxy auth token)
   {"image": base64, "audio": base64 (1 to 15 s), "prompt": str, "seed": int, "size": [1088, 1920]}   order a clip, 24 fps (768x1344 without size)  -> {"id": ..}
   {"refs": [base64, ..], "prompt": str, "seed": int, "size": [576, 1024]}      order a picture                 -> {"id": ..}
-  {"usage": 1}  -> the cost of the account this month, saved by the last install
+  {"usage": 1}  -> the cost of the account this month, as saved at the last install
   {"get": id}   -> 202 while it works, then the mp4 or png, or 500 with the reason
 Costs nothing while idle: the GPU machines stop by themselves shortly after the last order.
 """

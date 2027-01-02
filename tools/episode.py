@@ -27,7 +27,8 @@ def load(date): return json.load(open(day_file(date)))
 def history(): return json.load(open(HIST)) if os.path.exists(HIST) else []
 def words(s): return re.findall(r"[a-zäöüß0-9]+", re.sub(r"<[^>]+>|\*|\[[^\]]*\]", " ", (s or "").lower()))
 def seconds(e): return .42 * sum(len(words(l["text"])) for l in e["lines"]) + sum(l.get("pause_after", .1) + l.get("seconds", 0) for l in e["lines"]) + 1.5   # end card
-def cost(e): return round(sum(len(l.get("tts", l["text"])) * SERIES["voices"].get(l["speaker"], {}).get("credits", 0) for l in e["lines"]))
+def voices(e): return {**SERIES["voices"], **next((c.get("voices", {}) for c in SERIES["cases"] if c["name"] == e["series"]), {})}   # a case can keep its own voices
+def cost(e): return round(sum(len(l.get("tts", l["text"])) * voices(e).get(l["speaker"], {}).get("credits", 0) for l in e["lines"]))
 def budget(e): return next((c.get("budget", {}).get(str(e["part"]), BUDGET) for c in SERIES["cases"] if c["name"] == e["series"]), BUDGET)
 def hooks(d): return [d["episode"]["lines"][0]["text"], d["episode"]["cover"]["title"]] + [s["question"] for s in d["stories"]] + [d["captions"]["reel"]["text"].split("\n")[0]]
 def items(d): return [i for l in d["episode"]["lines"] for i in l.get("items", [])]

@@ -14,6 +14,7 @@ SERIES = json.load(open(os.path.join(ROOT, "content", "series.json")))
 NARRATOR = "Erzählerin"
 CHAT = "Chat"   # a beat without voice: text "", only items on the screen, costs nothing
 BUDGET = 360    # ElevenLabs credits for the voices of one day; "budget" of a case in series.json can allow more for single parts
+LEAN_FROM, LEAN_BUDGET, LEAN_PICTURES = "2027-01-07", 320, 8   # from this day on: about 300 characters of narration, at most 8 new pictures
 REEL_TIME, STORY_TIMES = "18:00", ["12:15", "20:00"]   # Europe/Berlin; the reel is scheduled at 17:50 in Buffer, which publishes some minutes late
 NEEDS = {"bubble": ("name", "text", "time"), "typing": ("name",), "pill": ("text",), "photo": ("name", "picture"), "voice": ("name",), "count": ("num", "text"), "big": ("text",), "card": ("title", "rows")}
 CROPS = ("whole", "face", "hands", "object")
@@ -29,7 +30,7 @@ def words(s): return re.findall(r"[a-zäöüß0-9]+", re.sub(r"<[^>]+>|\*|\[[^\]
 def seconds(e): return .42 * sum(len(words(l["text"])) for l in e["lines"]) + sum(l.get("pause_after", .1) + l.get("seconds", 0) for l in e["lines"]) + 1.5   # end card
 def voices(e): return {**SERIES["voices"], **next((c.get("voices", {}) for c in SERIES["cases"] if c["name"] == e["series"]), {})}   # a case can keep its own voices
 def cost(e): return round(sum(len(l.get("tts", l["text"])) * voices(e).get(l["speaker"], {}).get("credits", 0) for l in e["lines"]))
-def budget(e): return next((c.get("budget", {}).get(str(e["part"]), BUDGET) for c in SERIES["cases"] if c["name"] == e["series"]), BUDGET)
+def budget(e, date=""): return LEAN_BUDGET if date >= LEAN_FROM else next((c.get("budget", {}).get(str(e["part"]), BUDGET) for c in SERIES["cases"] if c["name"] == e["series"]), BUDGET)
 def hooks(d): return [d["episode"]["lines"][0]["text"], d["episode"]["cover"]["title"]] + [s["question"] for s in d["stories"]] + [d["captions"]["reel"]["text"].split("\n")[0]]
 def items(d): return [i for l in d["episode"]["lines"] for i in l.get("items", [])]
 
@@ -44,7 +45,8 @@ def check_words(d):
     e = d["episode"]; L = e["lines"]; err = []; n = [len(words(l["text"])) for l in L]; sec = seconds(e)
     if not 30 <= sum(n) <= 62: err.append(f"{sum(n)} spoken words: 30 to 62")
     if not 25 <= sec <= 40: err.append(f"about {sec:.0f} s: 25 to 40")
-    if cost(e) > budget(e): err.append(f"the voices cost about {cost(e)} credits: at most {budget(e)} (shorter lines, fewer tags, more Chat beats)")
+    top = budget(e, d["metadata"].get("date", ""))
+    if cost(e) > top: err.append(f"the voices cost about {cost(e)} credits: at most {top} (shorter lines, fewer tags, more Chat beats)")
     if n[0] > 10: err.append("line 1: at most 10 words")
     for l, k in zip(L, n):
         if l["speaker"] == CHAT:
@@ -99,11 +101,14 @@ def check_pictures(d, date):
         if len(p.split()) < 18: err.append(f"new picture {k}: at least 18 words (who from where, thing, place, light, camera)")
         for w in re.findall(r"\b(cartoon|anime|illustration|3d render|avatar|child\w*|kids?|teen\w*|bab(?:y|ies)|talking|speaking|shouting|logo|dark green|olive|gun|blood|cigarette)\b", p.lower()): err.append(f"new picture {k}: \"{w}\" does not belong here")
         if re.search(r"(sign|banner|screen|paper|label|receipt|note)s?[^.,;]{0,25}(saying|reads|with the words?|with text)", p.lower()): err.append(f"new picture {k}: no readable text, use an item")
-    used = set()
+    used = set(); last = None; lean = date >= LEAN_FROM
+    if lean and len(new) > LEAN_PICTURES: err.append(f"{len(new)} new pictures: at most {LEAN_PICTURES}")
     for l in e["lines"]:
         if l.get("picture") not in have: err.append(f"line {l['id']}: picture {l.get('picture')} is not in new_pictures of this day (every scene is new, nothing from earlier days)")
         if l.get("crop", "whole") not in CROPS: err.append(f"line {l['id']}: crop is one of {', '.join(CROPS)}")
-        if l.get("picture") in used: err.append(f"line {l['id']}: picture {l['picture']} is already used in this part, every line gets its own")
+        if not lean and l.get("picture") in used: err.append(f"line {l['id']}: picture {l['picture']} is already used in this part, every line gets its own")
+        if lean and l.get("picture") == last: err.append(f"line {l['id']}: same picture as the line before")
+        last = l.get("picture")
         used.add(l.get("picture"))
         for i in l.get("items", []):
             miss = [k for k in NEEDS.get(i.get("type"), ("type",)) if i.get(k) in (None, "", [])]
